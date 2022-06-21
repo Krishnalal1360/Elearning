@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'tofino_pro_personalbold';
+  src: url('tofinopropersonal-bold-webfont.woff2') format('woff2'),
+    url('tofinopropersonal-bold-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'tofino_pro_personalbook';
+  src: url('tofinopropersonal-book-webfont.woff2') format('woff2'),
+    url('tofinopropersonal-book-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'tofino_pro_personalmedium';
+  src: url('tofinopropersonal-medium-webfont.woff2') format('woff2'),
+    url('tofinopropersonal-medium-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'tofino_pro_personalregular';
+  src: url('tofinopropersonal-regular-webfont.woff2') format('woff2'),
+    url('tofinopropersonal-regular-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}

@@ -1,0 +1,27 @@
+/node_modules
+/public/hot
+/public/storage
+/public/admin/images
+/resources/views/backuplyouts
+/resources/views/backup front
+/public/backup front
+/public/admin/generate_pdf
+/resources/views/front/common/backupheadfoot
+/resources/views/front/landing/backupindex
+/resources/views/layouts/backup layout
+/resources/views/front/page/privacy-policy.blade.php@backup
+/resources/views/front/page/terms-and-condition.blade.php@backup
+composer.lock
+/storage/*.key
+/vendor
+.env
+.env.example
+.phpunit.result.cache
+docker-compose.override.yml
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+.htaccess

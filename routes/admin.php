@@ -1,0 +1,65 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Admin Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register admin routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "admin" middleware group. Now create something great!
+|
+*/
+// Route::get('/', function () {
+//     return redirect('admin/login');
+// });
+
+Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
+    // Route::get('/', function () {
+    //     return redirect('admin/login');
+    // });
+
+    
+    Route::middleware(['admin.guest'])->namespace('Auth')->name('admin.')->group(function () {
+        //Login
+        Route::get('login', 'LoginController@showLoginForm')->name('login');
+        Route::post('login', 'LoginController@login');
+
+        //Forgot Password
+        Route::get('reset', 'Auth\ForgotPasswordController@showLinkRequestForm')->name('admin.password.request');
+        Route::post('email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('admin.password.email');
+
+        //Reset Password
+        Route::get('reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('admin.password.reset');
+        Route::post('reset-password', 'Auth\ResetPasswordController@reset')->name('admin.password.reset-password');
+        Route::post('reset-password', 'Auth\ResetPasswordController@reset')->name('admin.password.update');
+    });
+
+    
+});
+
+//Auth::routes();
+
+Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['admin.auth']], function () {
+    Route::get('logout', 'Auth\LoginController@logout')->name('admin.logout');
+	Route::any('/home', 'HomeController@index')->name('admin.home');
+
+    Route::group(['prefix' => 'profile'], function () {
+        Route::get('/profile', 'ProfileController@profile')->name('admin.profile');
+        Route::post('/update-profile', 'ProfileController@update_profile')->name('admin.profile.update');
+        Route::get('/password-change', 'ProfileController@password_change')->name('admin.changePassword');
+        Route::post('/password-update', 'ProfileController@update_password')->name('admin.profile.updatePassword');
+    });
+
+    Route::group(['prefix' => 'batch'], function () {
+        Route::match(['get', 'post'], '/list', 'BatchController@index')->name('admin.batch.list');
+        Route::get('/add', 'BatchController@add')->name('admin.batch.add');
+        Route::post('/save', 'BatchController@save')->name('admin.batch.save');
+        Route::get('/view/{id}', 'BatchController@view')->name('admin.batch.view');
+        Route::get('/edit/{id}', 'BatchController@edit')->name('admin.batch.edit');
+        Route::get('/update', 'BatchController@update')->name('admin.batch.update');
+        Route::get('/status/{id}', 'BatchController@status')->name('admin.batch.status');
+        Route::post('/delete', 'BatchController@delete')->name('admin.batch.delete');
+    });
+
+});
