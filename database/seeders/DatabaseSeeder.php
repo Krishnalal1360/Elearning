@@ -14,40 +14,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-    	// \Eloquent::unguard();
+    	\Eloquent::unguard();
 
-     //    $tables = [
-     //        'contacts',
-     //        'deposit_masters',
-     //        'expense_masters',
-     //        'loan_types',
-     //        'vehicle_types',
-     //        'site_settings',
-     //        'states',
-     //        'cities',
-     //        'faqs',
-     //        'brands',
-     //        'brand_type_relationships',
-     //        'car_models',
-     //    ];
+        $tables = [
+            'class_types',
+            'degree_types',
+            'trade_types',
+        ];
 
-     //    DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-     //    foreach ($tables as $table)
-     //    {
-     //        DB::table($table)->truncate();
-     //    }
+        foreach ($tables as $table)
+        {
+            DB::table($table)->truncate();
+        }
 
-     //    DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-     //    $this->call([
-	    //     ContactsSeeder::class,
-	    //     DepositMasterSeeder::class,
-	    //     ExpenseMastersSeeder::class,
-	    //     LoanTypesSeeder::class,
-	    //     SiteSettingsSeeder::class,
-	    //     VehicleTypesSeeder::class,
-	    // ]);
+        $this->call([
+	        ClassTypeSeeder::class,
+	        DegreeTypeSeeder::class,
+            TradeTypeSeeder::class,
+	    ]);
 
 	    // $statepath = 'sql/state.sql';
      //    DB::unprepared(file_get_contents($statepath));
@@ -67,6 +55,6 @@ class DatabaseSeeder extends Seeder
      //    $faqpath = 'sql/faq.sql';
      //    DB::unprepared(file_get_contents($faqpath));
 
-	    // \Eloquent::reguard();
+	    \Eloquent::reguard();
     }
 }
