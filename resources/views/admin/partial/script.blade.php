@@ -30,6 +30,12 @@
     var password="{{route('admin.changePassword')}}";
     var password_change="{{route('admin.profile.updatePassword')}}";
 
+    /*************Category Manager*************/
+    var category_list="{{route('admin.category.list')}}";
+    var category_save_update="{{route('admin.category.saveUpdate')}}";
+    var category_status="{{route('admin.category.status')}}";
+    var category_delete="{{route('admin.category.delete')}}";
+
 
     /*************Batch Manager*************/
     var batch_list="{{route('admin.batch.list')}}";
