@@ -5,12 +5,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Degreetype extends Model
+class DegreeType extends Model
 {
-    use HasFactory;
+    use HasFactory;       
     protected $table = 'degree_types';
-    protected $primaryKey = 'id';
+
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'updated_at';
+    
     protected $fillable = [
-        'degree_name','class_type_id','created_at','updated_at'
+        'degree_name', 'class_type_id'
     ];
 }

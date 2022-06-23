@@ -5,12 +5,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Tradetype extends Model
+class TradeType extends Model
 {
     use HasFactory;
-    protected $table = 'trade_types';
-    protected $primaryKey = 'id';
+     protected $table = 'trade_types';
+
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'updated_at';
+    
     protected $fillable = [
-        'trade_name','class_type_id','degree_type_id','created_at','updated_at'
+        'trade_name', 'class_type_id', 'degree_type_id'
     ];
 }
