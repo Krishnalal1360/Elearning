@@ -15,9 +15,9 @@
 // });
 
 Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
-    // Route::get('/', function () {
-    //     return redirect('admin/login');
-    // });
+    Route::get('/', function () {
+        return redirect('admin/login');
+    });
 
     
     Route::middleware(['admin.guest'])->namespace('Auth')->name('admin.')->group(function () {
