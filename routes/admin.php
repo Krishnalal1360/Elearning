@@ -71,6 +71,11 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::get('/update', 'StudentController@update')->name('admin.student.update');
         Route::get('/status/{id}', 'StudentController@status')->name('admin.student.status');
         Route::post('/delete', 'StudentController@delete')->name('admin.student.delete');
+
+        Route::post('/getbatchcategory', 'StudentController@getBatchCategory')->name('admin.student.getbatchcategory');
+        Route::post('/getdegreetype', 'StudentController@getDegreeType')->name('admin.student.getdegreetype');
+        Route::post('/gettradetype', 'StudentController@getTradeType')->name('admin.student.gettradetrade');
+
     });
 
 
