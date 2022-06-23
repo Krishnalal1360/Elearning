@@ -14,7 +14,41 @@
             <form id="batch_add_frm">
             <div class="card">
               <div class="card-body">
-                <div class="row">
+                <div class="row"> 
+
+                  <div class="form-group col-lg-6">
+                    <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                    <input type="text" id="firstName" name="first_name" class="form-control form_input" placeholder="First Name"/>
+                    <p class="text-danger first_name" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
+                  <div class="form-group col-lg-6">
+                    <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                    <input type="text" id="lastName" name="last_name" class="form-control form_input" placeholder="Last Name"/>                    
+                    <p class="text-danger last_name" style="font-style: italic; font-size: small;"></p>
+                  </div>
+                  <div class="form-group col-lg-6">
+                    <label for="emailAddress" class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="text" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address"/>                    
+                    <p class="text-danger email_address" style="font-style: italic; font-size: small;"></p>
+                  </div>
+                  <div class="form-group col-lg-6">
+                    <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                    <input type="text" id="phoneNumber" name="phone_number" class="form-control form_input" placeholder="Phone Number"/>                    
+                    <p class="text-danger phone_number" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
+                  <div class="form-group col-lg-6">
+                    <label for="educationalBoard" class="form-label">Educational Board <span class="text-danger">*</span></label>
+                    <input type="text" id="educationalBoard" name="educational_board" class="form-control form_input" placeholder="Educational Board"/>                    
+                    <p class="text-danger educational_board" style="font-style: italic; font-size: small;"></p>
+                  </div>
+                  <div class="form-group col-lg-6">
+                    <label for="collegeName" class="form-label">College Name <span class="text-danger">*</span></label>
+                    <input type="text" id="collegeName" name="college_name" class="form-control form_input" placeholder="College Name"/>                    
+                    <p class="text-danger college_name" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
                   <div class="form-group col-lg-6">
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
                     <select name="category_type_id" class="js-ExamType form-control form_input">
@@ -30,85 +64,42 @@
                   <div class="form-group col-lg-6">
                     <label for="batch_id" class="form-label">Batch <span class="text-danger">*</span></label>
                     <select name="batch_id" class="js-ExamType form-control form_input">
-                      <option value="">Select Category</option>
-                      @if($category)
-                        @foreach($category as $category)
-                          <option value="{{$category->id}}">{{$category->name}}</option>
-                        @endforeach
-                      @endif
+                      <option value="">Select Category</option>                      
                     </select>
-                    <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
-                  </div>
-
-                  <div class="form-group col-lg-6">
-                    <label for="batchName" class="form-label">Batch Name <span class="text-danger">*</span></label>
-                    <input type="text" name="batch_name" class="form-control form_input" placeholder="Batch Name"/>
-                    <p class="text-danger batch_name" style="font-style: italic; font-size: small;"></p>
-                  </div>
-
-                  <div class="form-group col-lg-12">
-                    <label for="batchName" class="form-label">Batch Description <span class="text-danger">*</span></label>
-                    <textarea name="batch_desc" class="form-control form_input"></textarea>
-                    <p class="text-danger batch_desc" style="font-style: italic; font-size: small;"></p>
+                    <p class="text-danger" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-4">
-                    <label for="batchName" class="form-label">Start Date <span class="text-danger">*</span></label>
-                    <input type="text" name="start_date" class="form-control form_input" placeholder="DD-MM-YYYY" id="start_date" />
-                    <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
+                    <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
+                    <select name="standard" id="standard" class="js-ExamType form-control form_input">
+                      <option value="">Standard/Class</option> 
+                      @if($classType)
+                        @foreach($classType as $item)
+                          <option value="{{$item->id}}">{{$item->class_name}}</option>
+                        @endforeach
+                      @endif                     
+                    </select>
+                    <p class="text-danger standard_id" style="font-style: italic; font-size: small;"></p>
                   </div>
-
                   <div class="form-group col-lg-4">
-                    <label for="batchName" class="form-label">End Date <span class="text-danger">*</span></label>
-                    <input type="text" name="end_date" class="form-control form_input" placeholder="DD-MM-YYYY" id="end_date" />
-                    <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
+                    <label for="degreeType" class="form-label">Degree Type <span class="text-danger">*</span></label>
+                    <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input">
+                      <option value="">Degree Type</option>                      
+                    </select>
+                    <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>
-
                   <div class="form-group col-lg-4">
-                    <label for="batchName" class="form-label">Price <span class="text-danger">*</span></label>
-                    <input type="text" name="price" class="form-control form_input price" placeholder="price" />
-                    <p class="text-danger price" style="font-style: italic; font-size: small;"></p>
-                  </div>
-
-                  <div class="col-lg-6">
-                    <div class="row">
-                      <div class="col-lg-6">
-                        <div class="package-image">
-                          <label for="" class="form-label">Add Image</label>
-                          <div class="row">
-                            <div class="col-md-6 col-lg-6">
-                              <div class="form-group">
-                                <label class="img-wrapper" for="logo_upload">
-                                  <img src="{{asset('admin/images/no-picture.png')}}" alt=""/>
-                                  <input type="file" class="d-none " name="avatar" id="logo_upload">
-                                </label>
-                              </div>
-                            </div>
-                            <div class="col-md-6 col-lg-6">
-                              <div class="form-group">
-                                <h6 class="img-title">
-                                  Please add proper image
-                                </h6>
-                                <p class="img-size-desc">
-                                  Recommended Size: 250px to 250px.
-                                </p>
-                                <p class="img-size-desc">
-                                  Supported Formats: JPG, JPEG, PNG.
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                          <p class="text-danger add_image" style="font-style: italic; font-size: small;"></p>
-                        </div>
-                      </div>
-                    </div>
-
-                  </div>
+                    <label for="trade" class="form-label">Trade <span class="text-danger">*</span></label>
+                    <select name="trade" id="trade" class="js-ExamType form-control form_input">
+                      <option value="">Trade</option>                      
+                    </select>
+                    <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
+                  </div>                
 
                   <div class="test-footer col-lg-12">
                     <p class="text-danger batch_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_brand">Create</button>
-                    <a href="{{route('admin.batch.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
+                    <a href="{{route('admin.student.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>
 
               </div>

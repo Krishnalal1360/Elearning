@@ -8,6 +8,9 @@ use Carbon\Carbon;
 use App\Models\Student;
 use App\Models\Batch;
 use App\Models\Category;
+use App\Models\ClassType;
+use App\Models\TradeType;
+use App\Models\DegreeType;
 use Image;
 use File;
 use Hash;
@@ -23,10 +26,16 @@ class StudentController extends Controller
      * @var model
      * @var categoryModel
      * @var batchModel
+     * @var classTypeModel
+     * @var tradeTypeModel
+     * @var degreeTypeModel
     */
     protected $model;
     protected $categoryModel;
     protected $batchModel;
+    protected $classTypeModel;
+    protected $tradeTypeModel;
+    protected $degreeTypeModel;
     
     /**
      * StudentController constructor.
@@ -38,6 +47,9 @@ class StudentController extends Controller
         $this->model = new Student;
         $this->categoryModel = new Category;
         $this->batchModel = new Batch;       
+        $this->classTypeModel = new ClassType;       
+        $this->tradeTypeModel = new TradeType;       
+        $this->degreeTypeModel = new DegreeType;       
     }
     /**
      * StudentController list method.
@@ -128,6 +140,8 @@ class StudentController extends Controller
     {
         $category = $this->categoryModel->where('is_active', 1)->get();
         $batch = $this->batchModel->where('is_active', 1)->get();
-        return view('admin.pages.student.add', compact(['category','batch']));
+        $classType = $this->classTypeModel::get();
+
+        return view('admin.pages.student.add', compact(['category','batch','classType']));
     }
 }
