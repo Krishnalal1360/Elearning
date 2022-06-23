@@ -38,7 +38,7 @@ return [
     'guards' => [
         'web' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'student',
         ],
 
         'admin' => [
@@ -52,7 +52,7 @@ return [
         ],
 
         'api' => [
-            'driver' => 'token',
+            'driver' => 'passport',
             'provider' => 'student',
             'hash' => false,
         ],
@@ -88,7 +88,7 @@ return [
 
         'student' => [
             'driver' => 'eloquent',
-            'model' => App\Models\GenUser::class,
+            'model' => App\Models\Student::class,
         ],
 
         // 'users' => [
