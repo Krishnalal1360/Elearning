@@ -6,11 +6,11 @@
 	<div class="side-app">
 		<div class="page-header">
 			<ol class="breadcrumb">
-				<li class="breadcrumb-item" aria-current="page">Category</li>
+				<li class="breadcrumb-item" aria-current="page">Category Management</li>
 			</ol>
 		</div>
 		<!-- MAIN BODY CONTENT -->
-        <h1>Category</h1>
+        <h1>Category List</h1>
         
         <!-- Filter End-->
         <div class="card min-h-80">  
@@ -19,7 +19,7 @@
         <!-- Table -->
         <div class="card">
           <div class="card-header pt-5">
-            <h2>Category</h2>
+            <h2>Category List</h2>
             <div class="filter-group">
               <a href="{{route('admin.category.add')}}" ><button type="button" class="btn btn-primary add-btn add-btn-sm"><i class="fa fa-plus-circle"></i>Add Category</button></a>
             </div>

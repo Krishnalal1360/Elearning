@@ -1,10 +1,9 @@
 $(function(){
-//==========================Coupon List Page Start===============================//
+//==========================Category List Page Start===============================//
     var dataTable = $('#category-manager').DataTable({
         scrollY:        false,
         scrollX:        true,
         scrollCollapse: true,
-       
         fixedColumns:{
             leftColumns: 0,
             rightColumns: 1
@@ -18,18 +17,16 @@ $(function(){
                 '_token' : csrf_token
             },
             'url':category_list,
-            'data': function(data){
+            'data': function(data) {
                 // Read values
                 var name_filter = $('#name_filter').val();
                 // Append to data
-                data.name_filter = name_filter;
-                
+                data.name_filter = name_filter; 
             }
         },
         "drawCallback": function (settings) { 
             // Here the response
             var response = settings.json;
-            console.log(response);
             $('.total_category').html('Total No of Category: '+response.iTotalDisplayRecords);
         },
         'columns': [
@@ -42,11 +39,10 @@ $(function(){
             'orderable': false, /* true or false */
         }]
     });
-
-    $('body').on('keyup', '.name_search_filter', function(){
+    $('body').on('keyup', '.name_search_filter', function() {
         dataTable.draw();
     })
-
+//==========================Category Add Start===============================//
     $('body').on('click', '.add_category', function(e) {
         e.preventDefault();
         var err = 0;
@@ -55,14 +51,13 @@ $(function(){
         $('.form_input').css('border', '1px solid #e8ebf3'); 
         $('.form-control').css('border', '1px solid #e8ebf3');   
         $(".form_input").each(function (item) {
-            //alert($(this).attr('name'));
-            if($(this).val()==''){
+            if($(this).val()=='') {
                 err = 1;
                 $(this).css('border', '1px solid #f00');   
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
         });         
-        if(err == 0){
+        if(err == 0) {
             $.ajax({
                 data : new FormData($('#category_add_frm')[0]),
                 url: category_save_update,
@@ -75,7 +70,7 @@ $(function(){
                 processData: false,    
                 dataType: 'JSON',
                 success:function (data) {
-                    if (data.status == 200){
+                    if (data.status == 200) {
                         Swal.fire({
                         title: data.message,
                         confirmButtonColor: '#3085d6',
@@ -99,7 +94,7 @@ $(function(){
             that.attr('disabled', false);
         }
     })
-
+//==========================Category Edit Start===============================//
     $('body').on('click', '.edit_category', function(e) {
         e.preventDefault();
         var err = 0;
@@ -108,14 +103,13 @@ $(function(){
         $('.form_input').css('border', '1px solid #e8ebf3'); 
         $('.form-control').css('border', '1px solid #e8ebf3');   
         $(".form_input").each(function (item) {
-            //alert($(this).attr('name'));
-            if($(this).val()==''){
+            if($(this).val()=='') {
                 err = 1;
                 $(this).css('border', '1px solid #f00');   
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
         });         
-        if(err == 0){
+        if(err == 0) {
             $.ajax({
                 data : new FormData($('#category_edit_frm')[0]),
                 url: category_save_update,
@@ -152,12 +146,11 @@ $(function(){
             that.attr('disabled', false);
         }
     })
-
     $('body').on('keyup', '.cat_name', function() {
         $(this).css('border', '1px solid #e8ebf3');
         $('.'+$(this).attr('name')).html('');
     })
-
+//==========================Category Status Change Start========================//
     $('body').on('click', '.category_status', function() {
         var id = $(this).data('id');
         Swal.fire({
@@ -175,7 +168,7 @@ $(function(){
                             '_token' : csrf_token
                         }, 
                         success:function (data) {
-                            if (data.status == 200){
+                            if (data.status == 200) {
                                 dataTable.draw();
                                 Swal.fire(data.message);
                             } else {
@@ -190,8 +183,8 @@ $(function(){
                 }
             })   
     })
-
-        $('body').on('click', '.category_delete', function() {
+//==========================Category Delete Start===============================//
+    $('body').on('click', '.category_delete', function() {
         var id = $(this).data('id');
         Swal.fire({
             title: 'Are You Sure To Delete?',
@@ -208,7 +201,7 @@ $(function(){
                             '_token' : csrf_token
                         }, 
                         success:function (data) {
-                            if (data.status == 200){
+                            if (data.status == 200) {
                                 dataTable.draw();
                                 Swal.fire(data.message);
                             } else {

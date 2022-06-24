@@ -67,11 +67,10 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
     Route::group(['prefix' => 'batch'], function () {
         Route::match(['get', 'post'], '/list', 'BatchController@index')->name('admin.batch.list');
         Route::get('/add', 'BatchController@add')->name('admin.batch.add');
-        Route::post('/save', 'BatchController@save')->name('admin.batch.save');
+        Route::post('/saveUpdate', 'BatchController@saveUpdate')->name('admin.batch.saveUpdate');
         Route::get('/view/{id}', 'BatchController@view')->name('admin.batch.view');
         Route::get('/edit/{id}', 'BatchController@edit')->name('admin.batch.edit');
-        Route::get('/update', 'BatchController@update')->name('admin.batch.update');
-        Route::get('/status/{id}', 'BatchController@status')->name('admin.batch.status');
+        Route::post('/status', 'BatchController@status')->name('admin.batch.status');
         Route::post('/delete', 'BatchController@delete')->name('admin.batch.delete');
     });
 
