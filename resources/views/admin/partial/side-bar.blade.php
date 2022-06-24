@@ -11,14 +11,14 @@
 
 		<li class="slide">
 			<a class="side-menu__item" href="{{route('admin.category.list')}}">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="category management">
+				<img class="side-menu__icon" src="{{asset('admin/images/category.png')}}" alt="category management">
 				<span class="side-menu__label">Manage Category </span>
 			</a>
 		</li>
 		
 		<li class="slide">
 			<a class="side-menu__item" href="{{route('admin.batch.list')}}">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="batch management">
+				<img class="side-menu__icon" src="{{asset('admin/images/batch.png')}}" alt="batch management">
 				<span class="side-menu__label">Manage Batches</span>
 			</a>
 		</li>
@@ -53,7 +53,7 @@
 
 		<li class="slide">
 			<a class="side-menu__item" href="{{route('admin.student.list')}}">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="student management">
+				<img class="side-menu__icon" src="{{asset('admin/images/student.png')}}" alt="student management">
 				<span class="side-menu__label">Manage Students </span>
 			</a>
 		</li>

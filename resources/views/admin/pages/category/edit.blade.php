@@ -10,7 +10,7 @@
 						</ol>
 					</div>
             <h1>Edit Category</h1>
-            <!-- Add category -->
+            <!-- Edit category -->
             <form id="category_edit_frm">
             <div class="card">
               <div class="card-body">
@@ -40,7 +40,7 @@
               </div>
             </div>
             </div>
-            <!-- //Add test practice set -->
+            <!-- //Edit Category -->
             <!--// MAIN BODY CONTENT -->
 		</div>
 	</div>
