@@ -34,6 +34,11 @@ if(in_array($version, ['v1'])) {
         //With Auth
         Route::post('logout', 'AuthController@logout');
         Route::get('category', 'CategoryController@categoryList');
+        Route::get('classtype', 'CategoryController@classTypeList');
+        Route::post('degreetype', 'CategoryController@degreeTypeList');
+        Route::post('tradetype', 'CategoryController@tradeTypeList');
+        Route::post('profileupdate', 'ProfileupdateController@profileUpdate');
+        Route::post('changepassword', 'ProfileupdateController@changePassword');
     });
 
 }

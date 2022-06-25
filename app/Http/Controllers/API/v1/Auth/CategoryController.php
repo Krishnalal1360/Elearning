@@ -57,9 +57,10 @@ class CategoryController extends Controller
     }
     public function degreeTypeList(Request $request)
     {
+
         $validator = Validator::make($request->all(), [
-            'class_type_id' => 'required',
-            
+
+            'class_type_id' => 'required'
         ]);
 
         if ($validator->fails()) {
@@ -69,15 +70,14 @@ class CategoryController extends Controller
         if (Auth::check()) {
             $success = [];
             //get category list 
-            $degree_type = Degreetype::where('class_type_id',$request->class_type_id)->get();
-            if($degree_type){
+            $degree_type = Degreetype::where('class_type_id', $request->class_type_id)->get();
+            if ($degree_type) {
                 $success['list_of_degree'] = $degree_type;
-                return $this->sendResponse($success, 'Get all dgree list ');
-            }else{
-                
-                return $this->sendResponse($success, 'Get all category list ');
+                return $this->sendResponse($success, 'Get all degree list ');
+            } else {
+
+                return $this->sendResponse($success, 'Get all degree list ');
             }
-           
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
         }
@@ -86,8 +86,8 @@ class CategoryController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'class_type_id' => 'required',
-            'degree_type_id'=>'required'
-            
+            'degree_type_id' => 'required'
+
         ]);
 
         if ($validator->fails()) {
@@ -97,15 +97,14 @@ class CategoryController extends Controller
         if (Auth::check()) {
             $success = [];
             //get category list 
-            $trade_type = Tradetype::where('class_type_id',$request->class_type_id)->where('degree_type_id',$request->degree_type_id)->get();
-            if($trade_type){
+            $trade_type = Tradetype::where('class_type_id', $request->class_type_id)->where('degree_type_id', $request->degree_type_id)->get();
+            if ($trade_type) {
                 $success['list_of_trade'] = $trade_type;
                 return $this->sendResponse($success, 'Get all trade list ');
-            }else{
-                
+            } else {
+
                 return $this->sendResponse($success, 'Get all trade list ');
             }
-           
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
         }
