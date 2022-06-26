@@ -17,7 +17,7 @@
                 <div class="row">
                   <div class="form-group col-lg-6">
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
-                    <select name="category_type_id" class="js-ExamType form-control form_input">
+                    <select name="category" class="js-ExamType form-control form_input">
                       <option value="">Select Category</option>
                       @if($category)
                         @foreach($category as $category)
@@ -25,19 +25,19 @@
                         @endforeach
                       @endif
                     </select>
-                    <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
+                    <p class="text-danger category" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Batch Name <span class="text-danger">*</span></label>
-                    <input type="text" name="batch_name" class="form-control form_input" placeholder="Batch Name"/>
+                    <input type="text" name="batch_name" class="form-control form_input batch_name1" placeholder="Batch Name"/>
                     <p class="text-danger batch_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-12">
                     <label for="batchName" class="form-label">Batch Description <span class="text-danger">*</span></label>
-                    <textarea name="batch_desc" class="form-control form_input"></textarea>
-                    <p class="text-danger batch_desc" style="font-style: italic; font-size: small;"></p>
+                    <textarea name="batch_description" class="form-control form_input"></textarea>
+                    <p class="text-danger batch_description" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-4">
@@ -54,7 +54,7 @@
 
                   <div class="form-group col-lg-4">
                     <label for="batchName" class="form-label">Price <span class="text-danger">*</span></label>
-                    <input type="text" name="price" class="form-control form_input price" placeholder="price" />
+                    <input type="text" name="price" class="form-control form_input price1" placeholder="price" />
                     <p class="text-danger price" style="font-style: italic; font-size: small;"></p>
                   </div>
 
@@ -68,7 +68,7 @@
                               <div class="form-group">
                                 <label class="img-wrapper" for="logo_upload">
                                   <img src="{{asset('admin/images/no-picture.png')}}" alt=""/>
-                                  <input type="file" class="d-none " name="avatar" id="logo_upload">
+                                  <input type="file" class="d-none " name="batch_iamge" id="logo_upload">
                                 </label>
                               </div>
                             </div>
@@ -92,21 +92,38 @@
                     </div>
 
                   </div>
-
+                  <input type="hidden" name="edit_id" value="0">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger batch_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
-                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_brand">Create</button>
+                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_batch">Create</button>
                     <a href="{{route('admin.batch.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>
 
               </div>
             </div>
             </div>
-            <!-- //Add test practice set -->
+            <!-- //Add batch -->
             <!--// MAIN BODY CONTENT -->
 		</div>
 	</div>
 @endsection
 @section('scripts')
 <script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script>
+<script type="text/javascript">
+  $("#start_date").datepicker({ 
+      dateFormat: 'dd-mm-yy',
+      minDate: 0, 
+      changeMonth: true,
+      changeYear: true,
+      todayHighlight: true,
+  });
+
+  $("#end_date").datepicker({ 
+      dateFormat: 'dd-mm-yy',
+      minDate: 0, 
+      changeMonth: true,
+      changeYear: true,
+      todayHighlight: true,
+  });
+</script>
 @endsection

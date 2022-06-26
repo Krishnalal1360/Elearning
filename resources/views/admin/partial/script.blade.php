@@ -30,15 +30,21 @@
     var password="{{route('admin.changePassword')}}";
     var password_change="{{route('admin.profile.updatePassword')}}";
 
+    /*************Category Manager*************/
+    var category_list="{{route('admin.category.list')}}";
+    var category_save_update="{{route('admin.category.saveUpdate')}}";
+    var category_status="{{route('admin.category.status')}}";
+    var category_delete="{{route('admin.category.delete')}}";
+
 
     /*************Batch Manager*************/
     var batch_list="{{route('admin.batch.list')}}";
-    var batch_save="{{route('admin.batch.save')}}";
-    var batch_update="{{route('admin.batch.update')}}";
+    var batch_save_update="{{route('admin.batch.saveUpdate')}}";
+    var batch_status="{{route('admin.batch.status')}}";
     var batch_delete="{{route('admin.batch.delete')}}";
 
     /*************Student Manager*************/
-    var batch_list="{{route('admin.student.list')}}";
+    var student_list="{{route('admin.student.list')}}";
     //var batch_save="{{route('admin.student.save')}}";
     //var batch_update="{{route('admin.student.update')}}";
    // var batch_delete="{{route('admin.student.delete')}}";
