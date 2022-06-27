@@ -149,8 +149,7 @@ class AuthController extends Controller
         $success = [];
         //student is authenticated or not
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
-
-            $student = Student::where('id', Auth::user()->id)->first();
+            $student = Student::findOrFail(Auth::user()->id);
             $studentCat = Category::where('id', $student->category_id)->first();
             $studentClss = Classtype::where('id', $student->class_type_id)->first();
             $studentDgree = Degreetype::where('id', $student->degree_type_id)->where('class_type_id', $student->class_type_id)->first();
@@ -183,6 +182,7 @@ class AuthController extends Controller
             $device_token = Studentdevicetoken::where('student_id', Auth::user()->id)->delete();
             //remove access token 
             Auth::user()->token()->revoke();
+            Auth::logout();
             //  Auth::user()->tokens->each(function($token, $key) {
             //    $token->delete();
             //  });

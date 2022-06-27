@@ -22,7 +22,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
         return redirect('admin/login');
     });
 
-    
+
     Route::middleware(['admin.guest'])->namespace('Auth')->name('admin.')->group(function () {
         //Login
         Route::get('login', 'LoginController@showLoginForm')->name('login');
@@ -37,15 +37,13 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
         Route::post('reset-password', 'Auth\ResetPasswordController@reset')->name('admin.password.reset-password');
         Route::post('reset-password', 'Auth\ResetPasswordController@reset')->name('admin.password.update');
     });
-
-    
 });
 
 //Auth::routes();
 
 Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['admin.auth']], function () {
     Route::get('logout', 'Auth\LoginController@logout')->name('admin.logout');
-	Route::any('/home', 'HomeController@index')->name('admin.home');
+    Route::any('/home', 'HomeController@index')->name('admin.home');
 
     //Profile Controller
     Route::group(['prefix' => 'profile'], function () {
@@ -91,8 +89,6 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/getbatchcategory', 'StudentController@getBatchCategory')->name('admin.student.getbatchcategory');
         Route::post('/getdegreetype', 'StudentController@getDegreeType')->name('admin.student.getdegreetype');
         Route::post('/gettradetype', 'StudentController@getTradeType')->name('admin.student.gettradetrade');
-
     });
-
-
+   
 });
