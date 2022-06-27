@@ -25,7 +25,7 @@ use App\Models\Degreetype;
 use App\Models\Classtype;
 use App\Models\Tradetype;
 use App\Models\Category;
-
+use Laravel\Passport\Token;
 
 class AuthController extends Controller
 {
@@ -147,29 +147,46 @@ class AuthController extends Controller
             return $this->sendError("Validation required", $validator->errors(), 400);
         }
         $success = [];
+        $checkexistUser = '';
+
         //student is authenticated or not
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
-            $student = Student::findOrFail(Auth::user()->id);
-            $studentCat = Category::where('id', $student->category_id)->first();
-            $studentClss = Classtype::where('id', $student->class_type_id)->first();
-            $studentDgree = Degreetype::where('id', $student->degree_type_id)->where('class_type_id', $student->class_type_id)->first();
-            $studentTrde = Tradetype::where('id', $student->trade_type_id)->where('class_type_id', $student->class_type_id)->where('degree_type_id', $student->degree_type_id)->first();
+            $checkexistUser = Token::where('user_id', Auth::user()->id)
+                ->count();
+            //  dd($checkexistUser);
+            if ($checkexistUser > 0) {
+                $userTokenRemove = Token::where('user_id', Auth::user()->id)
+                    ->update(['revoked' => true]);
 
-            //update device token 
-            $device_token = Studentdevicetoken::where('student_id', Auth::user()->id)->update([
-                'device_token' => $request->device_token,
-                'device_type' => $request->device_type,
-                'login_status' => 1,
-                'is_active' => 1
-            ]);
-            //create access token 
-            $success['token'] =  Auth::user()->createToken('StudentApp')->accessToken;
-            $success['student_data'] =  $student;
-            $success['student_category'] =  $studentCat;
-            $success['student_class'] =  $studentClss;
-            $success['student_degree'] =  $studentDgree;
-            $success['student_trade'] =  $studentTrde;
-            return  $this->onSuccess($success, "Logged in", 200);
+                return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            } else {
+                // dd(Auth::user()->id);
+
+                $student = Student::findOrFail(Auth::user()->id);
+                $studentCat = Category::where('id', $student->category_id)->first();
+                $studentClss = Classtype::where('id', $student->class_type_id)->first();
+                $studentDgree = Degreetype::where('id', $student->degree_type_id)->where('class_type_id', $student->class_type_id)->first();
+                $studentTrde = Tradetype::where('id', $student->trade_type_id)->where('class_type_id', $student->class_type_id)->where('degree_type_id', $student->degree_type_id)->first();
+
+                //update device token 
+                $device_token = Studentdevicetoken::where('student_id', Auth::user()->id)->update([
+                    'device_token' => $request->device_token,
+                    'device_type' => $request->device_type,
+                    'login_status' => 1,
+                    'is_active' => 1
+                ]);
+
+
+
+                //create access token 
+                $success['token'] =  Auth::user()->createToken('StudentApp')->accessToken;
+                $success['student_data'] =  $student;
+                $success['student_category'] =  $studentCat;
+                $success['student_class'] =  $studentClss;
+                $success['student_degree'] =  $studentDgree;
+                $success['student_trade'] =  $studentTrde;
+                return  $this->onSuccess($success, "Logged in", 200);
+            }
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
         }
@@ -182,7 +199,7 @@ class AuthController extends Controller
             $device_token = Studentdevicetoken::where('student_id', Auth::user()->id)->delete();
             //remove access token 
             Auth::user()->token()->revoke();
-            Auth::logout();
+
             //  Auth::user()->tokens->each(function($token, $key) {
             //    $token->delete();
             //  });
