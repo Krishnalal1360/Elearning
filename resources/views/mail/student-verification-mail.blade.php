@@ -146,7 +146,7 @@
                                               
                                                    Hej {{ $data['name'] }}, <br />
                                                       
-                                                   {!! $data['message'] !!} <a href="{{ $data['verification_link'] }}">Click Here</a><br />
+                                                   {!! $data['message'] !!} <a href="{{ $data['verification_link'] }}">Click Here for Email verification</a><br />
                                                    <p>Thank You!</p>
                                                    <p>Eazy Electrical</p>
                                                    <p><a href="javascript:void(0)">Eazy Electrical</a></p>
