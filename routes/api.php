@@ -30,8 +30,8 @@ if(in_array($version, ['v1'])) {
         Route::get('classtype', 'CategoryController@classTypeList');
         Route::post('degreetype', 'CategoryController@degreeTypeList');
         Route::post('tradetype', 'CategoryController@tradeTypeList');
+        Route::post('forgetpassword', 'ForgetPasswordController@tradeTypeList');
         
-       
     });
 
 
