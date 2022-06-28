@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\StudentVerificationMail;
+use App\Rules\DuplicateEmailCheck;
 
 /**
  * Class BatchController.
@@ -212,7 +213,7 @@ class StudentController extends Controller
                 $student_add_rules = [
                     'firstName'    => 'required|alpha',
                     'lastName' => 'required|alpha',         
-                    'emailAddress' => 'required|email|unique:students,email',            
+                    'emailAddress' => ['required','email', new DuplicateEmailCheck($req->edit_id)],                    
                     'phoneNumber' => 'required|digits:10',            
                     'educationalBoard' => 'required|regex:/^[\pL\s\-]+$/u',            
                     'collegeName' => 'required|regex:/^[\pL\s\-]+$/u',            
@@ -221,7 +222,7 @@ class StudentController extends Controller
                     'standard' => 'required'       
                 ];
 
-                $validator = Validator::make($req->all(), $student_add_rules);
+                $validator = Validator::make($req->all(), $student_add_rules);                
                 if ($validator->fails()) {
                     $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
                     return response()->json($response);
@@ -248,7 +249,7 @@ class StudentController extends Controller
                         'isactive' => 1,     
                     ];                   
                              
-                if($req->edit_id == 0){                    
+                if($req->edit_id == 0){                                  
                     $insert = $this->model->create($student_arr);
                     $studentId = DB::getPdo()->lastInsertId();                
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
@@ -265,7 +266,7 @@ class StudentController extends Controller
                         }
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
-                }else{                                     
+                }else{                                                   
                     $update = $this->model->where('id', $req->edit_id)->update($student_arr);
                     $response = array('status' => 200, 'message' => 'Student updated successfully', 'result' => $update);
                 }
@@ -274,7 +275,7 @@ class StudentController extends Controller
                 $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
                 return response()->json($response);
             }            
-        } catch(\Exception $e) {
+        } catch(\Exception $e) {            
             $response = ['status' => 201, 'message' => 'failure', 'result' => []];
             return response()->json($response);
         }
