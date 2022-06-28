@@ -15,7 +15,7 @@
 // });
 
 Route::get('/student/email-verification-link/{id}', 'VerificationController@index')->name('student.email.verication.link');
-Route::post('/student/email-verified-link}', 'VerificationController@verified')->name('student.email.verication.verified');
+Route::post('/student/email-verified-link', 'VerificationController@verified')->name('student.email.verication.verified');
 
 Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
     // Route::get('/', function () {

@@ -178,8 +178,55 @@ $(function(){
                 console.log(data);  
                 if(data.status == 200){
                     window.location.href = student_list;
-                }else{
-
+                }else{                 
+                   //console.log(data.message);
+                   //console.log(data.message.firstName[0].length);
+                   if(typeof data.message.firstName != "undefined" && data.message.firstName[0].length > 0){
+                    $('.first_name').html(data.message.firstName[0]).show();
+                   }else{
+                    $('.first_name').html('').hide();
+                   }
+                   if(typeof data.message.lastName != "undefined" && data.message.lastName[0].length > 0){
+                    $('.last_name').html(data.message.lastName[0]).show();
+                   }else{
+                    $('.last_name').html('').hide();
+                   }
+                   if(typeof data.message.emailAddress != "undefined" && data.message.emailAddress[0].length > 0){
+                    $('.email_address').html(data.message.emailAddress[0]).show();
+                   }else{
+                    $('.email_address').html('').hide();
+                   }
+                   if(typeof data.message.phoneNumber != "undefined" && data.message.phoneNumber[0].length > 0){
+                    $('.phone_number').html(data.message.phoneNumber[0]).show();
+                   }else{
+                    $('.phone_number').html('').hide();
+                   }
+                   if(typeof data.message.educationalBoard != "undefined" && data.message.educationalBoard[0].length > 0){
+                    $('.educational_board').html(data.message.educationalBoard[0]).show();
+                   }else{
+                    $('.educational_board').html('').hide();
+                   }
+                   if(typeof data.message.collegeName != "undefined" && data.message.collegeName[0].length > 0){
+                    $('.college_name').html(data.message.collegeName[0]).show();
+                   }else{
+                    $('.college_name').html('').hide();
+                   }
+                   if(typeof data.message.category_type_id != "undefined" && data.message.category_type_id[0].length > 0){
+                    $('.category_type_id').html(data.message.category_type_id[0]).show();
+                   }else{
+                    $('.category_type_id').html('').hide();
+                   }
+                   if(typeof data.message.batch_id != "undefined" && data.message.batch_id[0].length > 0){
+                    $('.batch_id').html(data.message.batch_id[0]).show();
+                   }else{
+                    $('.batch_id').html('').hide();
+                   }
+                   if(typeof data.message.standard != "undefined" && data.message.standard[0].length > 0){
+                    $('.standard_id').html(data.message.standard[0]).show();
+                   }else{
+                    $('.standard_id').html('').hide();
+                   }
+                   
                 }        
               }
           });

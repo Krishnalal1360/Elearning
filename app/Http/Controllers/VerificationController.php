@@ -14,7 +14,7 @@ class VerificationController extends Controller
     public function index(Request $req){
         $id = base64_decode($req->id);       
         $studentdata = Student::where('id',$id)->first();
-        return view('verify',compact(['studentdata']));
+        return view('admin.auth.verify',compact(['studentdata']));
     }
     /** VerificationController verified method.
      *
@@ -22,11 +22,11 @@ class VerificationController extends Controller
      *
      * @return json
      */
-    public function verified(Request $req){        
-        try{ 
-            $id = base64_decode(base64_decode($req->sid));
-            $success = $this->model->where('id', $id)->update(['email_verified' => 1,'email_verified_at' => date('Y-m-d')]);
-            return response()->json(['success' => true, 'result' => $success], 200);
+    public function verified(Request $req){
+        try{             
+            $id = base64_decode(base64_decode($req->sid));            
+            $success = Student::where('id', $id)->update(['email_verified' => 1,'email_verified_at' => date('Y-m-d')]);            
+            return redirect(route('student.email.verication.link',base64_encode($id)));
         }
         catch(Exception $ex) {
             return response()->json(['success' => false, 'result' => [] ], 201);
