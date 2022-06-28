@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Validator;
 use DB, Hash, Mail;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\Auth;
+
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Http\File;
@@ -31,28 +31,28 @@ class CategoryController extends Controller
     use ApiHelpers;
     public function categoryList(Request $request)
     {
+        $success = [];
+        //get category list 
+        $category = Category::where('is_active', 1)->get();
+        if ($category) {
 
-        if (Auth::check()) {
-            $success = [];
-            //get category list 
-            $category = Category::where('is_active', 1)->get();
             $success['list_of_category'] = $category;
             return $this->sendResponse($success, 'Get all category list ');
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
     public function classTypeList(Request $request)
     {
+        $success = [];
+        //get classtype list 
+        $class_type = Classtype::get();
+        if ($class_type) {
 
-        if (Auth::check()) {
-            $success = [];
-            //get classtype list 
-            $class_type = Classtype::get();
             $success['list_of_class'] = $class_type;
             return $this->sendResponse($success, 'Get all class list ');
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
     public function degreeTypeList(Request $request)
@@ -66,20 +66,17 @@ class CategoryController extends Controller
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
         }
+        $success = [];
+        //get category list 
+        $degree_type = Degreetype::where('class_type_id', $request->class_type_id)->get();
 
-        if (Auth::check()) {
-            $success = [];
-            //get category list 
-            $degree_type = Degreetype::where('class_type_id', $request->class_type_id)->get();
-            if ($degree_type) {
-                $success['list_of_degree'] = $degree_type;
-                return $this->sendResponse($success, 'Get all degree list ');
-            } else {
 
-                return $this->sendResponse($success, 'Get all degree list ');
-            }
+        if ($degree_type) {
+            $success['list_of_degree'] = $degree_type;
+            return $this->sendResponse($success, 'Get all degree list ');
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+
+            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
     public function tradeTypeList(Request $request)
@@ -94,19 +91,16 @@ class CategoryController extends Controller
             return $this->sendError("Validation required", $validator->errors(), 400);
         }
 
-        if (Auth::check()) {
-            $success = [];
-            //get category list 
-            $trade_type = Tradetype::where('class_type_id', $request->class_type_id)->where('degree_type_id', $request->degree_type_id)->get();
-            if ($trade_type) {
-                $success['list_of_trade'] = $trade_type;
-                return $this->sendResponse($success, 'Get all trade list ');
-            } else {
 
-                return $this->sendResponse($success, 'Get all trade list ');
-            }
+        $success = [];
+        //get category list 
+        $trade_type = Tradetype::where('class_type_id', $request->class_type_id)->where('degree_type_id', $request->degree_type_id)->get();
+        if ($trade_type) {
+            $success['list_of_trade'] = $trade_type;
+            return $this->sendResponse($success, 'Get all trade list ');
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+
+            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
 }
