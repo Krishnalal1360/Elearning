@@ -25,7 +25,7 @@ class VerificationController extends Controller
     public function verified(Request $req){
         try{             
             $id = base64_decode(base64_decode($req->sid));            
-            $success = Student::where('id', $id)->update(['email_verified' => 1,'email_verified_at' => date('Y-m-d')]);            
+            $success = Student::where('id', $id)->update(['email_verified' => 1,'status' => 1,'email_verified_at' => date('Y-m-d')]);            
             return redirect(route('student.email.verication.link',base64_encode($id)));
         }
         catch(Exception $ex) {

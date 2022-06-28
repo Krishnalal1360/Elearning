@@ -207,21 +207,22 @@ class StudentController extends Controller
     */
     public function save(Request $req)
     {     
-        try {                   
-            if ($req->post()) {               
+        try {  
+            if ($req->post()) {                 
                 $student_add_rules = [
                     'firstName'    => 'required|alpha',
                     'lastName' => 'required|alpha',         
                     'emailAddress' => 'required|email|unique:students,email',            
                     'phoneNumber' => 'required|digits:10',            
-                    'educationalBoard' => 'required|alpha',            
-                    'collegeName' => 'required|alpha',            
+                    'educationalBoard' => 'required|regex:/^[\pL\s\-]+$/u',            
+                    'collegeName' => 'required|regex:/^[\pL\s\-]+$/u',            
                     'category_type_id' => 'required',            
                     'batch_id' => 'required',        
                     'standard' => 'required'       
                 ];
 
                 $validator = Validator::make($req->all(), $student_add_rules); 
+                //dd($validator->fails());
                 if ($validator->fails()) {
                     $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
                     return response()->json($response);
