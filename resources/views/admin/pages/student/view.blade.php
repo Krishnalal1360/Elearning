@@ -100,12 +100,12 @@
                     </div>
                   </div>
                 </div>
-              </div>
-
-            </div>
-            </div>
-            <!-- //Add test practice set -->
-            <!--// MAIN BODY CONTENT -->
+                <div class="test-footer">
+                  <a href="{{route('admin.student.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-medium  mt-6 fs-14"> Back </a>
+                </div>
+              </div> 
+            </div>            
+            </div>           
 		</div>
 	</div>
 @endsection
