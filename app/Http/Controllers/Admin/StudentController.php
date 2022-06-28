@@ -207,7 +207,7 @@ class StudentController extends Controller
     */
     public function save(Request $req)
     {     
-        try{                   
+        try {                   
             if ($req->post()) {               
                 $student_add_rules = [
                     'firstName'    => 'required|alpha',
@@ -250,21 +250,25 @@ class StudentController extends Controller
                 $insert = $this->model->create($student_arr);
                 $studentId = DB::getPdo()->lastInsertId();                
                 $verifilink = route('student.email.verication.link', base64_encode($studentId));
-                if($insert){
-                    Mail::to($req->emailAddress)->send(new StudentVerificationMail([
-                        'name' => $req->firstName.' '.$req->lastName ?? '',                        
-                        'message' => '',
-                        'verification_link' => $verifilink
-                    ]));
+                if($insert) {
+                    try { 
+                        Mail::to($req->emailAddress)->send(new StudentVerificationMail([
+                            'name' => $req->firstName.' '.$req->lastName ?? '',                        
+                            'message' => '',
+                            'verification_link' => $verifilink
+                        ]));
+                    } catch(\Exception $e) {
+                       $response = ['status' => 201, 'message' => 'failure', 'result' => []];
+                       return response()->json($response);
+                    }
                 }
                 $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 return response()->json($response);
-            }else{
+            }else {
                 $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
                 return response()->json($response);
             }            
-        }
-        catch(\Exception $e){
+        } catch(\Exception $e) {
             $response = ['status' => 201, 'message' => 'failure', 'result' => []];
             return response()->json($response);
         }
