@@ -5,11 +5,11 @@
 				<div class="side-app">
 					<div class="page-header">
 						<ol class="breadcrumb">
-              <li class="breadcrumb-item" ><a href="{{route('admin.batch.list')}}">Batch Management</a></li>
-							<li class="breadcrumb-item active" aria-current="page">Batch Add</li>
+              <li class="breadcrumb-item" ><a href="{{route('admin.batch.list')}}">Student Management</a></li>
+							<li class="breadcrumb-item active" aria-current="page">Student Add</li>
 						</ol>
 					</div>
-            <h1>Add Batch</h1>
+            <h1>Add Student</h1>
             <!-- Add batch -->
             <form id="batch_add_frm">
             <div class="card">
@@ -51,8 +51,8 @@
 
                   <div class="form-group col-lg-6">
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
-                    <select name="category_type_id" class="js-ExamType form-control form_input">
-                      <option value="">Select Category</option>
+                    <select name="category_type_id" id="category_type_id" class="js-ExamType form-control form_input select_category">
+                      <option value="">Select Category</option>                      
                       @if($category)
                         @foreach($category as $category)
                           <option value="{{$category->id}}">{{$category->name}}</option>
@@ -62,16 +62,16 @@
                     <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
-                    <label for="batch_id" class="form-label">Batch <span class="text-danger">*</span></label>
-                    <select name="batch_id" class="js-ExamType form-control form_input">
-                      <option value="">Select Category</option>                      
+                    <label for="batch_id" class="form-label">Batch </label>
+                    <select name="batch_id" id="batch_id" class="js-ExamType form-control form_input" disabled="disabled">
+                      <option value="">Select Batch</option>                      
                     </select>
                     <p class="text-danger" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-4">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
-                    <select name="standard" id="standard" class="js-ExamType form-control form_input">
+                    <select name="standard" id="standard" class="js-ExamType form-control form_input standard_type">
                       <option value="">Standard/Class</option> 
                       @if($classType)
                         @foreach($classType as $item)
@@ -82,23 +82,23 @@
                     <p class="text-danger standard_id" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-4">
-                    <label for="degreeType" class="form-label">Degree Type <span class="text-danger">*</span></label>
-                    <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input">
+                    <label for="degreeType" class="form-label">Degree Type </label>
+                    <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input degree_type" disabled="disabled">
                       <option value="">Degree Type</option>                      
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-4">
-                    <label for="trade" class="form-label">Trade <span class="text-danger">*</span></label>
-                    <select name="trade" id="trade" class="js-ExamType form-control form_input">
-                      <option value="">Trade</option>                      
+                    <label for="trade" class="form-label">Trade </label>
+                    <select name="trade" id="trade" class="js-ExamType form-control form_input" disabled="disabled">
+                      <option value="">Trade Type</option>
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>                
 
                   <div class="test-footer col-lg-12">
                     <p class="text-danger batch_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
-                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_brand">Create</button>
+                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_student">Create</button>
                     <a href="{{route('admin.student.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>
 
@@ -111,5 +111,5 @@
 	</div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script>
+<script type="text/javascript" src="{{asset('js/admin/student.js?v='.time())}}"></script>
 @endsection

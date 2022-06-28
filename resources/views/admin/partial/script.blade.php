@@ -45,10 +45,15 @@
 
     /*************Student Manager*************/
     var student_list="{{route('admin.student.list')}}";
-    //var batch_save="{{route('admin.student.save')}}";
-    //var batch_update="{{route('admin.student.update')}}";
-   // var batch_delete="{{route('admin.student.delete')}}";
-    
+    var get_batch_list="{{route('admin.student.getbatchcategory')}}";
+    var get_degree_type_by_class_types_id="{{route('admin.student.getdegreetype')}}";
+    var get_trade_type_by_degree_types_id="{{route('admin.student.gettradetrade')}}";
+    var student_save="{{route('admin.student.save')}}";
+
+    var student_view="{{route('admin.student.veiw')}}";
+    var student_edit="{{route('admin.student.edit')}}";
+    var student_change_status="{{route('admin.student.status')}}";
+    var student_delete="{{route('admin.student.delete')}}";         
   </script>
 
   <script type="text/javascript">

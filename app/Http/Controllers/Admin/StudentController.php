@@ -16,6 +16,9 @@ use File;
 use Hash;
 use DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Input;
+use App\Mail\StudentVerificationMail;
 
 /**
  * Class BatchController.
@@ -94,24 +97,25 @@ class StudentController extends Controller
             }
 
             $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->get()->count();
-            $outputs = $outputs->get();
-            // dd($outputs);
+            $outputs = $outputs->get();            
             $data = array();
             if($outputs){
                 foreach($outputs as $output){
-                    if($output->isactive = 1) {
+                    if($output->isactive == 1) {
                         $status = 'Active';
                     } else {
                         $status = 'Inactive';
-                    }
+                    }                    
                     $data[] = array(
                         "full_name"=>$output->full_name,
                         "email"=>$output->email,
-                        "batch_name"=>$output->educational_board,
-                        "college_name"=>$output->college_name,
-                        "is_active"=>$status,                       
-                        "action"=>'<a href="'.route('admin.batch.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.'<a href="'.route('admin.batch.veiw', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.'<a href="'.route('admin.batch.status', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                                 '<a href="javascript:void(0)" class="batch_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
+                        "batch_name" => isset($output->getBatch['batch_name'] ) ? $output->getBatch['batch_name'] : ' ',
+                        "class_type" => isset($output->getStandard['class_name'] ) ? $output->getStandard['class_name'] : ' ' ,
+                        "degree_type" => isset($output->getDegree['degree_name']) ? $output->getDegree['degree_name'] : ' ',
+                        "college_name"=> $output->college_name,
+                        "is_active"=> $status,                       
+                        "action"=>'<a href="'.route('admin.student.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.'<a href="'.route('admin.student.veiw', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.'<a class="change_status" data-sid="'.base64_encode($output->id).'" data-status="'.base64_encode($output->isactive).'" data-action="'.$output->isactive.'" href="javascript:void(0)" style="padding: 5px;"><i class="fa fa-check"  style="color: #85bc3e"></i></a>'.
+                                 '<a href="javascript:void(0)" class="student_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
                                 </div>
                               </div>',
 
@@ -132,10 +136,9 @@ class StudentController extends Controller
     }
 
     /**
-     * BatchController blog add method.
+     * StudentController student add method.
      *
      */
-
     public function add(Request $req)
     {
         $category = $this->categoryModel->where('is_active', 1)->get();
@@ -143,5 +146,179 @@ class StudentController extends Controller
         $classType = $this->classTypeModel::get();
 
         return view('admin.pages.student.add', compact(['category','batch','classType']));
+    }
+
+
+    /**
+     * StudentController getbatch method.
+     *
+    */
+    public function getBatchCategory(Request $req)
+    {
+        try{
+            $batch = $this->batchModel->where('cat_id',$req->cateGoryId)->where('is_active', 1)->get();
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch];
+            return response()->json($myArray);
+        }
+        catch(\Exception $e){
+            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
+            return response()->json($myArray);
+        }  
+        
+    }
+
+    /**
+     * StudentController getDegreeType method.
+     *
+    */
+    public function getDegreeType(Request $req)
+    {        
+        try{
+            $degreeType = $this->degreeTypeModel->where('class_type_id',$req->classTypeID)->get();            
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $degreeType];
+            return response()->json($myArray);
+        }
+        catch(\Exception $e){
+            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
+            return response()->json($myArray);
+        }
+    }
+
+    /**
+     * StudentController getDegreeType method.
+     *
+    */
+    public function getTradeType(Request $req)
+    {        
+        try{
+            $tradeType = $this->tradeTypeModel->where('class_type_id',$req->classTypeID)->where('degree_type_id',$req->degreeTypeID)->get();            
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $tradeType];
+            return response()->json($myArray);
+        }
+        catch(\Exception $e){
+            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
+            return response()->json($myArray);
+        }
+    }
+
+    /**
+     * StudentController student save method.
+     *
+    */
+    public function save(Request $req)
+    {     
+        try{                   
+            if ($req->post()) {               
+                $student_add_rules = [
+                    'firstName'    => 'required|alpha',
+                    'lastName' => 'required|alpha',         
+                    'emailAddress' => 'required|email|unique:students,email',            
+                    'phoneNumber' => 'required|digits:10',            
+                    'educationalBoard' => 'required|alpha',            
+                    'collegeName' => 'required|alpha',            
+                    'category_type_id' => 'required',            
+                    'batch_id' => 'required',        
+                    'standard' => 'required'       
+                ];
+
+                $validator = Validator::make($req->all(), $student_add_rules); 
+                if ($validator->fails()) {
+                    $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
+                    return response()->json($response);
+                }              
+                $student_arr = [
+                        'uname' => $req->emailAddress,
+                        'first_name' => $req->firstName,
+                        'last_name' => $req->lastName,
+                        'full_name' => $req->firstName.' '.$req->lastName,
+                        'email' => $req->emailAddress,
+                        'email_verified_at' => date('Y-m-d'),
+                        'email_verified' => 0,
+                        'mobile' => $req->phoneNumber,
+                        'mobile_verified' => 0,
+                        'password' => null,
+                        'status' => 0,
+                        'educational_board' => $req->educationalBoard,
+                        'college_name' => $req->collegeName,
+                        'category_id' => $req->category_type_id,
+                        'batch_id' => ($req->batch_id !='') ? $req->batch_id : 0,
+                        'class_type_id' => $req->standard,
+                        'degree_type_id' => ($req->degreeType !='') ? $req->degreeType : 0,
+                        'trade_type_id' => ($req->trade !='') ? $req->trade : 0,
+                        'isactive' => 1,     
+                    ];                   
+                $insert = $this->model->create($student_arr);
+                $studentId = DB::getPdo()->lastInsertId();                
+                $verifilink = route('student.email.verication.link', base64_encode($studentId));
+                if($insert){
+                    Mail::to($req->emailAddress)->send(new StudentVerificationMail([
+                        'name' => $req->firstName.' '.$req->lastName ?? '',                        
+                        'message' => '',
+                        'verification_link' => $verifilink
+                    ]));
+                }
+                $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
+                return response()->json($response);
+            }else{
+                $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
+                return response()->json($response);
+            }            
+        }
+        catch(\Exception $e){
+            $response = ['status' => 201, 'message' => 'failure', 'result' => []];
+            return response()->json($response);
+        }
+    }
+
+    public function view(Request $req){
+        $id = base64_decode($req->id);
+        $studentsData = $this->model->where('id',$id )->where('isactive', 1)->first();        
+        return view('admin.pages.student.view', compact(['studentsData']));
+    }
+    public function edit(Request $req){
+        
+    }
+
+    /** Student Status change method.
+     *
+     * @param $req
+     *
+     * @return json
+     */
+    public function status(Request $req){        
+        try{              
+            $status = base64_decode($req->status);
+            $id = base64_decode($req->sid);
+            if($status == 1){
+              $status = 0;
+            }else{
+              $status = 1;
+            }            
+            $success = $this->model->where('id', $id)->update(['isactive' => $status]);
+            return response()->json(['success' => true, 'result' => $success], 200);
+        }
+        catch(Exception $ex) {
+            return response()->json(['success' => false, 'result' => [] ], 201);
+        }
+    }
+    /** Student delete change method.
+     *
+     * @param $req
+     *
+     * @return json
+    */
+    public function delete(Request $req)
+    {
+        try{ 
+            $response = [];
+            if ($req->post()) {
+                $id = base64_decode($req->id);
+                $this->model->where('id', $id)->delete();
+                $response = array('status' => 200, 'message' => 'success', 'result' => []);
+                return response()->json(['success' => true, 'result' => $response], 200);
+            }
+        }catch(Exception $ex) {
+            return response()->json(['success' => false, 'result' => [] ], 201);
+        }
     }
 }

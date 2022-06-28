@@ -14,6 +14,9 @@
 //     return redirect('admin/login');
 // });
 
+Route::get('/student/email-verification-link/{id}', 'VerificationController@index')->name('student.email.verication.link');
+Route::post('/student/email-verified-link', 'VerificationController@verified')->name('student.email.verication.verified');
+
 Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
     Route::get('/', function () {
         return redirect('admin/login');
@@ -79,10 +82,10 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::match(['get', 'post'], '/list', 'StudentController@index')->name('admin.student.list');
         Route::get('/add', 'StudentController@add')->name('admin.student.add');
         Route::post('/save', 'StudentController@save')->name('admin.student.save');
-        Route::get('/view/{id}', 'StudentController@view')->name('admin.student.view');
-        Route::get('/edit/{id}', 'StudentController@edit')->name('admin.student.edit');
-        Route::get('/update', 'StudentController@update')->name('admin.student.update');
-        Route::get('/status/{id}', 'StudentController@status')->name('admin.student.status');
+        Route::get('/view/{id?}', 'StudentController@view')->name('admin.student.veiw');
+        Route::get('/edit/{id?}', 'StudentController@edit')->name('admin.student.edit');
+        //Route::get('/update', 'StudentController@update')->name('admin.student.update');
+        Route::post('/status/{id?}', 'StudentController@status')->name('admin.student.status');
         Route::post('/delete', 'StudentController@delete')->name('admin.student.delete');
 
         Route::post('/getbatchcategory', 'StudentController@getBatchCategory')->name('admin.student.getbatchcategory');
