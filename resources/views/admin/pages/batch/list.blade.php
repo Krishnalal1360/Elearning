@@ -6,11 +6,11 @@
 	<div class="side-app">
 		<div class="page-header">
 			<ol class="breadcrumb">
-				<li class="breadcrumb-item" aria-current="page">Batches</li>
+				<li class="breadcrumb-item" aria-current="page">Batch Management</li>
 			</ol>
 		</div>
 		<!-- MAIN BODY CONTENT -->
-        <h1>Batches</h1>
+        <h1>Batch List</h1>
         
         <!-- Filter End-->
         <div class="card min-h-80">  
@@ -19,7 +19,7 @@
         <!-- Table -->
         <div class="card">
           <div class="card-header pt-5">
-            <h2>Batches</h2>
+            <h2>Batch List</h2>
             <div class="filter-group">
               <a href="{{route('admin.batch.add')}}" ><button type="button" class="btn btn-primary add-btn add-btn-sm"><i class="fa fa-plus-circle"></i>Add Batch</button></a>
             </div>

@@ -5,10 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
-class Student extends Model
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Passport\HasApiTokens;
+
+class Student extends Authenticatable 
 {
     use HasFactory;
     use Notifiable;
+    use HasApiTokens;
     protected $table = 'students';
 
     const CREATED_AT = 'created_at';
@@ -33,5 +37,8 @@ class Student extends Model
     }
     public function getTrade() {
         return $this->belongsTo('App\Models\TradeType','trade_type_id','id');
+
+    public function AauthAcessToken(){
+        return $this->hasMany(OauthAccessToken::class,'user_id','id');
     }
 }

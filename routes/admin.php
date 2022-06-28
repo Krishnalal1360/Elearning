@@ -18,9 +18,9 @@ Route::get('/student/email-verification-link/{id}', 'VerificationController@inde
 Route::post('/student/email-verified-link', 'VerificationController@verified')->name('student.email.verication.verified');
 
 Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
-    // Route::get('/', function () {
-    //     return redirect('admin/login');
-    // });
+    Route::get('/', function () {
+        return redirect('admin/login');
+    });
 
     
     Route::middleware(['admin.guest'])->namespace('Auth')->name('admin.')->group(function () {
@@ -47,6 +47,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
     Route::get('logout', 'Auth\LoginController@logout')->name('admin.logout');
 	Route::any('/home', 'HomeController@index')->name('admin.home');
 
+    //Profile Controller
     Route::group(['prefix' => 'profile'], function () {
         Route::get('/profile', 'ProfileController@profile')->name('admin.profile');
         Route::post('/update-profile', 'ProfileController@update_profile')->name('admin.profile.update');
@@ -54,17 +55,29 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/password-update', 'ProfileController@update_password')->name('admin.profile.updatePassword');
     });
 
+    //Category Controller
+    Route::group(['prefix' => 'category'], function () {
+        Route::match(['get', 'post'], '/list', 'CategoryController@index')->name('admin.category.list');
+        Route::get('/add', 'CategoryController@add')->name('admin.category.add');
+        Route::post('/saveUpdate', 'CategoryController@saveUpdate')->name('admin.category.saveUpdate');
+        Route::get('/view/{id}', 'CategoryController@view')->name('admin.category.view');
+        Route::get('/edit/{id}', 'CategoryController@edit')->name('admin.category.edit');
+        Route::post('/status', 'CategoryController@status')->name('admin.category.status');
+        Route::post('/delete', 'CategoryController@delete')->name('admin.category.delete');
+    });
+
+    //Batch Controller
     Route::group(['prefix' => 'batch'], function () {
         Route::match(['get', 'post'], '/list', 'BatchController@index')->name('admin.batch.list');
         Route::get('/add', 'BatchController@add')->name('admin.batch.add');
-        Route::post('/save', 'BatchController@save')->name('admin.batch.save');
+        Route::post('/saveUpdate', 'BatchController@saveUpdate')->name('admin.batch.saveUpdate');
         Route::get('/view/{id}', 'BatchController@view')->name('admin.batch.view');
         Route::get('/edit/{id}', 'BatchController@edit')->name('admin.batch.edit');
-        Route::get('/update', 'BatchController@update')->name('admin.batch.update');
-        Route::get('/status/{id}', 'BatchController@status')->name('admin.batch.status');
+        Route::post('/status', 'BatchController@status')->name('admin.batch.status');
         Route::post('/delete', 'BatchController@delete')->name('admin.batch.delete');
     });
 
+    //Student Controller
     Route::group(['prefix' => 'student'], function () {
         Route::match(['get', 'post'], '/list', 'StudentController@index')->name('admin.student.list');
         Route::get('/add', 'StudentController@add')->name('admin.student.add');
