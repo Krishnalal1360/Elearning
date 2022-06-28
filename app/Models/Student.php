@@ -37,7 +37,7 @@ class Student extends Authenticatable
     }
     public function getTrade() {
         return $this->belongsTo('App\Models\TradeType','trade_type_id','id');
-
+    }
     public function AauthAcessToken(){
         return $this->hasMany(OauthAccessToken::class,'user_id','id');
     }
