@@ -41,7 +41,6 @@ class StudentController extends Controller
     protected $classTypeModel;
     protected $tradeTypeModel;
     protected $degreeTypeModel;
-    
     /**
      * StudentController constructor.
      *
@@ -62,28 +61,23 @@ class StudentController extends Controller
      */
     public function index(Request $req)
     {
-        if($req->post()){
+        if($req->post()) {
             $draw = $req->draw;
             $row = $req->start;
             $rowperpage = $req->length; // Rows display per page
-
             $columnIndex = $req->order[0]['column']; // Column index
             $columnName = $req->columns[$columnIndex]['data'] ? $req->columns[$columnIndex]['data'] : 'id'; // Column name
-            // dd($columnName);
             $columnSortOrder = $req->order[0]['dir']; // asc or desc
-
             ## Total number of records without filtering
             $outputtotalRecord = $this->model
                                       ->leftJoin('categorys', 'categorys.id', '=', 'students.category_id')
                                       ->leftJoin('batchs', 'batchs.id', '=', 'students.batch_id')
                                       ->get()
                                       ->count();
-
             ## Total number of record with filtering
             $outputtotalRecordwithFilter = $this->model
                                                 ->leftJoin('categorys', 'categorys.id', '=', 'students.category_id')
                                                 ->leftJoin('batchs', 'batchs.id', '=', 'students.batch_id');
-
             ## Fetch records
             $outputs = $this->model
                             ->select(DB::raw("students.*"))
@@ -92,17 +86,15 @@ class StudentController extends Controller
                             ->orderBy($columnName, $columnSortOrder)
                             ->skip($row)
                             ->take($rowperpage);
-
-            if($req->name_filter){
+            if($req->name_filter) {
                 $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('full_name','LIKE', '%' . $req->name_filter . '%');
                 $outputs = $outputs->where('full_name', 'LIKE', '%' . $req->name_filter . '%');
             }
-
             $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->get()->count();
             $outputs = $outputs->get();            
             $data = array();
-            if($outputs){
-                foreach($outputs as $output){
+            if($outputs) {
+                foreach($outputs as $output) {
                     if($output->isactive == 1) {
                         $status = 'Active';
                     } else {
@@ -120,23 +112,19 @@ class StudentController extends Controller
                                  '<a href="javascript:void(0)" class="student_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
                                 </div>
                               </div>',
-
                     );
                 }
             }
-
             $response = array(
                 "draw" => intval($draw),
                 "iTotalRecords" => $outputtotalRecord,
                 "iTotalDisplayRecords" => $outputtotalRecordwithFilter,
                 "aaData" => $data
             );
-            // dd($response);
             echo json_encode($response);die;
         }
         return view('admin.pages.student.list');
     }
-
     /**
      * StudentController student add method.
      *
@@ -146,66 +134,58 @@ class StudentController extends Controller
         $category = $this->categoryModel->where('is_active', 1)->get();
         $batch = $this->batchModel->where('is_active', 1)->get();
         $classType = $this->classTypeModel::get();
-
         return view('admin.pages.student.add', compact(['category','batch','classType']));
     }
-
     /**
      * StudentController getbatch method.
      *
-    */
+     */
     public function getBatchCategory(Request $req)
     {
-        try{
+        try {
             $batch = $this->batchModel->where('cat_id',$req->cateGoryId)->where('is_active', 1)->get();
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch];
             return response()->json($myArray);
-        }
-        catch(\Exception $e){
+        } catch(\Exception $e) {
             $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
             return response()->json($myArray);
         }  
         
     }
-
     /**
      * StudentController getDegreeType method.
      *
-    */
+     */
     public function getDegreeType(Request $req)
     {        
-        try{
-            $degreeType = $this->degreeTypeModel->where('class_type_id',$req->classTypeID)->get();            
+        try {
+            $degreeType = $this->degreeTypeModel->where('class_type_id',$req->classTypeID)->get(); 
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $degreeType];
             return response()->json($myArray);
-        }
-        catch(\Exception $e){
+        } catch(\Exception $e) {
             $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
             return response()->json($myArray);
         }
     }
-
     /**
      * StudentController getDegreeType method.
      *
-    */
+     */
     public function getTradeType(Request $req)
     {        
-        try{
+        try {
             $tradeType = $this->tradeTypeModel->where('class_type_id',$req->classTypeID)->where('degree_type_id',$req->degreeTypeID)->get();            
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $tradeType];
             return response()->json($myArray);
-        }
-        catch(\Exception $e){
+        } catch(\Exception $e) {
             $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
             return response()->json($myArray);
         }
     }
-
     /**
      * StudentController student save method.
      *
-    */
+     */
     public function save(Request $req)
     {     
         try {  
@@ -221,7 +201,6 @@ class StudentController extends Controller
                     //'batch_id' => 'required',        
                     'standard' => 'required'       
                 ];
-
                 $validator = Validator::make($req->all(), $student_add_rules);                
                 if ($validator->fails()) {
                     $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
@@ -247,9 +226,8 @@ class StudentController extends Controller
                         'degree_type_id' => ($req->degreeType !='') ? $req->degreeType : 0,
                         'trade_type_id' => ($req->trade !='') ? $req->trade : 0,
                         'isactive' => 1,     
-                    ];                   
-                             
-                if($req->edit_id == 0){                                  
+                    ];                             
+                if($req->edit_id == 0) {                                  
                     $insert = $this->model->create($student_arr);
                     $studentId = DB::getPdo()->lastInsertId();                
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
@@ -266,12 +244,12 @@ class StudentController extends Controller
                         }
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
-                }else{                                                   
+                } else {                                                   
                     $update = $this->model->where('id', $req->edit_id)->update($student_arr);
                     $response = array('status' => 200, 'message' => 'Student updated successfully', 'result' => $update);
                 }
                 return response()->json($response);
-            }else {
+            } else {
                 $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
                 return response()->json($response);
             }            
@@ -280,12 +258,19 @@ class StudentController extends Controller
             return response()->json($response);
         }
     }
-
+    /**
+     * StudentController student view method.
+     *
+     */
     public function view(Request $req){
         $id = base64_decode($req->id);
         $studentsData = $this->model->where('id',$id )->where('isactive', 1)->first();        
         return view('admin.pages.student.view', compact(['studentsData']));
     }
+    /**
+     * StudentController edit method.
+     *
+     */
     public function edit(Request $req){
         $id = base64_decode($req->id);
         $category = $this->categoryModel->where('is_active', 1)->get();
@@ -301,19 +286,19 @@ class StudentController extends Controller
      *
      * @return json
     */
-    public function status(Request $req){        
-        try{              
+    public function status(Request $req)
+    {        
+        try {              
             $status = base64_decode($req->status);
             $id = base64_decode($req->sid);
-            if($status == 1){
+            if($status == 1) {
               $status = 0;
-            }else{
+            } else {
               $status = 1;
             }            
             $success = $this->model->where('id', $id)->update(['isactive' => $status]);
             return response()->json(['success' => true, 'result' => $success], 200);
-        }
-        catch(Exception $ex) {
+        } catch(Exception $ex) {
             return response()->json(['success' => false, 'result' => [] ], 201);
         }
     }
@@ -325,7 +310,7 @@ class StudentController extends Controller
     */
     public function delete(Request $req)
     {
-        try{ 
+        try { 
             $response = [];
             if ($req->post()) {
                 $id = base64_decode($req->id);
@@ -333,7 +318,7 @@ class StudentController extends Controller
                 $response = array('status' => 200, 'message' => 'success', 'result' => []);
                 return response()->json(['success' => true, 'result' => $response], 200);
             }
-        }catch(Exception $ex) {
+        } catch(Exception $ex) {
             return response()->json(['success' => false, 'result' => [] ], 201);
         }
     }

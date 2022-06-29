@@ -18,36 +18,35 @@ use App\Traits\CommonTrait;
 use App\Services\DefaultServices;
 use App\Library\ApiHelpers;
 use App\Models\Student;
-use App\Models\Studentdevicetoken;
-use App\Models\Classtype;
+use App\Models\StudentDeviceToken;
+use App\Models\ClassType;
 use App\Models\Category;
-use App\Models\Degreetype;
-use App\Models\Tradetype;
+use App\Models\DegreeType;
+use App\Models\TradeType;
 
 class ForgetPasswordController extends Controller
 {
     use ApiHelpers;
     public function __construct()
     {
-
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
     }
-
+    /**
+     * ForgetPasswordController reset password method.
+     *
+     */
     public function resetPassword(Request $request)
     {
         $validator = Validator::make(
             $request->all(),
             [
                 'email' => 'required',
-
             ]
         );
-
         if ($validator->fails()) {
             return $this->sendError('Error validation', $validator->errors());
         }
-
         $student = Student::where('email', $request->email)->first();
         if ($student) {
             $studentEmail = base64_encode($student->email);
@@ -55,15 +54,12 @@ class ForgetPasswordController extends Controller
             $url = $cUrl . $studentEmail;
             $from_mail = $this->from_mail;
             $company_name = $this->company_name;
-
             $Student_msg = 'Please Click  Reset Password Link '  . $url;
             $to = $student->email;
-
             $data['url'] = $url;
             try {
-                Mail::send('emails.forgetPassword', $data, function ($message) use ($to) {
-                    //  $message->from($from_mail, $company_name);
-                    $message->from('arijit.kar@digitalaptech.co.in', 'E-Learning');
+                Mail::send('emails.forgetPassword', $data, function ($message) use ($to, $from_mail, $company_name) {
+                    $message->from($from_mail, $company_name);
                     $message->to($to);
                     $message->subject('Reset Password Link');
                 });

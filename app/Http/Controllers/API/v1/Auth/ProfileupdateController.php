@@ -20,28 +20,28 @@ use App\Traits\CommonTrait;
 use App\Services\DefaultServices;
 use App\Library\ApiHelpers;
 use App\Models\Student;
-use App\Models\Studentdevicetoken;
-use App\Models\Classtype;
+use App\Models\StudentDeviceToken;
+use App\Models\ClassType;
 use App\Models\Category;
-use App\Models\Degreetype;
-use App\Models\Tradetype;
+use App\Models\DegreeType;
+use App\Models\TradeType;
 
 class ProfileupdateController extends Controller
 {
     use ApiHelpers;
+    /**
+     * ProfileupdateController profile update method.
+     *
+     */
     public function profileUpdate(Request $request)
     {
-
         if (Auth::check()) {
             $success = [];
             $studentData = [];
             $input = $request->all();
-
             $findStudentData = Student::findOrFail(Auth::user()->id);
             if ($input) {
                 //profile update
-
-
                 if ($findStudentData) {
                     if (!empty($input['uname'])) {
                         $studentData = array_merge($studentData, ['uname' => $input['uname']]);
@@ -79,22 +79,17 @@ class ProfileupdateController extends Controller
                     if (!empty($input['trade_type_id'])) {
                         $studentData = array_merge($studentData, ['trade_type_id' => $input['trade_type_id']]);
                     }
-
                     $updateProfile = Student::where('id', '=', Auth::user()->id)->update($studentData);
                     $student = Student::where('id', '=', Auth::user()->id)->first();
                     $studentCat = Category::where('id', $student->category_id)->first();
-                    $studentClss = Classtype::where('id', $student->class_type_id)->first();
-                    $studentDgree = Degreetype::where('id', $student->degree_type_id)->where('class_type_id', $student->class_type_id)->first();
-                    $studentTrde = Tradetype::where('id', $student->trade_type_id)->where('class_type_id', $student->class_type_id)->where('degree_type_id', $student->degree_type_id)->first();
-
-
-
+                    $studentClss = ClassType::where('id', $student->class_type_id)->first();
+                    $studentDgree = DegreeType::where('id', $student->degree_type_id)->where('class_type_id', $student->class_type_id)->first();
+                    $studentTrde = TradeType::where('id', $student->trade_type_id)->where('class_type_id', $student->class_type_id)->where('degree_type_id', $student->degree_type_id)->first();
                     $success['student_profile'] = $student;
                     $success['student_category'] =  $studentCat;
                     $success['student_class'] =  $studentClss;
                     $success['student_degree'] =  $studentDgree;
                     $success['student_trade'] =  $studentTrde;
-
                     return $this->sendResponse($success, 'Profile Update Successfully');
                 } else {
                     return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
@@ -106,29 +101,26 @@ class ProfileupdateController extends Controller
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
         }
     }
+    /**
+     * ProfileupdateController change password method.
+     *
+     */
     public function changePassword(Request $request)
     {
         $validator = Validator::make($request->all(), [
-
             'password' => 'required',
             'new_password' => 'required|max:6|different:password',
-
         ]);
-
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
         }
-
         $success = [];
-
         if (Auth::check()) {
             $student = Student::findOrFail(Auth::user()->id);
-
             if (Hash::check($request->password, $student->password)) {
                 $student->fill([
                     'password' => Hash::make($request->new_password)
                 ])->save();
-
                 return $this->sendResponse('password change successfully', 'password change successfully');
             } else {
                 return $this->sendError('please enter your current password', ['error' => 'please enter your current password'], 400);

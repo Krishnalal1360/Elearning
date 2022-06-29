@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Validator;
 use DB, Hash, Mail;
 use Illuminate\Support\Facades\Password;
-
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Http\File;
@@ -19,86 +18,89 @@ use App\Traits\CommonTrait;
 use App\Services\DefaultServices;
 use App\Library\ApiHelpers;
 use App\Models\Student;
-use App\Models\Studentdevicetoken;
-use App\Models\Classtype;
+use App\Models\StudentDeviceToken;
+use App\Models\ClassType;
 use App\Models\Category;
-use App\Models\Degreetype;
-use App\Models\Tradetype;
+use App\Models\DegreeType;
+use App\Models\TradeType;
 
 class CategoryController extends Controller
 {
     use ApiHelpers;
+    /**
+     * CategoryController category list method.
+     *
+     */
     public function categoryList(Request $request)
     {
         $success = [];
         //get category list 
         $category = Category::where('is_active', 1)->get();
         if ($category) {
-
             $success['list_of_category'] = $category;
             return $this->sendResponse($success, 'Get all category list ');
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
+    /**
+     * CategoryController class type list method.
+     *
+     */
     public function classTypeList(Request $request)
     {
         $success = [];
         //get classtype list 
-        $class_type = Classtype::get();
+        $class_type = ClassType::get();
         if ($class_type) {
-
             $success['list_of_class'] = $class_type;
             return $this->sendResponse($success, 'Get all class list ');
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
+    /**
+     * CategoryController degree type list method.
+     *
+     */
     public function degreeTypeList(Request $request)
     {
-
         $validator = Validator::make($request->all(), [
-
             'class_type_id' => 'required'
         ]);
-
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
         }
         $success = [];
         //get category list 
-        $degree_type = Degreetype::where('class_type_id', $request->class_type_id)->get();
-
-
+        $degree_type = DegreeType::where('class_type_id', $request->class_type_id)->get();
         if ($degree_type) {
             $success['list_of_degree'] = $degree_type;
             return $this->sendResponse($success, 'Get all degree list ');
         } else {
-
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
+    /**
+     * CategoryController traade type list method.
+     *
+     */
     public function tradeTypeList(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'class_type_id' => 'required',
             'degree_type_id' => 'required'
-
         ]);
-
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
         }
-
-
         $success = [];
         //get category list 
-        $trade_type = Tradetype::where('class_type_id', $request->class_type_id)->where('degree_type_id', $request->degree_type_id)->get();
+        $trade_type = TradeType::where('class_type_id', $request->class_type_id)->where('degree_type_id', $request->degree_type_id)->get();
         if ($trade_type) {
             $success['list_of_trade'] = $trade_type;
             return $this->sendResponse($success, 'Get all trade list ');
         } else {
-
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
