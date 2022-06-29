@@ -12,7 +12,6 @@ use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Http\File;
 use Illuminate\Support\Facades\Storage;
-use Tymon\JWTAuth\Exceptions\JWTException;
 use Image;
 use Exception;
 use App\Traits\ApiResponseTrait;

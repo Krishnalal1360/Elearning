@@ -46,10 +46,10 @@ class AuthController extends Controller
             'first_name' => 'required',
             'last_name' => 'required',
             'full_name' => 'required',
-            'email' => 'required|email',
+            'email' => 'required|email|unique:students',
             //  'email_verified_at' => 'required',
             //  'email_verified' => 'required',
-            'mobile' => 'required',
+            'mobile' => 'required|unique:students',
             //'mobile_verified' => 'required',
             'status' => 'required',
             'educational_board' => 'required',
@@ -75,18 +75,6 @@ class AuthController extends Controller
         $studentData = [];
         $studentDataDevice = [];
         $success = [];
-        //check email exits or not
-        $existemail = Student::where('email', $input['email'])->count();
-        // dd($existemail);
-        if ($existemail > 0) {
-            return $this->sendError('email already exits', ['error' => 'email already exits'], 400);
-        }
-        //check number exits or not
-        $existnumbr = Student::where('mobile', $input['mobile'])->count();
-        if ($existnumbr > 0) {
-            return $this->sendError('number already exits', ['error' => 'number already exits'], 400);
-        }
-
         $studentData['uname'] = $input['uname'];
         $studentData['first_name'] = $input['first_name'];
         $studentData['last_name'] = $input['last_name'];
@@ -105,7 +93,7 @@ class AuthController extends Controller
         $studentData['class_type_id'] = $input['class_type_id'];
         $studentData['degree_type_id'] = $input['degree_type_id'];
         $studentData['trade_type_id'] = $input['trade_type_id'];
-        $studentData['isactive'] = 1;
+        $studentData['isactive'] = 0;
 
 
         //register student data 
@@ -156,6 +144,9 @@ class AuthController extends Controller
             });
           
             $student = Student::findOrFail(Auth::user()->id);
+            $student->update([
+                'isactive'=>1,
+            ]);
             $studentCat = Category::where('id', $student->category_id)->first();
             $studentClss = Classtype::where('id', $student->class_type_id)->first();
             $studentDgree = Degreetype::where('id', $student->degree_type_id)->where('class_type_id', $student->class_type_id)->first();
