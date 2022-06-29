@@ -17,7 +17,7 @@
                 <div class="row">
                   <div class="form-group col-lg-6">
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
-                    <select name="category" class="js-ExamType form-control form_input">
+                    <select name="category" class="js-ExamType form-control form_input category1">
                       <option value="">Select Category</option>
                       @if($category)
                         @foreach($category as $category)

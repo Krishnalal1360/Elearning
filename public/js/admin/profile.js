@@ -2,6 +2,7 @@ $(function(){
 //==========================Profile Page Start===============================//
     
     $('body').on('click', '.password_update', function(e) {
+        let opass = $('#opass').val();
         let pass = $('#pass').val();
         let cpass = $('#cpass').val();
         e.preventDefault();
@@ -21,6 +22,11 @@ $(function(){
         }); 
 
         if(errr == 0){
+            if(opass == pass){
+                err = 1;
+                $('#pass').css('border', '1px solid #f00');
+                $('.pass').html('this password already used, please try new password');
+            }
             if(pass.length < 6){
                 err = 1;
                 $('#pass').css('border', '1px solid #f00');
@@ -91,11 +97,16 @@ $(function(){
         }
     })
   
-    $('body').on('keyup', '#pass, #opass, #cpass', function () {
-        $(this).css('border', '1px solid #e8ebf3');
-        $('.'+ $(this).data('title')).html('');
-    })
-
+    $('body').on('keypress', '#opass, #cpass, #pass', function(e) {
+        if (e.which == 32){
+            $('#'+$(this).data('title')).css('border', '1px solid #f00');
+            $('.'+$(this).data('title')).html('space not use');
+            return false;
+        }else{
+            $(this).css('border', '1px solid #e8ebf3');
+            $('.'+ $(this).data('title')).html('');
+        }
+    });
     $('body').on('change', '#logo_upload', function () {
         var reader = new FileReader();
         $('.ajs-error').click();
