@@ -193,7 +193,7 @@ class StudentController extends Controller
                 $student_add_rules = [
                     'firstName'    => 'required|alpha',
                     'lastName' => 'required|alpha',         
-                    'emailAddress' => ['required','email', new DuplicateEmailCheck($req->edit_id)],                    
+                    'emailAddress' => ['required','regex:/(.+)@(.+)\.(.+)/i', new DuplicateEmailCheck($req->edit_id)],                    
                     'phoneNumber' => 'required|digits:10',            
                     'educationalBoard' => 'required|regex:/^[\pL\s\-]+$/u',            
                     'collegeName' => 'required|regex:/^[\pL\s\-]+$/u',            
@@ -201,7 +201,10 @@ class StudentController extends Controller
                     //'batch_id' => 'required',        
                     'standard' => 'required'       
                 ];
-                $validator = Validator::make($req->all(), $student_add_rules);                
+                $messsages = array(
+                    'category_type_id.required'=>'The Category field is Required'  
+                );
+                $validator = Validator::make($req->all(), $student_add_rules, $messsages);                
                 if ($validator->fails()) {
                     $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
                     return response()->json($response);
@@ -233,11 +236,11 @@ class StudentController extends Controller
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
                     if($insert) {
                         try { 
-                            Mail::to($req->emailAddress)->send(new StudentVerificationMail([
+                            /*Mail::to($req->emailAddress)->send(new StudentVerificationMail([
                                 'name' => $req->firstName.' '.$req->lastName ?? '',                        
                                 'message' => '',
                                 'verification_link' => $verifilink
-                            ]));
+                            ]));*/
                         } catch(\Exception $e) {
                            $response = ['status' => 201, 'message' => 'failure', 'result' => []];
                            return response()->json($response);

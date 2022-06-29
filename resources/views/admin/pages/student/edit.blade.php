@@ -27,7 +27,7 @@
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="emailAddress" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input type="text" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address" value="{{$studentsData->email }}" readonly="readonly" />                    
+                    <input type="email" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address" value="{{$studentsData->email }}" readonly="readonly" />                    
                     <p class="text-danger email_address" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
@@ -62,8 +62,10 @@
                   <div class="form-group col-lg-6">
                     <label for="batch_id" class="form-label">Batch </label>
                     <select name="batch_id" id="batch_id" class="js-ExamType form-control form_input">
-                      @if($studentsData->batch_id)
-                        <option value="{{$studentsData->batch_id}}">{{$studentsData->getBatch['batch_name']}}</option>
+                      @if(isset($studentsData->batch_id))
+                        <option value="{{$studentsData->batch_id}}">{{ isset($studentsData->getBatch['batch_name']) ? $studentsData->getBatch['batch_name'] : 'No Data Found' }}</option>
+                      @else
+                        <option value="" disabled="disabled">No Data Found</option>
                       @endif                
                     </select>
                     <p class="text-danger" style="font-style: italic; font-size: small;"></p>
@@ -84,8 +86,10 @@
                   <div class="form-group col-lg-4">
                     <label for="degreeType" class="form-label">Degree Type </label>
                     <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input degree_type">
-                       @if($studentsData->degree_type_id)
-                        <option value="{{$studentsData->degree_type_id}}">{{$studentsData->getDegree['degree_name']}}</option>
+                      @if(isset($studentsData->degree_type_id))
+                        <option value="{{$studentsData->degree_type_id}}">{{ isset($studentsData->getDegree['degree_name']) ? $studentsData->getDegree['degree_name'] : 'No Data Found'}}</option>
+                      @else
+                        <option value="" disabled="disabled">No Data Found</option>
                       @endif                       
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
@@ -93,8 +97,10 @@
                   <div class="form-group col-lg-4">
                     <label for="trade" class="form-label">Trade </label>
                     <select name="trade" id="trade" class="js-ExamType form-control form_input" >
-                       @if($studentsData->trade_type_id)
-                        <option value="{{$studentsData->trade_type_id}}">{{$studentsData->getTrade['trade_name']}}</option>
+                       @if(isset($studentsData->trade_type_id))
+                        <option value="{{$studentsData->trade_type_id}}">{{ isset($studentsData->getTrade['trade_name']) ? $studentsData->getTrade['trade_name'] : 'No Data Found'}}</option>
+                      @else
+                        <option value="" disabled="disabled">No Data Found</option>
                       @endif 
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>

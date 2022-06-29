@@ -180,7 +180,11 @@ $(function(){
                 success: function(data){            
                 console.log(data);  
                 if(data.status == 200){
-                    window.location.href = student_list;
+                    jQuery('#success_msg').html("Student added successfully").css("color", "#ffa22b").show();
+                    setTimeout(function(){
+                        window.location.href = student_list;
+                    },1000);
+                    
                 }else{                 
                    //console.log(data.message);
                    //console.log(data.message.firstName[0].length);
