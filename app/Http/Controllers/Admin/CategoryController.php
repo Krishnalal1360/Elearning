@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Mail;
 use Carbon\Carbon;
+use App\Models\Batch;
 use App\Models\Category;
 use App\Models\Student;
 use Image;
@@ -21,18 +22,24 @@ class CategoryController extends Controller
 {
     /**
      * @var model
-     * @var categoryModel
+     * @var batchModel
+     * @var studentModel
      */
     protected $model;
-    protected $categoryModel;
+    protected $batchModel;
+    protected $studentModel;
     /**
      * CategoryController constructor.
      *
      * @param model $model
+     * @param batchModel $batchModel
+     * @param studentModel $studentModel
      */
     public function __construct()
     {
-        $this->model = new Category;       
+        $this->model = new Category; 
+        $this->batchModel = new Batch;       
+        $this->studentModel = new Student;       
     }
     /**
      * CategoryController list method.
@@ -101,7 +108,7 @@ class CategoryController extends Controller
         return view('admin.pages.category.list');
     }
     /**
-     * CategoryController blog add method.
+     * CategoryController category  add method.
      *
      */
     public function add(Request $req)
@@ -109,13 +116,13 @@ class CategoryController extends Controller
         return view('admin.pages.category.add');
     }
     /**
-     * CategoryController blog edit method.
+     * CategoryController category  edit method.
      *
      */
     public function edit($id)
     {
         $id = base64_decode($id);
-        $category = Category::find($id);
+        $category = $this->model->where('id', $id)->first();
         if($category != null) {
             return view('admin.pages.category.edit', compact('category'));
         } else {
@@ -153,11 +160,16 @@ class CategoryController extends Controller
                             'name' => $name,
                             'is_active' => $status,                    
                         ];
-                        $update = $this->model->where('id', $edit_id)->update($update_arr);
-                        if($update) {
-                            $response = array('status' => 200, 'message' => 'category updated successfully', 'result' => $update);
+                        $student = $this->studentModel->where('category_id', $edit_id)->count();
+                        if($student > 0) {
+                            $response = array('status' => 201, 'message' => 'Category Attached With Student, You Cannot Update This', 'result' => []);
                         } else {
-                            $response = array('status' => 201, 'message' => 'no category updated', 'result' => []);
+                            $update = $this->model->where('id', $edit_id)->update($update_arr);
+                            if($update) {
+                                $response = array('status' => 200, 'message' => 'category updated successfully', 'result' => $update);
+                            } else {
+                                $response = array('status' => 201, 'message' => 'no category updated', 'result' => []);
+                            }
                         }
                     } else {
                         $response = array('status' => 201, 'message' => 'no category found', 'result' => []);
@@ -173,15 +185,29 @@ class CategoryController extends Controller
         die;
     }
     /**
+     * CategoryController batch view method.
+     *
+     */
+    public function view($id)
+    {
+        $id = base64_decode($id);
+        $category = $this->model->where('categorys.id', $id)->first();
+        if($category != null) {
+            return view('admin.pages.category.view', compact('category'));
+        } else {
+            return redirect()->route('admin.category.list');
+        } 
+    }
+    /**
      * CategoryController category status method.
      *
      */
     public function status(Request $req)
     {
         $id = base64_decode($req->id);
-        $category = Category::find($id);
+        $category = $this->model->where('id', $id)->first();
         if($category != null) {
-            $student = Student::where('category_id', $id)->count();
+            $student = $this->studentModel->where('category_id', $id)->count();
             if($student > 0) {
                 $res = array('status' => 201, 'message' => 'Category Attached With Student, You Cannot Change The Status', 'result' => []);
             } else {
@@ -191,7 +217,7 @@ class CategoryController extends Controller
                     ];
                 } else {
                     $update_arr = [
-                        'is_active' => 1,                    
+                        'is_active' => 0,                    
                     ];
                 }
                 $update = $this->model->where('id', $id)->update($update_arr);
@@ -214,16 +240,17 @@ class CategoryController extends Controller
     public function delete(Request $req)
     {
         $cid = base64_decode($req->id);
-        if($bid) {
-            $blog = $this->model->where('id', $cid)->count();
-            if($blog == 0) {
+        if($cid) {
+            $category = $this->model->where('id', $cid)->count();
+            if($category == 0) {
                 $res = array('status' => 201, 'message' => 'category not found', 'result' => []);
             } else {
-                $student = Student::where('category_id', $cid)->count();
+                $student = $this->studentModel->where('category_id', $cid)->count();
                 if($student > 0) {
                     $res = array('status' => 201, 'message' => 'Category Attached With Student, You Cannot Delete This', 'result' => []);
                 } else {
                     $delete = $this->model->where('id', $cid)->delete();
+                    $batchdelete = $this->batchModel->where('cat_id', $cid)->delete();
                     if($delete) {
                         $res = array('status' => 200, 'message' => 'Category Delete Successfully', 'result' => []);
                     } else {

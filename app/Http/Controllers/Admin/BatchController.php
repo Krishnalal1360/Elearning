@@ -123,9 +123,9 @@ class BatchController extends Controller
     public function edit($id)
     {
         $id = base64_decode($id);
-        $batch = $this->model->where('batchs.id', $id)->first();
+        $batch = $this->model->where('id', $id)->first();
         $category = $this->categoryModel->where('is_active', 1)->get();
-        if($category != null) {
+        if($batch != null) {
             return view('admin.pages.batch.edit', compact('category', 'batch'));
         } else {
             return redirect()->route('admin.batch.list');
@@ -255,7 +255,7 @@ class BatchController extends Controller
     public function view($id)
     {
         $id = base64_decode($id);
-        $batch = $this->model->leftJoin('categorys', 'categorys.id', '=', 'batchs.cat_id')->where('batchs.id', $id)->first();
+        $batch = $this->model->select(DB::raw("batchs.*, categorys.name"))->leftJoin('categorys', 'categorys.id', '=', 'batchs.cat_id')->where('batchs.id', $id)->first();
         if($batch != null) {
             return view('admin.pages.batch.view', compact('batch'));
         } else {

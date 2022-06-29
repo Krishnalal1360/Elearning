@@ -9,9 +9,9 @@
 
 			<div class="d-flex order-lg-2 ml-auto">
 				<div class="dropdown d-none d-md-flex">
-					<a class="nav-link icon full-screen-link">
+					<!-- <a class="nav-link icon full-screen-link">
 						<i class="fe fe-maximize floating" id="fullscreen-button"></i>
-					</a>
+					</a> -->
 				</div>
 
 				<div class="dropdown">

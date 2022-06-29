@@ -92,6 +92,10 @@ $(function(){
         //     $('.end_date1').removeAttr('id');
         // }
     })
+    $('body').on('change', '.category1, #start_date, #end_date', function() {
+        $('#'+$(this).attr('name')).css('border', '1px solid #e8ebf3'); 
+        $('.'+$(this).attr('name')).html('');
+    })
     $('body').on('change', '#logo_upload', function () {
         $('.add_image').html('');
         var reader = new FileReader();

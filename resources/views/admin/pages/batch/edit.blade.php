@@ -17,7 +17,7 @@
                 <div class="row">
                   <div class="form-group col-lg-6">
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
-                    <select name="category" class="js-ExamType form-control form_input">
+                    <select name="category" class="js-ExamType form-control form_input category1">
                       <option value="">Select Category</option>
                       @if($category)
                         @foreach($category as $category)
@@ -70,7 +70,7 @@
                                   @if($batch->batch_iamge == '')
                                   <img src="{{asset('admin/images/no-picture.png')}}" alt=""/>
                                   @else
-                                  <a href="{{asset('admin/images/batch')}}/{{$batch->batch_iamge}}" target="_blank"><img src="{{asset('admin/images/batch')}}/{{$batch->batch_iamge}}" alt=""/></a>
+                                  <img src="{{asset('admin/images/batch')}}/{{$batch->batch_iamge}}" alt=""/>
                                   @endif
                                   <input type="file" class="d-none " name="batch_iamge" id="logo_upload">
                                 </label>
