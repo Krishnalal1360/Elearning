@@ -36,7 +36,7 @@ class ProfileupdateController extends Controller
             $success = [];
             $studentData = [];
             $input = $request->all();
-           
+
             $findStudentData = Student::findOrFail(Auth::user()->id);
             if ($input) {
                 //profile update
@@ -138,4 +138,3 @@ class ProfileupdateController extends Controller
         }
     }
 }
-
