@@ -18,7 +18,9 @@ use DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Input;
+use Illuminate\Support\Facades\Mail;
 use App\Mail\StudentVerificationMail;
+use App\Rules\DuplicateEmailCheck;
 
 /**
  * Class BatchController.
@@ -148,7 +150,6 @@ class StudentController extends Controller
         return view('admin.pages.student.add', compact(['category','batch','classType']));
     }
 
-
     /**
      * StudentController getbatch method.
      *
@@ -212,17 +213,16 @@ class StudentController extends Controller
                 $student_add_rules = [
                     'firstName'    => 'required|alpha',
                     'lastName' => 'required|alpha',         
-                    'emailAddress' => 'required|email|unique:students,email',            
+                    'emailAddress' => ['required','email', new DuplicateEmailCheck($req->edit_id)],                    
                     'phoneNumber' => 'required|digits:10',            
                     'educationalBoard' => 'required|regex:/^[\pL\s\-]+$/u',            
                     'collegeName' => 'required|regex:/^[\pL\s\-]+$/u',            
                     'category_type_id' => 'required',            
-                    'batch_id' => 'required',        
+                    //'batch_id' => 'required',        
                     'standard' => 'required'       
                 ];
 
-                $validator = Validator::make($req->all(), $student_add_rules); 
-                //dd($validator->fails());
+                $validator = Validator::make($req->all(), $student_add_rules);                
                 if ($validator->fails()) {
                     $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
                     return response()->json($response);
@@ -248,28 +248,34 @@ class StudentController extends Controller
                         'trade_type_id' => ($req->trade !='') ? $req->trade : 0,
                         'isactive' => 1,     
                     ];                   
-                $insert = $this->model->create($student_arr);
-                $studentId = DB::getPdo()->lastInsertId();                
-                $verifilink = route('student.email.verication.link', base64_encode($studentId));
-                if($insert) {
-                    try { 
-                        Mail::to($req->emailAddress)->send(new StudentVerificationMail([
-                            'name' => $req->firstName.' '.$req->lastName ?? '',                        
-                            'message' => '',
-                            'verification_link' => $verifilink
-                        ]));
-                    } catch(\Exception $e) {
-                       $response = ['status' => 201, 'message' => 'failure', 'result' => []];
-                       return response()->json($response);
+                             
+                if($req->edit_id == 0){                                  
+                    $insert = $this->model->create($student_arr);
+                    $studentId = DB::getPdo()->lastInsertId();                
+                    $verifilink = route('student.email.verication.link', base64_encode($studentId));
+                    if($insert) {
+                        try { 
+                            Mail::to($req->emailAddress)->send(new StudentVerificationMail([
+                                'name' => $req->firstName.' '.$req->lastName ?? '',                        
+                                'message' => '',
+                                'verification_link' => $verifilink
+                            ]));
+                        } catch(\Exception $e) {
+                           $response = ['status' => 201, 'message' => 'failure', 'result' => []];
+                           return response()->json($response);
+                        }
                     }
+                    $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
+                }else{                                                   
+                    $update = $this->model->where('id', $req->edit_id)->update($student_arr);
+                    $response = array('status' => 200, 'message' => 'Student updated successfully', 'result' => $update);
                 }
-                $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 return response()->json($response);
             }else {
                 $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
                 return response()->json($response);
             }            
-        } catch(\Exception $e) {
+        } catch(\Exception $e) {            
             $response = ['status' => 201, 'message' => 'failure', 'result' => []];
             return response()->json($response);
         }
@@ -281,7 +287,12 @@ class StudentController extends Controller
         return view('admin.pages.student.view', compact(['studentsData']));
     }
     public function edit(Request $req){
-        
+        $id = base64_decode($req->id);
+        $category = $this->categoryModel->where('is_active', 1)->get();
+        $batch = $this->batchModel->where('is_active', 1)->get();
+        $classType = $this->classTypeModel::get();
+        $studentsData = $this->model->where('id',$id )->where('isactive', 1)->first(); 
+        return view('admin.pages.student.edit', compact(['category','batch','classType','studentsData']));
     }
 
     /** Student Status change method.
@@ -289,7 +300,7 @@ class StudentController extends Controller
      * @param $req
      *
      * @return json
-     */
+    */
     public function status(Request $req){        
         try{              
             $status = base64_decode($req->status);

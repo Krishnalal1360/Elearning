@@ -82,7 +82,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/save', 'StudentController@save')->name('admin.student.save');
         Route::get('/view/{id?}', 'StudentController@view')->name('admin.student.veiw');
         Route::get('/edit/{id?}', 'StudentController@edit')->name('admin.student.edit');
-        //Route::get('/update', 'StudentController@update')->name('admin.student.update');
+        Route::get('/update', 'StudentController@update')->name('admin.student.update');
         Route::post('/status/{id?}', 'StudentController@status')->name('admin.student.status');
         Route::post('/delete', 'StudentController@delete')->name('admin.student.delete');
 

@@ -99,17 +99,19 @@ $(function(){
                 var html = '';
                 if(data.result.length === 0){
                     html += '<option value=""> No Data Found </option>';   
-                    jQuery("select#degreeType").prop('selectedIndex', 0);            
-                    jQuery("#degreeType").html(html).attr('disabled', 'disabled');
-                    jQuery("select#trade").prop('selectedIndex', 0);
-                    jQuery("#trade").html(html).attr('disabled', 'disabled'); 
+                    jQuery('body').find("select#degreeType").prop('selectedIndex', 0);            
+                    jQuery('body').find("#degreeType").html(html).attr('disabled', 'disabled');
+                    jQuery('body').find("select#trade").prop('selectedIndex', 0);
+                    jQuery('body').find("#trade").html(html).attr('disabled', 'disabled'); 
                 }else{
                     html += '<option value="">Degree Type</option>'; 
                     jQuery.each(data.result, function(i, item) { 
                         html += '<option value="'+ item.id +'" data-classtypeid="'+ item.class_type_id +'">'+ item.degree_name +'</option>';
                     });
                     jQuery('#degreeType').removeAttr('disabled'); 
-                    jQuery("#degreeType").html(html).show();  
+                    jQuery("#degreeType").html(html).show(); 
+                    jQuery('body').find("select#trade").prop('selectedIndex', 0);
+                    jQuery('body').find("#trade").html(html).attr('disabled', 'disabled'); 
                 }          
               }
           });
@@ -161,7 +163,8 @@ $(function(){
         data.append( 'batch_id', $('#batch_id').val() );   
         data.append( 'standard', $('#standard').val() );   
         data.append( 'degreeType', $('#degreeType').val() );   
-        data.append( 'trade', $('#trade').val() );   
+        data.append( 'trade', $('#trade').val() );
+        data.append( 'edit_id', $('#edit_id').val() );    
         if (data){     
           jQuery.ajax({          
                 url: student_save,
@@ -216,11 +219,11 @@ $(function(){
                    }else{
                     $('.category_type_id').html('').hide();
                    }
-                   if(typeof data.message.batch_id != "undefined" && data.message.batch_id[0].length > 0){
+                   /*if(typeof data.message.batch_id != "undefined" && data.message.batch_id[0].length > 0){
                     $('.batch_id').html(data.message.batch_id[0]).show();
                    }else{
                     $('.batch_id').html('').hide();
-                   }
+                   }*/
                    if(typeof data.message.standard != "undefined" && data.message.standard[0].length > 0){
                     $('.standard_id').html(data.message.standard[0]).show();
                    }else{
