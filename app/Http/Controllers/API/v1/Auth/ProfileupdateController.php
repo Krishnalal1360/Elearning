@@ -33,6 +33,35 @@ class ProfileupdateController extends Controller
      * ProfileupdateController profile update method.
      *
      */
+    public function getProfile()
+    {
+        if (Auth::check()) {
+            $success = [];
+            $studentData = [];
+            $student = Student::findOrFail(Auth::user()->id);
+              //profile update
+            if ($student) {
+                $classType = ClassType::findOrFail($student->class_type_id);
+                $degreeType = $classType->degreeType()->pluck('degree_name')->first();
+                $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
+                    $query->select('class_name');
+                    $query->where('id', $student->class_type_id);
+                }])->with(['degreeTypes' => function ($query) use ($student) {
+                    $query->select('degree_name');
+                    $query->where('id', $student->degree_type_id);
+                }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
+                $success['student'] =  $student;
+                $success['student_degree'] =  $degreeType;
+                $success['student_trade'] =  $tradeType;
+                $success['stydent_class'] =  $classType->class_name;
+                return $this->sendResponse($success, 'Get profile Successfully');
+            } else {
+                return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
+            }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+        }
+    }
     public function profileUpdate(Request $request)
     {
         if (Auth::check()) {
