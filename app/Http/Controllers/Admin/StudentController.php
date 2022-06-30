@@ -227,10 +227,12 @@ class StudentController extends Controller
                         'batch_id' => ($req->batch_id !='') ? $req->batch_id : 0,
                         'class_type_id' => $req->standard,
                         'degree_type_id' => ($req->degreeType !='') ? $req->degreeType : 0,
-                        'trade_type_id' => ($req->trade !='') ? $req->trade : 0,
-                        'isactive' => 1,     
+                        'trade_type_id' => ($req->trade !='') ? $req->trade : 0                            
                     ];                             
-                if($req->edit_id == 0) {                                  
+                if($req->edit_id == 0) {   
+                    $student_arr = [
+                        'isactive' => 1,
+                    ];                               
                     $insert = $this->model->create($student_arr);
                     $studentId = DB::getPdo()->lastInsertId();                
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
