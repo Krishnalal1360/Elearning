@@ -24,5 +24,6 @@
 </div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/home.js?v='.time())}}"></script>
+@include('admin.scripts.home')
+<!-- <script type="text/javascript" src="{{asset('js/admin/home.js?v='.time())}}"></script> -->
 @endsection

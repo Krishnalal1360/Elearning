@@ -156,9 +156,9 @@ class BatchController extends Controller
                         'batch_price' => $price,                    
                     ];
                     $filename = '';
-                    if($req->file('batch_iamge')) {
-                        if($req->file('batch_iamge')->isValid()){
-                            $file = $req->file('batch_iamge');
+                    if($req->file('batch_image')) {
+                        if($req->file('batch_image')->isValid()){
+                            $file = $req->file('batch_image');
                             if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
                                 // $image_info = getimagesize($file);
                                 // if($image_info){
@@ -177,7 +177,7 @@ class BatchController extends Controller
                         }
                     }
                     if($filename){
-                        $insert_arr['batch_iamge'] = $filename;
+                        $insert_arr['batch_image'] = $filename;
                     }
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
@@ -197,16 +197,16 @@ class BatchController extends Controller
                             'batch_price' => $price,                    
                         ];
                         $filename = '';
-                        if($req->file('batch_iamge')) {
-                            if($req->file('batch_iamge')->isValid()){
-                                $file = $req->file('batch_iamge');
+                        if($req->file('batch_image')) {
+                            if($req->file('batch_image')->isValid()){
+                                $file = $req->file('batch_image');
                                 if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
                                     // $image_info = getimagesize($file);
                                     // if($image_info){
                                     //     if($image_info[0] >= 250 && $image_info[1] >= 250){
-                                            if(File::exists(public_path('admin/images/batch/'.$batch->batch_iamge))) {
+                                            if(File::exists(public_path('admin/images/batch/'.$batch->batch_image))) {
                                                 //unlik uploaded file
-                                                @unlink(public_path('admin/images/batch/'.$batch->batch_iamge));
+                                                @unlink(public_path('admin/images/batch/'.$batch->batch_image));
                                             }
                                             $filename = time().'.'.$file->getClientOriginalExtension();
                                             $path = 'batch';
@@ -222,7 +222,7 @@ class BatchController extends Controller
                             }
                         }
                         if($filename){
-                            $update_arr['batch_iamge'] = $filename;
+                            $update_arr['batch_image'] = $filename;
                         }
                         $student = $this->studentModel->where('batch_id', $edit_id)->count();
                         if($student > 0) {

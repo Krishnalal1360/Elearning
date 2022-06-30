@@ -68,7 +68,7 @@
                               <div class="form-group">
                                 <label class="img-wrapper" for="logo_upload">
                                   <img src="{{asset('admin/images/no-picture.png')}}" alt=""/>
-                                  <input type="file" class="d-none " name="batch_iamge" id="logo_upload">
+                                  <input type="file" class="d-none " name="batch_image" id="logo_upload">
                                 </label>
                               </div>
                             </div>
@@ -108,7 +108,8 @@
 	</div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script>
+@include('admin.scripts.batch')
+<!-- <script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script> -->
 <script type="text/javascript">
   $("#start_date").datepicker({ 
       dateFormat: 'dd-mm-yy',

@@ -1,4 +1,5 @@
-$(function(){
+<script>
+$(document).ready(function(){
 //==========================Coupon List Page Start===============================//
     var dataTable = $('#student-manager').DataTable({
         scrollY:        false,
@@ -300,3 +301,4 @@ $(function(){
         return false;    
     });
 })
+</script>

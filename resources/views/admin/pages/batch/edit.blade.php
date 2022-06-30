@@ -67,12 +67,12 @@
                             <div class="col-md-6 col-lg-6">
                               <div class="form-group">
                                 <label class="img-wrapper" for="logo_upload">
-                                  @if($batch->batch_iamge == '')
+                                  @if($batch->batch_image == '')
                                   <img src="{{asset('admin/images/no-picture.png')}}" alt=""/>
                                   @else
-                                  <img src="{{asset('admin/images/batch')}}/{{$batch->batch_iamge}}" alt=""/>
+                                  <img src="{{asset('admin/images/batch')}}/{{$batch->batch_image}}" alt=""/>
                                   @endif
-                                  <input type="file" class="d-none " name="batch_iamge" id="logo_upload">
+                                  <input type="file" class="d-none " name="batch_image" id="logo_upload">
                                 </label>
                               </div>
                             </div>
@@ -112,5 +112,23 @@
 	</div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script>
+@include('admin.scripts.batch')
+<!-- <script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script> -->
+<script type="text/javascript">
+  $("#start_date").datepicker({ 
+      dateFormat: 'dd-mm-yy',
+      minDate: 0, 
+      changeMonth: true,
+      changeYear: true,
+      todayHighlight: true,
+  });
+
+  $("#end_date").datepicker({ 
+      dateFormat: 'dd-mm-yy',
+      minDate: 0, 
+      changeMonth: true,
+      changeYear: true,
+      todayHighlight: true,
+  });
+</script>
 @endsection

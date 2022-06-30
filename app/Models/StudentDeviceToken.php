@@ -11,4 +11,11 @@ class StudentDeviceToken extends Model
     protected $fillable = [
         'student_id','device_type','device_token','login_status','is_active','deleted_at'
     ];
+    /**
+     * Get the student associated with the student device token.
+     */
+    public function getStudentDeviceToken()
+    {
+        return $this->belongsTo('App\Models\Student', 'student_id', 'id');
+    }
 }
