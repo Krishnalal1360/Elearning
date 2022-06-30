@@ -23,24 +23,24 @@
                           <ul class="details-list">
                             <li>
                               <label>Student Username</label>
-                              <span>{{$studentsData->uname}}</span>
+                              <span>{{ isset($studentsData->uname) ? $studentsData->uname : ' ' }}</span>
                             </li>
                             <li>
                               <label>Student Name</label>
-                              <span>{{$studentsData->full_name}}</span>
+                              <span>{{isset($studentsData->full_name) ? $studentsData->full_name : ' ' }}</span>
                             </li>
                             <li>
                               <label>Student Email</label>
-                              <span>{{$studentsData->email}}</span>
+                              <span>{{isset($studentsData->email) ? $studentsData->email : ' '}}</span>
                             </li>
                             <li>
                               <label>Student Contact Number</label>
-                              <span>{{$studentsData->mobile}}</span>
+                              <span>{{isset($studentsData->mobile) ? $studentsData->mobile : ' '}}</span>
                             </li>
                             <li>
                               <label>Student Login Status</label>
-                              <span>{{$studentsData->status}}</span>
-                            </li>                        
+                              <span>{{isset($studentsData->status) ? $studentsData->status : 'Not logged'}}</span>
+                            </li>                   
                           </ul>
                         </div>
                       </div>
@@ -57,12 +57,12 @@
                       <ul class="details-list">
                         <li>
                           <label>Educational Board</label>
-                          <span>{{$studentsData->educational_board}}</span>
+                          <span>{{isset($studentsData->educational_board) ? $studentsData->educational_board : ' '}}</span>
                         </li>
                         <li>
                           <label>College Name</label>
-                          <span>{{$studentsData->college_name}}</span>
-                        </li>
+                          <span>{{isset($studentsData->college_name) ? $studentsData->college_name : ' '}}</span>
+                        </li>                        
                       </ul>
                     </div>
                   </div>
@@ -78,23 +78,23 @@
                       <ul class="details-list">
                         <li>
                           <label>Category</label>
-                          <span>{{$studentsData->getCategory['name']}}</span>
+                          <span>{{ isset($studentsData->getCategory['name']) ? $studentsData->getCategory['name'] : ' ' }}</span>
                         </li>
                         <li>
                           <label>Batch Name</label>
-                          <span>{{$studentsData->getBatch['batch_name']}}</span>
+                          <span>{{ isset($studentsData->getBatch['batch_name']) ? $studentsData->getBatch['batch_name'] : ' '}}</span>
                         </li>
                         <li>
                           <label>Standard/Class</label>
-                          <span>{{$studentsData->getStandard['class_name']}}</span>
+                          <span>{{isset($studentsData->getStandard['class_name']) ? $studentsData->getStandard['class_name'] : ' ' }}</span>
                         </li>
                         <li>
                           <label>Degree Type</label>
-                          <span>{{$studentsData->getDegree['degree_name']}}</span>
+                          <span>{{ isset($studentsData->getDegree['degree_name']) ? $studentsData->getDegree['degree_name'] : ' ' }}</span>
                         </li>
                         <li>
                           <label>Trade</label>
-                          <span>{{$studentsData->getTrade['trade_name']}}</span>
+                          <span>{{ isset($studentsData->getTrade['trade_name']) ? $studentsData->getTrade['trade_name'] : ' '}}</span>
                         </li>  
                       </ul>
                     </div>

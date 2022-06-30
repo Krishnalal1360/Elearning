@@ -9,7 +9,7 @@
 							<li class="breadcrumb-item active" aria-current="page">Student Edit</li>
 						</ol>
 					</div>
-            <h1>Edit Student</h1>
+            <h1>Edit Student</h1>            
             <!-- Add batch -->
             <form id="batch_add_frm">
             <div class="card">
@@ -17,33 +17,33 @@
                 <div class="row"> 
                   <div class="form-group col-lg-6">
                     <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
-                    <input type="text" id="firstName" name="first_name" class="form-control form_input" placeholder="First Name" value="{{$studentsData->first_name}}" />
+                    <input type="text" id="firstName" name="first_name" class="form-control form_input" placeholder="First Name" value="{{ isset($studentsData->first_name) ? $studentsData->first_name : ''}}" />
                     <p class="text-danger first_name" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
-                    <input type="text" id="lastName" name="last_name" class="form-control form_input" placeholder="Last Name" value="{{$studentsData->last_name}}" />                  
+                    <input type="text" id="lastName" name="last_name" class="form-control form_input" placeholder="Last Name" value="{{isset($studentsData->last_name) ? $studentsData->last_name : ' '}}" />                  
                     <p class="text-danger last_name" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="emailAddress" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input type="text" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address" value="{{$studentsData->email }}" readonly="readonly" />                    
+                    <input type="email" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address" value="{{isset($studentsData->email) ?  $studentsData->email : ' '}}" readonly="readonly" /> 
                     <p class="text-danger email_address" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
-                    <input type="text" id="phoneNumber" name="phone_number" class="form-control form_input" placeholder="Phone Number" value="{{$studentsData->mobile }}" />                    
+                    <input type="text" id="phoneNumber" name="phone_number" class="form-control form_input" placeholder="Phone Number" value="{{isset($studentsData->mobile) ? $studentsData->mobile : ' ' }}" />                    
                     <p class="text-danger phone_number" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="educationalBoard" class="form-label">Educational Board <span class="text-danger">*</span></label>
-                    <input type="text" id="educationalBoard" name="educational_board" class="form-control form_input" placeholder="Educational Board" value="{{$studentsData->educational_board }}" />                    
+                    <input type="text" id="educationalBoard" name="educational_board" class="form-control form_input" placeholder="Educational Board" value="{{isset($studentsData->educational_board) ? $studentsData->educational_board : ' ' }}" />                    
                     <p class="text-danger educational_board" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="collegeName" class="form-label">College Name <span class="text-danger">*</span></label>
-                    <input type="text" id="collegeName" name="college_name" class="form-control form_input" placeholder="College Name" value="{{$studentsData->college_name }}" />                    
+                    <input type="text" id="collegeName" name="college_name" class="form-control form_input" placeholder="College Name" value="{{isset($studentsData->college_name) ? $studentsData->college_name : ' ' }}" />                    
                     <p class="text-danger college_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
@@ -51,8 +51,8 @@
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
                     <select name="category_type_id" id="category_type_id" class="js-ExamType form-control form_input select_category">
                       <option value="">Select Category</option>                      
-                      @if($category)
-                        @foreach($category as $category)
+                      @if($categories)
+                        @foreach($categories as $category)
                           <option value="{{$category->id}}" @if($category->id == $studentsData->category_id ) selected="selected" @endif >{{$category->name}}</option>
                         @endforeach
                       @endif
@@ -62,8 +62,10 @@
                   <div class="form-group col-lg-6">
                     <label for="batch_id" class="form-label">Batch </label>
                     <select name="batch_id" id="batch_id" class="js-ExamType form-control form_input">
-                      @if($studentsData->batch_id)
-                        <option value="{{$studentsData->batch_id}}">{{$studentsData->getBatch['batch_name']}}</option>
+                      @if(isset($studentsData->batch_id))
+                        <option value="{{$studentsData->batch_id}}">{{ isset($studentsData->getBatch['batch_name']) ? $studentsData->getBatch['batch_name'] : 'No Data Found' }}</option>
+                      @else
+                        <option value="" disabled="disabled">No Data Found</option>
                       @endif                
                     </select>
                     <p class="text-danger" style="font-style: italic; font-size: small;"></p>
@@ -84,8 +86,10 @@
                   <div class="form-group col-lg-4">
                     <label for="degreeType" class="form-label">Degree Type </label>
                     <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input degree_type">
-                       @if($studentsData->degree_type_id)
-                        <option value="{{$studentsData->degree_type_id}}">{{$studentsData->getDegree['degree_name']}}</option>
+                      @if(isset($studentsData->degree_type_id))
+                        <option value="{{$studentsData->degree_type_id}}">{{ isset($studentsData->getDegree['degree_name']) ? $studentsData->getDegree['degree_name'] : 'No Data Found'}}</option>
+                      @else
+                        <option value="" disabled="disabled">No Data Found</option>
                       @endif                       
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
@@ -93,8 +97,10 @@
                   <div class="form-group col-lg-4">
                     <label for="trade" class="form-label">Trade </label>
                     <select name="trade" id="trade" class="js-ExamType form-control form_input" >
-                       @if($studentsData->trade_type_id)
-                        <option value="{{$studentsData->trade_type_id}}">{{$studentsData->getTrade['trade_name']}}</option>
+                       @if(isset($studentsData->trade_type_id))
+                        <option value="{{$studentsData->trade_type_id}}">{{ isset($studentsData->getTrade['trade_name']) ? $studentsData->getTrade['trade_name'] : 'No Data Found'}}</option>
+                      @else
+                        <option value="" disabled="disabled">No Data Found</option>
                       @endif 
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>

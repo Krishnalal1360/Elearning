@@ -29,7 +29,7 @@
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="emailAddress" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input type="text" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address"/>                    
+                    <input type="email" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address"/>                    
                     <p class="text-danger email_address" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
@@ -98,6 +98,7 @@
 
                   <div class="test-footer col-lg-12">
                     <input type="hidden" name="edit_id" id="edit_id" value="0">
+                    <p id="success_msg" style="display: none;"></p>
                     <p class="text-danger batch_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_student">Create</button>
                     <a href="{{route('admin.student.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
