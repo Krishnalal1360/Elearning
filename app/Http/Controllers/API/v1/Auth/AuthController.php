@@ -74,9 +74,11 @@ class AuthController extends Controller
         $studentData = [];
         $studentDataDevice = [];
         $success = [];
-        // $studentData['uname'] = $input['uname'];
-        // $studentData['first_name'] = $input['first_name'];
-        // $studentData['last_name'] = $input['last_name'];
+        $splitename = explode(" ",$input['full_name']);
+        
+        $studentData['uname'] = $splitename[0];
+        $studentData['first_name'] = $splitename[0];
+        $studentData['last_name'] = $splitename[1];
         $studentData['full_name'] = $input['full_name'];
         $studentData['email'] = $input['email'];
         // $studentData ['email_verified_at'] =$input['email_verified_at'];
@@ -105,9 +107,11 @@ class AuthController extends Controller
         $from_mail = $this->from_mail;
         $company_name = $this->company_name;
 
-        $to = 'banikbarsha.1997@gmail.com';
+        $to = $student->email;
         $data['studnt_id'] = $student->id;
         $data['email_verified'] = $student->email_verified;
+        $data['full_name'] = $student->full_name;
+        $data['contactemail'] = $from_mail;
         try {
             Mail::send('emails.emailVerify', $data, function ($message) use ($to, $from_mail, $company_name) {
                 $message->from($from_mail, $company_name);
@@ -151,6 +155,7 @@ class AuthController extends Controller
         $success = [];
         $checkexistUser = '';
         $checkLoginStudentStatus = Student::where('email', $request->email)->first();
+        if($checkLoginStudentStatus){
         // if ($checkLoginStudentStatus->status == 1) {
         //     if ($checkLoginStudentStatus->email_verified  == 1) {
                 //student is authenticated or not
@@ -173,20 +178,7 @@ class AuthController extends Controller
                     ]);
                     //create access token 
                     $success['token'] =  Auth::user()->createToken('StudentApp')->accessToken;
-                    $classType = ClassType::findOrFail($student->class_type_id);
-                    $degreeType = $classType->degreeType()->pluck('degree_name')->first();
-                    $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
-                        $query->select('class_name');
-                        $query->where('id', $student->class_type_id);
-                    }])->with(['degreeTypes' => function ($query) use ($student) {
-                        $query->select('degree_name');
-                        $query->where('id', $student->degree_type_id);
-                    }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
-
-                    $success['student'] =  $student;
-                    $success['student_degree'] =  $degreeType;
-                    $success['student_trade'] =  $tradeType;
-                    $success['stydent_class'] =  $classType->class_name;
+                   
                     return  $this->onSuccess($success, "Logged in", 200);
                 } else {
                     return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
@@ -197,6 +189,9 @@ class AuthController extends Controller
         // } else {
         //     return $this->sendError('Contact admin.', ['error' => 'Contact admin'], 400);
         // }
+      }else{
+        return $this->sendError('You are not registered student.', ['error' => 'You are not registered student'], 400);
+      }
     }
     /**
      * AuthController logout method.
