@@ -16,4 +16,12 @@ class TradeType extends Model
     protected $fillable = [
         'trade_name', 'class_type_id', 'degree_type_id'
     ];
+    public function classType()
+    {
+        return $this->belongsTo('App\Models\ClassType');
+    }
+    public function degreeTypes()
+    {
+        return $this->belongsTo('App\Models\DegreeType');
+    }
 }

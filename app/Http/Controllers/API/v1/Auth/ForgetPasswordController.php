@@ -50,7 +50,7 @@ class ForgetPasswordController extends Controller
         $student = Student::where('email', $request->email)->first();
         if ($student) {
             $studentEmail = base64_encode($student->email);
-            $cUrl=url('/').'/reset-password/';
+            $cUrl = url('/') . '/reset-password/';
             $url = $cUrl . $studentEmail;
             $from_mail = $this->from_mail;
             $company_name = $this->company_name;
@@ -69,6 +69,40 @@ class ForgetPasswordController extends Controller
             }
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+        }
+    }
+    public function changePassword(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'email' => 'required',
+                'password' => 'required|min:6',
+
+            ]
+        );
+        if ($validator->fails()) {
+            return $this->sendError('Error validation', $validator->errors());
+        }
+        $studentEmail = base64_decode($request->email);
+        $student = Student::where('email', $studentEmail)->first();
+        if ($student) {
+            $student->fill([
+                'password' => Hash::make($request->password)
+            ])->save();
+            return $this->sendResponse('password change', 'password change');
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+        }
+    }
+    public function verifyEmail(Request $request)
+    {
+        try {
+            $id = base64_decode($request->sid);
+            $success = Student::where('id', $id)->update(['email_verified' => 1, 'status' => 1, 'email_verified_at' => date('Y-m-d')]);
+            return $this->sendResponse('email verify success', 'email verify success');
+        } catch (Exception $ex) {
+            return $this->sendError('email not verify success.', ['error' => 'email not verify success'], 400);
         }
     }
 }

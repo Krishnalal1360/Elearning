@@ -33,6 +33,11 @@ class AuthController extends Controller
     use ApiHelpers;
     protected $defaultServices;
     protected $apiKey;
+    public function __construct()
+    {
+        $this->from_mail =  config()->get('services.sitesettings.from_mail');
+        $this->company_name =  config()->get('services.sitesettings.company_name');
+    }
     /**
      * AuthController signup method.
      *
@@ -57,7 +62,7 @@ class AuthController extends Controller
             'degree_type_id' => 'required',
             'trade_type_id' => 'required',
             // 'isactive'=>'required',
-            'password' => 'required',
+            'password' => 'required|min:6',
             // 'confirm_password' => 'required|same:password',
             'device_type' => 'required',
             'device_token' => 'required',
@@ -97,16 +102,21 @@ class AuthController extends Controller
         $studentDataDevice['is_active'] = 1;
         //create device token 
         $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
-        $verifilink = route('student.email.verication.link', base64_encode($student->id));
+        $from_mail = $this->from_mail;
+        $company_name = $this->company_name;
+
+        $to = 'banikbarsha.1997@gmail.com';
+        $data['studnt_id'] = $student->id;
+        $data['email_verified'] = $student->email_verified;
         try {
-            Mail::to($student->email)->send(new StudentVerificationMail([
-                'name' => $student->full_name ?? '',
-                'message' => '',
-                'verification_link' => $verifilink
-            ]));
+            Mail::send('emails.emailVerify', $data, function ($message) use ($to, $from_mail, $company_name) {
+                $message->from($from_mail, $company_name);
+                $message->to($to);
+                $message->subject('Email Verify');
+            });
         } catch (\Exception $e) {
-            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
+
         $classType = ClassType::findOrFail($student->class_type_id);
         $degreeType = $classType->degreeType()->pluck('degree_name')->first();
         $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
@@ -141,8 +151,8 @@ class AuthController extends Controller
         $success = [];
         $checkexistUser = '';
         $checkLoginStudentStatus = Student::where('email', $request->email)->first();
-        if ($checkLoginStudentStatus->status == 1) {
-            if ($checkLoginStudentStatus->email_verified  == 1) {
+        // if ($checkLoginStudentStatus->status == 1) {
+        //     if ($checkLoginStudentStatus->email_verified  == 1) {
                 //student is authenticated or not
                 if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
 
@@ -153,7 +163,7 @@ class AuthController extends Controller
                     $student->update([
                         'isactive' => 1,
                     ]);
-                   
+
                     //update device token 
                     $device_token = StudentDeviceToken::where('student_id', Auth::user()->id)->update([
                         'device_token' => $request->device_token,
@@ -172,21 +182,21 @@ class AuthController extends Controller
                         $query->select('degree_name');
                         $query->where('id', $student->degree_type_id);
                     }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
-                   
+
                     $success['student'] =  $student;
                     $success['student_degree'] =  $degreeType;
                     $success['student_trade'] =  $tradeType;
                     $success['stydent_class'] =  $classType->class_name;
                     return  $this->onSuccess($success, "Logged in", 200);
                 } else {
-                    return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+                    return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
                 }
-            } else {
-                return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
-            }
-        } else {
-            return $this->sendError('Contact admin.', ['error' => 'Contact admin'], 400);
-        }
+        //     } else {
+        //         return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
+        //     }
+        // } else {
+        //     return $this->sendError('Contact admin.', ['error' => 'Contact admin'], 400);
+        // }
     }
     /**
      * AuthController logout method.

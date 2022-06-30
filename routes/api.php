@@ -31,6 +31,9 @@ if(in_array($version, ['v1'])) {
         Route::post('degreetype', 'CategoryController@degreeTypeList');
         Route::post('tradetype', 'CategoryController@tradeTypeList');
         Route::post('forgetpassword', 'ForgetPasswordController@resetPassword');
+        Route::post('reset-password', 'ForgetPasswordController@changePassword');
+        Route::post('email-varify', 'ForgetPasswordController@verifyEmail');
+        
         
         
     });
