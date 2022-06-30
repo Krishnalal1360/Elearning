@@ -108,8 +108,8 @@ class StudentController extends Controller
                         "degree_type" => isset($output->getDegree['degree_name']) ? $output->getDegree['degree_name'] : ' ',
                         "college_name"=> $output->college_name,
                         "is_active"=> $status,                       
-                        "action"=>'<a href="'.route('admin.student.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.'<a href="'.route('admin.student.veiw', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.'<a class="change_status" data-sid="'.base64_encode($output->id).'" data-status="'.base64_encode($output->isactive).'" data-action="'.$output->isactive.'" href="javascript:void(0)" style="padding: 5px;"><i class="fa fa-check"  style="color: #85bc3e"></i></a>'.
-                                 '<a href="javascript:void(0)" class="student_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
+                        "action"=>'<a href="'.route('admin.student.edit', base64_encode($output->id)).'" style="padding: 5px;" title="Edit" ><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.'<a href="'.route('admin.student.veiw', base64_encode($output->id)).'" style="padding: 5px;" title="View" ><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.'<a class="change_status" data-sid="'.base64_encode($output->id).'" data-status="'.base64_encode($output->isactive).'" data-action="'.$output->isactive.'" href="javascript:void(0)" style="padding: 5px;" title="Change Status" ><i class="fa fa-check"  style="color: #85bc3e"></i></a>'.
+                                 '<a href="javascript:void(0)" class="student_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;" title="Delete" ><i class="fa fa-trash" style="color: #85bc3e"></i></a>
                                 </div>
                               </div>',
                     );
@@ -236,11 +236,11 @@ class StudentController extends Controller
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
                     if($insert) {
                         try { 
-                            /*Mail::to($req->emailAddress)->send(new StudentVerificationMail([
+                            Mail::to($req->emailAddress)->send(new StudentVerificationMail([
                                 'name' => $req->firstName.' '.$req->lastName ?? '',                        
                                 'message' => '',
                                 'verification_link' => $verifilink
-                            ]));*/
+                            ]));
                         } catch(\Exception $e) {
                            $response = ['status' => 201, 'message' => 'failure', 'result' => []];
                            return response()->json($response);
@@ -266,8 +266,8 @@ class StudentController extends Controller
      *
      */
     public function view(Request $req){
-        $id = base64_decode($req->id);
-        $studentsData = $this->model->where('id',$id )->where('isactive', 1)->first();        
+        $id = base64_decode($req->id);        
+        $studentsData = $this->model->where('id',$id )->first();        
         return view('admin.pages.student.view', compact(['studentsData']));
     }
     /**
@@ -276,11 +276,11 @@ class StudentController extends Controller
      */
     public function edit(Request $req){
         $id = base64_decode($req->id);
-        $category = $this->categoryModel->where('is_active', 1)->get();
+        $categories = $this->categoryModel->where('is_active', 1)->get();
         $batch = $this->batchModel->where('is_active', 1)->get();
         $classType = $this->classTypeModel::get();
-        $studentsData = $this->model->where('id',$id )->where('isactive', 1)->first(); 
-        return view('admin.pages.student.edit', compact(['category','batch','classType','studentsData']));
+        $studentsData = $this->model->where('id',$id )->first(); 
+        return view('admin.pages.student.edit', compact(['categories','batch','classType','studentsData']));
     }
 
     /** Student Status change method.

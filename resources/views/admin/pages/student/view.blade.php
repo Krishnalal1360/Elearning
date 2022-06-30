@@ -27,19 +27,19 @@
                             </li>
                             <li>
                               <label>Student Name</label>
-                              <span>{{($studentsData->full_name) ? $studentsData->full_name : ' ' }}</span>
+                              <span>{{isset($studentsData->full_name) ? $studentsData->full_name : ' ' }}</span>
                             </li>
                             <li>
                               <label>Student Email</label>
-                              <span>{{($studentsData->email) ? $studentsData->email : ' '}}</span>
+                              <span>{{isset($studentsData->email) ? $studentsData->email : ' '}}</span>
                             </li>
                             <li>
                               <label>Student Contact Number</label>
-                              <span>{{($studentsData->mobile) ? $studentsData->mobile : ' '}}</span>
+                              <span>{{isset($studentsData->mobile) ? $studentsData->mobile : ' '}}</span>
                             </li>
                             <li>
                               <label>Student Login Status</label>
-                              <span>{{($studentsData->status) ? $studentsData->status : 'Not logged'}}</span>
+                              <span>{{isset($studentsData->status) ? $studentsData->status : 'Not logged'}}</span>
                             </li>                        
                           </ul>
                         </div>
@@ -57,11 +57,11 @@
                       <ul class="details-list">
                         <li>
                           <label>Educational Board</label>
-                          <span>{{($studentsData->educational_board) ? $studentsData->educational_board : ' '}}</span>
+                          <span>{{isset($studentsData->educational_board) ? $studentsData->educational_board : ' '}}</span>
                         </li>
                         <li>
                           <label>College Name</label>
-                          <span>{{($studentsData->college_name) ? $studentsData->college_name : ' '}}</span>
+                          <span>{{isset($studentsData->college_name) ? $studentsData->college_name : ' '}}</span>
                         </li>
                       </ul>
                     </div>
