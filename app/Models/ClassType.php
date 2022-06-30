@@ -16,4 +16,12 @@ class ClassType extends Model
     protected $fillable = [
         'class_name'
     ];
+    public function degreeType()
+    {
+    	return $this->hasMany('App\Models\DegreeType');
+    }
+    public function tradeType()
+    {
+    	return $this->hasMany('App\Models\TradeType');
+    }
 }

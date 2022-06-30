@@ -25,6 +25,7 @@ use App\Models\ClassType;
 use App\Models\Category;
 use App\Models\DegreeType;
 use App\Models\TradeType;
+use App\Mail\StudentVerificationMail;
 
 class ProfileupdateController extends Controller
 {
@@ -72,33 +73,48 @@ class ProfileupdateController extends Controller
             if ($input) {
                 //profile update
                 if ($findStudentData) {
-                    if (!empty($input['uname'])) {
-                        $studentData = array_merge($studentData, ['uname' => $input['uname']]);
-                    }
-                    if (!empty($input['first_name'])) {
-                        $studentData = array_merge($studentData, ['first_name' => $input['first_name']]);
-                    }
+                    // if (!empty($input['uname'])) {
+                    //     $studentData = array_merge($studentData, ['uname' => $input['uname']]);
+                    // }
+                    // if (!empty($input['first_name'])) {
+                    //     $studentData = array_merge($studentData, ['first_name' => $input['first_name']]);
+                    // }
+                    // if (!empty($input['last_name'])) {
+                    //     $studentData = array_merge($studentData, ['last_name' => $input['last_name']]);
+                    // }
                     if (!empty($input['full_name'])) {
                         $studentData = array_merge($studentData, ['full_name' => $input['full_name']]);
                     }
                     if (!empty($input['email'])) {
                         $studentData = array_merge($studentData, ['email' => $input['email']]);
+                        $studentData = array_merge($studentData, ['email_verified' => 0]);
+                        $verifilink = route('student.email.verication.link', base64_encode($findStudentData->id));
+                        try { 
+                            Mail::to($findStudentData->email)->send(new StudentVerificationMail([
+                                'name' => $findStudentData->full_name ?? '',                        
+                                'message' => '',
+                                'verification_link' => $verifilink
+                            ]));
+                        } catch(\Exception $e) {
+                            return $this->sendError('failure.', ['error' => 'failure'], 400);
+                        }
                     }
                     if (!empty($input['mobile'])) {
                         $studentData = array_merge($studentData, ['mobile' => $input['mobile']]);
+                        $studentData = array_merge($studentData, ['mobile_verified' => 0]);
                     }
-                    if (!empty($input['status'])) {
-                        $studentData = array_merge($studentData, ['status' => $input['status']]);
-                    }
+                    // if (!empty($input['status'])) {
+                    //     $studentData = array_merge($studentData, ['status' => $input['status']]);
+                    // }
                     if (!empty($input['educational_board'])) {
                         $studentData = array_merge($studentData, ['educational_board' => $input['educational_board']]);
                     }
                     if (!empty($input['college_name'])) {
                         $studentData = array_merge($studentData, ['college_name' => $input['college_name']]);
                     }
-                    if (!empty($input['category_id'])) {
-                        $studentData = array_merge($studentData, ['category_id' => $input['category_id']]);
-                    }
+                    // if (!empty($input['category_id'])) {
+                    //     $studentData = array_merge($studentData, ['category_id' => $input['category_id']]);
+                    // }
                     if (!empty($input['class_type_id'])) {
                         $studentData = array_merge($studentData, ['class_type_id' => $input['class_type_id']]);
                     }
