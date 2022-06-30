@@ -32,6 +32,7 @@ if(in_array($version, ['v1'])) {
         Route::post('tradetype', 'CategoryController@tradeTypeList');
         Route::post('forgetpassword', 'ForgetPasswordController@resetPassword');
         
+        
     });
 
 
@@ -39,7 +40,7 @@ if(in_array($version, ['v1'])) {
     Route::group(['namespace' => 'API\\'.$version.'\\Auth', 'prefix' => $version.'/Auth', 'middleware' => ['auth:api']], function () {
         //With Auth
         Route::post('logout', 'AuthController@logout');
-       
+        Route::get('profile', 'ProfileupdateController@getProfile');
         Route::post('profileupdate', 'ProfileupdateController@profileUpdate');
         Route::post('changepassword', 'ProfileupdateController@changePassword');
     });
