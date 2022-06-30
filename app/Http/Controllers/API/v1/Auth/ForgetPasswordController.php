@@ -50,7 +50,7 @@ class ForgetPasswordController extends Controller
         $student = Student::where('email', $request->email)->first();
         if ($student) {
             $studentEmail = base64_encode($student->email);
-            $cUrl = url('/') . '/reset-password/';
+            $cUrl = url('/') . '/api/v1/Auth/reset-password/';
             $url = $cUrl . $studentEmail;
             $from_mail = $this->from_mail;
             $company_name = $this->company_name;
@@ -71,12 +71,12 @@ class ForgetPasswordController extends Controller
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
         }
     }
-    public function changePassword(Request $request)
+    public function forgetPassword(Request $request, $email)
     {
         $validator = Validator::make(
             $request->all(),
             [
-                'email' => 'required',
+
                 'password' => 'required|min:6',
 
             ]
@@ -84,7 +84,7 @@ class ForgetPasswordController extends Controller
         if ($validator->fails()) {
             return $this->sendError('Error validation', $validator->errors());
         }
-        $studentEmail = base64_decode($request->email);
+        $studentEmail = base64_decode($email);
         $student = Student::where('email', $studentEmail)->first();
         if ($student) {
             $student->fill([
@@ -95,14 +95,15 @@ class ForgetPasswordController extends Controller
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
         }
     }
-    public function verifyEmail(Request $request)
+    public function verifyEmail($id)
     {
+
         try {
-            $id = base64_decode($request->sid);
-            $success = Student::where('id', $id)->update(['email_verified' => 1, 'status' => 1, 'email_verified_at' => date('Y-m-d')]);
-            return $this->sendResponse('email verify success', 'email verify success');
+            $sid = base64_decode($id);
+            $success = Student::where('id', $sid)->update(['email_verified' => 1, 'status' => 1, 'email_verified_at' => date('Y-m-d')]);
+            return view('emails.emailVerifySuccess');
         } catch (Exception $ex) {
-            return $this->sendError('email not verify success.', ['error' => 'email not verify success'], 400);
+            return view('admin.pages.batch.list');
         }
     }
 }
