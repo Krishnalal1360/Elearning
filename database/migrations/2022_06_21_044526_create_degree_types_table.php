@@ -16,7 +16,8 @@ class CreateDegreeTypesTable extends Migration
         Schema::create('degree_types', function (Blueprint $table) {
             $table->id();
             $table->string('degree_name');
-            $table->integer('class_type_id');
+            $table->unsignedBigInteger('class_type_id');
+            $table->foreign('class_type_id')->references('id')->on('class_types')->onDelete('cascade');
             $table->timestamps();
         });
     }

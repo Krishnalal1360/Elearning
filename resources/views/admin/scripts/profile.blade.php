@@ -1,4 +1,5 @@
-$(function(){
+<script>
+$(document).ready(function(){
 //==========================Profile Page Start===============================//
     
     $('body').on('click', '.password_update', function(e) {
@@ -136,3 +137,4 @@ $(function(){
         }
     });
 })
+</script>

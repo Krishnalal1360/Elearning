@@ -15,6 +15,20 @@ class Batch extends Model
     const UPDATED_AT = 'updated_at';
     
     protected $fillable = [
-        'batch_name', 'batch_desc', 'cat_id', 'batch_iamge', 'start_date', 'end_date', 'batch_price', 'is_active'
+        'batch_name', 'batch_desc', 'cat_id', 'batch_image', 'start_date', 'end_date', 'batch_price', 'is_active'
     ];
+    /**
+     * Get the category associated with the batch.
+     */
+    public function getCategory()
+    {
+        return $this->belongsTo('App\Models\Category', 'cat_id', 'id');
+    }
+    /**
+     * Get the student associated with the batch.
+     */
+    public function getStudent() 
+    {
+        return $this->hasMany('App\Models\Student', 'id', 'batch_id');
+    }
 }

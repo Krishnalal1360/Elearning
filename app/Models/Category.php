@@ -16,5 +16,18 @@ class Category extends Model
     protected $fillable = [
         'name', 'is_active'
     ];
-   
+    /**
+     * Get the batch associated with the category.
+     */
+    public function getBatch()
+    {
+        return $this->hasMany('App\Models\Batch', 'id', 'cat_id');
+    }
+    /**
+     * Get the student associated with the category.
+     */
+    public function getStudent() 
+    {
+        return $this->hasMany('App\Models\Student', 'id', 'category_id');
+    }
 }

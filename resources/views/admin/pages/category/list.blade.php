@@ -49,5 +49,6 @@
 </div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/category.js?v='.time())}}"></script>
+@include('admin.scripts.category')
+<!-- <script type="text/javascript" src="{{asset('js/admin/category.js?v='.time())}}"></script> -->
 @endsection

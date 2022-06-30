@@ -50,5 +50,6 @@
 </div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script>
+@include('admin.scripts.batch')
+<!-- <script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script> -->
 @endsection

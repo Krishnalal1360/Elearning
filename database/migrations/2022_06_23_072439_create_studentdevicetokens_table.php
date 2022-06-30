@@ -20,10 +20,7 @@ class CreateStudentdevicetokensTable extends Migration
             $table->string('device_token', 255)->nullable(true);
             $table->tinyInteger('login_status')->default('1')->comment('1=>"Yes",0=>"No"');
             $table->tinyInteger('is_active')->default('1')->comment('1=>"Yes",0=>"No"');
-           
             $table->dateTime('deleted_at')->nullable(true);
-          
-
             $table->foreign('student_id')->references('id')->on('students')->onDelete('cascade');
             $table->timestamps();
         });
