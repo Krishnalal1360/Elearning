@@ -40,7 +40,7 @@
                             <li>
                               <label>Student Login Status</label>
                               <span>{{isset($studentsData->status) ? $studentsData->status : 'Not logged'}}</span>
-                            </li>                        
+                            </li>                   
                           </ul>
                         </div>
                       </div>
@@ -57,11 +57,19 @@
                       <ul class="details-list">
                         <li>
                           <label>Educational Board</label>
+<<<<<<< HEAD
                           <span>{{isset($studentsData->educational_board) ? $studentsData->educational_board : ' '}}</span>
                         </li>
                         <li>
                           <label>College Name</label>
                           <span>{{isset($studentsData->college_name) ? $studentsData->college_name : ' '}}</span>
+=======
+                          <span>{{($studentsData->educational_board) ? $studentsData->educational_board : ' '}}</span>
+                        </li>
+                        <li>
+                          <label>College Name</label>
+                          <span>{{($studentsData->college_name) ? $studentsData->college_name : ' '}}</span>
+>>>>>>> 33f9050 (Issue fixed in Student)
                         </li>
                       </ul>
                     </div>

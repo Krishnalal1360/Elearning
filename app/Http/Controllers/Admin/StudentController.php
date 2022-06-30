@@ -236,11 +236,11 @@ class StudentController extends Controller
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
                     if($insert) {
                         try { 
-                            Mail::to($req->emailAddress)->send(new StudentVerificationMail([
+                            /*Mail::to($req->emailAddress)->send(new StudentVerificationMail([
                                 'name' => $req->firstName.' '.$req->lastName ?? '',                        
                                 'message' => '',
                                 'verification_link' => $verifilink
-                            ]));
+                            ]));*/
                         } catch(\Exception $e) {
                            $response = ['status' => 201, 'message' => 'failure', 'result' => []];
                            return response()->json($response);

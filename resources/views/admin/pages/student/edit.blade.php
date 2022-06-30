@@ -27,7 +27,7 @@
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="emailAddress" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input type="email" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address" value="{{isset($studentsData->email) ?  $studentsData->email : ' '}}" readonly="readonly" />                    
+                    <input type="email" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address" value="{{isset($studentsData->email) ?  $studentsData->email : ' '}}" readonly="readonly" /> 
                     <p class="text-danger email_address" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
