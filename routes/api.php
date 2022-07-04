@@ -45,6 +45,7 @@ if(in_array($version, ['v1'])) {
         Route::post('logout', 'AuthController@logout');
         Route::get('profile', 'ProfileupdateController@getProfile');
         Route::post('profileupdate', 'ProfileupdateController@profileUpdate');
+        Route::post('profileimgupload', 'ProfileupdateController@imageUpload');
         Route::post('changepassword', 'ProfileupdateController@changePassword');
     });
 
