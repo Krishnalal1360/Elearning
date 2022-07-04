@@ -53,7 +53,17 @@
     var student_view="{{route('admin.student.veiw')}}";
     var student_edit="{{route('admin.student.edit')}}";
     var student_change_status="{{route('admin.student.status')}}";
-    var student_delete="{{route('admin.student.delete')}}";         
+    var student_delete="{{route('admin.student.delete')}}";  
+
+    /*************Subject Manager*************/
+    var subject_list="{{route('admin.subject.list')}}";
+    var subject_save_update="{{route('admin.subject.saveUpdate')}}";
+    var subject_status="{{route('admin.subject.status')}}";
+    var subject_delete="{{route('admin.subject.delete')}}"; 
+
+    /*************Chapter Manager*************/
+    var chapter_save_update="{{route('admin.subject.chapter.saveUpdate')}}";
+    var chapter_delete="{{route('admin.subject.chapter.delete')}}";       
   </script>
 
   <script type="text/javascript">

@@ -28,13 +28,13 @@ class DegreeType extends Model
      */
     public function tradeType()
     {
-        return $this->hasMany('App\Models\TradeType', 'id', 'degree_type_id');
+        return $this->hasMany('App\Models\TradeType', 'degree_type_id', 'id');
     }
     /**
      * Get the student associated with the degree type.
      */
     public function getStudent() 
     {
-        return $this->hasMany('App\Models\Student', 'id', 'degree_type_id');
+        return $this->hasMany('App\Models\Student', 'degree_type_id', 'id');
     }
 }
