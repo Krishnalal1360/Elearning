@@ -14,7 +14,7 @@
 		
         <p>Your email successfully not verified</p>
 		
-		@include('email.partials.regards')
+		
 	</td>
 </tr>
 

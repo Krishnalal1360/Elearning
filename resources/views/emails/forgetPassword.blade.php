@@ -16,7 +16,7 @@
 	<td>
 		<b>Click here bellow link to create new password</b><br>
 		<a href="{{$url}}"><b>{{$url}}</b></a>
-		@include('email.partials.regards')
+		
 	</td>
 </tr>
 
