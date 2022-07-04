@@ -74,8 +74,8 @@ class AuthController extends Controller
         $studentData = [];
         $studentDataDevice = [];
         $success = [];
-        $splitename = explode(" ",$input['full_name']);
-        
+        $splitename = explode(" ", $input['full_name']);
+
         $studentData['uname'] = $splitename[0];
         $studentData['first_name'] = $splitename[0];
         $studentData['last_name'] = $splitename[1];
@@ -97,45 +97,36 @@ class AuthController extends Controller
         $studentData['isactive'] = 0;
         //register student data 
         $student = Student::create($studentData);
-        $studentDataDevice['student_id'] = $student->id;
-        $studentDataDevice['device_type'] = $input['device_type'];
-        $studentDataDevice['device_token'] = $input['device_token'];
-        $studentDataDevice['login_status'] = 0;
-        $studentDataDevice['is_active'] = 1;
-        //create device token 
-        $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
-        $from_mail = $this->from_mail;
-        $company_name = $this->company_name;
+        if ($student) {
+            $studentDataDevice['student_id'] = $student->id;
+            $studentDataDevice['device_type'] = $input['device_type'];
+            $studentDataDevice['device_token'] = $input['device_token'];
+            $studentDataDevice['login_status'] = 0;
+            $studentDataDevice['is_active'] = 1;
+            //create device token 
+            $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
+            $from_mail = $this->from_mail;
+            $company_name = $this->company_name;
 
-        $to = $student->email;
-        $data['studnt_id'] = $student->id;
-        $data['email_verified'] = $student->email_verified;
-        $data['full_name'] = $student->full_name;
-        $data['contactemail'] = $from_mail;
-        try {
-            Mail::send('emails.emailVerify', $data, function ($message) use ($to, $from_mail, $company_name) {
-                $message->from($from_mail, $company_name);
-                $message->to($to);
-                $message->subject('Email Verify');
-            });
-        } catch (\Exception $e) {
+            $to = $student->email;
+            $data['studnt_id'] = $student->id;
+            $data['email_verified'] = $student->email_verified;
+            $data['full_name'] = $student->full_name;
+            $data['contactemail'] = $from_mail;
+            try {
+                Mail::send('emails.emailVerify', $data, function ($message) use ($to, $from_mail, $company_name) {
+                    $message->from($from_mail, $company_name);
+                    $message->to($to);
+                    $message->subject('Email Verify');
+                });
+            } catch (\Exception $e) {
+            }
+
+
+            return $this->sendResponse('Student created successfully.', 'Student created successfully.', 200);
+        } else {
+            return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
         }
-
-        $classType = ClassType::findOrFail($student->class_type_id);
-        $degreeType = $classType->degreeType()->pluck('degree_name')->first();
-        $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
-            $query->select('class_name');
-            $query->where('id', $student->class_type_id);
-        }])->with(['degreeTypes' => function ($query) use ($student) {
-            $query->select('degree_name');
-            $query->where('id', $student->degree_type_id);
-        }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
-        $success['student'] =  $student;
-        $success['student_degree'] =  $degreeType;
-        $success['student_trade'] =  $tradeType;
-        $success['stydent_class'] =  $classType->class_name;
-
-        return $this->sendResponse($success, 'Student created successfully.');
     }
     /**
      * AuthController signin method.
@@ -155,43 +146,43 @@ class AuthController extends Controller
         $success = [];
         $checkexistUser = '';
         $checkLoginStudentStatus = Student::where('email', $request->email)->first();
-        if($checkLoginStudentStatus){
-        // if ($checkLoginStudentStatus->status == 1) {
-        //     if ($checkLoginStudentStatus->email_verified  == 1) {
-                //student is authenticated or not
-                if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+        if ($checkLoginStudentStatus) {
+            // if ($checkLoginStudentStatus->status == 1) {
+            //     if ($checkLoginStudentStatus->email_verified  == 1) {
+            //student is authenticated or not
+            if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
 
-                    Auth::user()->tokens->each(function ($token, $key) {
-                        $token->delete();
-                    });
-                    $student = Student::findOrFail(Auth::user()->id);
-                    $student->update([
-                        'isactive' => 1,
-                    ]);
+                Auth::user()->tokens->each(function ($token, $key) {
+                    $token->delete();
+                });
+                $student = Student::findOrFail(Auth::user()->id);
+                $student->update([
+                    'isactive' => 1,
+                ]);
 
-                    //update device token 
-                    $device_token = StudentDeviceToken::where('student_id', Auth::user()->id)->update([
-                        'device_token' => $request->device_token,
-                        'device_type' => $request->device_type,
-                        'login_status' => 1,
-                        'is_active' => 1
-                    ]);
-                    //create access token 
-                    $success['token'] =  Auth::user()->createToken('StudentApp')->accessToken;
-                   
-                    return  $this->onSuccess($success, "Logged in", 200);
-                } else {
-                    return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
-                }
-        //     } else {
-        //         return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
-        //     }
-        // } else {
-        //     return $this->sendError('Contact admin.', ['error' => 'Contact admin'], 400);
-        // }
-      }else{
-        return $this->sendError('You are not registered student.', ['error' => 'You are not registered student'], 400);
-      }
+                //update device token 
+                $device_token = StudentDeviceToken::where('student_id', Auth::user()->id)->update([
+                    'device_token' => $request->device_token,
+                    'device_type' => $request->device_type,
+                    'login_status' => 1,
+                    'is_active' => 1
+                ]);
+                //create access token 
+                $success['token'] =  Auth::user()->createToken('StudentApp')->accessToken;
+
+                return  $this->onSuccess($success, "Logged in", 200);
+            } else {
+                return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+            }
+            //     } else {
+            //         return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
+            //     }
+            // } else {
+            //     return $this->sendError('Contact admin.', ['error' => 'Contact admin'], 400);
+            // }
+        } else {
+            return $this->sendError('You are not registered student.', ['error' => 'You are not registered student'], 400);
+        }
     }
     /**
      * AuthController logout method.

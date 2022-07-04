@@ -49,6 +49,7 @@ class ProfileupdateController extends Controller
             if ($student) {
                 $classType = ClassType::findOrFail($student->class_type_id);
                 $degreeType = $classType->degreeType()->pluck('degree_name')->first();
+               // dd($classType->degreeType()->first());
                 $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
                     $query->select('class_name');
                     $query->where('id', $student->class_type_id);
@@ -60,7 +61,7 @@ class ProfileupdateController extends Controller
                 $success['student_degree'] =  $degreeType;
                 $success['student_trade'] =  $tradeType;
                 $success['stydent_class'] =  $classType->class_name;
-                return $this->sendResponse($success, 'Get profile Successfully');
+                return $this->sendResponse($success, 'Get profile Successfully',200);
             } else {
                 return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
             }
@@ -126,22 +127,8 @@ class ProfileupdateController extends Controller
                 if (!empty($input['trade_type_id'])) {
                     $studentData = array_merge($studentData, ['trade_type_id' => $input['trade_type_id']]);
                 }
-                $updateProfile = Student::where('id', '=', Auth::user()->id)->update($studentData);
-                $student = Student::findOrFail(Auth::user()->id);
-                $classType = ClassType::findOrFail($student->class_type_id);
-                $degreeType = $classType->degreeType()->pluck('degree_name')->first();
-                $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
-                    $query->select('class_name');
-                    $query->where('id', $student->class_type_id);
-                }])->with(['degreeTypes' => function ($query) use ($student) {
-                    $query->select('degree_name');
-                    $query->where('id', $student->degree_type_id);
-                }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
-                $success['student'] =  $student;
-                $success['student_degree'] =  $degreeType;
-                $success['student_trade'] =  $tradeType;
-                $success['stydent_class'] =  $classType->class_name;
-                return $this->sendResponse($success, 'Profile Update Successfully');
+                $findStudentData->update($studentData);
+                return $this->sendResponse('Profile Update Successfully', 'Profile Update Successfully',200);
             } else {
                 return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
             }
@@ -169,10 +156,57 @@ class ProfileupdateController extends Controller
                 $student->fill([
                     'password' => Hash::make($request->new_password)
                 ])->save();
-                return $this->sendResponse('password change successfully', 'password change successfully');
+                return $this->sendResponse('password change successfully', 'password change successfully',200);
             } else {
                 return $this->sendError('please enter your current password', ['error' => 'please enter your current password'], 400);
             }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+        }
+    }
+    public function imageUpload(Request $request)
+    {
+        if (Auth::check()) {
+            $success = [];
+            $data = [];
+            $findStudentData = Student::findOrFail(Auth::user()->id);
+
+      
+            $validator = Validator::make($request->all(), [
+                'image' => 'required',
+              
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError("Validation required", $validator->errors(), 400);
+            }
+
+          
+
+            if($request->hasFile('image') ){
+                $student = Student::findOrFail(Auth::user()->id);
+                $file = $request->file('image'); 
+                $image = \Image::make($file);
+                $image->orientate();
+                $imageName = 'student'.time()."." . $file->getClientOriginalExtension();
+
+                $rootFolderPath = public_path('student_pic');
+                if ($student->profile_pic) {
+                    @unlink(public_path($student->profile_pic));//unlik uploaded file
+                }
+                
+                $image->save($rootFolderPath . $imageName);
+                
+                $data['profile_pic'] = 'student_pic/'.$imageName;
+            }
+
+            if($data){
+                $update_status = $student->update($data);
+                return $this->sendResponse('profile image change successfully', 'profile image change successfully',200);
+
+            }else{
+                return $this->sendError('profile image not uploaded successfully', ['error' => 'profile image not uploaded successfully'], 400);
+            }
+
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
         }
