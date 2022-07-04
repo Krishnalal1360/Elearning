@@ -29,6 +29,6 @@ class Batch extends Model
      */
     public function getStudent() 
     {
-        return $this->hasMany('App\Models\Student', 'id', 'batch_id');
+        return $this->hasMany('App\Models\Student', 'batch_id', 'id');
     }
 }

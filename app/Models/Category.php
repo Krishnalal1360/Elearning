@@ -21,13 +21,13 @@ class Category extends Model
      */
     public function getBatch()
     {
-        return $this->hasMany('App\Models\Batch', 'id', 'cat_id');
+        return $this->hasMany('App\Models\Batch', 'cat_id', 'id');
     }
     /**
      * Get the student associated with the category.
      */
     public function getStudent() 
     {
-        return $this->hasMany('App\Models\Student', 'id', 'category_id');
+        return $this->hasMany('App\Models\Student', 'category_id', 'id');
     }
 }

@@ -35,6 +35,6 @@ class TradeType extends Model
      */
     public function getStudent() 
     {
-        return $this->hasMany('App\Models\Student', 'id', 'trade_type_id');
+        return $this->hasMany('App\Models\Student', 'trade_type_id', 'id');
     }
 }

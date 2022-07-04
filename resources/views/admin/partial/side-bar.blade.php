@@ -23,14 +23,14 @@
 			</a>
 		</li>
 
-		<!-- <li class="slide">
-			<a class="side-menu__item" href="javascript:void(0);">
+		<li class="slide">
+			<a class="side-menu__item" href="{{route('admin.subject.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="subject management">
 				<span class="side-menu__label">Manage Subjects</span>
 			</a>
 		</li>
 
-		<li class="slide">
+		<!-- <li class="slide">
 			<a class="side-menu__item" href="javascript:void(0);">
 				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="class management">
 				<span class="side-menu__label">Manage Classes</span>

@@ -90,5 +90,24 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/getdegreetype', 'StudentController@getDegreeType')->name('admin.student.getdegreetype');
         Route::post('/gettradetype', 'StudentController@getTradeType')->name('admin.student.gettradetrade');
     });
+
+    //Subject Controller
+    Route::group(['prefix' => 'subject'], function () {
+        Route::match(['get', 'post'], '/list', 'SubjectController@index')->name('admin.subject.list');
+        Route::get('/add', 'SubjectController@add')->name('admin.subject.add');
+        Route::post('/saveUpdate', 'SubjectController@saveUpdate')->name('admin.subject.saveUpdate');
+        Route::get('/view/{id}', 'SubjectController@view')->name('admin.subject.view');
+        Route::get('/edit/{id}', 'SubjectController@edit')->name('admin.subject.edit');
+        Route::post('/status', 'SubjectController@status')->name('admin.subject.status');
+        Route::post('/delete', 'SubjectController@delete')->name('admin.subject.delete');
+
+
+        Route::match(['get', 'post'], '/chapter/list/{id}', 'ChapterController@index')->name('admin.subject.chapter.list');
+        Route::get('/chapter/add/{id}', 'ChapterController@add')->name('admin.subject.chapter.add');
+        Route::post('/chapter/saveUpdate', 'ChapterController@saveUpdate')->name('admin.subject.chapter.saveUpdate');
+        Route::get('/chapter/view/{id}', 'ChapterController@view')->name('admin.subject.chapter.view');
+        Route::get('/chapter/edit/{id}', 'ChapterController@edit')->name('admin.subject.chapter.edit');
+        Route::post('/chapter/delete', 'ChapterController@delete')->name('admin.subject.chapter.delete');
+    });
    
 });

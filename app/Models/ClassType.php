@@ -21,20 +21,20 @@ class ClassType extends Model
      */
     public function degreeType()
     {
-    	return $this->hasMany('App\Models\DegreeType', 'id', 'class_type_id');
+    	return $this->hasMany('App\Models\DegreeType', 'class_type_id', 'id');
     }
     /**
      * Get the trade type associated with the class type.
      */
     public function tradeType()
     {
-    	return $this->hasMany('App\Models\TradeType', 'id', 'class_type_id');
+    	return $this->hasMany('App\Models\TradeType', 'class_type_id', 'id');
     }
     /**
      * Get the student associated with the class type.
      */
     public function getStudent() 
     {
-        return $this->hasMany('App\Models\Student', 'id', 'class_type_id');
+        return $this->hasMany('App\Models\Student', 'class_type_id', 'id');
     }
 }
