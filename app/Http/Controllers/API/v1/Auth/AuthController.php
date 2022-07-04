@@ -27,17 +27,26 @@ use App\Models\ClassType;
 use App\Models\TradeType;
 use App\Models\Category;
 use Laravel\Passport\Token;
+use App\Repositories\SmsRepository;
 
 class AuthController extends Controller
 {
     use ApiHelpers;
-    protected $defaultServices;
-    protected $apiKey;
-    public function __construct()
+   
+  
+    protected $from_mail;
+    protected $company_name;
+    protected $smsRepository;
+
+    public function __construct(SmsRepository $smsRepository)
     {
+      
+        
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
+        $this->smsRepository = $smsRepository;
     }
+
     /**
      * AuthController signup method.
      *
@@ -45,9 +54,7 @@ class AuthController extends Controller
     public function signup(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'uname' => 'required',
-            'first_name' => 'required',
-            'last_name' => 'required',
+            
             'full_name' => 'required',
             'email' => 'required|email|unique:students',
             //  'email_verified_at' => 'required',
@@ -105,22 +112,40 @@ class AuthController extends Controller
             $studentDataDevice['is_active'] = 1;
             //create device token 
             $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
+            // $from_mail = $this->from_mail;
+            // $company_name = $this->company_name;
+
+            // $to = $student->email;
+            // $data['studnt_id'] = $student->id;
+            // $data['email_verified'] = $student->email_verified;
+            // $data['full_name'] = $student->full_name;
+            // $data['contactemail'] = $from_mail;
+            // try {
+            //     Mail::send('emails.emailVerify', $data, function ($message) use ($to, $from_mail, $company_name) {
+            //         $message->from($from_mail, $company_name);
+            //         $message->to($to);
+            //         $message->subject('Email Verify');
+            //     });
+            // } catch (\Exception $e) {
+            // }
+            $to_email = $student->email;
+            $to_name  = $student->full_name;
+            $subject = 'Your Have Successfully Register';
             $from_mail = $this->from_mail;
             $company_name = $this->company_name;
-
-            $to = $student->email;
-            $data['studnt_id'] = $student->id;
-            $data['email_verified'] = $student->email_verified;
-            $data['full_name'] = $student->full_name;
-            $data['contactemail'] = $from_mail;
-            try {
-                Mail::send('emails.emailVerify', $data, function ($message) use ($to, $from_mail, $company_name) {
-                    $message->from($from_mail, $company_name);
-                    $message->to($to);
-                    $message->subject('Email Verify');
-                });
-            } catch (\Exception $e) {
-            }
+            $mail_data = array(
+                'studnt_id'        => $student->id,
+                'email_verified'   => $student->email_verified,
+                'full_name'  => $student->full_name,
+                'contactemail' =>  $from_mail,
+            );
+            $view_name = 'emails.successRegister';
+             try{
+                
+                $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
+             }catch(\Exception $e){
+                                
+             }
 
 
             return $this->sendResponse('Student created successfully.', 'Student created successfully.', 200);

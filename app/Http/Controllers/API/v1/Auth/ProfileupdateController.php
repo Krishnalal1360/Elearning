@@ -26,15 +26,24 @@ use App\Models\Category;
 use App\Models\DegreeType;
 use App\Models\TradeType;
 use App\Mail\StudentVerificationMail;
+use App\Repositories\SmsRepository;
 
 class ProfileupdateController extends Controller
 {
     use ApiHelpers;
-    public function __construct()
+    protected $from_mail;
+    protected $company_name;
+    protected $smsRepository;
+
+    public function __construct(SmsRepository $smsRepository)
     {
+      
+        
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
+        $this->smsRepository = $smsRepository;
     }
+
     /**
      * ProfileupdateController profile update method.
      *
@@ -90,21 +99,24 @@ class ProfileupdateController extends Controller
                 if (!empty($input['email'])) {
                     $studentData = array_merge($studentData, ['email' => $input['email']]);
                     $studentData = array_merge($studentData, ['email_verified' => 0]);
-                    $to = $findStudentData->email;
+                    $to_email = $findStudentData->email;
+                    $to_name  = $findStudentData->full_name;
+                    $subject = 'Please Verify Your Mail';
                     $from_mail = $this->from_mail;
                     $company_name = $this->company_name;
-                    $data['studnt_id'] = $findStudentData->id;
-                    $data['email_verified'] = 0;
-                    $data['full_name'] = $findStudentData->full_name;
-                    $data['contactemail'] = $from_mail;
-                    try {
-                        Mail::send('emails.emailVerify', $data, function ($message) use ($to, $from_mail, $company_name) {
-                            $message->from($from_mail, $company_name);
-                            $message->to($to);
-                            $message->subject('Email Verify');
-                        });
-                    } catch (\Exception $e) {
-                    }
+                    $mail_data = array(
+                        'studnt_id'        => $findStudentData->id,
+                        'email_verified'   => $findStudentData->email_verified,
+                        'full_name'  => $findStudentData->full_name,
+                        'contactemail' =>  $from_mail,
+                    );
+                    $view_name = 'emails.successRegister';
+                     try{
+                        
+                        $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
+                     }catch(\Exception $e){
+                                        
+                     }
                 }
                 if (!empty($input['mobile'])) {
                     $studentData = array_merge($studentData, ['mobile' => $input['mobile']]);
@@ -189,9 +201,9 @@ class ProfileupdateController extends Controller
                 $image->orientate();
                 $imageName = 'student'.time()."." . $file->getClientOriginalExtension();
 
-                $rootFolderPath = public_path('student_pic');
+                $rootFolderPath = public_path('student_pic/');
                 if ($student->profile_pic) {
-                    @unlink(public_path($student->profile_pic));//unlik uploaded file
+                    @unlink(public_path('student_pic/'.$student->profile_pic));//unlik uploaded file
                 }
                 
                 $image->save($rootFolderPath . $imageName);
