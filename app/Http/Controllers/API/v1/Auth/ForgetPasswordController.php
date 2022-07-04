@@ -23,14 +23,22 @@ use App\Models\ClassType;
 use App\Models\Category;
 use App\Models\DegreeType;
 use App\Models\TradeType;
+use App\Repositories\SmsRepository;
 
 class ForgetPasswordController extends Controller
 {
     use ApiHelpers;
-    public function __construct()
+    protected $from_mail;
+    protected $company_name;
+    protected $smsRepository;
+
+    public function __construct(SmsRepository $smsRepository)
     {
+
+
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
+        $this->smsRepository = $smsRepository;
     }
     /**
      * ForgetPasswordController reset password method.
@@ -52,17 +60,19 @@ class ForgetPasswordController extends Controller
             $studentEmail = base64_encode($student->email);
             $cUrl = url('/') . '/api/v1/Auth/reset-password/';
             $url = $cUrl . $studentEmail;
+            $to_email = $student->email;
+            $to_name  = $student->full_name;
+            $subject = 'Please Reset Your Password';
             $from_mail = $this->from_mail;
             $company_name = $this->company_name;
-            $Student_msg = 'Please Click  Reset Password Link '  . $url;
-            $to = $student->email;
-            $data['url'] = $url;
+            $mail_data = array(
+                'url'        => $url,
+
+            );
+            $view_name = 'emails.forgetPassword';
             try {
-                Mail::send('emails.forgetPassword', $data, function ($message) use ($to, $from_mail, $company_name) {
-                    $message->from($from_mail, $company_name);
-                    $message->to($to);
-                    $message->subject('Reset Password Link');
-                });
+
+                $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
                 return $this->sendResponse('password reset link send', 'password reset link send');
             } catch (\Exception $e) {
                 return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
@@ -103,7 +113,7 @@ class ForgetPasswordController extends Controller
             $success = Student::where('id', $sid)->update(['email_verified' => 1, 'status' => 1, 'email_verified_at' => date('Y-m-d')]);
             return view('emails.emailVerifySuccess');
         } catch (Exception $ex) {
-            return view('admin.pages.batch.list');
+            return view('emails.emailNotVerify');
         }
     }
 }
