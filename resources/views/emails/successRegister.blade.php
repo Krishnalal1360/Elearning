@@ -19,7 +19,7 @@
         <p>Active Your Email</p>
 		@endif
 
-		@include('email.partials.regards')
+	
 	</td>
 </tr>
 
