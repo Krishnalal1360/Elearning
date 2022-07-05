@@ -25,26 +25,26 @@
 
 		<li class="slide">
 			<a class="side-menu__item" href="{{route('admin.subject.list')}}">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="subject management">
+				<img class="side-menu__icon" src="{{asset('admin/images/subjects.svg')}}" alt="subject management">
 				<span class="side-menu__label">Manage Subjects</span>
 			</a>
 		</li>
 
-		<!-- <li class="slide">
-			<a class="side-menu__item" href="javascript:void(0);">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="class management">
+		 <li class="slide">
+			<a class="side-menu__item" href="{{route('admin.class.list')}}">
+				<img class="side-menu__icon" src="{{asset('admin/images/classroom.svg')}}" alt="class management">
 				<span class="side-menu__label">Manage Classes</span>
 			</a>
 		</li>
 
 		<li class="slide">
 			<a class="side-menu__item" href="javascript:void(0);">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="study meterial management">
+				<img class="side-menu__icon" src="{{asset('admin/images/study_materials.svg')}}" alt="study meterial management">
 				<span class="side-menu__label">Manage Study Metarials </span>
 			</a>
 		</li>
 
-		<li class="slide">
+		<!-- <li class="slide">
 			<a class="side-menu__item" href="javascript:void(0);">
 				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="test series management">
 				<span class="side-menu__label">Manage Test Series </span>

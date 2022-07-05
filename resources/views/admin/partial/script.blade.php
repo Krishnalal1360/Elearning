@@ -12,11 +12,14 @@
   <script src="{{asset('admin/js/easyResponsiveTabs.js')}}"></script>
   <script src="{{asset('admin/plugins/sweet-alert2/sweetalert2.min.js')}}"></script>
   <link rel="stylesheet" href="{{asset('admin/plugins/sweet-alert2/sweetalert2.min.css')}}" id="theme-styles">
+
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.css">
    <!---Accordion Js-->
   <script src="{{asset('admin/plugins/accordion/accordion.min.js')}}"></script>
   <script src="{{asset('admin/js/accor.js')}}"></script>
   <script src="{{asset('admin/plugins/select2/select2.full.min.js')}}"></script>
   <script src="{{asset('admin/plugins/alertify/alertify.js')}}"></script>
+
 
   <script type="text/javascript">
     var base_url = '{{ url('') }}/'; 
@@ -63,7 +66,16 @@
 
     /*************Chapter Manager*************/
     var chapter_save_update="{{route('admin.subject.chapter.saveUpdate')}}";
-    var chapter_delete="{{route('admin.subject.chapter.delete')}}";       
+    var chapter_delete="{{route('admin.subject.chapter.delete')}}";  
+
+    /*************Class Manager*************/
+    var class_list="{{route('admin.class.list')}}";
+    var class_save_update="{{route('admin.class.saveUpdate')}}";
+    var class_status="{{route('admin.class.status')}}";
+    var class_delete="{{route('admin.class.delete')}}";   
+
+    var get_subject_list="{{route('admin.class.getbatchsubject')}}";   
+    var get_chapter_list="{{route('admin.class.getsubjectchapter')}}";   
   </script>
 
   <script type="text/javascript">
@@ -137,6 +149,7 @@
   <script src="{{asset('admin/plugins/date-picker/datepicker.js')}}"></script>
   <script src="{{asset('admin/plugins/date-picker/jquery-ui.js')}}"></script>
   <script src="{{asset('admin/js/datePicker.js')}}"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.min.js"></script>
   <script>
       $(document).ready(function () {
             $("form").attr("autocomplete", "off");

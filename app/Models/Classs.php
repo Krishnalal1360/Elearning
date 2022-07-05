@@ -17,6 +17,13 @@ class Classs extends Model
         'batch_id', 'subject_id', 'chapter_id', 'class_name', 'class_date_time', 'class_link', 'is_active'
     ];
     /**
+     * Get the batch associated with the class.
+     */
+    public function getBatch()
+    {
+        return $this->belongsTo('App\Models\Batch', 'batch_id', 'id');
+    }
+    /**
      * Get the subject associated with the class.
      */
     public function getSubject()

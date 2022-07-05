@@ -109,5 +109,20 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::get('/chapter/edit/{id}', 'ChapterController@edit')->name('admin.subject.chapter.edit');
         Route::post('/chapter/delete', 'ChapterController@delete')->name('admin.subject.chapter.delete');
     });
+
+    //Class Controller
+    Route::group(['prefix' => 'class'], function () {
+        Route::match(['get', 'post'], '/list', 'ClassController@index')->name('admin.class.list');
+        Route::get('/add', 'ClassController@add')->name('admin.class.add');
+        Route::post('/saveUpdate', 'ClassController@saveUpdate')->name('admin.class.saveUpdate');
+        Route::get('/view/{id}', 'ClassController@view')->name('admin.class.view');
+        Route::get('/edit/{id}', 'ClassController@edit')->name('admin.class.edit');
+        Route::post('/status', 'ClassController@status')->name('admin.class.status');
+        Route::post('/delete', 'ClassController@delete')->name('admin.class.delete');
+        
+        Route::post('/get-subject-list', 'ClassController@getbatchsubject')->name('admin.class.getbatchsubject');
+        Route::post('/get-chapter-list', 'ClassController@getsubjectchapter')->name('admin.class.getsubjectchapter');
+    });
+
    
 });
