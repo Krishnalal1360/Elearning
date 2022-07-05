@@ -31,4 +31,11 @@ class Batch extends Model
     {
         return $this->hasMany('App\Models\Student', 'batch_id', 'id');
     }
+    /**
+     * Get the subject associated with the batch.
+     */
+    public function getSubject() 
+    {
+        return $this->hasMany('App\Models\Subject', 'batch_id', 'id');
+    }
 }
