@@ -40,13 +40,13 @@
                     <p class="text-danger batch_description" style="font-style: italic; font-size: small;"></p>
                   </div>
 
-                  <div class="form-group col-lg-4">
+                  <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Start Date <span class="text-danger">*</span></label>
                     <input type="text" name="start_date" class="form-control form_input" placeholder="DD-MM-YYYY" id="start_date" value="{{date('d-m-Y', strtotime($batch->start_date))}}" />
                     <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
                   </div>
 
-                  <div class="form-group col-lg-4">
+                  <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">End Date <span class="text-danger">*</span></label>
                     <input type="text" name="end_date" class="form-control form_input" placeholder="DD-MM-YYYY" id="end_date" value="{{date('d-m-Y', strtotime($batch->end_date))}}"/>
                     <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>

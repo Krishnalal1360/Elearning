@@ -11,6 +11,9 @@ use Carbon\Carbon;
 use App\Models\Batch;
 use App\Models\Category;
 use App\Models\Student;
+use App\Models\Subject;
+use App\Models\Chapter;
+use App\Models\Classs;
 use Image;
 use File;
 use Hash;
@@ -25,20 +28,33 @@ class BatchController extends Controller
      * @var model
      * @var categoryModel
      * @var studentModel
+     * @var classModel
+     * @var chapterModel
      */
     protected $model;
     protected $categoryModel;
     protected $studentModel;
+    protected $subjectModel;
+    protected $classModel;
+    protected $chapterModel;
     /**
      * BatchController constructor.
      *
      * @param model $model
+     * @param categoryModel $categoryModel
+     * @param studentModel $studentModel
+     * @param classModel $classModel
+     * @param subjectModel $subjectModel
+     * @param chapterModel $chapterModel
      */
     public function __construct()
     {
         $this->model = new Batch;
         $this->studentModel = new Student;
         $this->categoryModel = new Category;
+        $this->classModel = new Classs;
+        $this->subjectModel = new Subject;
+        $this->chapterModel = new Chapter;
     }
     /**
      * BatchController list method.
@@ -156,6 +172,7 @@ class BatchController extends Controller
                         'start_date' => date('Y-m-d', strtotime($start_date)),                    
                         'end_date' => date('Y-m-d', strtotime($end_date)),  
                         'paid_type' => $paid_type,                    
+                        'is_active' => 0,                    
                     ];
                     if($paid_type == 1) {
                         $insert_arr['batch_price'] = $price;
@@ -289,6 +306,12 @@ class BatchController extends Controller
                 $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Change The Status', 'result' => []);
             } else {
                 if($batch->is_active == 0) {
+                    $class = $this->classModel->where('batch_id', $id)->count();
+                    if($class == 0) {
+                        $res = array('status' => 201, 'message' => 'Please Add Atleast One Subject And Class To Change The Batch Status', 'result' => []);
+                        return response()->json($res);
+                        die;
+                    }
                     $update_arr = [
                         'is_active' => 1,                    
                     ];
@@ -328,6 +351,20 @@ class BatchController extends Controller
                 } else {
                     $delete = $this->model->where('id', $bid)->delete();
                     if($delete) {
+                        $subject = $this->subjectModel->where('batch_id', $bid)->get();
+                        if(count($subject) > 0) {
+                            $this->subjectModel->where('batch_id', $bid)->delete();
+                        }
+                        foreach ($subject as $key => $value) {
+                            $chapter = $this->chapterModel->where('subject_id', $value->id)->count();
+                            if($chapter > 0) {
+                                $this->chapterModel->where('subject_id', $value->id)->delete();
+                            }
+                        }
+                        $class = $this->classModel->where('batch_id', $bid)->count();
+                        if($class > 0) {
+                            $this->classModel->where('batch_id', $bid)->delete();
+                        }
                         $res = array('status' => 200, 'message' => 'Batch Delete Successfully', 'result' => []);
                     } else {
                         $res = array('status' => 201, 'message' => 'Batch Delete Not Successfully', 'result' => []);

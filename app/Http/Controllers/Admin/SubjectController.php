@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Mail;
 use Carbon\Carbon;
 use App\Models\Batch;
 use App\Models\Subject;
+use App\Models\AllSubject;
 use App\Models\Classs;
 use App\Models\Chapter;
 use Image;
@@ -26,11 +27,13 @@ class SubjectController extends Controller
      * @var batchModel
      * @var classModel
      * @var chapterModel
+     * @var allSubjectModel
      */
     protected $model;
     protected $batchModel;
     protected $classModel;
     protected $chapterModel;
+    protected $allSubjectModel;
     /**
      * SubjectController constructor.
      *
@@ -38,6 +41,7 @@ class SubjectController extends Controller
      * @param batchModel $batchModel
      * @param classModel $classModel
      * @param chapterModel $chapterModel
+     * @param allSubjectModel $allSubjectModel
      */
     public function __construct()
     {
@@ -45,6 +49,7 @@ class SubjectController extends Controller
         $this->batchModel = new Batch;
         $this->classModel = new Classs;
         $this->chapterModel = new Chapter;
+        $this->allSubjectModel = new AllSubject;
     }
     /**
      * SubjectController list method.
@@ -121,7 +126,7 @@ class SubjectController extends Controller
      */
     public function add(Request $req)
     {
-        $batch = $this->batchModel->where('is_active', 1)->get();
+        $batch = $this->batchModel->get();
         return view('admin.pages.subject.add', compact('batch'));
     }
     /**
@@ -132,7 +137,7 @@ class SubjectController extends Controller
     {
         $id = base64_decode($id);
         $subject = $this->model->where('id', $id)->first();
-        $batch = $this->batchModel->where('is_active', 1)->get();
+        $batch = $this->batchModel->get();
         if($subject != null) {
             return view('admin.pages.subject.edit', compact('subject', 'batch'));
         } else {
@@ -186,6 +191,13 @@ class SubjectController extends Controller
                     }
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
+                        $all_subject = $this->allSubjectModel->where('subject_name', trim($name))->count();
+                        if($all_subject == 0) {
+                            $int_arr = [
+                                'subject_name' => $name      
+                            ];
+                            $this->allSubjectModel->create($int_arr);
+                        }
                         $response = array('status' => 200, 'message' => 'subject created successfully', 'result' => $insert);
                     } else {
                         $response = array('status' => 201, 'message' => 'no subject created', 'result' => []);
@@ -239,6 +251,18 @@ class SubjectController extends Controller
                         } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
+                                $all_subject = $this->allSubjectModel->where('subject_name', trim($name))->count();
+                                if($all_subject == 0) {
+                                    $int_arr = [
+                                        'subject_name' => $name       
+                                    ];
+                                    $this->allSubjectModel->create($int_arr);
+                                } else {
+                                    $upd_arr = [
+                                        'subject_name' => $name     
+                                    ];
+                                    $this->allSubjectModel->where('subject_name', trim($name))->update($upd_arr);
+                                }
                                 $response = array('status' => 200, 'message' => 'subject updated successfully', 'result' => $update);
                             } else {
                                 $response = array('status' => 201, 'message' => 'no subject updated', 'result' => []);
