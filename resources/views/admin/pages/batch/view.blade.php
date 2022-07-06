@@ -43,10 +43,23 @@
                     <label>End Date:</label>
                     <span>{{date('d-m-Y', strtotime($batch->end_date))}}</span>
                   </li>
+                  @if($batch->paid_type == 0)
+                  <li>
+                    <label>Price:</label>
+                    <span>Free</span>
+                  </li>
+                  @else
                   <li>
                     <label>Price:</label>
                     <span>{{$batch->batch_price}}</span>
                   </li>
+                  @if($batch->batch_discount_price > 0)
+                  <li>
+                    <label>Discount Price:</label>
+                    <span>{{$batch->batch_discount_price}}</span>
+                  </li>
+                  @endif
+                  @endif
                   <li>
                     <label>Status:</label>
                     <span>
