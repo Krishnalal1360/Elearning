@@ -117,7 +117,7 @@ class ClassController extends Controller
      */
     public function add(Request $req)
     {
-        $batch = $this->batchModel->where('is_active', 1)->get();
+        $batch = $this->batchModel->get();
         return view('admin.pages.class.add', compact('batch'));
     }
     /**
@@ -128,7 +128,7 @@ class ClassController extends Controller
     {
         $id = base64_decode($id);
         $class = $this->model->where('id', $id)->first();
-        $batch = $this->batchModel->where('is_active', 1)->get();
+        $batch = $this->batchModel->get();
         $subject = $this->subjectModel->where('batch_id', $class->batch_id)->where('is_active', 1)->get();
         $chapter = $this->chapterModel->where('subject_id', $class->subject_id)->get();
         if($class != null) {
@@ -196,6 +196,10 @@ class ClassController extends Controller
                     
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
+                        $batch_exist = $this->model->where('batch_id', $batch_id)->where('is_active', 1)->count();
+                        if($batch_exist == 1) {
+                            $this->batchModel->where('id', $batch_id)->update(['is_active'=>1]);
+                        }
                         $response = array('status' => 200, 'message' => 'class created successfully', 'result' => $insert);
                     } else {
                         $response = array('status' => 201, 'message' => 'no class created', 'result' => []);
@@ -212,17 +216,17 @@ class ClassController extends Controller
                             'class_link' => $joinLink,                                      
                             'is_active' => $status,                   
                         ];
-                        // $class = $this->classModel->where('subject_id', $edit_id)->count();
-                        // if($class > 0) {
-                        //     $response = array('status' => 201, 'message' => 'Subject Attached With Classes, You Cannot Update This', 'result' => []);
-                        // } else {
+                        $student = $this->studentModel->where('batch_id', $batch_id)->count();
+                        if($student > 0) {
+                            $response = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Update This', 'result' => []);
+                        } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $response = array('status' => 200, 'message' => 'class updated successfully', 'result' => $update);
                             } else {
                                 $response = array('status' => 201, 'message' => 'no class updated', 'result' => []);
                             }
-                        // }
+                        }
                     } else {
                         $response = array('status' => 201, 'message' => 'no class found', 'result' => []);
                     }
@@ -259,10 +263,10 @@ class ClassController extends Controller
         $id = base64_decode($req->id);
         $class = $this->model->where('id', $id)->first();
         if($class != null) {
-            // $class = $this->classModel->where('subject_id', $id)->count();
-            // if($class > 0) {
-            //     $res = array('status' => 201, 'message' => 'Subject Attached With Class, You Cannot Change The Status', 'result' => []);
-            // } else {
+            $student = $this->studentModel->where('batch_id', $class->batch_id)->count();
+            if($student > 0) {
+                $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Change The Status', 'result' => []);
+            } else {
                 if($class->is_active == 0) {
                     $update_arr = [
                         'is_active' => 1,                    
@@ -274,11 +278,15 @@ class ClassController extends Controller
                 }
                 $update = $this->model->where('id', $id)->update($update_arr);
                 if($update) {
+                    $batch_exist = $this->model->where('batch_id', $class->batch_id)->where('is_active', 0)->count();
+                    if($batch_exist == 1) {
+                        $this->batchModel->where('id', $batch_id)->update(['is_active'=>0]);
+                    }
                     $res = array('status' => 200, 'message' => 'Class Status Change Successfully', 'result' => $update);
                 } else {
                     $res = array('status' => 201, 'message' => 'Class Status Not Change Successfully', 'result' => []);
                 }
-            // }
+            }
         } else {
             return redirect()->route('admin.class.list');
         }
@@ -293,16 +301,20 @@ class ClassController extends Controller
     {
         $id = base64_decode($req->id);
         if($id) {
-            $class = $this->model->where('id', $id)->count();
-            if($class == 0) {
+            $class = $this->model->where('id', $id)->first();
+            if($class == null) {
                 $res = array('status' => 201, 'message' => 'class not found', 'result' => []);
             } else {
-                // $class = $this->classModel->where('subject_id', $id)->count();
-                // if($student > 0) {
-                //     $res = array('status' => 201, 'message' => 'Subject Attached With Class, You Cannot Delete This', 'result' => []);
-                // } else {
+                $student = $this->studentModel->where('batch_id', $class->batch_id)->count();
+                if($student > 0) {
+                    $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Delete This', 'result' => []);
+                } else {
                     $delete = $this->model->where('id', $id)->delete();
                     if($delete) {
+                        $batch_exist = $this->model->where('batch_id', $class->batch_id)->where('is_active', 1)->count();
+                        if($batch_exist == 0) {
+                            $this->batchModel->where('id', $batch_id)->update(['is_active'=>0]);
+                        }
                         $res = array('status' => 200, 'message' => 'Class Delete Successfully', 'result' => []);
                     } else {
                         $res = array('status' => 201, 'message' => 'CLass Delete Not Successfully', 'result' => []);
