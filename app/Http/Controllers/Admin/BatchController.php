@@ -143,7 +143,9 @@ class BatchController extends Controller
             $batch_description = $req->batch_description;
             $start_date = $req->start_date;
             $end_date = $req->end_date;
+            $paid_type = $req->paid_type;
             $price = $req->price;
+            $discount_price = $req->discount_price;
             $edit_id = $req->edit_id;
             if($edit_id != '') {
                 if($edit_id == 0) {
@@ -153,8 +155,12 @@ class BatchController extends Controller
                         'batch_desc' => $batch_description,                    
                         'start_date' => date('Y-m-d', strtotime($start_date)),                    
                         'end_date' => date('Y-m-d', strtotime($end_date)),  
-                        'batch_price' => $price,                    
+                        'paid_type' => $paid_type,                    
                     ];
+                    if($paid_type == 1) {
+                        $insert_arr['batch_price'] = $price;
+                        $insert_arr['batch_discount_price'] = $discount_price;
+                    }
                     $filename = '';
                     if($req->file('batch_image')) {
                         if($req->file('batch_image')->isValid()){
@@ -192,10 +198,17 @@ class BatchController extends Controller
                             'cat_id' => $category,
                             'batch_name' => $batch_name,                    
                             'batch_desc' => $batch_description,                    
-                            'start_date' => date('Y-m-d', strtotime($start_date)),                    
+                            'start_date' => date('Y-m-d', strtotime($start_date)),
                             'end_date' => date('Y-m-d', strtotime($end_date)),  
-                            'batch_price' => $price,                    
+                            'paid_type' => $paid_type,                    
                         ];
+                        if($paid_type == 1) {
+                            $update_arr['batch_price'] = $price;
+                            $update_arr['batch_discount_price'] = $discount_price;
+                        } else {
+                            $update_arr['batch_price'] = 0;
+                            $update_arr['batch_discount_price'] = 0;
+                        }
                         $filename = '';
                         if($req->file('batch_image')) {
                             if($req->file('batch_image')->isValid()){

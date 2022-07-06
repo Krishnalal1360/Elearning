@@ -44,6 +44,20 @@ $(document).ready(function(){
         dataTable.draw();
     })
 //==========================Batch Add Start===============================//
+    $('body').on('change', '.paid_type', function() {
+        var type = $(this).val();
+        if(type == 1){
+            $('.paid').show();
+            $('.price1').addClass('form_input');
+            $('.paidt').removeClass('col-lg-6');
+            $('.paidt').addClass('col-lg-4');
+        }else{
+            $('.paid').hide();
+            $('.price1').removeClass('form_input');
+            $('.paidt').removeClass('col-lg-4');
+            $('.paidt').addClass('col-lg-6');
+        }
+    })
     var specialChars = "<>@!#$%^&*_+[]{}?:;|'\"\\,/~`-=.";
     var check = function(string){
         for(i = 0; i < specialChars.length;i++){
@@ -86,12 +100,50 @@ $(document).ready(function(){
           return false; 
         }
     });
-    $('body').on('change', '#start_date', function() {
-        // if($(this).val() != '') {
-        //     $('.end_date1').attr('id', 'end_date');
-        // } else {
-        //     $('.end_date1').removeAttr('id');
-        // }
+    $('.discount_price1').keypress(function(e) {
+        $('.'+$(this).attr('name')).html('');
+        $(this).css('border', '1px solid #e8ebf3');
+        var input_value = this.value;
+        var price = $('.price1').val();
+        if(price == '') {
+            e.preventDefault();
+            err = 1;
+            $('.price1').css('border', '1px solid #f00');
+            $('.price').html('Please Insert Price First');
+            $(this).val('');
+            return false;
+        }
+        if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57) && (e.which != 46 || $(this).val().indexOf('.') != -1)) {
+            e.preventDefault();
+            err = 1;
+            $(this).css('border', '1px solid #f00');
+            $('.'+$(this).attr('name')).html('Batch Discount Price Should Be Digit');
+            return false;
+        }   
+        var number = ($(this).val().split('.'));
+        if (number[1].length > 1) {
+          e.preventDefault();
+          err = 1;
+          var price = parseFloat(input_value) || 0;
+          $('.'+$(this).attr('name')).val(price.toFixed(2)); 
+          return false; 
+        }                          
+    });
+    $('.discount_price1').keyup(function(e) {
+        var input_value = this.value;
+        var price = $('.price1').val();
+        if(parseInt(input_value) >= parseInt(price)){
+            e.preventDefault();
+            err = 1;
+            $(this).css('border', '1px solid #f00');
+            $('.'+$(this).attr('name')).html('Batch Discount Price Should Be Less From Batch Price'); 
+            $(this).val('');
+            return false; 
+        }
+    });
+    $('body').on('keyup', '.batch_description1', function() {
+        $(this).css('border', '1px solid #e8ebf3'); 
+        $('.'+$(this).attr('name')).html('');
     })
     $('body').on('change', '.category1, #start_date, #end_date', function() {
         $('#'+$(this).attr('name')).css('border', '1px solid #e8ebf3'); 
