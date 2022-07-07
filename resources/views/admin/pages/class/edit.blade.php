@@ -92,13 +92,18 @@
 @section('scripts')
 @include('admin.scripts.class')
 <script type="text/javascript">
-  $("#class_date_time").datetimepicker({ 
+  $(document).ready(function() {
+    var start = "{{$select_batch->start_date}}";
+    var end = "{{$select_batch->end_date}}";
+    $("#class_date_time").datetimepicker({ 
       format: 'd-m-Y H:i',
-      minDate: 0, 
+      minDate: start, 
+      maxDate: end, 
       step:1,
       changeMonth: true,
       changeYear: true,
       todayHighlight: true,
-  });
+    });
+  })
 </script>
 @endsection

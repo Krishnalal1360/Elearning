@@ -44,7 +44,7 @@ $(document).ready(function(){
     $('body').on('keyup', '.name_search_filter', function() {
         dataTable.draw();
     })
-//==========================Subject Add Start===============================//
+//==========================Class Add Start===============================//
     $(document).on('change','.select_batch',function(){   
         var batchId = $(this).val();
         if (typeof batchId  !== "undefined" && batchId){     
@@ -70,6 +70,32 @@ $(document).ready(function(){
                     });
                     $("#subject_name").html(html).show();  
                 }          
+              }
+          });
+          $.ajax({          
+                url: get_batch_duration,
+                method: 'post',                 
+                data : {                 
+                    "batchId": batchId                
+                },
+                headers: {
+                    'X-CSRF-TOKEN': csrf_token,
+                    '_token': csrf_token
+                },
+                success: function(data){            
+                if(data.status == 200){
+                    var start = data.start;
+                    var end = data.end;
+                    $("#class_date_time").datetimepicker({ 
+                          format: 'd-m-Y H:i',
+                          minDate: start, 
+                          maxDate: end, 
+                          step:1,
+                          changeMonth: true,
+                          changeYear: true,
+                          todayHighlight: true,
+                    });
+                }        
               }
           });
         }
@@ -154,7 +180,7 @@ $(document).ready(function(){
             that.attr('disabled', false);
         }
     })
-//==========================Category Edit Start===============================//
+//==========================Class Edit Start===============================//
     $('body').on('click', '.edit_class', function(e) {
         e.preventDefault();
         var err = 0;

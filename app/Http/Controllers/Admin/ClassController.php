@@ -129,10 +129,11 @@ class ClassController extends Controller
         $id = base64_decode($id);
         $class = $this->model->where('id', $id)->first();
         $batch = $this->batchModel->get();
+        $select_batch = $this->batchModel->where('id', $class->batch_id)->first();
         $subject = $this->subjectModel->where('batch_id', $class->batch_id)->where('is_active', 1)->get();
         $chapter = $this->chapterModel->where('subject_id', $class->subject_id)->get();
         if($class != null) {
-            return view('admin.pages.class.edit', compact('class', 'batch', 'subject', 'chapter'));
+            return view('admin.pages.class.edit', compact('class', 'batch', 'subject', 'chapter', 'select_batch'));
         } else {
             return redirect()->route('admin.class.list');
         } 
@@ -319,12 +320,29 @@ class ClassController extends Controller
                     } else {
                         $res = array('status' => 201, 'message' => 'CLass Delete Not Successfully', 'result' => []);
                     }
-                // }
+                }
             }
         }else{
             return redirect()->route('admin.class.list');
         }
         return response()->json($res);
         die;
+    }
+    /**
+     * ClassController get batch duration method.
+     *
+     */
+    public function getbatchduration(Request $req)
+    {
+        try {
+            $batch = $this->batchModel->where('id',$req->batchId)->first();
+            $start_date = $batch->start_date;
+            $end_date = $batch->end_date;
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch, 'start' => $start_date, 'end' => $end_date];
+            return response()->json($myArray);
+        } catch(\Exception $e) {
+            $myArray = ['status' => 201, 'message' => 'failure', 'result' => [], 'start' => '', 'end' => ''];
+            return response()->json($myArray);
+        }  
     }
 }

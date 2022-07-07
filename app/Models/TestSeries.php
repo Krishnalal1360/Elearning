@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+class TestSeries extends Model
+{
+    use HasFactory;
+    use Notifiable;
+    protected $table = 'test_series';
+
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'updated_at';
+    protected $fillable = [
+        'category_id', 'test_series_name', 'test_series_image', 'test_series_description', 'validity', 'is_active', 'paid_type', 'test_series_price', 'test_series_discount_price', 'no_of_test', 'max_test_attempt'
+    ];
+    /**
+     * Get the category associated with the test series.
+     */
+    public function getCategory()
+    {
+        return $this->belongsTo('App\Models\Category', 'category_id', 'id');
+    }
+}
