@@ -15,7 +15,7 @@ class CreateTestSeriesTable extends Migration
     {
         Schema::create('test_series', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('category_id')->unsigned();
+            $table->bigInteger('category_id')->unsigned();
             $table->foreign('category_id')->references('id')->on('categorys')->onDelete('cascade');
             $table->string('test_series_name')->nullable();
             $table->string('test_series_image')->nullable();
@@ -25,6 +25,8 @@ class CreateTestSeriesTable extends Migration
             $table->tinyInteger('paid_type')->default(1)->comment('1->paid, 0->free');
             $table->decimal('test_series_price',9,2);
             $table->decimal('test_series_discount_price',9,2);
+            $table->bigInteger('no_of_test')->default(0);
+            $table->bigInteger('max_test_attempt')->default(0);
             $table->timestamps();
         });
     }

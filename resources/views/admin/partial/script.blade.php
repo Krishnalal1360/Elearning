@@ -76,6 +76,13 @@
 
     var get_subject_list="{{route('admin.class.getbatchsubject')}}";   
     var get_chapter_list="{{route('admin.class.getsubjectchapter')}}";   
+    var get_batch_duration="{{route('admin.class.getbatchduration')}}"; 
+
+    /*************Test Series Manager*************/
+    var test_series_list="{{route('admin.test_series.list')}}";
+    var test_series_save_update="{{route('admin.test_series.saveUpdate')}}";
+    var test_series_status="{{route('admin.test_series.status')}}";
+    var test_series_delete="{{route('admin.test_series.delete')}}";   
   </script>
 
   <script type="text/javascript">

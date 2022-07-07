@@ -53,6 +53,7 @@ class ChapterController extends Controller
     public function index(Request $req, $id)
     {
     	if($req->post()){
+            $whereid = base64_decode($id);
             $draw = $req->draw;
             $row = $req->start;
             $rowperpage = $req->length; // Rows display per page
@@ -62,15 +63,18 @@ class ChapterController extends Controller
             ## Total number of records without filtering
             $outputtotalRecord = $this->model
                                       ->leftJoin('subjects', 'subjects.id', '=', 'chapters.subject_id')
+                                      ->where('subject_id', $whereid)
                                       ->get()
                                       ->count();
             ## Total number of record with filtering
             $outputtotalRecordwithFilter = $this->model
-                                                 ->leftJoin('subjects', 'subjects.id', '=', 'chapters.subject_id');
+                                                 ->leftJoin('subjects', 'subjects.id', '=', 'chapters.subject_id')
+                                                 ->where('subject_id', $whereid);
             ## Fetch records
             $outputs = $this->model
                             ->select(DB::raw("chapters.*, subjects.subject_name"))
-                             ->leftJoin('subjects', 'subjects.id', '=', 'chapters.subject_id')
+                            ->leftJoin('subjects', 'subjects.id', '=', 'chapters.subject_id')
+                            ->where('subject_id', $whereid)
                             ->orderBy($columnName, $columnSortOrder)
                             ->skip($row)
                             ->take($rowperpage);

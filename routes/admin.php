@@ -101,13 +101,14 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/status', 'SubjectController@status')->name('admin.subject.status');
         Route::post('/delete', 'SubjectController@delete')->name('admin.subject.delete');
 
-
-        Route::match(['get', 'post'], '/chapter/list/{id}', 'ChapterController@index')->name('admin.subject.chapter.list');
-        Route::get('/chapter/add/{id}', 'ChapterController@add')->name('admin.subject.chapter.add');
-        Route::post('/chapter/saveUpdate', 'ChapterController@saveUpdate')->name('admin.subject.chapter.saveUpdate');
-        Route::get('/chapter/view/{id}', 'ChapterController@view')->name('admin.subject.chapter.view');
-        Route::get('/chapter/edit/{id}', 'ChapterController@edit')->name('admin.subject.chapter.edit');
-        Route::post('/chapter/delete', 'ChapterController@delete')->name('admin.subject.chapter.delete');
+        Route::group(['prefix' => 'chapter'], function () {
+            Route::match(['get', 'post'], '/list/{id}', 'ChapterController@index')->name('admin.subject.chapter.list');
+            Route::get('/add/{id}', 'ChapterController@add')->name('admin.subject.chapter.add');
+            Route::post('/saveUpdate', 'ChapterController@saveUpdate')->name('admin.subject.chapter.saveUpdate');
+            Route::get('/view/{id}', 'ChapterController@view')->name('admin.subject.chapter.view');
+            Route::get('/edit/{id}', 'ChapterController@edit')->name('admin.subject.chapter.edit');
+            Route::post('/delete', 'ChapterController@delete')->name('admin.subject.chapter.delete');
+        });
     });
 
     //Class Controller
@@ -122,6 +123,26 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         
         Route::post('/get-subject-list', 'ClassController@getbatchsubject')->name('admin.class.getbatchsubject');
         Route::post('/get-chapter-list', 'ClassController@getsubjectchapter')->name('admin.class.getsubjectchapter');
+        Route::post('/get-batch-duration', 'ClassController@getbatchduration')->name('admin.class.getbatchduration');
+    });
+
+    //Test Series Controller
+    Route::group(['prefix' => 'test-series'], function () {
+        Route::match(['get', 'post'], '/list', 'TestSeriesController@index')->name('admin.test_series.list');
+        Route::get('/add', 'TestSeriesController@add')->name('admin.test_series.add');
+        Route::post('/saveUpdate', 'TestSeriesController@saveUpdate')->name('admin.test_series.saveUpdate');
+        Route::get('/view/{id}', 'TestSeriesController@view')->name('admin.test_series.view');
+        Route::get('/edit/{id}', 'TestSeriesController@edit')->name('admin.test_series.edit');
+        Route::post('/status', 'TestSeriesController@status')->name('admin.test_series.status');
+        Route::post('/delete', 'TestSeriesController@delete')->name('admin.test_series.delete');
+        Route::group(['prefix' => 'test'], function () {
+            Route::match(['get', 'post'], '/list/{id}', 'TestController@index')->name('admin.test_series.test.list');
+            Route::get('/add/{id}', 'TestController@add')->name('admin.test_series.test.add');
+            Route::post('/saveUpdate', 'TestController@saveUpdate')->name('admin.test_series.test.saveUpdate');
+            Route::get('/view/{id}', 'TestController@view')->name('admin.test_series.test.view');
+            Route::get('/edit/{id}', 'TestController@edit')->name('admin.test_series.test.edit');
+            Route::post('/delete', 'TestController@delete')->name('admin.test_series.test.delete');
+        });
     });
 
    

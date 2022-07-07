@@ -5,6 +5,7 @@
 				<div class="side-app">
 					<div class="page-header">
 						<ol class="breadcrumb">
+              <li class="breadcrumb-item" ><a href="{{route('admin.subject.list')}}">Subject Management</a></li>
               <li class="breadcrumb-item" ><a href="{{route('admin.subject.chapter.list', $id)}}">Chapter Management</a></li>
 							<li class="breadcrumb-item active" aria-current="page">Chapter Add</li>
 						</ol>
