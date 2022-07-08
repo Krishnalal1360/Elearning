@@ -38,8 +38,8 @@
                     <th>Category Name <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Image <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Description <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                    <th>No Of Tests <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Subjects <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                    <th>No Of Tests <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Validity <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Price <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Action </th>

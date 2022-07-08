@@ -9,7 +9,7 @@ class TestSeriesSubject extends Model
 {
     use HasFactory;
     use Notifiable;
-    protected $table = 'test_series';
+    protected $table = 'test_series_subjects';
 
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';

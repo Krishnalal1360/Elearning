@@ -63,12 +63,14 @@ class TestSeriesController extends Controller
             $outputtotalRecord = $this->model
                                       ->leftJoin('categorys','test_series.category_id','=','categorys.id')
                                       ->leftJoin('test_series_subjects','test_series.id','=','test_series_subjects.test_series_id')
+                                      ->groupBy('test_series.id')
                                       ->get()
                                       ->count();
             ## Total number of record with filtering
             $outputtotalRecordwithFilter = $this->model
                                                 ->leftJoin('categorys','test_series.category_id','=','categorys.id')
-                                                ->leftJoin('test_series_subjects','test_series.id','=','test_series_subjects.test_series_id');
+                                                ->leftJoin('test_series_subjects','test_series.id','=','test_series_subjects.test_series_id')
+                                                ->groupBy('test_series.id');
             ## Fetch records
             $outputs = $this->model
                             ->select(DB::raw("test_series.*, categorys.name, GROUP_CONCAT(DISTINCT(test_series_subjects.all_subject_name) SEPARATOR ' , ') as subjects"))
@@ -107,11 +109,11 @@ class TestSeriesController extends Controller
                     if(count($more_subjects) > 1){
                         $result_subject = '';
                         foreach ($more_subjects as $key => $value) {
-                            if($key>0){
-                                $more_subjects .= '<p>'.$value.'</p>';
+                            if($key > 0){
+                                $result_subject .= '<p>'.$value.'</p>';
                             }
                         }
-                        $output->subjects = '<a href="javascript:void(0)" class="more_subject" data-title="'.$more_subjects.'">'.$more_subjects[0].'<span class="badge badge-primary badge-pill fs-10 ml-5">+'.(count($more_subjects)-1).'</span><div id="tooltip"></div></a>';
+                        $output->subjects = '<a href="javascript:void(0)" class="more_subject" data-title="'.$result_subject.'">'.$more_subjects[0].'<span class="badge badge-primary badge-pill fs-10 ml-5">+'.(count($more_subjects)-1).'</span><div id="tooltip"></div></a>';
                     } else {
                         $output->subjects = $output->subjects;
                     }
@@ -120,8 +122,8 @@ class TestSeriesController extends Controller
                         "name"=>$output->name,
                         "test_series_image"=>'<img src="'.asset('admin/images/test_series/thumbnail').'/'.$output->test_series_image.'" height=40px weight=40px>',
                         "test_series_description"=>substr(ucwords($output->test_series_description), 0, 30),
-                        "no_of_test"=>$output->no_of_test,
                         "subjects"=>$output->subjects,
+                        "no_of_test"=>$output->no_of_test,
                         "validity"=>date('d-m-Y', strtotime($output->validity)),
                         "price"=>$payment,                     
                         "action"=>'<a href="'.route('admin.test_series.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
@@ -162,13 +164,18 @@ class TestSeriesController extends Controller
     public function edit($id)
     {
         $id = base64_decode($id);
-        $class = $this->model->where('id', $id)->first();
-        $batch = $this->batchModel->get();
-        $select_batch = $this->batchModel->where('id', $class->batch_id)->first();
-        $subject = $this->subjectModel->where('batch_id', $class->batch_id)->where('is_active', 1)->get();
-        $chapter = $this->chapterModel->where('subject_id', $class->subject_id)->get();
-        if($class != null) {
-            return view('admin.pages.test_series.edit', compact('class', 'batch', 'subject', 'chapter', 'select_batch'));
+        $test_series = $this->model->where('id', $id)->first();
+        $categorys = $this->categoryModel->get();
+        $allSubjects = $this->allSubjectModel->get();
+        $test_package_subjects = $this->testSeriesSubjectModel->where('test_series_id', $id)->get();
+        $get_subjects = [];
+        if($test_package_subjects){
+            foreach ($test_package_subjects as $key => $xm) {
+                array_push($get_subjects, $xm->id);
+            }
+        }
+        if($test_series != null) {
+            return view('admin.pages.test_series.edit', compact('test_series', 'categorys', 'allSubjects', 'get_subjects'));
         } else {
             return redirect()->route('admin.test_series.list');
         } 
@@ -232,51 +239,81 @@ class TestSeriesController extends Controller
                     if($filename){
                         $insert_arr['test_series_image'] = $filename;
                     }
-                    
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
                         $insert_arr_subject = [];
                         if($subject_name){
                             foreach($subject_name as $xmType){
                                 $subject = $this->allSubjectModel->where('id', $xmType)->first();
-                                $insert_arr_subject[] = [
+                                $insert_arr_subject = array(
                                     'test_series_id' => $insert->id,
                                     'all_subject_id' => $xmType,
                                     'all_subject_name' => $subject->subject_name,
-                                ];
+                                );
+                                $insert_subject = $this->testSeriesSubjectModel->create($insert_arr_subject);
                             }
-                            $insert_subject = $this->testSeriesSubjectModel->create($insert_arr_subject);
+                            
                         }
                         $response = array('status' => 200, 'message' => 'test series created successfully', 'result' => $insert);
                     } else {
                         $response = array('status' => 201, 'message' => 'no test series created', 'result' => []);
                     }
                 } else {
-                    // $class = $this->model->where('id', $edit_id)->first();
-                    // if($class != null) {
-                    //     $update_arr = [
-                    //         'batch_id' => $batch_id,
-                    //         'subject_id' => $subject_id,
-                    //         'chapter_id' => $chapter_id,
-                    //         'class_name' => $name,                                      
-                    //         'class_date_time' => $dateTime,                                      
-                    //         'class_link' => $joinLink,                                      
-                    //         'is_active' => $status,                   
-                    //     ];
-                    //     $student = $this->studentModel->where('batch_id', $batch_id)->count();
-                    //     if($student > 0) {
-                    //         $response = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Update This', 'result' => []);
-                    //     } else {
-                    //         $update = $this->model->where('id', $edit_id)->update($update_arr);
-                    //         if($update) {
-                    //             $response = array('status' => 200, 'message' => 'class updated successfully', 'result' => $update);
-                    //         } else {
-                    //             $response = array('status' => 201, 'message' => 'no class updated', 'result' => []);
-                    //         }
-                    //     }
-                    // } else {
-                    //     $response = array('status' => 201, 'message' => 'no class found', 'result' => []);
-                    // }
+                    $test_package_subjects = $this->testSeriesSubjectModel->where('test_series_id', $edit_id)->get();
+                    $get_subjects = [];
+                    if($test_package_subjects){
+                        foreach ($test_package_subjects as $key => $xm) {
+                            array_push($get_subjects, $xm->id);
+                        }
+                    }
+                    $test_series = $this->model->where('id', $edit_id)->first();
+                    if($test_series != null) {
+                        $update_arr = [
+                            'category_id' => $category_name,
+                            'test_series_name' => $name,
+                            'test_series_description' => $test_series_description,
+                            'validity' => $validity,                                      
+                            'is_active' => 0,                                      
+                            'paid_type' => $paid_type,                                      
+                            'max_test_attempt' => $maximum_test_attempt,                  
+                        ];
+                        if($paid_type == 1) {
+                            $update_arr['test_series_price'] = $price;
+                            $update_arr['test_series_discount_price'] = $discount_price;
+                        }
+                        // $student = $this->studentModel->where('batch_id', $batch_id)->count();
+                        // if($student > 0) {
+                        //     $response = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Update This', 'result' => []);
+                        // } else {
+                            $update = $this->model->where('id', $edit_id)->update($update_arr);
+                            if($update) {
+                                $insert_arr_type = [];
+                                $subject_new = array_diff($subjects, $get_subjects);
+                                $subject_exist_but_not_selected = array_diff($get_subjects, $subjects);
+                                if($subject_new) {
+                                    foreach($subject_new as $subject) {
+                                        $subject_name = $this->allSubjectModel->where('id', $subject)->first()->subject_name;
+                                        $insert_arr_type[] = [
+                                            'test_series_id' => $edit_id,
+                                            'all_subject_id' => $subject,
+                                            'all_subject_name' => $subject_name,
+                                        ];
+                                    }
+                                    $insert_type = $this->testSeriesSubjectModel->insert($insert_arr_type);
+                                }
+                                if($subject_exist_but_not_selected){
+                                    foreach($subject_exist_but_not_selected as $subject_old) {
+                                        $this->testSeriesSubjectModel->where(['all_subject_id'=> $subject_old, 'test_series_id' => $edit_id])->delete();
+                                    }
+                                }
+                                $response = array('status' => 200, 'message' => 'test series updated successfully', 'result' => $update);
+                            } else {
+                                $response = array('status' => 201, 'message' => 'no test series updated', 'result' => []);
+                            }
+                        // }
+                    } else {
+                        $response = array('status' => 201, 'message' => 'no test series found', 'result' => []);
+                    }
                 }  
             } else {
                 $response = array('status' => 201, 'message' => 'value not found', 'result' => []);
@@ -294,7 +331,12 @@ class TestSeriesController extends Controller
     public function view($id)
     {
         $id = base64_decode($id);
-        $test_series = $this->model->where('id', $id)->first();
+        $test_series = $this->model->select(DB::raw("test_series.*, categorys.name, GROUP_CONCAT(DISTINCT(test_series_subjects.all_subject_name) SEPARATOR ', ') as subjects"))
+                                   ->leftJoin('categorys','test_series.category_id','=','categorys.id')
+                                   ->leftJoin('test_series_subjects','test_series.id','=','test_series_subjects.test_series_id')
+                                   ->groupBy('test_series.id')
+                                   ->where('test_series.id', $id)
+                                   ->first();
         if($test_series != null) {
             return view('admin.pages.test_series.view', compact('test_series'));
         } else {
@@ -308,13 +350,13 @@ class TestSeriesController extends Controller
     public function status(Request $req)
     {
         $id = base64_decode($req->id);
-        $class = $this->model->where('id', $id)->first();
-        if($class != null) {
-            $student = $this->studentModel->where('batch_id', $class->batch_id)->count();
-            if($student > 0) {
-                $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Change The Status', 'result' => []);
-            } else {
-                if($class->is_active == 0) {
+        $test_series = $this->model->where('id', $id)->first();
+        if($test_series != null) {
+            // $student = $this->studentModel->where('batch_id', $test_series->batch_id)->count();
+            // if($student > 0) {
+            //     $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Change The Status', 'result' => []);
+            // } else {
+                if($test_series->is_active == 0) {
                     $update_arr = [
                         'is_active' => 1,                    
                     ];
@@ -325,15 +367,11 @@ class TestSeriesController extends Controller
                 }
                 $update = $this->model->where('id', $id)->update($update_arr);
                 if($update) {
-                    $batch_exist = $this->model->where('batch_id', $class->batch_id)->where('is_active', 0)->count();
-                    if($batch_exist == 1) {
-                        $this->batchModel->where('id', $batch_id)->update(['is_active'=>0]);
-                    }
-                    $res = array('status' => 200, 'message' => 'Class Status Change Successfully', 'result' => $update);
+                    $res = array('status' => 200, 'message' => 'Test Series Status Change Successfully', 'result' => $update);
                 } else {
-                    $res = array('status' => 201, 'message' => 'Class Status Not Change Successfully', 'result' => []);
+                    $res = array('status' => 201, 'message' => 'Test Series Status Not Change Successfully', 'result' => []);
                 }
-            }
+            // }
         } else {
             return redirect()->route('admin.test_series.list');
         }
@@ -348,25 +386,21 @@ class TestSeriesController extends Controller
     {
         $id = base64_decode($req->id);
         if($id) {
-            $class = $this->model->where('id', $id)->first();
-            if($class == null) {
-                $res = array('status' => 201, 'message' => 'class not found', 'result' => []);
+            $test_series = $this->model->where('id', $id)->first();
+            if($test_series == null) {
+                $res = array('status' => 201, 'message' => 'test series not found', 'result' => []);
             } else {
-                $student = $this->studentModel->where('batch_id', $class->batch_id)->count();
-                if($student > 0) {
-                    $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Delete This', 'result' => []);
-                } else {
+                // $student = $this->studentModel->where('batch_id', $test_series->batch_id)->count();
+                // if($student > 0) {
+                //     $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Delete This', 'result' => []);
+                // } else {
                     $delete = $this->model->where('id', $id)->delete();
                     if($delete) {
-                        $batch_exist = $this->model->where('batch_id', $class->batch_id)->where('is_active', 1)->count();
-                        if($batch_exist == 0) {
-                            $this->batchModel->where('id', $batch_id)->update(['is_active'=>0]);
-                        }
-                        $res = array('status' => 200, 'message' => 'Class Delete Successfully', 'result' => []);
+                        $res = array('status' => 200, 'message' => 'Test Series Delete Successfully', 'result' => []);
                     } else {
-                        $res = array('status' => 201, 'message' => 'CLass Delete Not Successfully', 'result' => []);
+                        $res = array('status' => 201, 'message' => 'Test Series Delete Not Successfully', 'result' => []);
                     }
-                }
+                // }
             }
         }else{
             return redirect()->route('admin.test_series.list');

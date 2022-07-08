@@ -27,6 +27,7 @@ class CreateTestSeriesTable extends Migration
             $table->decimal('test_series_discount_price',9,2);
             $table->bigInteger('no_of_test')->default(0);
             $table->bigInteger('max_test_attempt')->default(0);
+            $table->tinyInteger('validity_status')->default(1)->comment('1->active, 0->inactive');
             $table->timestamps();
         });
     }
