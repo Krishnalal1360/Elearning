@@ -24,6 +24,7 @@ class CreateBatchsTable extends Migration
             $table->date('end_date');
             $table->decimal('batch_price',9,2);
             $table->tinyInteger('is_active')->default(1)->comment('1->active, 0->inactive');
+            $table->tinyInteger('validity_status')->default(1)->comment('1->active, 0->inactive');
             $table->timestamps();
         });
     }

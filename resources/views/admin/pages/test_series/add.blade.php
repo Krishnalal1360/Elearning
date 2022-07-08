@@ -10,7 +10,7 @@
 						</ol>
 					</div>
             <h1>Add Test Series</h1>
-            <!-- Add subject -->
+            <!-- Add Test Series -->
             <form id="test_series_add_frm">
             <div class="card">
               <div class="card-body">
