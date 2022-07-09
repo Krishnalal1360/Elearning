@@ -14,7 +14,7 @@ class StudyMetarial extends Model
     const UPDATED_AT = 'updated_at';
     
     protected $fillable = [
-        'batch_id', 'subject_id', 'chapter_id', 'class_id', 'pdf_file', 'youtube_link', 'is_active'
+        'category_id','batch_id', 'subject_id', 'chapter_id', 'class_id', 'pdf_file', 'youtube_link', 'is_active'
     ];
     /**
      * Get the subject associated with the study meterial.

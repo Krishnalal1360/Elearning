@@ -126,6 +126,23 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/get-batch-duration', 'ClassController@getbatchduration')->name('admin.class.getbatchduration');
     });
 
+    //StudyMaterialController Controller
+    Route::group(['prefix' => 'studymaterial'], function () {
+        Route::match(['get', 'post'], '/list', 'StudyMaterialController@index')->name('admin.studymaterial.list');
+        Route::get('/add', 'StudyMaterialController@add')->name('admin.studymaterial.add');
+        Route::post('/saveUpdate', 'StudyMaterialController@saveUpdate')->name('admin.studymaterial.saveUpdate');
+        Route::get('/view/{id}', 'StudyMaterialController@view')->name('admin.studymaterial.view');
+        Route::get('/edit/{id}', 'StudyMaterialController@edit')->name('admin.studymaterial.edit');
+        Route::post('/status', 'StudyMaterialController@status')->name('admin.studymaterial.status');
+        Route::post('/delete', 'StudyMaterialController@delete')->name('admin.studymaterial.delete');
+
+
+        Route::post('/get-caterogy-batch-list', 'StudyMaterialController@getCaterogyBatch')->name('admin.studymaterial.getcaterogybatch');
+        Route::post('/get-studymaterial-subject-list', 'StudyMaterialController@getBatchSubject')->name('admin.studymaterial.getbatchsubject');
+        Route::post('/get-studymaterial-chapter-list', 'StudyMaterialController@getSubjectchapter')->name('admin.studymaterial.getsubjectchapter');
+        Route::post('/get-studymaterial-class-list', 'StudyMaterialController@getsubjectclass')->name('admin.studymaterial.getsubjectclass');        
+    });
+
     //Test Series Controller
     Route::group(['prefix' => 'test-series'], function () {
         Route::match(['get', 'post'], '/list', 'TestSeriesController@index')->name('admin.test_series.list');
