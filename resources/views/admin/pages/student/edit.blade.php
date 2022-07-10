@@ -123,5 +123,4 @@
 @endsection
 @section('scripts')
 @include('admin.scripts.student')
-<!-- <script type="text/javascript" src="{{asset('js/admin/student.js?v='.time())}}"></script> -->
 @endsection

@@ -17,6 +17,20 @@ class StudyMetarial extends Model
         'category_id','batch_id', 'subject_id', 'chapter_id', 'class_id', 'pdf_file', 'youtube_link', 'is_active'
     ];
     /**
+     * Get the category associated with the study meterial.
+     */
+    public function getCategory()
+    {
+        return $this->belongsTo('App\Models\Category', 'category_id', 'id');
+    }
+    /**
+     * Get the batch associated with the study meterial.
+     */
+    public function getBatch()
+    {
+        return $this->belongsTo('App\Models\Batch', 'batch_id', 'id');
+    }
+    /**
      * Get the subject associated with the study meterial.
      */
     public function getSubject()

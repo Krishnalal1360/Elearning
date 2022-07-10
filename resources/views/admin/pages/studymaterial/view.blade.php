@@ -5,17 +5,17 @@
 	<div class="side-app">
 		<div class="page-header">
 			<ol class="breadcrumb">
-        <li class="breadcrumb-item" aria-current="page"><a href="{{route('admin.class.list')}}">Class Management</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Class View</li>
+        <li class="breadcrumb-item" aria-current="page"><a href="{{route('admin.studymaterial.list')}}">Study Material Management</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Study Material View</li>
 			</ol>
 		</div>
     
       <!-- Table -->
       <div class="card">
         <div class="card-header pt-5">
-          <h2>Class Details</h2>
+          <h2>Study Material Details</h2>
           <div class="filter-group">
-            <a href="{{route('admin.class.edit', base64_encode($class->id))}}"><button class="btn edit-btn fs-14"><i class="fa fa-pencil"></i> Edit</button></a>
+            <a href="{{route('admin.studymaterial.edit', base64_encode($studymaterial->id))}}"><button class="btn edit-btn fs-14"><i class="fa fa-pencil"></i> Edit</button></a>
           </div>
         </div>
         <div class="card-body pt-3">
@@ -24,44 +24,53 @@
               <div class="col-lg-6">
                 <ul class="details-list">
                   <li>
-                    <label>Class Name</label>
-                    <span>{{$class->class_name}}</span>
+                    <label>Category Name</label>
+                    <span>{{isset($studymaterial->getCategory->name) ? $studymaterial->getCategory->name : ' '}}</span>
                   </li>
 
                   <li>
                     <label>Batch Name</label>
-                    <span>{{$class->getBatch->batch_name}}</span>
+                    <span>{{isset($studymaterial->getBatch->batch_name) ? $studymaterial->getBatch->batch_name : ' '}}</span>
                   </li>
 
                   <li>
                     <label>Subject Name</label>
-                    <span>{{$class->getSubject->subject_name}}</span>
+                    <span>{{isset($studymaterial->getSubject->subject_name) ? $studymaterial->getSubject->subject_name : ' '}}</span>
                   </li>
 
                   <li>
-                    <label>Chapter Name</label>
-                    <span>{{$class->getChapter->chapter_name}}</span>
+                    <label>Chapter Name </label>
+                    <span>{{isset($studymaterial->getChapter->chapter_name) ? $studymaterial->getChapter->chapter_name : ' '}}</span>
+                  </li>
+                  <li>
+                    <label>Class Name </label>
+                    <span>{{isset($studymaterial->getClass->class_name) ? $studymaterial->getClass->class_name : ' '}}</span>
                   </li>
 
                   <li>
-                    <label>Class Date</label>
-                    <span>{{date('d-m-Y', strtotime($class->class_date_time))}}</span>
+                    <label>Upload Pdf </label>
+                    <span>
+                      <?php $file_name = '';
+                          if($studymaterial->pdf_file){       
+                          $i = 1;             
+                          foreach(json_decode($studymaterial->pdf_file) as $val){                           
+                            $url = url('storage/studymaterials_pdf/'.$val);                            
+                            echo $file_name = '<a href="'. $url.'" target="_blank">Pdf '.$i.' </a>';                       
+                            $i++;
+                          }
+                      }?>                      
+                    </span>
                   </li>
 
                   <li>
-                    <label>Class Time</label>
-                    <span>{{date('h:i a', strtotime($class->class_date_time))}}</span>
-                  </li>
-
-                  <li>
-                    <label>Class Join Link</label>
-                    <span>{{$class->class_link}}</span>
-                  </li>
+                    <label>Youtube Link</label>
+                    <span> <a href="{{$studymaterial->youtube_link}}" target="_blank">View</a></span>
+                  </li>                 
 
                   <li>
                     <label>Status</label>
                     <span>
-                      @if($class->is_active == 1)
+                      @if($studymaterial->is_active == 1)
                         Active
                       @else
                         Inactive
@@ -74,7 +83,7 @@
           </div>
 
           <div class="test-footer">
-            <a href="{{route('admin.class.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Back</a>
+            <a href="{{route('admin.studymaterial.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Back</a>
           </div>
         </div>
       <!--// MAIN BODY CONTENT -->

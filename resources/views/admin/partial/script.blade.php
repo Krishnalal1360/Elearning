@@ -90,6 +90,8 @@
     var study_material_subject_list="{{route('admin.studymaterial.getbatchsubject')}}";
     var study_material_chapter_list="{{route('admin.studymaterial.getsubjectchapter')}}";
     var study_material_class_list="{{route('admin.studymaterial.getsubjectclass')}}";
+    var study_material_save_update="{{route('admin.studymaterial.saveUpdate')}}";
+    var study_material_status="{{route('admin.studymaterial.status')}}";
 
   </script>
 

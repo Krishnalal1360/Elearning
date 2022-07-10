@@ -38,7 +38,13 @@ $(document).ready(function(){
             { data: 'chapter_name' },
             { data: 'class_name' },
             { data: 'pdf_file_links' },
-            { data: 'youtube_link' },
+            {
+                data: null, name: 'youtube_link',
+                render: function(data, type, row){   
+                    var links = '<a href="'+ data.youtube_link +'" target="_blank">View Link</a>';                
+                    return (data.youtube_link !=' ') ? links : '';                  
+                }
+            },           
             { data: 'action' },
         ],
         'columnDefs': [ {
@@ -162,6 +168,120 @@ $(document).ready(function(){
           });         
         }
     });
+    $('body').on('click', '.add_study_material, .edit_study_material', function (e) {         
+        e.preventDefault();
+        var data;
+        var form=document.getElementById('study_material_form_add_frm');
+        data = new FormData(form);
+        data.append( 'category_name', $('#category_name').val() );   
+        data.append( 'batch_name', $('#batch_name').val() );   
+        data.append( 'subject_name', $('#subject_name').val() );   
+        data.append( 'chapter_name', $('#chapter_name').val() );   
+        data.append( 'class_name', $('#class_name').val() );   
+        data.append( 'pdf_file', $('#pdf_file').val() );   
+        data.append( 'youtube_link', $('#youtube_link').val() );   
+        data.append( 'status', $('#status').val() );           
+        data.append( 'edit_id', $('#edit_id').val() );
+        if (data){     
+          jQuery.ajax({          
+                url: study_material_save_update,
+                method: 'post',                 
+                data : data,
+                processData: false,
+                contentType: false,
+                dataType: 'json',
+                headers: {
+                    'X-CSRF-TOKEN': csrf_token,
+                    '_token': csrf_token
+                },
+                success: function(data){            
+                console.log(data);  
+                if(data.status == 200){
+                    jQuery('#success_msg').html("Study material added successfully").css("color", "#ffa22b").show();
+                    setTimeout(function(){
+                        window.location.href = study_material_list;
+                    },1000);                    
+                }else{                 
+                   console.log(data.message);
+                   if(typeof data.message.category_name != "undefined" && data.message.category_name[0].length > 0){
+                    $('.category_name').html(data.message.category_name[0]).show();
+                   }else{
+                    $('.category_name').html('').hide();
+                   }
+                   if(typeof data.message.batch_name != "undefined" && data.message.batch_name[0].length > 0){
+                    $('.batch_name').html(data.message.batch_name[0]).show();
+                   }else{
+                    $('.batch_name').html('').hide();
+                   }
+                   if(typeof data.message.subject_name != "undefined" && data.message.subject_name[0].length > 0){
+                    $('.subject_name').html(data.message.subject_name[0]).show();
+                   }else{
+                    $('.subject_name').html('').hide();
+                   }
+                   if(typeof data.message.chapter_name != "undefined" && data.message.chapter_name[0].length > 0){
+                    $('.chapter_name').html(data.message.chapter_name[0]).show();
+                   }else{
+                    $('.chapter_name').html('').hide();
+                   }
+                   if(typeof data.message.class_name != "undefined" && data.message.class_name[0].length > 0){
+                    $('.class_name').html(data.message.class_name[0]).show();
+                   }else{
+                    $('.class_name').html('').hide();
+                   }
+                   if(typeof data.message.pdf_file != "undefined" && data.message.pdf_file[0].length > 0){
+                    $('.pdf_file').html(data.message.pdf_file[0]).show();
+                   }else{
+                    $('.pdf_file').html('').hide();
+                   }
+                   if(typeof data.message.youtube_link != "undefined" && data.message.youtube_link[0].length > 0){
+                    $('.youtube_link').html(data.message.youtube_link[0]).show();
+                   }else{
+                    $('.youtube_link').html('').hide();
+                   }
+                   if(typeof data.message.status != "undefined" && data.message.status[0].length > 0){
+                    $('.status').html(data.message.status[0]).show();
+                   }else{
+                    $('.status').html('').hide();
+                   }
+                }        
+              }
+          });
+        }     
+    });
+    //==========================Study material Status Change Start========================//
+    $('body').on('click', '.study_material_status', function() {
+        var id = $(this).data('id');
+        Swal.fire({
+            title: 'Are You Sure To Change This Status?',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Ok'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        data : {id: id},
+                        url: study_material_status,
+                        type: "POST",
+                        headers: {
+                            'X-CSRF-TOKEN': csrf_token,
+                            '_token' : csrf_token
+                        }, 
+                        success:function (data) {
+                            if (data.status == 200) {
+                                dataTable.draw();
+                                Swal.fire(data.message);
+                            } else {
+                                Swal.fire(data.message);
+                                that.attr('disabled', false);
+                            }
+                        }, error:function (data) { 
+                            Swal.fire('Something is wrong, please try again');
+                            that.attr('disabled', false);           
+                        }
+                    })
+                }
+            })   
+    })
+
 
 })
 </script>
