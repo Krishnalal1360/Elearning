@@ -11,6 +11,7 @@ use App\Models\AllSubject;
 use App\Models\Category;
 use App\Models\TestSeries;
 use App\Models\TestSeriesSubject;
+use App\Jobs\TestSeriesValidityCheck;
 use Image;
 use File;
 use Hash;
@@ -254,6 +255,10 @@ class TestSeriesController extends Controller
                             }
                             
                         }
+                        $requestArr = ['test_series_id'=>$insert->id];
+                        TestSeriesValidityCheck::dispatch($requestArr)
+                        ->delay(now()->addMinutes(2))
+                        ->onQueue('test_series_insert');
                         $response = array('status' => 200, 'message' => 'test series created successfully', 'result' => $insert);
                     } else {
                         $response = array('status' => 201, 'message' => 'no test series created', 'result' => []);

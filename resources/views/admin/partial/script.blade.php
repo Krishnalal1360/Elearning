@@ -93,6 +93,11 @@
     var study_material_save_update="{{route('admin.studymaterial.saveUpdate')}}";
     var study_material_status="{{route('admin.studymaterial.status')}}";
 
+    /*************Test Manager*************/
+    var test_save_update="{{route('admin.test_series.test.saveUpdate')}}";
+    var test_delete="{{route('admin.test_series.test.delete')}}"; 
+    var test_status="{{route('admin.test_series.test.status')}}"; 
+
   </script>
 
   <script type="text/javascript">

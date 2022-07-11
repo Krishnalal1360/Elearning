@@ -14,6 +14,7 @@ use App\Models\Student;
 use App\Models\Subject;
 use App\Models\Chapter;
 use App\Models\Classs;
+use App\Jobs\BatchValidityCheck;
 use Image;
 use File;
 use Hash;
@@ -136,7 +137,7 @@ class BatchController extends Controller
      * BatchController batch edit method.
      *
      */
-    public function edit($id)
+    public function edit(string $id)
     {
         $id = base64_decode($id);
         $batch = $this->model->where('id', $id)->first();
@@ -204,7 +205,15 @@ class BatchController extends Controller
                     }
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
-                        $response = array('status' => 200, 'message' => 'batch created successfully', 'result' => $insert);
+                        $requestArr = ['batch_id'=>$insert->id];
+                        BatchValidityCheck::dispatch($requestArr)
+                        ->delay(now()->addMinutes(2))
+                        ->onQueue('batch_insert');
+                        $response = [
+                                        'status' => 200, 
+                                        'message' => 'batch created successfully', 
+                                        'result' => $insert
+                                    ];
                     } else {
                         $response = array('status' => 201, 'message' => 'no batch created', 'result' => []);
                     }
@@ -256,24 +265,48 @@ class BatchController extends Controller
                         }
                         $student = $this->studentModel->where('batch_id', $edit_id)->count();
                         if($student > 0) {
-                            $response = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
+                            $response = [
+                                            'status' => 201, 
+                                            'message' => 'Batch Attached With Student, You Cannot Update This', 
+                                            'result' => []
+                                        ];
                         } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
-                                $response = array('status' => 200, 'message' => 'batch updated successfully', 'result' => $update);
+                                $response = [
+                                                'status' => 200, 
+                                                'message' => 'batch updated successfully', 
+                                                'result' => $update
+                                            ];
                             } else {
-                                $response = array('status' => 201, 'message' => 'no batch updated', 'result' => []);
+                                $response = [
+                                                'status' => 201, 
+                                                'message' => 'no batch updated', 
+                                                'result' => []
+                                            ];
                             }
                         }
                     } else {
-                        $response = array('status' => 201, 'message' => 'no batch found', 'result' => []);
+                        $response = [
+                                        'status' => 201, 
+                                        'message' => 'no batch found', 
+                                        'result' => []
+                                    ];
                     }
                 }  
             } else {
-                $response = array('status' => 201, 'message' => 'value not found', 'result' => []);
+                $response = [
+                                'status' => 201, 
+                                'message' => 'value not found', 
+                                'result' => []
+                            ];
             }  
         } else {
-            $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
+            $response = ['
+                            status' => 201, 
+                            'message' => 'something is wrong', 
+                            'result' => []
+                        ];
         }
         return response()->json($response);
         die;
@@ -313,18 +346,26 @@ class BatchController extends Controller
                         die;
                     }
                     $update_arr = [
-                        'is_active' => 1,                    
-                    ];
+                                      'is_active' => 1,                    
+                                  ];
                 } else {
                     $update_arr = [
-                        'is_active' => 0,                    
-                    ];
+                                      'is_active' => 0,                    
+                                  ];
                 }
                 $update = $this->model->where('id', $id)->update($update_arr);
                 if($update) {
-                    $res = array('status' => 200, 'message' => 'Batch Status Change Successfully', 'result' => $update);
+                    $res = [
+                               'status' => 200, 
+                               'message' => 'Batch Status Change Successfully', 
+                               'result' => $update
+                           ];
                 } else {
-                    $res = array('status' => 201, 'message' => 'Batch Status Not Change Successfully', 'result' => []);
+                    $res = [
+                               'status' => 201, 
+                               'message' => 'Batch Status Not Change Successfully', 
+                               'result' => []
+                           ];
                 }
             }
         } else {

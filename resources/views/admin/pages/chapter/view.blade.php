@@ -6,7 +6,7 @@
 		<div class="page-header">
 			<ol class="breadcrumb">
         <li class="breadcrumb-item" ><a href="{{route('admin.subject.list')}}">Subject Management</a></li>
-        <li class="breadcrumb-item" aria-current="page"><a href="{{route('admin.subject.chapter.list', $id)}}">Chapter Management</a></li>
+        <li class="breadcrumb-item" aria-current="page"><a href="{{route('admin.subject.chapter.list', $subject_id)}}">Chapter Management</a></li>
         <li class="breadcrumb-item active" aria-current="page">Chapter View</li>
 			</ol>
 		</div>
@@ -38,7 +38,7 @@
           </div>
 
           <div class="test-footer">
-            <a href="{{route('admin.subject.chapter.list', $id)}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Back</a>
+            <a href="{{route('admin.subject.chapter.list', $subject_id)}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Back</a>
           </div>
         </div>
       <!--// MAIN BODY CONTENT -->
@@ -47,6 +47,6 @@
 @endsection
 @section('scripts')
 <script type="text/javascript">
-  var subjectid = "{{$id}}";
+  var subjectid = "{{$subject_id}}";
 </script>
 @endsection

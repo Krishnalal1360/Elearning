@@ -150,13 +150,24 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::get('/edit/{id}', 'TestSeriesController@edit')->name('admin.test_series.edit');
         Route::post('/status', 'TestSeriesController@status')->name('admin.test_series.status');
         Route::post('/delete', 'TestSeriesController@delete')->name('admin.test_series.delete');
+
         Route::group(['prefix' => 'test'], function () {
             Route::match(['get', 'post'], '/list/{id}', 'TestController@index')->name('admin.test_series.test.list');
             Route::get('/add/{id}', 'TestController@add')->name('admin.test_series.test.add');
             Route::post('/saveUpdate', 'TestController@saveUpdate')->name('admin.test_series.test.saveUpdate');
             Route::get('/view/{id}', 'TestController@view')->name('admin.test_series.test.view');
             Route::get('/edit/{id}', 'TestController@edit')->name('admin.test_series.test.edit');
+            Route::post('/status', 'TestController@status')->name('admin.test_series.test.status');
             Route::post('/delete', 'TestController@delete')->name('admin.test_series.test.delete');
+        });
+        
+        Route::group(['prefix' => 'test/question'], function () {
+            Route::match(['get', 'post'], '/list/{id}', 'QuestionController@index')->name('admin.test_series.test.question.list');
+            Route::get('/add/{id}', 'QuestionController@add')->name('admin.test_series.test.question.add');
+            Route::post('/saveUpdate', 'QuestionController@saveUpdate')->name('admin.test_series.test.question.saveUpdate');
+            Route::get('/view/{id}', 'QuestionController@view')->name('admin.test_series.test.question.view');
+            Route::get('/edit/{id}', 'QuestionController@edit')->name('admin.test_series.test.question.edit');
+            Route::post('/delete', 'QuestionController@delete')->name('admin.test_series.test.question.delete');
         });
     });
 
