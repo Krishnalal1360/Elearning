@@ -23,4 +23,18 @@ class TestSeries extends Model
     {
         return $this->belongsTo('App\Models\Category', 'category_id', 'id');
     }
+    /**
+     * Get the test series subject associated with the test series.
+     */
+    public function getTestSeriesSubject()
+    {
+        return $this->hasMany('App\Models\TestSeriesSubject', 'test_series_id', 'id');
+    }
+    /**
+     * Get the test associated with the test series.
+     */
+    public function getTest()
+    {
+        return $this->hasMany('App\Models\Test', 'test_series_id', 'id');
+    }
 }

@@ -127,7 +127,8 @@ class ChapterController extends Controller
         $editid = base64_decode($id);
         $chapter = $this->model->where('id', $editid)->first();
         if($chapter != null) {
-            return view('admin.pages.chapter.edit', compact('chapter', 'id'));
+            $subject_id = base64_encode($chapter->subject_id);
+            return view('admin.pages.chapter.edit', compact('chapter', 'id', 'subject_id'));
         } else {
             return redirect()->back();
         } 
@@ -195,7 +196,8 @@ class ChapterController extends Controller
         $editid = base64_decode($id);
         $chapter = $this->model->where('id', $editid)->first();
         if($chapter != null) {
-            return view('admin.pages.chapter.view', compact('chapter', 'id'));
+            $subject_id = base64_encode($chapter->subject_id);
+            return view('admin.pages.chapter.view', compact('chapter', 'id', 'subject_id'));
         } else {
             return redirect()->back();
         } 

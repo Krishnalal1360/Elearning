@@ -9,6 +9,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use App\Models\Batch;
+use DateTime;
+use DateTimeZone;
 
 class BatchValidityCheck implements ShouldQueue
 {
@@ -31,9 +33,12 @@ class BatchValidityCheck implements ShouldQueue
      */
     public function handle()
     {
+        $date = new DateTime();
+        $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+        $now_date = $date->format('Y-m-d');
         $batch = Batch::where('id', $this->data)->first();
         if($batch) {
-            if($batch->end_date > now()) {
+            if($batch->end_date > $now_date) {
                 $batch->validity_status = 0;
                 $batch->save();
             }
