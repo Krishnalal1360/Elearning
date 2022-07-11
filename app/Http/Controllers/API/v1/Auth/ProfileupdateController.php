@@ -37,8 +37,8 @@ class ProfileupdateController extends Controller
 
     public function __construct(SmsRepository $smsRepository)
     {
-       
-        
+
+
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
         $this->smsRepository = $smsRepository;
@@ -58,7 +58,7 @@ class ProfileupdateController extends Controller
             if ($student) {
                 $classType = ClassType::findOrFail($student->class_type_id);
                 $degreeType = $classType->degreeType()->pluck('degree_name')->first();
-               // dd($classType->degreeType()->first());
+                // dd($classType->degreeType()->first());
                 $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
                     $query->select('class_name');
                     $query->where('id', $student->class_type_id);
@@ -70,7 +70,7 @@ class ProfileupdateController extends Controller
                 $success['student_degree'] =  $degreeType;
                 $success['student_trade'] =  $tradeType;
                 $success['stydent_class'] =  $classType->class_name;
-                return $this->onSuccess($success, 'Get profile Successfully',200);
+                return $this->onSuccess($success, 'Get profile Successfully', 200);
             } else {
                 return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
             }
@@ -111,12 +111,11 @@ class ProfileupdateController extends Controller
                         'contactemail' =>  $from_mail,
                     );
                     $view_name = 'emails.successRegister';
-                     try{
-                        
+                    try {
+
                         $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
-                     }catch(\Exception $e){
-                                        
-                     }
+                    } catch (\Exception $e) {
+                    }
                 }
                 if (!empty($input['mobile'])) {
                     $studentData = array_merge($studentData, ['mobile' => $input['mobile']]);
@@ -140,7 +139,7 @@ class ProfileupdateController extends Controller
                     $studentData = array_merge($studentData, ['trade_type_id' => $input['trade_type_id']]);
                 }
                 $findStudentData->update($studentData);
-                return $this->onSuccess('Profile Update Successfully', 'Profile Update Successfully',200);
+                return $this->onSuccess('Profile Update Successfully', 'Profile Update Successfully', 200);
             } else {
                 return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
             }
@@ -168,7 +167,7 @@ class ProfileupdateController extends Controller
                 $student->fill([
                     'password' => Hash::make($request->new_password)
                 ])->save();
-                return $this->onSuccess('password change successfully', 'password change successfully',200);
+                return $this->onSuccess('password change successfully', 'password change successfully', 200);
             } else {
                 return $this->sendError('please enter your current password', ['error' => 'please enter your current password'], 400);
             }
@@ -178,50 +177,48 @@ class ProfileupdateController extends Controller
     }
     public function imageUpload(Request $request)
     {
+
+        $success = [];
+        $data = [];
+        $findStudentData = Student::findOrFail(Auth::user()->id);
+
+
+        $validator = Validator::make($request->all(), [
+            'image' => 'required',
+
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+
         if (Auth::check()) {
-            $success = [];
-            $data = [];
-            $findStudentData = Student::findOrFail(Auth::user()->id);
 
-      
-            $validator = Validator::make($request->all(), [
-                'image' => 'required',
-              
-            ]);
-            if ($validator->fails()) {
-                return $this->sendError("Validation required", $validator->errors(), 400);
-            }
-
-          
-
-            if($request->hasFile('image') ){
+            if ($request->hasFile('image')) {
                 $student = Student::findOrFail(Auth::user()->id);
-                $file = $request->file('image'); 
+                $file = $request->file('image');
                 $image = \Image::make($file);
                 $image->orientate();
-                $imageName = 'student'.time()."." . $file->getClientOriginalExtension();
+                $imageName = 'student' . time() . "." . $file->getClientOriginalExtension();
 
                 $rootFolderPath = public_path('student_pic/');
                 if ($student->profile_pic) {
-                    @unlink(public_path('student_pic/'.$student->profile_pic));//unlik uploaded file
+                    @unlink(public_path('student_pic/' . $student->profile_pic)); //unlik uploaded file
                 }
-                
+
                 $image->save($rootFolderPath . $imageName);
-                
-                $data['profile_pic'] = 'student_pic/'.$imageName;
+
+                $data['profile_pic'] = 'student_pic/' . $imageName;
             }
             $update_status = $student->update($data);
 
-            if($update_status){
-              
-                return $this->onSuccess('profile image change successfully', 'profile image change successfully',200);
+            if ($update_status) {
 
-            }else{
+                return $this->onSuccess('profile image change successfully', 'profile image change successfully', 200);
+            } else {
                 return $this->sendError('profile image not uploaded successfully', ['error' => 'profile image not uploaded successfully'], 400);
             }
-
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
 }

@@ -190,7 +190,7 @@ class AuthController extends Controller
 
                 return  $this->onSuccess($success, "Logged in", 200);
             } else {
-                return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+                return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
             }
             //     } else {
             //         return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
@@ -217,7 +217,14 @@ class AuthController extends Controller
             });
             return $this->onSuccess('Logged out', 'Logged out',200);
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
+    }
+     /**
+     * AuthController Unauthorised method.
+     *
+     */
+    public function Unauthorised(Request $request){
+        return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
     }
 }

@@ -26,8 +26,9 @@ if (in_array($version, ['v1'])) {
         Route::group(['middleware' => ['guest:api']], function () {
             // Route::group(['namespace' => 'API\\'.$version.'\\Auth', 'prefix' => $version.'/Auth'], function () {
             // Without Auth
+            Route::any('Unauthorised', 'AuthController@Unauthorised')->name('Unauthorised');
             Route::post('registration', 'AuthController@signup');
-            Route::any('login', 'AuthController@signin')->name('login');
+            Route::any('login', 'AuthController@signin');
             Route::get('category', 'CategoryController@categoryList');
             Route::get('classtype', 'CategoryController@classTypeList');
             Route::post('degreetype', 'CategoryController@degreeTypeList');
