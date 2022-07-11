@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
 header('Access-Control-Allow-Origin: *');
 header('Accept: application/json');
 header("Access-Control-Allow-Headers: X-API-KEY, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Request-Method, Authorization");
@@ -17,38 +18,37 @@ header("Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE");
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-    
+
 
 $version = request()->segment(2);
-if(in_array($version, ['v1'])) {
-	Route::group(['namespace' => 'API\\'.$version.'\\Auth', 'prefix' => $version.'/Auth'], function () {
-        // Without Auth
-        Route::post('registration', 'AuthController@signup');
-        Route::post('login', 'AuthController@signin');
+if (in_array($version, ['v1'])) {
+    Route::group(['namespace' => 'API\\'.$version.'\\Auth','prefix' => $version], function () {
+        Route::group(['middleware' => ['guest:api']], function () {
+            // Route::group(['namespace' => 'API\\'.$version.'\\Auth', 'prefix' => $version.'/Auth'], function () {
+            // Without Auth
+            Route::any('Unauthorised', 'AuthController@Unauthorised')->name('Unauthorised');
+            Route::post('registration', 'AuthController@signup');
+            Route::any('login', 'AuthController@signin');
+            Route::get('category', 'CategoryController@categoryList');
+            Route::get('classtype', 'CategoryController@classTypeList');
+            Route::post('degreetype', 'CategoryController@degreeTypeList');
+            Route::post('tradetype', 'CategoryController@tradeTypeList');
+            Route::post('forgetpassword', 'ForgetPasswordController@resetPassword');
+            Route::get('reset-password/{email}', 'ForgetPasswordController@forgetPassword');
+            Route::get('email-varify/{id}', 'ForgetPasswordController@verifyEmail');
+        });
 
-        Route::get('category', 'CategoryController@categoryList');
-        Route::get('classtype', 'CategoryController@classTypeList');
-        Route::post('degreetype', 'CategoryController@degreeTypeList');
-        Route::post('tradetype', 'CategoryController@tradeTypeList');
-        Route::post('forgetpassword', 'ForgetPasswordController@resetPassword');
-        Route::get('reset-password/{email}', 'ForgetPasswordController@forgetPassword');
-        Route::get('email-varify/{id}', 'ForgetPasswordController@verifyEmail');
-        
-        
-        
+        Route::group(['middleware' => 'auth:api'], function () {
+            // Route::group(['namespace' => 'API\\' . $version . '\\Auth', 'prefix' => $version . '/Auth', 'middleware' => ['auth:api']], function () {
+            //With Auth
+            Route::post('logout', 'AuthController@logout');
+            Route::prefix('profile')->group(function () {
+                Route::get('view', 'ProfileupdateController@getProfile');
+                Route::post('update', 'ProfileupdateController@profileUpdate');
+                Route::post('imgupload', 'ProfileupdateController@imageUpload');
+                Route::post('changepassword', 'ProfileupdateController@changePassword');
+            });
+            
+        });
     });
-
-
-
-    Route::group(['namespace' => 'API\\'.$version.'\\Auth', 'prefix' => $version.'/Auth', 'middleware' => ['auth:api']], function () {
-        //With Auth
-        Route::post('logout', 'AuthController@logout');
-        Route::get('profile', 'ProfileupdateController@getProfile');
-        Route::post('profileupdate', 'ProfileupdateController@profileUpdate');
-        Route::post('profileimgupload', 'ProfileupdateController@imageUpload');
-        Route::post('changepassword', 'ProfileupdateController@changePassword');
-    });
-
 }
-
-
