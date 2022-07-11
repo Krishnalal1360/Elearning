@@ -53,7 +53,7 @@ class ForgetPasswordController extends Controller
             ]
         );
         if ($validator->fails()) {
-            return $this->sendError('Error validation', $validator->errors());
+            return $this->sendError('Error validation', $validator->errors(),400);
         }
         $student = Student::where('email', $request->email)->first();
         if ($student) {
@@ -73,12 +73,13 @@ class ForgetPasswordController extends Controller
             try {
 
                 $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
-                return $this->sendResponse('password reset link send', 'password reset link send');
+              
+               return $this->onSuccess('password reset link send', 'password reset link send',200);
             } catch (\Exception $e) {
                 return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
             }
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('email not registered.', ['error' => 'email not registered'], 400);
         }
     }
     public function forgetPassword(Request $request, $email)
@@ -88,11 +89,12 @@ class ForgetPasswordController extends Controller
             [
 
                 'password' => 'required|min:6',
+                'email' => 'required',
 
             ]
         );
         if ($validator->fails()) {
-            return $this->sendError('Error validation', $validator->errors());
+            return $this->sendError('Error validation', $validator->errors(),400);
         }
         $studentEmail = base64_decode($email);
         $student = Student::where('email', $studentEmail)->first();
@@ -100,9 +102,10 @@ class ForgetPasswordController extends Controller
             $student->fill([
                 'password' => Hash::make($request->password)
             ])->save();
-            return $this->sendResponse('password change', 'password change');
+            return $this->onSuccess('password change', 'password change',200);
+           
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
     public function verifyEmail($id)

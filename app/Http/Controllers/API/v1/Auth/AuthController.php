@@ -40,8 +40,6 @@ class AuthController extends Controller
 
     public function __construct(SmsRepository $smsRepository)
     {
-      
-        
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
         $this->smsRepository = $smsRepository;
@@ -57,25 +55,20 @@ class AuthController extends Controller
             
             'full_name' => 'required',
             'email' => 'required|email|unique:students',
-            //  'email_verified_at' => 'required',
-            //  'email_verified' => 'required',
             'mobile' => 'required|unique:students',
-            //'mobile_verified' => 'required',
-
             'educational_board' => 'required',
             'college_name' => 'required',
-
             'class_type_id' => 'required',
             'degree_type_id' => 'required',
             'trade_type_id' => 'required',
-            // 'isactive'=>'required',
             'password' => 'required|min:6',
             // 'confirm_password' => 'required|same:password',
             'device_type' => 'required',
             'device_token' => 'required',
         ]);
         if ($validator->fails()) {
-            return $this->sendError('Error validation', $validator->errors());
+        
+            return $this->sendError('Error validation', $validator->errors(),400);
         }
         $input = $request->all();
         $studentData = [];
@@ -148,7 +141,7 @@ class AuthController extends Controller
              }
 
 
-            return $this->sendResponse('Student created successfully.', 'Student created successfully.', 200);
+            return $this->onSuccess('Student created successfully.', 'Student created successfully.', 200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
         }
@@ -222,7 +215,7 @@ class AuthController extends Controller
             Auth::user()->tokens->each(function ($token, $key) {
                 $token->delete();
             });
-            return $this->sendResponse('Logged out', 'Logged out');
+            return $this->onSuccess('Logged out', 'Logged out',200);
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
         }

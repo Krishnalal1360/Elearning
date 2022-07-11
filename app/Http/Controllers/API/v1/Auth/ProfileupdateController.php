@@ -37,7 +37,7 @@ class ProfileupdateController extends Controller
 
     public function __construct(SmsRepository $smsRepository)
     {
-      
+       
         
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
@@ -70,12 +70,12 @@ class ProfileupdateController extends Controller
                 $success['student_degree'] =  $degreeType;
                 $success['student_trade'] =  $tradeType;
                 $success['stydent_class'] =  $classType->class_name;
-                return $this->sendResponse($success, 'Get profile Successfully',200);
+                return $this->onSuccess($success, 'Get profile Successfully',200);
             } else {
                 return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
             }
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
     public function profileUpdate(Request $request)
@@ -140,12 +140,12 @@ class ProfileupdateController extends Controller
                     $studentData = array_merge($studentData, ['trade_type_id' => $input['trade_type_id']]);
                 }
                 $findStudentData->update($studentData);
-                return $this->sendResponse('Profile Update Successfully', 'Profile Update Successfully',200);
+                return $this->onSuccess('Profile Update Successfully', 'Profile Update Successfully',200);
             } else {
                 return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
             }
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
     /**
@@ -168,12 +168,12 @@ class ProfileupdateController extends Controller
                 $student->fill([
                     'password' => Hash::make($request->new_password)
                 ])->save();
-                return $this->sendResponse('password change successfully', 'password change successfully',200);
+                return $this->onSuccess('password change successfully', 'password change successfully',200);
             } else {
                 return $this->sendError('please enter your current password', ['error' => 'please enter your current password'], 400);
             }
         } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 400);
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
     public function imageUpload(Request $request)
@@ -210,10 +210,11 @@ class ProfileupdateController extends Controller
                 
                 $data['profile_pic'] = 'student_pic/'.$imageName;
             }
+            $update_status = $student->update($data);
 
-            if($data){
-                $update_status = $student->update($data);
-                return $this->sendResponse('profile image change successfully', 'profile image change successfully',200);
+            if($update_status){
+              
+                return $this->onSuccess('profile image change successfully', 'profile image change successfully',200);
 
             }else{
                 return $this->sendError('profile image not uploaded successfully', ['error' => 'profile image not uploaded successfully'], 400);
