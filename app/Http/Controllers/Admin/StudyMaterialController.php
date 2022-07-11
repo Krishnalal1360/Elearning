@@ -1,0 +1,370 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Carbon\Carbon;
+use Image;
+use File;
+use Hash;
+use DB;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Category;
+use App\Models\Batch;
+use App\Models\Subject;
+use App\Models\Classs;
+use App\Models\Chapter;
+use App\Models\StudyMetarial;
+use Storage;
+/**
+ * Class StudyMaterialController.
+ */
+class StudyMaterialController extends Controller
+{
+   /**
+     * @var model
+     * @var categoryModel
+     * @var batchModel
+     * @var subjectModel
+     * @var classModel
+     * @var chapterModel
+    */
+    protected $model;
+    protected $categoryModel;
+    protected $batchModel;
+    protected $subjectModel;
+    protected $classModel;
+    protected $chapterModel;
+    
+    /**
+     * StudyMaterialController constructor.
+     *
+     * @param model $model
+     * @param categoryModel $categoryModel
+     * @param batchModel $batchModel
+     * @param subjectModel $subjectModel
+     * @param classModel $classModel
+     * @param chapterModel $chapterModel
+    */
+    public function __construct()
+    {
+        $this->model = new StudyMetarial; 
+        $this->categoryModel = new Category;       
+        $this->batchModel = new Batch;       
+        $this->subjectModel = new Subject;       
+        $this->classModel = new Classs;       
+        $this->chapterModel = new Chapter;       
+    }
+    /**
+     * StudyMaterialController class list method.
+     *
+     */
+    public function index(Request $req)
+    {
+        if($req->post()){
+            $draw = $req->draw;
+            $row = $req->start;
+            $rowperpage = $req->length; // Rows display per page
+            $columnIndex = $req->order[0]['column']; // Column index
+            $columnName = $req->columns[$columnIndex]['data'] ? $req->columns[$columnIndex]['data'] : 'id'; // Column name
+            $columnSortOrder = $req->order[0]['dir']; // asc or desc
+            ## Total number of records without filtering
+            $outputtotalRecord = $this->model
+                                      ->get()
+                                      ->count();
+            ## Total number of record with filtering
+            $outputtotalRecordwithFilter = $this->model;
+            ## Fetch records
+            $outputs = $this->model
+                            ->select(DB::raw("study_materials.*"))
+                            ->orderBy($columnName, $columnSortOrder)
+                            ->skip($row)
+                            ->take($rowperpage);            
+            $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->get()->count();
+            $outputs = $outputs->get();
+            $data = array();
+            if($outputs) {
+                foreach($outputs as $output) {
+                    if($output->is_active == 1) {
+                        $status = 'Active';
+                        $icon = '<i class="fa fa-toggle-on" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $status = 'Inactive';
+                        $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
+                    }
+                    $file_name = '';
+                    if(isset($output->pdf_file)){       
+                        $i = 1;             
+                        foreach(json_decode($output->pdf_file) as $val){                           
+                            $url = url('storage/studymaterials_pdf/'.$val);
+                            $file_name .= '<a href="'. $url.'" target="_blank">Pdf '.$i.' </a>';                       
+                            $i++;
+                        }
+                    }
+                    $data[] = array(
+                        "id"=>$output->id,
+                        "category_name"=> isset($output->getCategory->name) ? $output->getCategory->name : ' ',
+                        "batch_name"=> isset($output->getBatch->batch_name) ? $output->getBatch->batch_name : ' ',
+                        "subject_name"=> isset($output->getSubject->subject_name) ? $output->getSubject->subject_name : ' ',                       
+                        "chapter_name"=> isset($output->getChapter->chapter_name) ? $output->getChapter->chapter_name : ' ',                       
+                        "class_name"=> isset($output->getClass->class_name) ? $output->getClass->class_name : ' ',                       
+                        "pdf_file_links"=> $file_name,                       
+                        "youtube_link"=>isset($output->youtube_link) ? $output->youtube_link : ' ',                       
+                        "action"=>'<a href="'.route('admin.studymaterial.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                        '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                        '<a href="javascript:void(0)" class="study_material_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
+                        '<a href="javascript:void(0)" class="study_material_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
+                                </div>
+                              </div>',
+
+                    );
+                }
+            }
+            $response = array(
+                "draw" => intval($draw),
+                "iTotalRecords" => $outputtotalRecord,
+                "iTotalDisplayRecords" => $outputtotalRecordwithFilter,
+                "aaData" => $data
+            );
+            echo json_encode($response);die;
+        }
+        return view('admin.pages.studymaterial.list');
+    }
+    /**
+     * StudyMaterialController class add method.
+     *
+     */
+    public function add(Request $req)
+    {
+        $category = $this->categoryModel->get();
+        return view('admin.pages.studymaterial.add', compact('category'));
+    }
+
+    /**
+     * StudyMaterialController get batch list method.
+     *
+     */
+    public function getCaterogyBatch(Request $req)
+    {
+        try {
+            $batch = $this->batchModel->where('cat_id',$req->catId )->where('is_active', 1)->get();
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch];
+            return response()->json($myArray);
+        } catch(\Exception $e) {
+            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
+            return response()->json($myArray);
+        }  
+    }
+
+    /**
+     * StudyMaterialController get subject list method.
+     *
+    */
+    public function getBatchSubject(Request $req)
+    {
+        try {
+            $subject = $this->subjectModel->where('batch_id',$req->batchId )->where('is_active', 1)->get();
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $subject];
+            return response()->json($myArray);
+        } catch(\Exception $e) {
+            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
+            return response()->json($myArray);
+        }  
+    }
+    /**
+     * StudyMaterialController get chapter list method.
+     *
+    */
+    public function getSubjectchapter(Request $req)
+    {
+        try {            
+            $chapter =$this->chapterModel->where('subject_id',$req->subjectId )->get();            
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $chapter];
+            return response()->json($myArray);
+        } catch(\Exception $e) {
+            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
+            return response()->json($myArray);
+        }  
+    }
+    /**
+     * StudyMaterialController get class list method.
+     *
+    */
+    public function getsubjectclass(Request $req)
+    {
+        try {
+            $classes = $this->classModel->where('batch_id',$req->batchId )->where('subject_id',$req->subjectId )->get();          
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $classes];
+            return response()->json($myArray);
+        } catch(\Exception $e) {
+            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
+            return response()->json($myArray);
+        }  
+    }
+    /**
+     * StudyMaterialController class save and update method.
+     *
+     */
+    public function saveUpdate(Request $req)
+    {        
+        if ($req->post()) {
+            $category_name = $req->category_name;
+            $batch_name = $req->batch_name;
+            $subject_name = $req->subject_name;
+            $chapter_name = $req->chapter_name;
+            $class_name = $req->class_name;
+            $pdf_file = $req->pdf_file;
+            $youtube_link = $req->youtube_link;
+            $status = $req->status;
+            $edit_id = $req->edit_id;
+            $study_material_add_rules = [
+                'category_name'    => 'required',
+                'batch_name' => 'required',         
+                'subject_name' => 'required',                    
+                'chapter_name' => 'required',            
+                'class_name' => 'required',            
+                'pdf_file' => 'required',            
+                //'pdf_file' => 'required|mimes:pdf',            
+                'youtube_link' => 'required|url',            
+                'status' => 'required',
+                ];
+            $messsages = array(
+                'category_name.required'=>'The Category field is Required'  
+            );
+            $validator = Validator::make($req->all(), $study_material_add_rules, $messsages);                
+            if ($validator->fails()) {
+                $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
+                return response()->json($response);
+            }                
+            if($edit_id != '') {
+                if($edit_id == 0) {
+                    $filename = array();                                                   
+                    if($req->hasFile('pdf_file')) {
+                        $files = $req->file('pdf_file');
+                        foreach($files as $key => $file){                        
+                            if($file->isValid()){                                
+                                $uniqueFileName = time().$file->getClientOriginalName();  
+                                $path = 'public/studymaterials_pdf/' . $uniqueFileName;                             
+                                if($file->extension() == 'pdf'){
+                                   $filename[$key] =  $uniqueFileName;                                   
+                                   if (!file_exists($path)) {
+                                       Storage::put($path, File::get($file));
+                                    }
+                                }
+                            }
+                        }
+                    }                   
+                    $insert_arr = [
+                        'category_id' => $category_name,
+                        'batch_id' => $batch_name,
+                        'subject_id' => $subject_name,
+                        'chapter_id' => $chapter_name,                                      
+                        'class_id' => $class_name,                                      
+                        'pdf_file' => json_encode($filename),                                      
+                        'youtube_link' => $youtube_link,                                      
+                        'is_active' => $status,                                      
+                    ];                    
+                    $insert = $this->model->create($insert_arr);  
+                    if($insert) {                        
+                        $response = array('status' => 200, 'message' => 'Study material created successfully', 'result' => $insert);
+                    } else {
+                        $response = array('status' => 201, 'message' => 'no Study material created', 'result' => []);
+                    }
+                } else {
+                    $class = $this->model->where('id', $edit_id)->first();
+                    if($class != null) {
+                        $update_arr = [
+                            'category_id' => $category_name,
+                            'batch_id' => $batch_name,
+                            'subject_id' => $subject_name,
+                            'chapter_id' => $chapter_name,                                      
+                            'class_id' => $class_name,                                      
+                            'pdf_file' => $pdf_file,                                      
+                            'youtube_link' => $youtube_link,                                      
+                            'is_active' => $status,                   
+                        ];                        
+                        $update = $this->model->where('id', $edit_id)->update($update_arr);
+                        if($update) {
+                            $response = array('status' => 200, 'message' => 'Study material updated successfully', 'result' => $update);
+                        } else {
+                            $response = array('status' => 201, 'message' => 'no Study material updated', 'result' => []);
+                        }                        
+                    } else {
+                        $response = array('status' => 201, 'message' => 'no Study material found', 'result' => []);
+                    }
+                }  
+            } else {
+                $response = array('status' => 201, 'message' => 'value not found', 'result' => []);
+            }  
+        } else {
+            $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
+        }
+        return response()->json($response);
+        die;
+    }
+    /**
+     * StudyMaterialController class view method.
+     *
+     */
+    public function view($id)
+    {
+        $id = base64_decode($id);
+        $studymaterial = $this->model->where('id', $id)->first();
+        if($studymaterial != null) {
+            return view('admin.pages.studymaterial.view', compact('studymaterial'));
+        } else {
+            return redirect()->route('admin.studymaterial.list');
+        } 
+    }
+    /**
+     * StudyMaterialController class status method.
+     *
+     */
+    public function status(Request $req)
+    {
+        $id = base64_decode($req->id);
+        $studymaterial = $this->model->where('id', $id)->first();        
+        if($studymaterial != null) {
+            if($studymaterial->is_active == 0) {
+                $update_arr = [
+                    'is_active' => 1,                    
+                ];
+            } else {
+                $update_arr = [
+                    'is_active' => 0,                    
+                ];
+            }
+            $update = $this->model->where('id', $id)->update($update_arr);
+            if($update) {
+                $res = array('status' => 200, 'message' => 'Status Change Successfully', 'result' => $update);
+            }else{
+                $res = array('status' => 201, 'message' => 'Status Not Change Successfully', 'result' => []);
+            }
+        } else {
+            return redirect()->route('admin.studymaterial.list');
+        }
+        return response()->json($res);
+        die;
+    }
+    /**
+     * StudyMaterialController class edit method.
+     *
+     */
+    public function edit($id)
+    {
+        $id = base64_decode($id);
+        $studymaterial = $this->model->where('id', $id)->first();
+        $category = $this->categoryModel->get();        
+        $batch = $this->batchModel->get(); 
+        $subject = $this->subjectModel->get();
+        $chapter = $this->chapterModel->get();
+        $class = $this->classModel->get();
+        if($class != null) {
+            return view('admin.pages.studymaterial.edit', compact('category','class', 'batch', 'subject', 'chapter','studymaterial'));
+        } else {
+            return redirect()->route('admin.studymaterial.list');
+        } 
+    }
+}

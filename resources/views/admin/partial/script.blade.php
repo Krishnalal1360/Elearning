@@ -83,6 +83,16 @@
     var test_series_save_update="{{route('admin.test_series.saveUpdate')}}";
     var test_series_status="{{route('admin.test_series.status')}}";
     var test_series_delete="{{route('admin.test_series.delete')}}";   
+
+    /*************Study Material Manager*************/
+    var study_material_list="{{route('admin.studymaterial.list')}}";
+    var study_material_category_batch_list="{{route('admin.studymaterial.getcaterogybatch')}}";
+    var study_material_subject_list="{{route('admin.studymaterial.getbatchsubject')}}";
+    var study_material_chapter_list="{{route('admin.studymaterial.getsubjectchapter')}}";
+    var study_material_class_list="{{route('admin.studymaterial.getsubjectclass')}}";
+    var study_material_save_update="{{route('admin.studymaterial.saveUpdate')}}";
+    var study_material_status="{{route('admin.studymaterial.status')}}";
+
   </script>
 
   <script type="text/javascript">

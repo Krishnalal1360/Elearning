@@ -38,7 +38,7 @@
 		</li>
 
 		<li class="slide">
-			<a class="side-menu__item" href="javascript:void(0);">
+			<a class="side-menu__item" href="{{route('admin.studymaterial.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/study_materials.svg')}}" alt="study meterial management">
 				<span class="side-menu__label">Manage Study Metarials </span>
 			</a>
