@@ -42,7 +42,7 @@ class SubscriptionController extends Controller
         if (Auth::check()) {
             $success = [];
 
-            $paymentType = SitePaymentType::select('id','name', 'monthly', 'half_yearly', 'annual')->groupBy('name')->get();
+            $paymentType = SitePaymentType::select('id', 'name', 'monthly', 'half_yearly', 'annual')->groupBy('name')->get();
 
             $success['subcriptions'] = $paymentType;
 

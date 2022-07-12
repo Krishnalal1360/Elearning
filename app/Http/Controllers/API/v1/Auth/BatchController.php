@@ -34,7 +34,7 @@ class BatchController extends Controller
         $this->company_name =  config()->get('services.sitesettings.company_name');
         $this->smsRepository = $smsRepository;
     }
-      /**
+    /**
      * BatchController batch list method.
      *
      */
@@ -42,20 +42,20 @@ class BatchController extends Controller
     {
         if (Auth::check()) {
             $success = [];
-            if(Auth::user()->category_id){
-                $getcatName=Category::findOrFail(Auth::user()->category_id);
-                $batch =$getcatName->getBatch()->get();
-                $success['batches']=$batch;
-                $success['cat_name']=$getcatName->name;
+            if (Auth::user()->category_id) {
+                $getcatName = Category::findOrFail(Auth::user()->category_id);
+                $batch = $getcatName->getBatch()->get();
+                $success['batches'] = $batch;
+                $success['cat_name'] = $getcatName->name;
                 return $this->onSuccess($success, 'Get batch list Successfully', 200);
-            }else{
+            } else {
                 return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
-            }    
-        }else {
+            }
+        } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
-      /**
+    /**
      * BatchController batch details method.
      *
      */
@@ -71,18 +71,16 @@ class BatchController extends Controller
         if (Auth::check()) {
             $success = [];
             $studentData = [];
-                $batchDetails = Batch::findOrFail($request->batch_id);
-                $getcatName=$batchDetails->getCategory()->pluck('name')->first();
-               
-                $success['batch']=$batchDetails;
-              
-                $success['cat_name']=$getcatName;
-                return $this->onSuccess($success, 'Get batch details Successfully', 200);    
-            
-        }else {
+            $batchDetails = Batch::findOrFail($request->batch_id);
+            $getcatName = $batchDetails->getCategory()->pluck('name')->first();
+            $classes = $batchDetails->getClasses()->count();
+
+            $success['batch'] = $batchDetails;
+            $success['class_count'] = $classes;
+            $success['cat_name'] = $getcatName;
+            return $this->onSuccess($success, 'Get batch details Successfully', 200);
+        } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
-   
-
 }
