@@ -24,7 +24,6 @@ $version = request()->segment(2);
 if (in_array($version, ['v1'])) {
     Route::group(['namespace' => 'API\\'.$version.'\\Auth','prefix' => $version], function () {
         Route::group(['middleware' => ['guest:api']], function () {
-            // Route::group(['namespace' => 'API\\'.$version.'\\Auth', 'prefix' => $version.'/Auth'], function () {
             // Without Auth
             Route::any('Unauthorised', 'AuthController@Unauthorised')->name('Unauthorised');
             Route::post('registration', 'AuthController@signup');
@@ -39,14 +38,21 @@ if (in_array($version, ['v1'])) {
         });
 
         Route::group(['middleware' => 'auth:api'], function () {
-            // Route::group(['namespace' => 'API\\' . $version . '\\Auth', 'prefix' => $version . '/Auth', 'middleware' => ['auth:api']], function () {
             //With Auth
             Route::post('logout', 'AuthController@logout');
             Route::prefix('profile')->group(function () {
                 Route::get('view', 'ProfileupdateController@getProfile');
                 Route::post('update', 'ProfileupdateController@profileUpdate');
                 Route::post('imgupload', 'ProfileupdateController@imageUpload');
+                Route::post('categoryadd', 'ProfileupdateController@categoryAdd');
                 Route::post('changepassword', 'ProfileupdateController@changePassword');
+            });
+            Route::prefix('batch')->group(function () {
+                Route::get('list', 'BatchController@list');
+                Route::post('details', 'BatchController@details');  
+            });
+            Route::prefix('subscription')->group(function () {
+                Route::get('list', 'SubscriptionController@list');  
             });
             
         });

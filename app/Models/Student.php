@@ -70,4 +70,13 @@ class Student extends Authenticatable
     {
         return $this->hasMany('App\Models\StudentDeviceToken', 'id', 'student_id');
     }
+     /**
+     * Use Accessor for image with url .
+     */
+    public function getProfilePicAttribute($value)
+    {
+
+        $url = \URL::to('/');
+        return $url . '/student_pic/' . $value;
+    }
 }
