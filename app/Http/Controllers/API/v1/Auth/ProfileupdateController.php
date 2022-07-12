@@ -53,6 +53,7 @@ class ProfileupdateController extends Controller
         if (Auth::check()) {
             $success = [];
             $studentData = [];
+            $studentCat = '';
             $student = Student::findOrFail(Auth::user()->id);
             //profile update
             if ($student) {
@@ -66,10 +67,14 @@ class ProfileupdateController extends Controller
                     $query->select('degree_name');
                     $query->where('id', $student->degree_type_id);
                 }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
+                if($student->category_id){
+                   $studentCat= $student->getCategory()->pluck('name')->first(); 
+                }
                 $success['student'] =  $student;
                 $success['student_degree'] =  $degreeType;
                 $success['student_trade'] =  $tradeType;
                 $success['stydent_class'] =  $classType->class_name;
+                $success['stydent_category'] =$studentCat;
                 return $this->onSuccess($success, 'Get profile Successfully', 200);
             } else {
                 return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);
@@ -175,14 +180,15 @@ class ProfileupdateController extends Controller
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
+    /**
+     * ProfileupdateController image upload method.
+     *
+     */
     public function imageUpload(Request $request)
     {
 
         $success = [];
         $data = [];
-        $findStudentData = Student::findOrFail(Auth::user()->id);
-
-
         $validator = Validator::make($request->all(), [
             'image' => 'required',
 
@@ -192,7 +198,7 @@ class ProfileupdateController extends Controller
         }
 
         if (Auth::check()) {
-
+            $findStudentData = Student::findOrFail(Auth::user()->id);
             if ($request->hasFile('image')) {
                 $student = Student::findOrFail(Auth::user()->id);
                 $file = $request->file('image');
@@ -207,7 +213,7 @@ class ProfileupdateController extends Controller
 
                 $image->save($rootFolderPath . $imageName);
 
-                $data['profile_pic'] = 'student_pic/' . $imageName;
+                $data['profile_pic'] =  $imageName;
             }
             $update_status = $student->update($data);
 
@@ -217,6 +223,30 @@ class ProfileupdateController extends Controller
             } else {
                 return $this->sendError('profile image not uploaded successfully', ['error' => 'profile image not uploaded successfully'], 400);
             }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+    /**
+     * ProfileupdateController add category method.
+     *
+     */
+    public function categoryAdd(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'category_id' => 'required',
+
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        $success = [];
+        if (Auth::check()) {
+            $student = Student::findOrFail(Auth::user()->id);
+            $student->fill([
+                'category_id' => $request->category_id
+            ])->save();
+            return $this->onSuccess('category update successfully', 'category update successfully', 200);
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }

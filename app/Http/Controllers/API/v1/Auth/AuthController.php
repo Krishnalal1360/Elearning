@@ -32,8 +32,6 @@ use App\Repositories\SmsRepository;
 class AuthController extends Controller
 {
     use ApiHelpers;
-   
-  
     protected $from_mail;
     protected $company_name;
     protected $smsRepository;
@@ -105,22 +103,6 @@ class AuthController extends Controller
             $studentDataDevice['is_active'] = 1;
             //create device token 
             $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
-            // $from_mail = $this->from_mail;
-            // $company_name = $this->company_name;
-
-            // $to = $student->email;
-            // $data['studnt_id'] = $student->id;
-            // $data['email_verified'] = $student->email_verified;
-            // $data['full_name'] = $student->full_name;
-            // $data['contactemail'] = $from_mail;
-            // try {
-            //     Mail::send('emails.emailVerify', $data, function ($message) use ($to, $from_mail, $company_name) {
-            //         $message->from($from_mail, $company_name);
-            //         $message->to($to);
-            //         $message->subject('Email Verify');
-            //     });
-            // } catch (\Exception $e) {
-            // }
             $to_email = $student->email;
             $to_name  = $student->full_name;
             $subject = 'Your Have Successfully Register';
