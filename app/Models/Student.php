@@ -14,7 +14,7 @@ class Student extends Authenticatable
     use Notifiable;
     use HasApiTokens;
     protected $table = 'students';
-
+    public $appends = ['profile_pic'];
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
     

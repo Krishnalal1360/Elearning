@@ -51,9 +51,13 @@ if (in_array($version, ['v1'])) {
                 Route::get('list', 'BatchController@list');
                 Route::post('details', 'BatchController@details');  
             });
+            Route::prefix('class')->group(function () {
+                Route::post('list', 'BatchClassesController@list');  
+            });
             Route::prefix('subscription')->group(function () {
                 Route::get('list', 'SubscriptionController@list');  
             });
+            
             
         });
     });

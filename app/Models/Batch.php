@@ -7,18 +7,26 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use URL;
+
 class Batch extends Model
 {
     use HasFactory;
     use Notifiable;
     protected $table = 'batchs';
-   // public $appends = ['batch_image'];
+    public $appends = ['batch_image'];
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
     protected $fillable = [
         'batch_name', 'batch_desc', 'cat_id', 'batch_image', 'start_date', 'end_date', 'batch_price', 'batch_discount_price', 'paid_type', 'is_active', 'validity_status'
     ];
+     /**
+     * Get the classes associated with the batch.
+     */
+    public function getClasses()
+    {
+        return $this->hasMany('App\Models\Classs', 'batch_id', 'id');
+    }
     /**
      * Get the category associated with the batch.
      */
@@ -40,13 +48,13 @@ class Batch extends Model
     {
         return $this->hasMany('App\Models\Subject', 'batch_id', 'id');
     }
-     /**
+    /**
      * Use Accessor for image with url .
      */
-   public function getBatchImageAttribute($value)
-{
+    public function getBatchImageAttribute($value)
+    {
 
-    $url=\URL::to('/');
-    return $url.'/admin/images/batch/'.$value;
-}
+        $url = \URL::to('/');
+        return $url . '/admin/images/batch/' . $value;
+    }
 }
