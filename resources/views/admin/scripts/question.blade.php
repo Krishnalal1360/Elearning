@@ -1,0 +1,200 @@
+<script>
+$(document).ready(function(){
+//==========================Question List Page Start===============================//
+    var dataTable = $('#question-manager').DataTable({
+        scrollY:        false,
+        scrollX:        true,
+        scrollCollapse: true,
+        fixedColumns:{
+            leftColumns: 0,
+            rightColumns: 1
+        },
+        'processing': true,
+        'serverSide': true,
+        'serverMethod': 'post', 
+        'ajax': {
+            headers: {
+                'X-CSRF-TOKEN': csrf_token,
+                '_token' : csrf_token
+            },
+            'url':base_url+'admin/test-series/test/question/list/'+testId,
+            'data': function(data) {
+                // Read values
+                var name_filter = $('#name_filter').val();
+                // Append to data
+                data.name_filter = name_filter; 
+            }
+        },
+        "drawCallback": function (settings) { 
+            // Here the response
+            var response = settings.json;
+            $('.total_question').html('Total No of Question: '+response.iTotalDisplayRecords);
+        },
+        'columns': [
+            { data: 'questions' },
+            { data: 'action' },
+        ],
+        'columnDefs': [ {
+            'targets': [1], /* column index */
+            'orderable': false, /* true or false */
+        }]
+    });
+    $('body').on('keyup', '.name_search_filter', function() {
+        dataTable.draw();
+    })
+//==========================Question Add Start===============================//
+    $('body').on('click', '.add_question', function(e) {
+        e.preventDefault();
+        var err = 0;
+        var that = $(this);
+        that.attr('disabled', true);
+        $('.form_input').css('border', '1px solid #e8ebf3'); 
+        $('.form-control').css('border', '1px solid #e8ebf3');   
+        $(".form_input").each(function (item) {
+            if($(this).val()=='') {
+                err = 1;
+                $(this).css('border', '1px solid #f00');   
+                $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
+            }  
+        }); 
+        if(ques.getData() == '') {
+            err = 1;
+            $('.question1').css('border', '1px solid #f00');   
+            $('.question').html('question is required');  
+        } 
+        var formData = new FormData($('#question_add_frm')[0]);
+        formData.append("question", ques.getData());    
+        if(err == 0) {
+            $.ajax({
+                data : formData,
+                url: question_save_update,
+                type: "POST",
+                headers: {
+                    'X-CSRF-TOKEN': csrf_token,
+                    '_token' : csrf_token
+                }, 
+                contentType: false,
+                processData: false,    
+                dataType: 'JSON',
+                success:function (data) {
+                    if (data.status == 200) {
+                        Swal.fire({
+                        title: data.message,
+                        confirmButtonColor: '#3085d6',
+                        confirmButtonText: 'Ok'
+                        }).then((result) => {
+                            if (result.value) {
+                                window.location.href= question_list;
+                            }
+                        })
+                    } else {
+                        $('.test_question_error').html(data.message);
+                        that.attr('disabled', false);
+                    }
+                }, error:function (data) { 
+                    $('.test_question_error').html(data.message);                      
+                    that.attr('disabled', false);           
+                }
+            })
+            
+        } else {
+            that.attr('disabled', false);
+        }
+    })
+//==========================Question Edit Start===============================//
+    $('body').on('click', '.edit_question', function(e) {
+        e.preventDefault();
+        var err = 0;
+        var that = $(this);
+        that.attr('disabled', true);
+        $('.form_input').css('border', '1px solid #e8ebf3'); 
+        $('.form-control').css('border', '1px solid #e8ebf3');   
+        $(".form_input").each(function (item) {
+            if($(this).val()=='') {
+                err = 1;
+                $(this).css('border', '1px solid #f00');   
+                $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
+            }  
+        }); 
+        var formData = new FormData($('#question_edit_frm')[0]);
+        formData.append("question", ques.getData());      
+        if(err == 0) {
+            $.ajax({
+                data : formData,
+                url: question_save_update,
+                type: "POST",
+                headers: {
+                    'X-CSRF-TOKEN': csrf_token,
+                    '_token' : csrf_token
+                }, 
+                contentType: false,
+                processData: false,    
+                dataType: 'JSON',
+                success:function (data) {
+                    if (data.status == 200){
+                        Swal.fire({
+                        title: data.message,
+                        confirmButtonColor: '#3085d6',
+                        confirmButtonText: 'Ok'
+                        }).then((result) => {
+                            if (result.value) {
+                                window.location.href= question_list;
+                            }
+                        })
+                    } else {
+                        $('.question_edit_error').html(data.message);
+                        that.attr('disabled', false);
+                    }
+                }, error:function (data) { 
+                    $('.question_edit_error').html(data.message);                      
+                    that.attr('disabled', false);           
+                }
+            })
+            
+        } else {
+            that.attr('disabled', false);
+        }
+    })
+    $('body').on('keyup', '.option1, .option2, .option3, .option4', function() {
+        $(this).css('border', '1px solid #e8ebf3');
+        $('.'+$(this).attr('name')).html('');
+    })
+    $('body').on('change', '.correct_option1', function() {
+        $(this).css('border', '1px solid #e8ebf3');
+        $('.'+$(this).attr('name')).html('');
+    })
+//==========================Question Delete Start===============================//
+    $('body').on('click', '.question_delete', function() {
+        var id = $(this).data('id');
+        Swal.fire({
+            title: 'Are You Sure To Delete?',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Ok'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        data : {id: id},
+                        url: question_delete,
+                        type: "POST",
+                        headers: {
+                            'X-CSRF-TOKEN': csrf_token,
+                            '_token' : csrf_token
+                        }, 
+                        success:function (data) {
+                            if (data.status == 200) {
+                                dataTable.draw();
+                                Swal.fire(data.message);
+                            } else {
+                                Swal.fire(data.message);
+                                that.attr('disabled', false);
+                            }
+                        }, error:function (data) { 
+                            Swal.fire('Something is wrong, please try again');
+                            that.attr('disabled', false);           
+                        }
+                    })
+                }
+            })   
+    })
+})
+</script>
