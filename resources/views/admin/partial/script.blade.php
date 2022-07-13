@@ -19,6 +19,7 @@
   <script src="{{asset('admin/js/accor.js')}}"></script>
   <script src="{{asset('admin/plugins/select2/select2.full.min.js')}}"></script>
   <script src="{{asset('admin/plugins/alertify/alertify.js')}}"></script>
+  <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script>
 
 
   <script type="text/javascript">
@@ -97,6 +98,10 @@
     var test_save_update="{{route('admin.test_series.test.saveUpdate')}}";
     var test_delete="{{route('admin.test_series.test.delete')}}"; 
     var test_status="{{route('admin.test_series.test.status')}}"; 
+
+    /*************Question Manager*************/
+    var question_save_update="{{route('admin.test_series.test.question.saveUpdate')}}";
+    var question_delete="{{route('admin.test_series.test.question.delete')}}"; 
 
   </script>
 

@@ -11,6 +11,9 @@ use App\Models\AllSubject;
 use App\Models\Category;
 use App\Models\TestSeries;
 use App\Models\TestSeriesSubject;
+use App\Models\Test;
+use App\Models\Question;
+use App\Models\Answer;
 use App\Jobs\TestSeriesValidityCheck;
 use Image;
 use File;
@@ -27,11 +30,17 @@ class TestSeriesController extends Controller
      * @var categoryModel
      * @var allSubjectModel
      * @var testSeriesSubjectModel
+     * @var questionModel
+     * @var answerModel
+     * @var testModel
      */
     protected $model;
     protected $categoryModel;
     protected $allSubjectModel;
     protected $testSeriesSubjectModel;
+    protected $questionModel;
+    protected $answerModel;
+    protected $testModel;
     /**
      * TestSeriesController constructor.
      *
@@ -39,6 +48,9 @@ class TestSeriesController extends Controller
      * @param categoryModel $categoryModel
      * @param allSubjectModel $allSubjectModel
      * @param testSeriesSubjectModel $testSeriesSubjectModel
+     * @param questionModel $questionModel
+     * @param answerModel $answerModel
+     * @param testModel $testModel
      */
     public function __construct()
     {
@@ -46,6 +58,9 @@ class TestSeriesController extends Controller
         $this->categoryModel = new Category;
         $this->allSubjectModel = new AllSubject;
         $this->testSeriesSubjectModel = new TestSeriesSubject;
+        $this->questionModel = new Question;
+        $this->answerModel = new Answer;
+        $this->testModel = new Test;
     }
     /**
      * TestSeriesController list method.
@@ -252,8 +267,7 @@ class TestSeriesController extends Controller
                                     'all_subject_name' => $subject->subject_name,
                                 );
                                 $insert_subject = $this->testSeriesSubjectModel->create($insert_arr_subject);
-                            }
-                            
+                            }  
                         }
                         $requestArr = ['test_series_id'=>$insert->id];
                         TestSeriesValidityCheck::dispatch($requestArr)
@@ -401,6 +415,9 @@ class TestSeriesController extends Controller
                 // } else {
                     $delete = $this->model->where('id', $id)->delete();
                     if($delete) {
+                        $this->testModel->where('test_series_id', $id)->delete();
+                        $this->questionModel->where('test_series_id', $id)->delete();
+                        $this->answerModel->where('test_series_id', $id)->delete();
                         $res = array('status' => 200, 'message' => 'Test Series Delete Successfully', 'result' => []);
                     } else {
                         $res = array('status' => 201, 'message' => 'Test Series Delete Not Successfully', 'result' => []);

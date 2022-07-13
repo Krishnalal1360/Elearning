@@ -73,10 +73,17 @@ class AuthController extends Controller
         $studentDataDevice = [];
         $success = [];
         $splitename = explode(" ", $input['full_name']);
+        if(count($splitename) > 1) {
+            $fname = $splitename[0];
+            $lname = $splitename[1];
+        } else {
+            $fname = $input['full_name'];
+            $lname = '';
+        }
 
-        $studentData['uname'] = $splitename[0];
-        $studentData['first_name'] = $splitename[0];
-        $studentData['last_name'] = $splitename[1];
+        $studentData['uname'] = $fname;
+        $studentData['first_name'] = $fname;
+        $studentData['last_name'] = $lname;
         $studentData['full_name'] = $input['full_name'];
         $studentData['email'] = $input['email'];
         // $studentData ['email_verified_at'] =$input['email_verified_at'];

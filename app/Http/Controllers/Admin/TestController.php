@@ -10,6 +10,8 @@ use Carbon\Carbon;
 use App\Models\Test;
 use App\Models\TestSeriesSubject;
 use App\Models\TestSeries;
+use App\Models\Question;
+use App\Models\Answer;
 use Image;
 use File;
 use Hash;
@@ -24,9 +26,13 @@ class TestController extends Controller
      * @var model
      * @var testSeriesModel
      * @var testSeriesSubjectModel
+     * @var questionModel
+     * @var answerModel
      */
     protected $model;
     protected $testSeriesModel;
+    protected $questionModel;
+    protected $answerModel;
     protected $testSeriesSubjectModel;
     /**
      * TestController constructor.
@@ -34,12 +40,16 @@ class TestController extends Controller
      * @param model $model
      * @param testSeriesModel $testSeriesModel
      * @param testSeriesSubjectModel $testSeriesSubjectModel
+     * @param questionModel $questionModel
+     * @param answerModel $answerModel
      */
     public function __construct()
     {
         $this->model = new Test;
         $this->testSeriesModel = new TestSeries;
         $this->testSeriesSubjectModel = new TestSeriesSubject;
+        $this->answerModel = new Answer;
+        $this->questionModel = new Question;
     }
     /**
      * TestController list method.
@@ -287,7 +297,10 @@ class TestController extends Controller
                 // } else {
                     $delete = $this->model->where('id', $editid)->delete();
                     if($delete) {
-                        $test_count = $this->model->where('test_series_id', $test_id[0]->test_series_id)->count();
+                        $test_series_id = $test_id[0]->test_series_id;
+                        $this->questionModel->where('test_series_id', $test_series_id)->delete();
+                        $this->answerModel->where('test_series_id', $test_series_id)->delete();
+                        $test_count = $this->model->where('test_series_id', $test_series_id)->count();
                         if($test_count == 0) {
                             $upd = [
                                     'no_of_test' => $test_count,
