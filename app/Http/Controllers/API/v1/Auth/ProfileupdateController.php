@@ -59,7 +59,6 @@ class ProfileupdateController extends Controller
             if ($student) {
                 $classType = ClassType::findOrFail($student->class_type_id);
                 $degreeType = $classType->degreeType()->pluck('degree_name')->first();
-                // dd($classType->degreeType()->first());
                 $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
                     $query->select('class_name');
                     $query->where('id', $student->class_type_id);
