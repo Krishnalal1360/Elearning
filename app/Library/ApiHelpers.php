@@ -71,7 +71,8 @@ trait ApiHelpers
     {
     	$response = [
            // 'success' => false,
-           'status' => $code,
+           'status_code' => $code,
+           'status'=>200,
             'message' => $error,
 
         ];
@@ -80,7 +81,7 @@ trait ApiHelpers
             $response['data'] = $errorMessages;
         }
 
-        return response()->json($response, $code);
+        return response()->json($response);
     }
 
 
