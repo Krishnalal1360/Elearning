@@ -14,6 +14,7 @@ use App\Models\Student;
 use App\Models\Subject;
 use App\Models\Chapter;
 use App\Models\Classs;
+use App\Models\Transaction;
 use App\Jobs\BatchValidityCheck;
 use Image;
 use File;
@@ -31,6 +32,7 @@ class BatchController extends Controller
      * @var studentModel
      * @var classModel
      * @var chapterModel
+     * @var transactionModel
      */
     protected $model;
     protected $categoryModel;
@@ -38,6 +40,7 @@ class BatchController extends Controller
     protected $subjectModel;
     protected $classModel;
     protected $chapterModel;
+    protected $transactionModel;
     /**
      * BatchController constructor.
      *
@@ -47,6 +50,7 @@ class BatchController extends Controller
      * @param classModel $classModel
      * @param subjectModel $subjectModel
      * @param chapterModel $chapterModel
+     * @param transactionModel $transactionModel
      */
     public function __construct()
     {
@@ -56,6 +60,7 @@ class BatchController extends Controller
         $this->classModel = new Classs;
         $this->subjectModel = new Subject;
         $this->chapterModel = new Chapter;
+        $this->transactionModel = new Transaction;
     }
     /**
      * BatchController list method.
@@ -263,8 +268,8 @@ class BatchController extends Controller
                         if($filename){
                             $update_arr['batch_image'] = $filename;
                         }
-                        $student = $this->studentModel->where('batch_id', $edit_id)->count();
-                        if($student > 0) {
+                        $transaction = $this->transactionModel->where('batch_id', $edit_id)->where('is_validity', 1)->count();
+                        if($transaction > 0) {
                             $response = [
                                             'status' => 201, 
                                             'message' => 'Batch Attached With Student, You Cannot Update This', 
@@ -340,8 +345,14 @@ class BatchController extends Controller
             } else {
                 if($batch->is_active == 0) {
                     $class = $this->classModel->where('batch_id', $id)->count();
+                    $transaction = $this->transactionModel->where('batch_id', $id)->where('is_validity', 1)->count();
                     if($class == 0) {
                         $res = array('status' => 201, 'message' => 'Please Add Atleast One Subject And Class To Change The Batch Status', 'result' => []);
+                        return response()->json($res);
+                        die;
+                    }
+                    if($transaction > 0) {
+                        $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
                         return response()->json($res);
                         die;
                     }
@@ -386,8 +397,8 @@ class BatchController extends Controller
             if($batch == 0) {
                 $res = array('status' => 201, 'message' => 'batch not found', 'result' => []);
             } else {
-                $student = $this->studentModel->where('batch_id', $bid)->count();
-                if($student > 0) {
+                $transaction = $this->transactionModel->where('batch_id', $bid)->where('is_validity', 1)->count();
+                if($transaction > 0) {
                     $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Delete This', 'result' => []);
                 } else {
                     $delete = $this->model->where('id', $bid)->delete();

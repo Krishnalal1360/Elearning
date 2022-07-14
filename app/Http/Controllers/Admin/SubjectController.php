@@ -12,6 +12,7 @@ use App\Models\Subject;
 use App\Models\AllSubject;
 use App\Models\Classs;
 use App\Models\Chapter;
+use App\Models\Transaction;
 use Image;
 use File;
 use Hash;
@@ -28,12 +29,14 @@ class SubjectController extends Controller
      * @var classModel
      * @var chapterModel
      * @var allSubjectModel
+     * @var transactionModel
      */
     protected $model;
     protected $batchModel;
     protected $classModel;
     protected $chapterModel;
     protected $allSubjectModel;
+    protected $transactionModel;
     /**
      * SubjectController constructor.
      *
@@ -42,6 +45,7 @@ class SubjectController extends Controller
      * @param classModel $classModel
      * @param chapterModel $chapterModel
      * @param allSubjectModel $allSubjectModel
+     * @param transactionModel $transactionModel
      */
     public function __construct()
     {
@@ -50,6 +54,7 @@ class SubjectController extends Controller
         $this->classModel = new Classs;
         $this->chapterModel = new Chapter;
         $this->allSubjectModel = new AllSubject;
+        $this->transactionModel = new Transaction;
     }
     /**
      * SubjectController list method.
@@ -245,9 +250,9 @@ class SubjectController extends Controller
                         if($filename){
                             $update_arr['subject_image'] = $filename;
                         }
-                        $class = $this->classModel->where('subject_id', $edit_id)->count();
-                        if($class > 0) {
-                            $response = array('status' => 201, 'message' => 'Subject Attached With Classes, You Cannot Update This', 'result' => []);
+                        $transaction = $this->transactionModel->where('batch_id', $batch_id)->where('is_validity', 1)->count();
+                        if($transaction > 0) {
+                            $response = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Update This', 'result' => []);
                         } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
@@ -304,9 +309,9 @@ class SubjectController extends Controller
         $id = base64_decode($req->id);
         $subject = $this->model->where('id', $id)->first();
         if($subject != null) {
-            $class = $this->classModel->where('subject_id', $id)->count();
-            if($class > 0) {
-                $res = array('status' => 201, 'message' => 'Subject Attached With Class, You Cannot Change The Status', 'result' => []);
+            $transaction = $this->transactionModel->where('batch_id', $subject->batch_id)->where('is_validity', 1)->count();
+            if($transaction > 0) {
+                $res = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Change The Status', 'result' => []);
             } else {
                 if($subject->is_active == 0) {
                     $update_arr = [
@@ -338,13 +343,13 @@ class SubjectController extends Controller
     {
         $id = base64_decode($req->id);
         if($id) {
-            $subject = $this->model->where('id', $id)->count();
-            if($subject == 0) {
+            $subject = $this->model->where('id', $id)->get();
+            if(count($subject) == 0) {
                 $res = array('status' => 201, 'message' => 'subject not found', 'result' => []);
             } else {
-                $class = $this->classModel->where('subject_id', $id)->count();
-                if($student > 0) {
-                    $res = array('status' => 201, 'message' => 'Subject Attached With Class, You Cannot Delete This', 'result' => []);
+                $transaction = $this->transactionModel->where('batch_id', $subject[0]->batch_id)->where('is_validity', 1)->count();
+                if($transaction > 0) {
+                    $res = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Delete This', 'result' => []);
                 } else {
                     $delete = $this->model->where('id', $id)->delete();
                     if($delete) {

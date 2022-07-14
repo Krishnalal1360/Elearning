@@ -14,6 +14,7 @@ use App\Models\TestSeriesSubject;
 use App\Models\Test;
 use App\Models\Question;
 use App\Models\Answer;
+use App\Models\Transaction;
 use App\Jobs\TestSeriesValidityCheck;
 use Image;
 use File;
@@ -33,6 +34,7 @@ class TestSeriesController extends Controller
      * @var questionModel
      * @var answerModel
      * @var testModel
+     * @var transactionModel
      */
     protected $model;
     protected $categoryModel;
@@ -41,6 +43,7 @@ class TestSeriesController extends Controller
     protected $questionModel;
     protected $answerModel;
     protected $testModel;
+    protected $transactionModel;
     /**
      * TestSeriesController constructor.
      *
@@ -51,6 +54,7 @@ class TestSeriesController extends Controller
      * @param questionModel $questionModel
      * @param answerModel $answerModel
      * @param testModel $testModel
+     * @param transactionModel $transactionModel
      */
     public function __construct()
     {
@@ -61,6 +65,7 @@ class TestSeriesController extends Controller
         $this->questionModel = new Question;
         $this->answerModel = new Answer;
         $this->testModel = new Test;
+        $this->transactionModel = new Transaction;
     }
     /**
      * TestSeriesController list method.
@@ -300,10 +305,10 @@ class TestSeriesController extends Controller
                             $update_arr['test_series_price'] = $price;
                             $update_arr['test_series_discount_price'] = $discount_price;
                         }
-                        // $student = $this->studentModel->where('batch_id', $batch_id)->count();
-                        // if($student > 0) {
-                        //     $response = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Update This', 'result' => []);
-                        // } else {
+                        $transaction = $this->transactionModel->where('test_series_id', $edit_id)->where('is_validity', 1)->count();
+                        if($transaction > 0) {
+                            $response = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Update This', 'result' => []);
+                        } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $insert_arr_type = [];
@@ -329,7 +334,7 @@ class TestSeriesController extends Controller
                             } else {
                                 $response = array('status' => 201, 'message' => 'no test series updated', 'result' => []);
                             }
-                        // }
+                        }
                     } else {
                         $response = array('status' => 201, 'message' => 'no test series found', 'result' => []);
                     }
@@ -371,10 +376,10 @@ class TestSeriesController extends Controller
         $id = base64_decode($req->id);
         $test_series = $this->model->where('id', $id)->first();
         if($test_series != null) {
-            // $student = $this->studentModel->where('batch_id', $test_series->batch_id)->count();
-            // if($student > 0) {
-            //     $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Change The Status', 'result' => []);
-            // } else {
+            $transaction = $this->transactionModel->where('test_series_id', $id)->where('is_validity', 1)->count();
+            if($transaction > 0) {
+                $res = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Change The Status', 'result' => []);
+            } else {
                 if($test_series->is_active == 0) {
                     $update_arr = [
                         'is_active' => 1,                    
@@ -390,7 +395,7 @@ class TestSeriesController extends Controller
                 } else {
                     $res = array('status' => 201, 'message' => 'Test Series Status Not Change Successfully', 'result' => []);
                 }
-            // }
+            }
         } else {
             return redirect()->route('admin.test_series.list');
         }
@@ -409,10 +414,10 @@ class TestSeriesController extends Controller
             if($test_series == null) {
                 $res = array('status' => 201, 'message' => 'test series not found', 'result' => []);
             } else {
-                // $student = $this->studentModel->where('batch_id', $test_series->batch_id)->count();
-                // if($student > 0) {
-                //     $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Delete This', 'result' => []);
-                // } else {
+                $transaction = $this->transactionModel->where('test_series_id', $id)->where('is_validity', 1)->count();
+                if($transaction > 0) {
+                    $res = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Delete This', 'result' => []);
+                } else {
                     $delete = $this->model->where('id', $id)->delete();
                     if($delete) {
                         $this->testModel->where('test_series_id', $id)->delete();
@@ -422,7 +427,7 @@ class TestSeriesController extends Controller
                     } else {
                         $res = array('status' => 201, 'message' => 'Test Series Delete Not Successfully', 'result' => []);
                     }
-                // }
+                }
             }
         }else{
             return redirect()->route('admin.test_series.list');

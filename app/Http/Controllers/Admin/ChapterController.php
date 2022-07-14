@@ -11,6 +11,7 @@ use App\Models\Batch;
 use App\Models\Subject;
 use App\Models\Classs;
 use App\Models\Chapter;
+use App\Models\Transaction;
 use Image;
 use File;
 use Hash;
@@ -26,11 +27,13 @@ class ChapterController extends Controller
      * @var batchModel
      * @var classModel
      * @var subjectModel
+     * @var transactionModel
      */
     protected $model;
     protected $batchModel;
     protected $classModel;
     protected $subjectModel;
+    protected $transactionModel;
     /**
      * ChapterController constructor.
      *
@@ -38,6 +41,7 @@ class ChapterController extends Controller
      * @param batchModel $batchModel
      * @param classModel $classModel
      * @param subjectModel $subjectModel
+     * @param transactionModel $transactionModel
      */
     public function __construct()
     {
@@ -45,6 +49,7 @@ class ChapterController extends Controller
         $this->batchModel = new Batch;
         $this->classModel = new Classs;
         $this->subjectModel = new Subject;
+        $this->transactionModel = new Transaction;
     }
     /**
      * ChapterController list method.
@@ -163,9 +168,10 @@ class ChapterController extends Controller
                             'subject_id' => $subject_id,
                             'chapter_name' => $name,                   
                         ];
-                        $class = $this->classModel->where('subject_id', $subject_id)->count();
-                        if($class > 0) {
-                            $response = array('status' => 201, 'message' => 'Subject Attached With Classes, You Cannot Update This', 'result' => []);
+                        $subject = $this->subjectModel->where('id', $subject_id)->get();
+                        $transaction = $this->transactionModel->where('batch_id', $subject[0]->batch_id)->where('is_validity', 1)->count();
+                        if($transaction > 0) {
+                            $response = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Update This', 'result' => []);
                         } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
@@ -214,9 +220,10 @@ class ChapterController extends Controller
             if(count($chapter) == 0) {
                 $res = array('status' => 201, 'message' => 'subject not found', 'result' => []);
             } else {
-                $class = $this->classModel->where('subject_id', $chapter[0]->subject_id)->count();
-                if($class > 0) {
-                    $res = array('status' => 201, 'message' => 'Chapter Of The Subject Attached With Class, You Cannot Delete This', 'result' => []);
+                $subject = $this->subjectModel->where('id', $chapter[0]->subject_id)->get();
+                $transaction = $this->transactionModel->where('batch_id', $subject[0]->batch_id)->where('is_validity', 1)->count();
+                if($transaction > 0) {
+                    $res = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Delete This', 'result' => []);
                 } else {
                     $delete = $this->model->where('id', $editid)->delete();
                     if($delete) {

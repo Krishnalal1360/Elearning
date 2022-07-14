@@ -11,6 +11,7 @@ use App\Models\Batch;
 use App\Models\Subject;
 use App\Models\Classs;
 use App\Models\Chapter;
+use App\Models\Transaction;
 use Image;
 use File;
 use Hash;
@@ -26,11 +27,13 @@ class ClassController extends Controller
      * @var batchModel
      * @var subjectModel
      * @var chapterModel
+     * @var transactionModel
      */
     protected $model;
     protected $batchModel;
     protected $subjectModel;
     protected $chapterModel;
+    protected $transactionModel;
     /**
      * ClassController constructor.
      *
@@ -38,6 +41,7 @@ class ClassController extends Controller
      * @param batchModel $batchModel
      * @param subjectModel $subjectModel
      * @param chapterModel $chapterModel
+     * @param transactionModel $transactionModel
      */
     public function __construct()
     {
@@ -45,6 +49,7 @@ class ClassController extends Controller
         $this->batchModel = new Batch;
         $this->subjectModel = new Subject;
         $this->chapterModel = new Chapter;
+        $this->transactionModel = new Transaction;
     }
     /**
      * ClassController list method.
@@ -217,8 +222,8 @@ class ClassController extends Controller
                             'class_link' => $joinLink,                                      
                             'is_active' => $status,                   
                         ];
-                        $student = $this->studentModel->where('batch_id', $batch_id)->count();
-                        if($student > 0) {
+                        $transaction = $this->transactionModel->where('batch_id', $batch_id)->where('is_validity', 1)->count();
+                        if($transaction > 0) {
                             $response = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Update This', 'result' => []);
                         } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
@@ -264,8 +269,8 @@ class ClassController extends Controller
         $id = base64_decode($req->id);
         $class = $this->model->where('id', $id)->first();
         if($class != null) {
-            $student = $this->studentModel->where('batch_id', $class->batch_id)->count();
-            if($student > 0) {
+            $transaction = $this->transactionModel->where('batch_id', $class->batch_id)->where('is_validity', 1)->count();
+            if($transaction > 0) {
                 $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Change The Status', 'result' => []);
             } else {
                 if($class->is_active == 0) {
@@ -306,8 +311,8 @@ class ClassController extends Controller
             if($class == null) {
                 $res = array('status' => 201, 'message' => 'class not found', 'result' => []);
             } else {
-                $student = $this->studentModel->where('batch_id', $class->batch_id)->count();
-                if($student > 0) {
+                $transaction = $this->transactionModel->where('batch_id', $class->batch_id)->where('is_validity', 1)->count();
+                if($transaction > 0) {
                     $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Delete This', 'result' => []);
                 } else {
                     $delete = $this->model->where('id', $id)->delete();
