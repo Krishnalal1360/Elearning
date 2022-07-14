@@ -95,13 +95,10 @@ class StudyMaterialController extends Controller
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
                     $file_name = '';
-                    if(isset($output->pdf_file)){       
-                        $i = 1;             
-                        foreach(json_decode($output->pdf_file) as $val){                           
-                            $url = url('storage/studymaterials_pdf/'.$val);
-                            $file_name .= '<a href="'. $url.'" target="_blank">Pdf '.$i.' </a>';                       
-                            $i++;
-                        }
+                    if(isset($output->pdf_file)){ 
+                        $url = url('storage/studymaterials_pdf/'.$output->pdf_file);
+                        $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
+                       
                     }
                     $data[] = array(
                         "id"=>$output->id,
@@ -240,18 +237,16 @@ class StudyMaterialController extends Controller
             }                
             if($edit_id != '') {
                 if($edit_id == 0) {
-                    $filename = array();                                                   
+                    $filename = '';                                                   
                     if($req->hasFile('pdf_file')) {
                         $files = $req->file('pdf_file');
-                        foreach($files as $key => $file){                        
-                            if($file->isValid()){                                
-                                $uniqueFileName = time().$file->getClientOriginalName();  
-                                $path = 'public/studymaterials_pdf/' . $uniqueFileName;                             
-                                if($file->extension() == 'pdf'){
-                                   $filename[$key] =  $uniqueFileName;                                   
-                                   if (!file_exists($path)) {
-                                       Storage::put($path, File::get($file));
-                                    }
+                        if($files->isValid()){                                
+                            $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                            $path = 'public/studymaterials_pdf/' . $uniqueFileName;
+                            if($files->getClientOriginalExtension() == 'pdf'){                              
+                               $filename =  $uniqueFileName;                                   
+                               if (!file_exists($path)) {                                
+                                   Storage::put($path, File::get($files));
                                 }
                             }
                         }
@@ -262,7 +257,7 @@ class StudyMaterialController extends Controller
                         'subject_id' => $subject_name,
                         'chapter_id' => $chapter_name,                                      
                         'class_id' => $class_name,                                      
-                        'pdf_file' => json_encode($filename),                                      
+                        'pdf_file' => $filename,                                      
                         'youtube_link' => $youtube_link,                                      
                         'is_active' => $status,                                      
                     ];                    

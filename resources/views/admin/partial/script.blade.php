@@ -102,7 +102,8 @@
     /*************Question Manager*************/
     var question_save_update="{{route('admin.test_series.test.question.saveUpdate')}}";
     var question_delete="{{route('admin.test_series.test.question.delete')}}"; 
-
+    /*************Banner Manager*************/
+    var banners_list="{{route('admin.banners.list')}}";
   </script>
 
   <script type="text/javascript">

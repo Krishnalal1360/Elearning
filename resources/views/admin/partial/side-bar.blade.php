@@ -58,14 +58,14 @@
 			</a>
 		</li>
 
-		<!--<li class="slide">
-			<a class="side-menu__item" href="javascript:void(0);">
+		<li class="slide">
+			<a class="side-menu__item" href="{{route('admin.banners.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="transaction management">
-				<span class="side-menu__label">Manage Transactions </span>
+				<span class="side-menu__label">Banner Management </span>
 			</a>
 		</li>
 
-		<li class="slide">
+		<!--<li class="slide">
 			<a class="side-menu__item" href="javascript:void(0);">
 				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="notification management">
 				<span class="side-menu__label">Manage Notifications </span>

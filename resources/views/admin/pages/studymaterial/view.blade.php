@@ -51,13 +51,9 @@
                     <label>Upload Pdf </label>
                     <span>
                       <?php $file_name = '';
-                          if($studymaterial->pdf_file){       
-                          $i = 1;             
-                          foreach(json_decode($studymaterial->pdf_file) as $val){                           
-                            $url = url('storage/studymaterials_pdf/'.$val);                            
-                            echo $file_name = '<a href="'. $url.'" target="_blank">Pdf '.$i.' </a>';                       
-                            $i++;
-                          }
+                          if($studymaterial->pdf_file){                                                   
+                            $url = url('storage/studymaterials_pdf/'.$studymaterial->pdf_file);
+                            echo $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';                          
                       }?>                      
                     </span>
                   </li>

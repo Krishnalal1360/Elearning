@@ -72,7 +72,7 @@
 
                   <div class="form-group col-lg-4">
                     <label for="pdf_file" class="form-label">Upload Pdf <span class="text-danger">*</span></label>
-                    <input type="file" accept="application/pdf"  name="pdf_file[]" id="pdf_file" class="form-control form_input" placeholder="Upload Pdf here..." multiple />
+                    <input type="file" accept="application/pdf"  name="pdf_file" id="pdf_file" class="form-control form_input" placeholder="Upload Pdf here..."  />
                     <p class="text-danger pdf_file" style="font-style: italic; font-size: small;"></p>
                   </div>
                  
