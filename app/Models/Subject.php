@@ -24,6 +24,13 @@ class Subject extends Model
         return $this->belongsTo('App\Models\Batch', 'batch_id', 'id');
     }
     /**
+     * Get the batch associated with the subject api.
+     */
+    public function getBatchApi()
+    {
+        return $this->belongsTo('App\Models\Batch', 'batch_id', 'id')->where('is_active',1)->where('validity_status',1);
+    }
+    /**
      * Get the chapter associated with the subject.
      */
     public function getChapter()
@@ -37,11 +44,25 @@ class Subject extends Model
     {
         return $this->hasMany('App\Models\Classs', 'subject_id', 'id');
     }
+     /**
+     * Get the class associated with the subject api.
+     */
+    public function getClassApi()
+    {
+        return $this->hasMany('App\Models\Classs', 'subject_id', 'id')->where('is_active',1);
+    }
     /**
      * Get the study meterial associated with the subject.
      */
     public function getStudyMeterial() 
     {
         return $this->hasMany('App\Models\StudyMetarial', 'subject_id', 'id');
+    }
+    /**
+     * Get the study meterial associated with the subject api.
+     */
+    public function getStudyMeterialApi() 
+    {
+        return $this->hasMany('App\Models\StudyMetarial', 'subject_id', 'id')->where('is_active',1);
     }
 }

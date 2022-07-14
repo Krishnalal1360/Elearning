@@ -58,7 +58,7 @@ class ForgetPasswordController extends Controller
         $student = Student::where('email', $request->email)->first();
         if ($student) {
             $studentEmail = base64_encode($student->email);
-            $cUrl = url('/') . '/api/v1/Auth/reset-password/';
+            $cUrl = url('/') . '/api/v1/reset-password/';
             $url = $cUrl . $studentEmail;
             $to_email = $student->email;
             $to_name  = $student->full_name;
