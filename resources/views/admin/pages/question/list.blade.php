@@ -23,7 +23,7 @@
           <div class="card-header pt-5"> 
             <h2>Question List ({{$test_name}})</h2>
             <div class="filter-group">
-              <a href="{{route('admin.test_series.test.question.add', $test_id)}}" ><button type="button" class="btn btn-primary add-btn add-btn-sm"><i class="fa fa-plus-circle"></i>Add Question</button></a>
+              <a href="{{route('admin.test_series.test.question.add', $test_id)}}" class="add_ques"><button type="button" class="btn btn-primary add-btn add-btn-sm"><i class="fa fa-plus-circle"></i>Add Question</button></a>
             </div>
           </div>
           <div class="card-body">
@@ -54,5 +54,14 @@
 @include('admin.scripts.question')
 <script type="text/javascript">
   var testId = "{{$test_id}}";
+  var test_question_count = "{{$test_question_count}}";
+  var question_count = "{{$question_count}}";
+  $( document ).ready(function() {
+    if(question_count == test_question_count) {
+      $('.add_ques').hide();
+    } else {
+      $('.add_ques').show();
+    }
+  });
 </script>
 @endsection

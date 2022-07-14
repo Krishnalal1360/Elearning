@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+class Transaction extends Model
+{
+    use HasFactory;
+    use Notifiable;
+    protected $table = 'transactions';
+
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'updated_at';
+    protected $fillable = [
+        'student_id', 'category_id', 'paid_type', 'paid_amount', 'transaction_id', 'paid_date', 'expiry_date', 'product_type', 'batch_id', 'test_series_id', 'is_validity', 'subscription_type', 'subscription_mode'
+    ];
+    /**
+     * Get the student associated with the transaction.
+     */
+    public function getStudent()
+    {
+        return $this->belongsTo('App\Models\Student', 'student_id', 'id');
+    }
+    /**
+     * Get the category subject associated with the transaction.
+     */
+    public function getCategory()
+    {
+        return $this->belongsTo('App\Models\Category', 'category_id', 'id');
+    }
+}

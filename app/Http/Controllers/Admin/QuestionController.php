@@ -11,6 +11,7 @@ use App\Models\Test;
 use App\Models\Question;
 use App\Models\Answer;
 use App\Models\TestSeries;
+use App\Models\Transaction;
 use Image;
 use File;
 use Hash;
@@ -26,11 +27,13 @@ class QuestionController extends Controller
      * @var testModel
      * @var testSeriesModel
      * @var answerModel
+     * @var transactionModel
      */
     protected $model;
     protected $testModel;
     protected $testSeriesModel;
     protected $answerModel;
+    protected $transactionModel;
     /**
      * QuestionController constructor.
      *
@@ -38,6 +41,7 @@ class QuestionController extends Controller
      * @param testModel $testModel
      * @param testSeriesModel $testSeriesModel
      * @param answerModel $answerModel
+     * @param transactionModel $transactionModel
      */
     public function __construct()
     {
@@ -45,6 +49,7 @@ class QuestionController extends Controller
         $this->testModel = new Test;
         $this->testSeriesModel = new TestSeries;
         $this->answerModel = new Answer;
+        $this->transactionModel = new Transaction;
     }
     /**
      * QuestionController list method.
@@ -108,7 +113,9 @@ class QuestionController extends Controller
         if($test != null) {
             $test_name = $test->test_name;
             $test_id = $id;
-            return view('admin.pages.question.list', compact('test_id', 'test_name', 'test_series_id'));
+            $test_question_count = $test->no_of_questions;
+            $question_count = $this->model->where('test_id', base64_decode($id))->count();
+            return view('admin.pages.question.list', compact('test_id', 'test_name', 'test_series_id', 'test_question_count', 'question_count'));
         } else {
             return redirect()->route('admin.test_series.test.list', $test_series_id);
         }  
@@ -209,10 +216,10 @@ class QuestionController extends Controller
                             'test_id' => $test_id,
                             'questions' => $question,                   
                         ];
-                        // $class = $this->classModel->where('subject_id', $subject_id)->count();
-                        // if($class > 0) {
-                        //     $response = array('status' => 201, 'message' => 'Subject Attached With Classes, You Cannot Update This', 'result' => []);
-                        // } else {
+                        $transaction = $this->transactionModel->where('test_series_id', $test_series_id)->where('is_validity', 1)->count();
+                        if($transaction > 0) {
+                            $response = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Update This', 'result' => []);
+                        } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $upd_arr = [
@@ -227,7 +234,7 @@ class QuestionController extends Controller
                             } else {
                                 $response = array('status' => 201, 'message' => 'no question updated', 'result' => []);
                             }
-                        // }
+                        }
                     } else {
                         $response = array('status' => 201, 'message' => 'no question found', 'result' => []);
                     }
@@ -270,10 +277,10 @@ class QuestionController extends Controller
             if(count($question_id) == 0) {
                 $res = array('status' => 201, 'message' => 'test not found', 'result' => []);
             } else {
-                // $class = $this->classModel->where('subject_id', $chapter[0]->subject_id)->count();
-                // if($class > 0) {
-                //     $res = array('status' => 201, 'message' => 'Chapter Of The Subject Attached With Class, You Cannot Delete This', 'result' => []);
-                // } else {
+                $transaction = $this->transactionModel->where('test_series_id', $question_id[0]->test_series_id)->where('is_validity', 1)->count();
+                if($transaction > 0) {
+                    $res = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Delete This', 'result' => []);
+                } else {
                     $delete = $this->model->where('id', $editid)->delete();
                     if($delete) {
                         $this->answerModel->where('question_id', $editid)->delete();
@@ -284,11 +291,13 @@ class QuestionController extends Controller
                                        ];
                             $this->testSeriesModel->where('id', $question_id[0]->test_series_id)->update($upd_arr);
                         }
-                        $res = array('status' => 200, 'message' => 'Question Delete Successfully', 'result' => []);
+                        $test_question_count = $this->testModel->where('id', $question_id[0]->test_id)->first()->no_of_questions;
+                        $question_count = $this->model->where('test_id', $question_id[0]->test_id)->count();
+                        $res = array('status' => 200, 'message' => 'Question Delete Successfully', 'result' => [], 'test_question_count' => $test_question_count, 'question_count' => $question_count);
                     } else {
                         $res = array('status' => 201, 'message' => 'Question Delete Not Successfully', 'result' => []);
                     }
-                // }
+                }
             }
         }else{
             return redirect()->back();

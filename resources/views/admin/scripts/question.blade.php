@@ -184,6 +184,11 @@ $(document).ready(function(){
                             if (data.status == 200) {
                                 dataTable.draw();
                                 Swal.fire(data.message);
+                                if(data.question_count == data.test_question_count) {
+                                  $('.add_ques').hide();
+                                } else {
+                                  $('.add_ques').show();
+                                }
                             } else {
                                 Swal.fire(data.message);
                                 that.attr('disabled', false);
