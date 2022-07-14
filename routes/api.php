@@ -39,7 +39,7 @@ if (in_array($version, ['v1'])) {
 
         Route::group(['middleware' => 'auth:api'], function () {
             //With Auth
-            Route::post('dashboad', 'DashboadController@dashboad');
+            Route::get('dashboad', 'DashboadController@dashboad');
             Route::post('logout', 'AuthController@logout');
             Route::prefix('profile')->group(function () {
                 Route::get('view', 'ProfileupdateController@getProfile');

@@ -69,12 +69,12 @@ class ProfileupdateController extends Controller
                 if($student->category_id){
                    $studentCat= $student->getCategoryApi()->select('name','id')->first(); 
                 }
-                $success['student'] =  $student;
-                $success['student_degree'] =  $degreeType;
-                $success['student_trade'] =  $tradeType;
-                $success['stydent_class'] =  $classType->class_name;
-                $success['stydent_class_id'] =  $classType->id;
-                $success['stydent_category'] =$studentCat;
+                $success['student'] =  $student?? '';
+                $success['student_degree'] =  $degreeType?? '';
+                $success['student_trade'] =  $tradeType?? '';
+                $success['stydent_class'] =  $classType->class_name?? '';
+                $success['stydent_class_id'] =  $classType->id?? '';
+                $success['stydent_category'] =$studentCat?? '';
                 return $this->onSuccess($success, 'Get profile Successfully', 200);
             } else {
                 return $this->sendError('student data not found.', ['error' => 'student data not found'], 400);

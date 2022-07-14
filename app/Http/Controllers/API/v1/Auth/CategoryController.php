@@ -37,7 +37,7 @@ class CategoryController extends Controller
         //get category list 
         $category = Category::where('is_active', 1)->get();
         if ($category) {
-            $success['list_of_category'] = $category;
+            $success['list_of_category'] = $category?? '';
             return $this->onSuccess($success, 'Get all category list',200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
@@ -53,7 +53,7 @@ class CategoryController extends Controller
         //get classtype list 
         $class_type = ClassType::get();
         if ($class_type) {
-            $success['list_of_class'] = $class_type;
+            $success['list_of_class'] = $class_type?? '';
             return $this->onSuccess($success, 'Get all class list',200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
@@ -75,7 +75,7 @@ class CategoryController extends Controller
         //get category list 
         $degree_type = DegreeType::where('class_type_id', $request->class_type_id)->get();
         if ($degree_type) {
-            $success['list_of_degree'] = $degree_type;
+            $success['list_of_degree'] = $degree_type?? '';
             return $this->onSuccess($success, 'Get all degree list ',200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
@@ -98,7 +98,7 @@ class CategoryController extends Controller
         //get category list 
         $trade_type = TradeType::where('class_type_id', $request->class_type_id)->where('degree_type_id', $request->degree_type_id)->get();
         if ($trade_type) {
-            $success['list_of_trade'] = $trade_type;
+            $success['list_of_trade'] = $trade_type?? '';
             return $this->onSuccess($success, 'Get all trade list ',200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
