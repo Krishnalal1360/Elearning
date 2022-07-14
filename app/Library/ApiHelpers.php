@@ -72,7 +72,7 @@ trait ApiHelpers
     	$response = [
            // 'success' => false,
            'status_code' => $code,
-           'status'=>200,
+           //'status'=>200,
             'message' => $error,
 
         ];

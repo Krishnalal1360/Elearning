@@ -58,21 +58,22 @@ class ProfileupdateController extends Controller
             //profile update
             if ($student) {
                 $classType = ClassType::findOrFail($student->class_type_id);
-                $degreeType = $classType->degreeType()->pluck('degree_name')->first();
+                $degreeType = $classType->degreeType()->pluck('degree_name','id')->first();
                 $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
-                    $query->select('class_name');
+                    $query->select('class_name','id');
                     $query->where('id', $student->class_type_id);
                 }])->with(['degreeTypes' => function ($query) use ($student) {
-                    $query->select('degree_name');
+                    $query->select('degree_name','id');
                     $query->where('id', $student->degree_type_id);
-                }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
+                }])->where('id', $student->trade_type_id)->pluck('trade_name','id')->first();
                 if($student->category_id){
-                   $studentCat= $student->getCategory()->pluck('name')->first(); 
+                   $studentCat= $student->getCategoryApi()->pluck('name','id')->first(); 
                 }
                 $success['student'] =  $student;
                 $success['student_degree'] =  $degreeType;
                 $success['student_trade'] =  $tradeType;
                 $success['stydent_class'] =  $classType->class_name;
+                $success['stydent_class_id'] =  $classType->id;
                 $success['stydent_category'] =$studentCat;
                 return $this->onSuccess($success, 'Get profile Successfully', 200);
             } else {
@@ -158,7 +159,7 @@ class ProfileupdateController extends Controller
     public function changePassword(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'password' => 'required',
+            'password' => 'required|min:6',
             'new_password' => 'required|max:6|different:password',
         ]);
         if ($validator->fails()) {

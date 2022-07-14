@@ -24,6 +24,13 @@ class DegreeType extends Model
         return $this->belongsTo('App\Models\ClassType', 'class_type_id', 'id');
     }
     /**
+     * Get the class type associated with the degree type api.
+     */
+    public function classTypeApi()
+    {
+        return $this->belongsTo('App\Models\ClassType', 'class_type_id', 'id')->where('is_active',1);
+    }
+    /**
      * Get the trade type associated with the degree type.
      */
     public function tradeType()

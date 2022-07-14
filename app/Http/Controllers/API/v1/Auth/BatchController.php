@@ -44,7 +44,7 @@ class BatchController extends Controller
             $success = [];
             if (Auth::user()->category_id) {
                 $getcatName = Category::findOrFail(Auth::user()->category_id);
-                $batch = $getcatName->getBatch()->get();
+                $batch = $getcatName->getBatchApi()->get();
                 $success['batches'] = $batch;
                 $success['cat_name'] = $getcatName->name;
                 return $this->onSuccess($success, 'Get batch list Successfully', 200);
@@ -72,11 +72,17 @@ class BatchController extends Controller
             $success = [];
             $studentData = [];
             $batchDetails = Batch::findOrFail($request->batch_id);
-            $getcatName = $batchDetails->getCategory()->pluck('name')->first();
-            $classes = $batchDetails->getClasses()->count();
+            $getcatName = $batchDetails->getCategoryApi()->pluck('name')->first();
+            $subjects = $batchDetails->getSubjectApi()->select('subject_name','id')->get();
+            foreach($subjects as $subject => $val){
+               $studentData[$subject]['subject_name']= $val->id;
+               $studentData[$subject]['subject_name']= $val->subject_name;
+               $studentData[$subject]['subject_class_count']=$val->getClassApi()->count();
+            }
 
             $success['batch'] = $batchDetails;
-            $success['class_count'] = $classes;
+            $success['subject'] = $studentData;
+            
             $success['cat_name'] = $getcatName;
             return $this->onSuccess($success, 'Get batch details Successfully', 200);
         } else {

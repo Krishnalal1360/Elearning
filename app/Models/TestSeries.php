@@ -10,7 +10,7 @@ class TestSeries extends Model
     use HasFactory;
     use Notifiable;
     protected $table = 'test_series';
-
+    public $appends = ['test_series_image'];
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
     protected $fillable = [
@@ -22,6 +22,13 @@ class TestSeries extends Model
     public function getCategory()
     {
         return $this->belongsTo('App\Models\Category', 'category_id', 'id');
+    }
+     /**
+     * Get the category associated with the student api.
+     */
+    public function getCategoryApi() 
+    {
+        return $this->belongsTo('App\Models\Category', 'category_id', 'id')->where('is_active',1);
     }
     /**
      * Get the test series subject associated with the test series.
@@ -36,5 +43,14 @@ class TestSeries extends Model
     public function getTest()
     {
         return $this->hasMany('App\Models\Test', 'test_series_id', 'id');
+    }
+     /**
+     * Use Accessor for image with url .
+     */
+    public function getTestSeriesImageAttribute($value)
+    {
+
+        $url = \URL::to('/');
+        return $url . '/admin/images/test_series/' . $value;
     }
 }

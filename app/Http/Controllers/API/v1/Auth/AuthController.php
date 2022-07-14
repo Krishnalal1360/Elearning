@@ -130,7 +130,7 @@ class AuthController extends Controller
              }
 
 
-            return $this->onSuccess('Student created successfully.', 'Student created successfully.', http_response_code(200));
+            return $this->onSuccess('Student created successfully.', 'Student created successfully.', 200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
         }

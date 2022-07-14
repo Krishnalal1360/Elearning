@@ -39,6 +39,7 @@ if (in_array($version, ['v1'])) {
 
         Route::group(['middleware' => 'auth:api'], function () {
             //With Auth
+            Route::post('dashboad', 'DashboadController@dashboad');
             Route::post('logout', 'AuthController@logout');
             Route::prefix('profile')->group(function () {
                 Route::get('view', 'ProfileupdateController@getProfile');
@@ -51,12 +52,16 @@ if (in_array($version, ['v1'])) {
                 Route::get('list', 'BatchController@list');
                 Route::post('details', 'BatchController@details');  
             });
-            Route::prefix('class')->group(function () {
-                Route::post('list', 'BatchClassesController@list');  
+            Route::prefix('subjectclass')->group(function () {
+                Route::post('list', 'SubjectClassController@list');  
+                Route::post('details', 'SubjectClassController@classDetailsLinkPdfVideo');  
             });
             Route::prefix('subscription')->group(function () {
                 Route::get('list', 'SubscriptionController@list');  
             });
+            
+           
+             
             
             
         });

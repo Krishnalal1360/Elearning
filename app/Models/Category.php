@@ -23,6 +23,13 @@ class Category extends Model
     {
         return $this->hasMany('App\Models\Batch', 'cat_id', 'id');
     }
+     /**
+     * Get the batch associated with the category api.
+     */
+    public function getBatchApi()
+    {
+        return $this->hasMany('App\Models\Batch', 'cat_id', 'id')->where('is_active',1)->where('validity_status',1);
+    }
     /**
      * Get the student associated with the category.
      */

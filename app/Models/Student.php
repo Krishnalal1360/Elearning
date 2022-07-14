@@ -28,6 +28,13 @@ class Student extends Authenticatable
     {
         return $this->belongsTo('App\Models\Category', 'category_id', 'id');
     }
+     /**
+     * Get the category associated with the student api.
+     */
+    public function getCategoryApi() 
+    {
+        return $this->belongsTo('App\Models\Category', 'category_id', 'id')->where('is_active',1);
+    }
     /**
      * Get the class type associated with the student.
      */
@@ -41,6 +48,13 @@ class Student extends Authenticatable
     public function getBatch() 
     {
         return $this->belongsTo('App\Models\Batch', 'batch_id', 'id');
+    }
+    /**
+     * Get the batch associated with the student api.
+     */
+    public function getBatchApi() 
+    {
+        return $this->belongsTo('App\Models\Batch', 'batch_id', 'id')->where('is_active',1)->where('validity_status',1);
     }
     /**
      * Get the degree type associated with the student.

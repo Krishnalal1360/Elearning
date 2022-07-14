@@ -28,11 +28,25 @@ class Batch extends Model
         return $this->hasMany('App\Models\Classs', 'batch_id', 'id');
     }
     /**
+     * Get the classes associated with the batch api.
+     */
+    public function getClassesApi()
+    {
+        return $this->hasMany('App\Models\Classs', 'batch_id', 'id')->where('is_active',1);
+    }
+    /**
      * Get the category associated with the batch.
      */
     public function getCategory()
     {
         return $this->belongsTo('App\Models\Category', 'cat_id', 'id');
+    }
+     /**
+     * Get the category associated with the batch api.
+     */
+    public function getCategoryApi()
+    {
+        return $this->belongsTo('App\Models\Category', 'cat_id', 'id')->where('is_active',1);
     }
     /**
      * Get the student associated with the batch.
@@ -48,6 +62,13 @@ class Batch extends Model
     {
         return $this->hasMany('App\Models\Subject', 'batch_id', 'id');
     }
+     /**
+     * Get the subject associated with the batch api.
+     */
+    public function getSubjectApi()
+    {
+        return $this->hasMany('App\Models\Subject', 'batch_id', 'id')->where('is_active',1);
+    }
     /**
      * Use Accessor for image with url .
      */
@@ -57,4 +78,5 @@ class Batch extends Model
         $url = \URL::to('/');
         return $url . '/admin/images/batch/' . $value;
     }
+    
 }
