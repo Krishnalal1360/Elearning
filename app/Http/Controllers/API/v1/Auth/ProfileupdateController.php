@@ -58,16 +58,16 @@ class ProfileupdateController extends Controller
             //profile update
             if ($student) {
                 $classType = ClassType::findOrFail($student->class_type_id);
-                $degreeType = $classType->degreeType()->pluck('degree_name','id')->first();
+                $degreeType = $classType->degreeType()->select('degree_name','id')->first();
                 $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
                     $query->select('class_name','id');
                     $query->where('id', $student->class_type_id);
                 }])->with(['degreeTypes' => function ($query) use ($student) {
                     $query->select('degree_name','id');
                     $query->where('id', $student->degree_type_id);
-                }])->where('id', $student->trade_type_id)->pluck('trade_name','id')->first();
+                }])->where('id', $student->trade_type_id)->select('trade_name','id')->first();
                 if($student->category_id){
-                   $studentCat= $student->getCategoryApi()->pluck('name','id')->first(); 
+                   $studentCat= $student->getCategoryApi()->select('name','id')->first(); 
                 }
                 $success['student'] =  $student;
                 $success['student_degree'] =  $degreeType;

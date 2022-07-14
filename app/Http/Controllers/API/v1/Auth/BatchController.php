@@ -72,7 +72,7 @@ class BatchController extends Controller
             $success = [];
             $studentData = [];
             $batchDetails = Batch::findOrFail($request->batch_id);
-            $getcatName = $batchDetails->getCategoryApi()->pluck('name')->first();
+            $getcatName = $batchDetails->getCategoryApi()->select('name','id')->first();
             $subjects = $batchDetails->getSubjectApi()->select('subject_name','id')->get();
             foreach($subjects as $subject => $val){
                $studentData[$subject]['subject_name']= $val->id;
