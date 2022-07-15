@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use App\Models\Banner;
 use Image;
 use File;
 use DB;
 use Illuminate\Support\Facades\Auth;
+use Storage;
 
 /**
  * Class BannerController.
@@ -64,7 +66,8 @@ class BannerController extends Controller
                         $status = 'Inactive';
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
-                    $data[] = array(
+                    $data[] = array(                        
+                        "id"=>$output->id,
                         "banner_image"=>$output->banner_image,
                         "banner_sequence"=>$output->banner_sequence,
                         "is_active"=>$status,                       
@@ -114,8 +117,98 @@ class BannerController extends Controller
      *
      */
     public function saveUpdate(Request $req)
-    {        
-        
+    {     
+        if ($req->post()) {
+            $banner_image = $req->banner_image;
+            $sequence_number = $req->sequence_number;
+            $status = $req->image_status;
+            $edit_id = $req->edit_id;
+            $banner_image_add_rules = [
+                'banner_image'    => 'required',
+                'sequence_number' => 'required',
+                'image_status' => 'required',
+                ];            
+            $validator = Validator::make($req->all(), $banner_image_add_rules);                
+            if ($validator->fails()) {
+                $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
+                return response()->json($response);
+            }             
+            if($edit_id != '') {
+                if($edit_id == 0) {
+                    $filename = '';                                                   
+                    if($req->hasFile('banner_image')) {
+                        $files = $req->file('banner_image');
+                        if($files->isValid()){                                
+                            $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                            $path = 'public/banner_image/' . $uniqueFileName;
+                            if($files->getClientOriginalExtension() == 'jpeg' || $files->getClientOriginalExtension() == 'jpg' || $files->getClientOriginalExtension() == 'png'){                              
+                               $filename =  $uniqueFileName;                                   
+                               if (!file_exists($path)) {                                
+                                   Storage::put($path, File::get($files));
+                                }
+                            }
+                        }
+                    }                   
+                    $insert_arr = [
+                        'banner_image' =>$uniqueFileName,
+                        'banner_sequence' => $sequence_number,                                                              
+                        'is_active' => $status,                                      
+                    ];                    
+                    $insert = $this->model->create($insert_arr);  
+                    if($insert) {                        
+                        $response = array('status' => 200, 'message' => 'Banner Image uploaded successfully', 'result' => $insert);
+                    } else {
+                        $response = array('status' => 201, 'message' => 'no Banner image created', 'result' => []);
+                    }
+                } else {
+                    $banner = $this->model->where('id', $edit_id)->first();
+                    if($banner != null) {
+                        if (file_exists(storage_path('public/banner_image/' . $banner->banner_image))) {
+                            unlink(storage_path('public/banner_image/' . $banner->banner_image));
+                        }
+                        $filename = '';                                                   
+                        if($req->hasFile('banner_image')) {
+                            $files = $req->file('banner_image');
+                            if($files->isValid()){                                
+                                $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                                $path = 'public/banner_image/' . $uniqueFileName;
+                                if($files->getClientOriginalExtension() == 'jpeg' || $files->getClientOriginalExtension() == 'jpg' || $files->getClientOriginalExtension() == 'png'){                              
+                                   $filename =  $uniqueFileName;                                   
+                                   if (!file_exists($path)) {                                
+                                       Storage::put($path, File::get($files));
+                                    }
+                                }
+                            }
+                        }
+                        if($req->sequence_number != $banner->banner_sequence){
+                            $update_arr = [                            
+                                'banner_sequence' => $banner->banner_sequence              
+                            ];
+                            $this->model->where('banner_sequence', trim($req->sequence_number))->update($update_arr);
+                        }
+                        $update_arr = [
+                            'banner_image' => $uniqueFileName,
+                            'banner_sequence' => $sequence_number,                                                                 
+                            'is_active' => $status,                   
+                        ];                        
+                        $update = $this->model->where('id', $edit_id)->update($update_arr);
+                        if($update) {
+                            $response = array('status' => 200, 'message' => 'Banner Image uploaded successfully', 'result' => $update);
+                        } else {
+                            $response = array('status' => 201, 'message' => 'no Banner image updated', 'result' => []);
+                        }                        
+                    } else {
+                        $response = array('status' => 201, 'message' => 'no Banner image found', 'result' => []);
+                    }
+                }
+            } else {
+                $response = array('status' => 201, 'message' => 'value not found', 'result' => []);
+            }
+        } else {
+            $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
+        }
+        return response()->json($response);
+        die;
     } 
     /**
     * BannerController banner status method.
