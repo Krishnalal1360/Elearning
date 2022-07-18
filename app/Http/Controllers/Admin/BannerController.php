@@ -163,9 +163,9 @@ class BannerController extends Controller
                 } else {
                     $banner = $this->model->where('id', $edit_id)->first();
                     if($banner != null) {
-                        if (file_exists(storage_path('public/banner_image/' . $banner->banner_image))) {
-                            unlink(storage_path('public/banner_image/' . $banner->banner_image));
-                        }
+                        if (file_exists(public_path('storage/banner_image/' . $banner->banner_image))) {
+                            @unlink(public_path('storage/banner_image/' . $banner->banner_image));
+                        }                        
                         $filename = '';                                                   
                         if($req->hasFile('banner_image')) {
                             $files = $req->file('banner_image');
@@ -247,8 +247,12 @@ class BannerController extends Controller
     public function delete(Request $req)
     {
         $cid = base64_decode($req->id);
+        $banner = $this->model->where('id', $cid)->first();
         //delete image from directory(remaining)
-        $delete = $this->model->where('id', $cid)->delete();
+        if (file_exists(public_path('storage/banner_image/' . $banner->banner_image))) {
+            @unlink(public_path('storage/banner_image/' . $banner->banner_image));
+        }        
+        $delete = $banner->delete();
         if($delete) {
             $res = array('status' => 200, 'message' => 'Banner Image Delete Successfully', 'result' => []);
         } else {
