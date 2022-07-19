@@ -23,7 +23,7 @@ use App\Models\ClassType;
 use App\Models\Category;
 use App\Models\DegreeType;
 use App\Models\TradeType;
-
+use App\Models\Banner;
 class CategoryController extends Controller
 {
     use ApiHelpers;
@@ -34,14 +34,27 @@ class CategoryController extends Controller
     public function categoryList(Request $request)
     {
         $success = [];
+        $data=[];
         //get category list 
         $category = Category::where('is_active', 1)->get();
-        if ($category) {
-            $success['list_of_category'] = $category?? '';
-            return $this->onSuccess($success, 'Get all category list',200);
-        } else {
+        $banner = Banner::where('is_active',1)->latest()->take(5)->get();
+        if($category ||$banner || $category && $banner){
+            if($banner){
+                foreach($banner as $banners => $ban){
+                    $data[$banners]['banner']['banner_id'] = $ban->id;
+                    $data[$banners]['banner']['banner_image'] = $ban->banner_image;
+                    $data[$banners]['banner']['banner_sequence'] = $ban->banner_sequence;
+                    $data[$banners]['banner']['is_active'] = $ban->is_active;  
+                }
+            }
+                $success['list_of_category'] = $category?? '';
+                $success['dashboad_banner'] = $data?? '';
+                return $this->onSuccess($success, 'Get all category and banners list',200);
+        }else{
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
+       
+       
     }
     /**
      * CategoryController class type list method.
