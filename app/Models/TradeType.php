@@ -14,22 +14,8 @@ class TradeType extends Model
     const UPDATED_AT = 'updated_at';
     
     protected $fillable = [
-        'trade_name', 'class_type_id', 'degree_type_id'
+        'trade_name'
     ];
-    /**
-     * Get the class type associated with the trade type.
-     */
-    public function classType()
-    {
-        return $this->belongsTo('App\Models\ClassType', 'class_type_id', 'id');
-    }
-    /**
-     * Get the degree type associated with the trade type.
-     */
-    public function degreeTypes()
-    {
-        return $this->belongsTo('App\Models\DegreeType', 'degree_type_id', 'id');
-    }
     /**
      * Get the student associated with the trade type.
      */

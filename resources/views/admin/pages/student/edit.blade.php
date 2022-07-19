@@ -73,7 +73,7 @@
 
                   <div class="form-group col-lg-4">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
-                    <select name="standard" id="standard" class="js-ExamType form-control form_input standard_type">
+                    <select name="standard" id="standard" class="js-ExamType form-control form_input">
                       <option value="">Standard/Class</option> 
                       @if($classType)
                         @foreach($classType as $item)
@@ -85,11 +85,12 @@
                   </div>
                   <div class="form-group col-lg-4">
                     <label for="degreeType" class="form-label">Degree Type </label>
-                    <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input degree_type">
-                      @if(isset($studentsData->degree_type_id))
-                        <option value="{{$studentsData->degree_type_id}}">{{ isset($studentsData->getDegree['degree_name']) ? $studentsData->getDegree['degree_name'] : 'No Data Found'}}</option>
-                      @else
-                        <option value="" disabled="disabled">No Data Found</option>
+                    <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input">
+                      <option value="">Degree Type</option> 
+                      @if($degreeType)
+                        @foreach($degreeType as $item)
+                          <option value="{{$item->id}}" @if($item->id == $studentsData->degree_type_id ) selected="selected" @endif>{{$item->degree_name}}</option>
+                        @endforeach
                       @endif                       
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
@@ -97,10 +98,11 @@
                   <div class="form-group col-lg-4">
                     <label for="trade" class="form-label">Trade </label>
                     <select name="trade" id="trade" class="js-ExamType form-control form_input" >
-                       @if(isset($studentsData->trade_type_id))
-                        <option value="{{$studentsData->trade_type_id}}">{{ isset($studentsData->getTrade['trade_name']) ? $studentsData->getTrade['trade_name'] : 'No Data Found'}}</option>
-                      @else
-                        <option value="" disabled="disabled">No Data Found</option>
+                      <option value="">Trade Type</option> 
+                      @if($tradeType)
+                        @foreach($tradeType as $item)
+                          <option value="{{$item->id}}" @if($item->id == $studentsData->trade_type_id ) selected="selected" @endif>{{$item->trade_name}}</option>
+                        @endforeach
                       @endif 
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>

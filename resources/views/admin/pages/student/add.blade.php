@@ -71,7 +71,7 @@
 
                   <div class="form-group col-lg-4">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
-                    <select name="standard" id="standard" class="js-ExamType form-control form_input standard_type">
+                    <select name="standard" id="standard" class="js-ExamType form-control form_input">
                       <option value="">Standard/Class</option> 
                       @if($classType)
                         @foreach($classType as $item)
@@ -83,15 +83,25 @@
                   </div>
                   <div class="form-group col-lg-4">
                     <label for="degreeType" class="form-label">Degree Type </label>
-                    <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input degree_type" disabled="disabled">
-                      <option value="">Degree Type</option>                      
+                    <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input">
+                      <option value="">Degree Type</option> 
+                      @if($degreeType)
+                        @foreach($degreeType as $item)
+                          <option value="{{$item->id}}">{{$item->degree_name}}</option>
+                        @endforeach
+                      @endif                     
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-4">
                     <label for="trade" class="form-label">Trade </label>
-                    <select name="trade" id="trade" class="js-ExamType form-control form_input" disabled="disabled">
+                    <select name="trade" id="trade" class="js-ExamType form-control form_input">
                       <option value="">Trade Type</option>
+                      @if($tradeType)
+                        @foreach($tradeType as $item)
+                          <option value="{{$item->id}}">{{$item->trade_name}}</option>
+                        @endforeach
+                      @endif
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>                
