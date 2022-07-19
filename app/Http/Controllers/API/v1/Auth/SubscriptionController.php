@@ -44,7 +44,7 @@ class SubscriptionController extends Controller
 
             $paymentType = SitePaymentType::select('id', 'name', 'monthly', 'half_yearly', 'annual')->groupBy('name')->get();
 
-            $success['subcriptions'] = $paymentType;
+            $success['subcriptions'] = $paymentType?? '';
 
             return $this->onSuccess($success, 'Get subscription list Successfully', 200);
         } else {

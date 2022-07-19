@@ -55,10 +55,10 @@ class SubjectClassController extends Controller
             $classes = $batch->getClassApi()->get();
             foreach($classes as $class => $clas){
 
-                $combine[$class]['class']=$clas->class_name;
-                $combine[$class]['class_id']=$clas->id;
-                $combine[$class]['chapter']=$clas->getChapter()->select('chapter_name','id')->first();
-                $combine[$class]['subject']=$clas->getSubjectApi()->select('subject_name','id')->first();
+                $combine[$class]['class']=$clas->class_name?? '';
+                $combine[$class]['class_id']=$clas->id?? '';
+                $combine[$class]['chapter']=$clas->getChapter()->select('chapter_name','id')->first()?? '';
+                $combine[$class]['subject']=$clas->getSubjectApi()->select('subject_name','id')->first()?? '';
 
                 
             }
@@ -85,14 +85,15 @@ class SubjectClassController extends Controller
             $classData = Classs::findOrFail($request->class_id);
             $classes = $classData->getStudyMeterialApi()->select('pdf_file','youtube_link','id')->get();
             foreach($classes as $class => $clas){
-                $combine[$class]['class']['class_id']=$classData->id;
-                $combine[$class]['class']['joinning_link']=$classData->class_link;
-                $combine[$class]['study_metarial']['studymtral_id']=$clas->id;
-                $combine[$class]['study_metarial']['pdf_file']=$clas->pdf_file;
-                $combine[$class]['study_metarial']['youtube_link']=$clas->youtube_link;
+                
+                $combine['studymtral_id']=$clas->id?? '';
+                $combine['pdf_file']=$clas->pdf_file?? '';
+                $combine['youtube_link']=$clas->youtube_link?? '';
             }
-          
-            $success['class_link'] = $combine;
+           
+            $success['class_link']['class']['class_id'] = $classData->id?? '';
+            $success['class_link']['class']['joinning_link'] = $classData->class_link?? '';
+            $success['class_link']['class_study_metarial'] = $combine?? '';
             return $this->onSuccess($success, 'Get class link Successfully', 200);
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);

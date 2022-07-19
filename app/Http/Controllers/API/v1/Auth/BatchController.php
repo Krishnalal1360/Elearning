@@ -45,8 +45,8 @@ class BatchController extends Controller
             if (Auth::user()->category_id) {
                 $getcatName = Category::findOrFail(Auth::user()->category_id);
                 $batch = $getcatName->getBatchApi()->get();
-                $success['batches'] = $batch;
-                $success['cat_name'] = $getcatName->name;
+                $success['batches'] = $batch?? '';
+                $success['cat_name'] = $getcatName->name?? '';
                 return $this->onSuccess($success, 'Get batch list Successfully', 200);
             } else {
                 return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
@@ -75,13 +75,13 @@ class BatchController extends Controller
             $getcatName = $batchDetails->getCategoryApi()->select('name','id')->first();
             $subjects = $batchDetails->getSubjectApi()->select('subject_name','id')->get();
             foreach($subjects as $subject => $val){
-               $studentData[$subject]['subject_name']= $val->id;
-               $studentData[$subject]['subject_name']= $val->subject_name;
-               $studentData[$subject]['subject_class_count']=$val->getClassApi()->count();
+               $studentData[$subject]['subject_name']= $val->id?? '';
+               $studentData[$subject]['subject_name']= $val->subject_name?? '';
+               $studentData[$subject]['subject_class_count']=$val->getClassApi()->count()?? '';
             }
 
-            $success['batch'] = $batchDetails;
-            $success['subject'] = $studentData;
+            $success['batch'] = $batchDetails?? '';
+            $success['subject'] = $studentData?? '';
             
             $success['cat_name'] = $getcatName;
             return $this->onSuccess($success, 'Get batch details Successfully', 200);

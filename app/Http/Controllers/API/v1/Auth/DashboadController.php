@@ -42,23 +42,23 @@ class DashboadController extends Controller
         if (Auth::check()) {
             $success = [];
             $data=[];
-            $batch = Batch::where('is_active',1)->where('validity_status',1)->select('id','batch_name','batch_price','batch_discount_price','batch_image')->latest()->take(5)->get();
-            $testSeriess = TestSeries::where('is_active',1)->where('validity_status',1)->select('id','test_series_name','test_series_image','test_series_price','test_series_discount_price')->latest()->take(5)->get();
+            $batch = Batch::where('is_active',1)->where('validity_status',1)->latest()->take(5)->get();
+            $testSeriess = TestSeries::where('is_active',1)->where('validity_status',1)->latest()->take(5)->get();
             $banner = '';
                 foreach($batch as $btch => $bat){
-                    $data[$btch]['batch']['batch_id'] = $bat->id;
-                    $data[$btch]['batch']['batch_name'] = $bat->batch_name;
-                    $data[$btch]['batch']['batch_price'] = $bat->batch_price;
-                    $data[$btch]['batch']['batch_discount_price'] = $bat->batch_discount_price;
-                    $data[$btch]['batch']['batch_image'] = $bat->batch_image;
+                    $data[$btch]['batch']['batch_id'] = $bat->id?? '';
+                    $data[$btch]['batch']['batch_name'] = $bat->batch_name?? '';
+                    $data[$btch]['batch']['batch_price'] = $bat->batch_price?? '';
+                    $data[$btch]['batch']['batch_discount_price'] = $bat->batch_discount_price?? '';
+                    $data[$btch]['batch']['batch_image'] = $bat->batch_image?? '';
                     
                 }
                 foreach($testSeriess as $testSeries => $test){
-                    $data[$testSeries]['testSeries']['testSeries_id'] = $test->id;
-                    $data[$testSeries]['testSeries']['test_series_name'] = $test->test_series_name;
-                    $data[$testSeries]['testSeries']['test_series_price'] = $test->test_series_price;
-                    $data[$testSeries]['testSeries']['test_series_discount_price'] = $test->test_series_discount_price;
-                    $data[$testSeries]['testSeries']['test_series_image'] = $test->test_series_image;
+                    $data[$testSeries]['testSeries']['testSeries_id'] = $test->id?? '';
+                    $data[$testSeries]['testSeries']['test_series_name'] = $test->test_series_name?? '';
+                    $data[$testSeries]['testSeries']['test_series_price'] = $test->test_series_price?? '';
+                    $data[$testSeries]['testSeries']['test_series_discount_price'] = $test->test_series_discount_price?? '';
+                    $data[$testSeries]['testSeries']['test_series_image'] = $test->test_series_image?? '';
                     
                 }
                 foreach($testSeriess as $testSeries => $test){
@@ -66,7 +66,7 @@ class DashboadController extends Controller
                     
                     
                 }
-                $success=$data;
+                $success=$data??'';
               
                 return $this->onSuccess($success, 'Get dashboad list Successfully', 200);
            
