@@ -13,12 +13,12 @@ class UpdateRemoveColumnTradeTypesTable extends Migration
      */
     public function up()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::table('trade_types', function (Blueprint $table) {
-            $table->dropForeign('trade_types_class_type_id_foreign');
             $table->dropColumn('class_type_id');
-            $table->dropForeign('trade_types_degree_type_id_foreign');
             $table->dropColumn('degree_type_id');
         });
+        Schema::enableForeignKeyConstraints();
     }
 
     /**
