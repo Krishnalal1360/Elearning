@@ -222,11 +222,18 @@ class StudyMaterialController extends Controller
                 'subject_name' => 'required',                    
                 'chapter_name' => 'required',            
                 'class_name' => 'required',            
-                'pdf_file' => 'required',            
+               // 'pdf_file' => 'required',            
                 //'pdf_file' => 'required|mimes:pdf',            
                 'youtube_link' => 'required|url',            
                 'status' => 'required',
                 ];
+            if($edit_id != '') {
+                if($edit_id == 0) {
+                    $study_material_add_rules = [
+                        'pdf_file' => 'required', 
+                    ];
+                }
+            }
             $messsages = array(
                 'category_name.required'=>'The Category field is Required'  
             );

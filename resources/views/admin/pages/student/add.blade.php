@@ -34,7 +34,7 @@
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
-                    <input type="text" id="phoneNumber" name="phone_number" class="form-control form_input" placeholder="Phone Number"/>                    
+                    <input type="text" id="phoneNumber" name="phone_number" class="form-control form_input" pattern="[1-9]{1}[0-9]{9}"  maxlength="10" placeholder="Phone Number"/>                    
                     <p class="text-danger phone_number" style="font-style: italic; font-size: small;"></p>
                   </div>
 
