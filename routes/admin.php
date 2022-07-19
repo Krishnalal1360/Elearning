@@ -171,5 +171,15 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         });
     });
 
+    //BannerController Controller
+    Route::group(['prefix' => 'banners'], function () {
+        Route::match(['get', 'post'], '/list', 'BannerController@index')->name('admin.banners.list');
+        Route::get('/add', 'BannerController@add')->name('admin.banners.add');
+        Route::post('/saveUpdate', 'BannerController@saveUpdate')->name('admin.banners.saveUpdate');       
+        Route::get('/edit/{id}', 'BannerController@edit')->name('admin.banners.edit');
+        Route::post('/status', 'BannerController@status')->name('admin.banners.status');
+        Route::post('/delete', 'BannerController@delete')->name('admin.banners.delete');
+    });
+
    
 });
