@@ -172,6 +172,7 @@ $(document).ready(function(){
         e.preventDefault();
         var data;
         var form=document.getElementById('study_material_form_add_frm');
+        var edited_val = $('#edit_id').val();        
         data = new FormData(form);
         data.append( 'category_name', $('#category_name').val() );   
         data.append( 'batch_name', $('#batch_name').val() );   
@@ -182,6 +183,21 @@ $(document).ready(function(){
         data.append( 'youtube_link', $('#youtube_link').val() );   
         data.append( 'status', $('#status').val() );           
         data.append( 'edit_id', $('#edit_id').val() );
+        $(".form_input").each(function (item) {            
+            if($(this).val()=='') {
+                if(edited_val == 0){
+                    err = 1;
+                    $(this).css('border', '1px solid #f00');   
+                    $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');
+                }else{
+                    if(item != 5){
+                        err = 1;
+                        $(this).css('border', '1px solid #f00');   
+                        $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');
+                    }
+                }                  
+            }  
+        });
         if (data){     
           jQuery.ajax({          
                 url: study_material_save_update,

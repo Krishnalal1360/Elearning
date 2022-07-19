@@ -28,7 +28,7 @@
 
                   <div class="form-group col-lg-4">
                     <label for="employeeName" class="form-label">Batch Name <span class="text-danger">*</span></label>
-                    <select name="batch_name" class="js-ExamType form-control form_input select_batch">
+                    <select name="batch_name" id="batch_name" class="js-ExamType form-control form_input select_batch">
                       <option value="">Select Batch</option>
                       @foreach($batch as $val)
                         <option value="{{$val->id}}" @if($val->id == $studymaterial->batch_id){{'selected'}}@endif>{{$val->batch_name}}</option>
@@ -85,14 +85,14 @@
 
                   <div class="form-group col-lg-4">
                     <label for="employeeName" class="form-label">Status <span class="text-danger">*</span></label>
-                    <select name="status" class="js-ExamType form-control form_input">
+                    <select name="status" id="status"  class="js-ExamType form-control form_input">
                       <option value="1" @if(1 == $studymaterial->is_active){{'selected'}}@endif>Active</option>
                       <option value="0" @if(0 == $studymaterial->is_active){{'selected'}}@endif>Inactive</option>
                     </select>
                     <p class="text-danger status" style="font-style: italic; font-size: small;"></p>
                   </div>
 
-                  <input type="hidden" name="edit_id" value="{{$studymaterial->id}}">
+                  <input type="hidden" id="edit_id" name="edit_id" value="{{$studymaterial->id}}">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger class_edit_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 edit_study_material">Update</button>
