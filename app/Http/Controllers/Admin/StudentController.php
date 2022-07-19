@@ -134,7 +134,9 @@ class StudentController extends Controller
         $category = $this->categoryModel->where('is_active', 1)->get();
         $batch = $this->batchModel->where('is_active', 1)->get();
         $classType = $this->classTypeModel::get();
-        return view('admin.pages.student.add', compact(['category','batch','classType']));
+        $degreeType = $this->degreeTypeModel::get();
+        $tradeType = $this->tradeTypeModel::get();
+        return view('admin.pages.student.add', compact(['category', 'batch', 'classType', 'degreeType', 'tradeType']));
     }
     /**
      * StudentController getbatch method.
@@ -230,9 +232,7 @@ class StudentController extends Controller
                         'trade_type_id' => ($req->trade !='') ? $req->trade : 0                            
                     ];                             
                 if($req->edit_id == 0) {   
-                    $student_arr = [
-                        'isactive' => 1,
-                    ];                               
+                    $student_arr['isactive'] = 1;     
                     $insert = $this->model->create($student_arr);
                     $studentId = DB::getPdo()->lastInsertId();                
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
@@ -281,8 +281,10 @@ class StudentController extends Controller
         $categories = $this->categoryModel->where('is_active', 1)->get();
         $batch = $this->batchModel->where('is_active', 1)->get();
         $classType = $this->classTypeModel::get();
+        $degreeType = $this->degreeTypeModel::get();
+        $tradeType = $this->tradeTypeModel::get();
         $studentsData = $this->model->where('id',$id )->first(); 
-        return view('admin.pages.student.edit', compact(['categories','batch','classType','studentsData']));
+        return view('admin.pages.student.edit', compact(['categories','batch','classType','studentsData', 'degreeType', 'tradeType']));
     }
 
     /** Student Status change method.

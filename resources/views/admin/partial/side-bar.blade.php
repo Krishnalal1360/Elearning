@@ -10,6 +10,13 @@
 		</li>
 
 		<li class="slide">
+			<a class="side-menu__item" href="{{route('admin.banners.list')}}">
+				<img class="side-menu__icon" src="{{asset('admin/images/banner.svg')}}" alt="transaction management">
+				<span class="side-menu__label">Banner Management </span>
+			</a>
+		</li>
+
+		<li class="slide">
 			<a class="side-menu__item" href="{{route('admin.category.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/category.png')}}" alt="category management">
 				<span class="side-menu__label">Manage Category </span>
@@ -55,13 +62,6 @@
 			<a class="side-menu__item" href="{{route('admin.student.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/student.png')}}" alt="student management">
 				<span class="side-menu__label">Manage Students </span>
-			</a>
-		</li>
-
-		<li class="slide">
-			<a class="side-menu__item" href="{{route('admin.banners.list')}}">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="transaction management">
-				<span class="side-menu__label">Banner Management </span>
 			</a>
 		</li>
 
