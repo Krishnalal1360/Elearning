@@ -57,21 +57,15 @@ class ProfileupdateController extends Controller
             $student = Student::findOrFail(Auth::user()->id);
             //profile update
             if ($student) {
-                $classType = ClassType::findOrFail($student->class_type_id);
-                $degreeType = $classType->degreeType()->pluck('degree_name')->first();
-                $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
-                    $query->pluck('class_name');
-                    $query->where('id', $student->class_type_id);
-                }])->with(['degreeTypes' => function ($query) use ($student) {
-                    $query->pluck('degree_name');
-                    $query->where('id', $student->degree_type_id);
-                }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
+                $classType=ClassType::findOrFail($student->class_type_id);
+                $degreeType = DegreeType::findOrFail($student->degree_type_id);
+                $tradeType = TradeType::findOrFail($student->trade_type_id);
                 if($student->category_id){
                    $studentCat= $student->getCategoryApi()->pluck('name')->first(); 
                 }
                 $success['student'] =  $student?? '';
-                $success['student_degree'] =  $degreeType?? '';
-                $success['student_trade'] =  $tradeType?? '';
+                $success['student_degree'] =  $degreeType->degree_name?? '';
+                $success['student_trade'] =  $tradeType->trade_name?? '';
                 $success['stydent_class'] =  $classType->class_name?? '';
                 $success['stydent_class_id'] =  $classType->id?? '';
                 $success['stydent_category'] =$studentCat?? '';
