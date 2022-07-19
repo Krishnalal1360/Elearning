@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Http\Controllers\API\v1\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Validator;
+use DB, Hash, Mail;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
+use Illuminate\Support\Str;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
+use Tymon\JWTAuth\Exceptions\JWTException;
+use Image;
+use Exception;
+use App\Library\ApiHelpers;
+use App\Models\Transaction;
+use Laravel\Passport\Token;
+use App\Repositories\SmsRepository;
+use App\Jobs\Transaction as TransactionJob;
+
+class TransactionController extends Controller
+{
+    use ApiHelpers;
+    protected $from_mail;
+    protected $company_name;
+    protected $smsRepository;
+
+    public function __construct(SmsRepository $smsRepository)
+    {
+        $this->from_mail =  config()->get('services.sitesettings.from_mail');
+        $this->company_name =  config()->get('services.sitesettings.company_name');
+        $this->smsRepository = $smsRepository;
+    }
+    public function payment(Request $request)
+    {
+
+        $validator = Validator::make($request->all(), [
+            'paid_type' => 'required',
+            'paid_amount' => 'required',
+            // 'transaction_id' => 'required',
+            'paid_date' => 'required',
+            'product_type' => 'required',
+            'batch_id' => 'required',
+           // 'test_series_id' => 'required',
+            'subscription_type' => 'required',
+            'subscription_mode' => 'required',
+
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        if (Auth::check()) {
+            $success = [];
+            $combine = [];
+            $input = $request->all();
+            $expDate=0;
+            $subscription_type=0;
+            $subscription_type=$input['subscription_type'];
+            $date=0;
+            if($input['paid_type']==1){
+                switch ($subscription_type) {
+                    case 1:
+                        $date=1;
+                        $calculateDte=strtotime("+$date months", strtotime($input['paid_date']));
+                        $expDate=date('Y-m-d',strtotime("-1days",$calculateDte));
+                      break;
+                    case 2:
+                        $date=6;
+                        $calculateDte=strtotime("+$date months", strtotime($input['paid_date']));
+                        $expDate=date('Y-m-d',strtotime("-1days",$calculateDte));
+                      break;
+                    case 3:
+                        $date=12;
+                        $calculateDte=strtotime("+$date months", strtotime($input['paid_date']));
+                        $expDate=date('Y-m-d',strtotime("-1days",$calculateDte));
+                      break;
+                    default:
+                    $expDate=0;
+                  }
+            }
+            //dd($input['paid_date']);
+            $combine['student_id'] = Auth::user()->id;
+            $combine['category_id'] = Auth::user()->category_id;
+            $combine['paid_type'] = $input['paid_type'];
+            $combine['paid_amount'] = $input['paid_amount'];
+            if($input['transaction_id']){
+            $combine['transaction_id'] = $input['transaction_id'];
+            }
+            $combine['paid_date'] =  date('Y-m-d',strtotime($input['paid_date']));
+            $combine['expiry_date'] = $expDate;
+            $combine['product_type'] = $input['product_type'];
+            $combine['batch_id'] = $input['batch_id'];
+          //  $combine['test_series_id'] = $input['test_series_id'];
+            $combine['is_validity'] = 1;
+            $combine['subscription_type'] = $input['subscription_type'];
+            $combine['subscription_mode'] = $input['subscription_mode'];
+            $create=Transaction::create($combine);
+            if($create->paid_type==1){
+                $job=TransactionJob::dispatch($create->id)
+                 ->onQueue('validity_status');
+            }
+            if($create){
+                return $this->onSuccess('payment Successfully', 'payment Successfully', 200);
+            }else{
+                return $this->sendError('payment failed.', ['error' => 'payment failed'], 400);
+            }
+            
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+}

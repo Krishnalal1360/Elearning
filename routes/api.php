@@ -50,7 +50,9 @@ if (in_array($version, ['v1'])) {
             });
             Route::prefix('batch')->group(function () {
                 Route::get('list', 'BatchController@list');
-                Route::post('details', 'BatchController@details');  
+                Route::post('details', 'BatchController@details'); 
+                //batch reminder
+                Route::post('reminder', 'BatchReminderController@reminder'); 
             });
             Route::prefix('subjectclass')->group(function () {
                 Route::post('list', 'SubjectClassController@list');  
@@ -59,10 +61,14 @@ if (in_array($version, ['v1'])) {
             Route::prefix('subscription')->group(function () {
                 Route::get('list', 'SubscriptionController@list');  
             });
-            
-           
+            Route::prefix('transaction')->group(function () {
+                Route::post('pay', 'TransactionController@payment');  
+            });
+            Route::prefix('verify')->group(function () {
+                Route::post('token', 'AuthController@verifyUser');  
+            });
+          
              
-            
             
         });
     });

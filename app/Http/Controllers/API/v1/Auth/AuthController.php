@@ -153,6 +153,7 @@ class AuthController extends Controller
         $success = [];
         $checkexistUser = '';
         $checkLoginStudentStatus = Student::where('email', $request->email)->first();
+       // dd($request->email);
         if ($checkLoginStudentStatus) {
             // if ($checkLoginStudentStatus->status == 1) {
             //     if ($checkLoginStudentStatus->email_verified  == 1) {
@@ -215,5 +216,29 @@ class AuthController extends Controller
      */
     public function Unauthorised(Request $request){
         return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+    }
+      /**
+     * AuthController VerifyUser method.
+     *
+     */
+    public function verifyUser(Request $request){
+      
+        if (Auth::check()) {
+           // dd('k');
+            //check device token 
+           
+            // dd($device_token);
+            // //check access token 
+             $token=Token::findOrFail(Auth::user()->tokens);
+            // dd($token);
+            if($token){
+                return $this->onSuccess('user exist', 'user exist',200);
+            }else{
+                return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+            }
+            
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
     }
 }

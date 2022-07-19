@@ -51,7 +51,7 @@ class SubjectClassController extends Controller
         if (Auth::check()) {
             $success = [];
             $combine=[];
-            $batch = Subject::findOrFail($request->subject_id);
+            $batch = Subject::where('id',$request->subject_id)->where('is_active',1)->first();
             $classes = $batch->getClassApi()->get();
             foreach($classes as $class => $clas){
 
@@ -63,7 +63,7 @@ class SubjectClassController extends Controller
                 
             }
           
-            $success['class'] = $combine;
+            $success['class'] = $combine??'';
             return $this->onSuccess($success, 'Get class list Successfully', 200);
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
@@ -82,7 +82,7 @@ class SubjectClassController extends Controller
         if (Auth::check()) {
             $success = [];
             $combine=[];
-            $classData = Classs::findOrFail($request->class_id);
+            $classData = Classs::where('id',$request->class_id)->where('is_active',1)->first();
             $classes = $classData->getStudyMeterialApi()->select('pdf_file','youtube_link','id')->get();
             foreach($classes as $class => $clas){
                 

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
+use Carbon\Carbon;
 class Transaction extends Model
 {
     use HasFactory;
@@ -23,11 +24,39 @@ class Transaction extends Model
     {
         return $this->belongsTo('App\Models\Student', 'student_id', 'id');
     }
+     /**
+     * Get the student associated with the batch api.
+     */
+    public function getStudentApi()
+    {
+        return $this->belongsTo('App\Models\Student', 'batch_id', 'id')->where('isactive',1);
+    }
     /**
      * Get the category subject associated with the transaction.
      */
     public function getCategory()
     {
         return $this->belongsTo('App\Models\Category', 'category_id', 'id');
+    }
+      /**
+     * Get the category associated with the student api.
+     */
+    public function getCategoryApi() 
+    {
+        return $this->belongsTo('App\Models\Category', 'category_id', 'id')->where('is_active',1);
+    }
+     /**
+     * Get the batch associated with the transaction.
+     */
+    public function getBatch()
+    {
+        return $this->belongsTo('App\Models\Batch', 'batch_id', 'id');
+    }
+    /**
+     * Get the batch associated with the student api.
+     */
+    public function getBatchApi() 
+    {
+        return $this->belongsTo('App\Models\Batch', 'batch_id', 'id')->where('is_active',1)->where('validity_status',1);
     }
 }

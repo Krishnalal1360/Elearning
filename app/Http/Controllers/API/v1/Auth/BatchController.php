@@ -18,6 +18,7 @@ use Exception;
 use App\Library\ApiHelpers;
 use App\Models\Category;
 use App\Models\Batch;
+use App\Models\Transaction;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
 
@@ -42,10 +43,14 @@ class BatchController extends Controller
     {
         if (Auth::check()) {
             $success = [];
+            $paidBatch=[];
             if (Auth::user()->category_id) {
-                $getcatName = Category::findOrFail(Auth::user()->category_id);
-                $batch = $getcatName->getBatchApi()->get();
-                $success['batches'] = $batch?? '';
+                $getcatName = Category::where('id',Auth::user()->category_id)->where('is_active',1)->first();
+                //1=>paid, 0=>free batch paid
+                $batchPaid = $getcatName->getBatchApiPaid()->get();
+                $batchFree = $getcatName->getBatchApiFree()->get();
+                $success['batches_free'] = $batchFree?? '';
+                $success['batches_paid'] = $batchPaid;
                 $success['cat_name'] = $getcatName->name?? '';
                 return $this->onSuccess($success, 'Get batch list Successfully', 200);
             } else {
@@ -70,20 +75,64 @@ class BatchController extends Controller
         }
         if (Auth::check()) {
             $success = [];
-            $studentData = [];
-            $batchDetails = Batch::findOrFail($request->batch_id);
+            $studentSuject = [];
+            $studentTrans = [];
+            $batchDetails = Batch::where('id',$request->batch_id)->where('is_active',1)->where('validity_status',1)->first();
             $getcatName = $batchDetails->getCategoryApi()->select('name','id')->first();
             $subjects = $batchDetails->getSubjectApi()->select('subject_name','id')->get();
+            $Details=$batchDetails->getTransaction()->first();
             foreach($subjects as $subject => $val){
-               $studentData[$subject]['subject_name']= $val->id?? '';
-               $studentData[$subject]['subject_name']= $val->subject_name?? '';
-               $studentData[$subject]['subject_class_count']=$val->getClassApi()->count()?? '';
+               $studentSuject[$subject]['subject_id']= $val->id?? '';
+               $studentSuject[$subject]['subject_name']= $val->subject_name?? '';
+               $studentSuject[$subject]['subject_class_count']=$val->getClassApi()->count()?? '';
             }
-
+            if($Details){   
+                if($Details->paid_type==1){
+                    $studentTrans['paid']['trans_id']= $Details->id;
+                    $studentTrans['paid']['student_id ']= $Details->id;
+                    $studentTrans['paid']['category_id ']= $Details->category_id ;
+                    $studentTrans['paid']['paid_type']= $Details->paid_type;
+                    $studentTrans['paid']['paid_type_status']= true;
+                    $studentTrans['paid']['paid_amount']= $Details->paid_amount;
+                    $studentTrans['paid']['transaction_id']= $Details->transaction_id;
+                    $studentTrans['paid']['paid_date']= date('d-M-y', strtotime($Details->paid_date));
+                    $studentTrans['paid']['expiry_date']= date('d-M-y', strtotime($Details->expiry_date));
+                    $studentTrans['paid']['product_type']= $Details->product_type;
+                    if($Details->product_type == 1){
+                    $studentTrans['paid']['product_type_name']= 'batch';
+                    }else{
+                    $studentTrans['paid']['product_type_name']= 'test series'; 
+                    }
+                    $studentTrans['paid']['batch_id']= $Details->batch_id;
+                    $studentTrans['paid']['is_validity']= $Details->is_validity;
+                    $studentTrans['paid']['subscription_type']= $Details->subscription_type;
+                    $studentTrans['paid']['subscription_mode']= $Details->subscription_mode;
+                }else{
+                    $studentTrans['free']['trans_id']= $Details->id;
+                    $studentTrans['free']['student_id ']= $Details->id;
+                    $studentTrans['free']['category_id ']= $Details->category_id ;
+                    $studentTrans['free']['paid_type']= $Details->paid_type;
+                    $studentTrans['free']['paid_type_status']= false;
+                    $studentTrans['free']['paid_amount']= $Details->paid_amount;
+                    $studentTrans['free']['transaction_id']= '';
+                    $studentTrans['free']['paid_date']= date('d-M-y', strtotime($Details->paid_date));;
+                    $studentTrans['free']['expiry_date']= '';
+                    $studentTrans['free']['product_type']= $Details->product_type;
+                    if($Details->product_type == 1){
+                    $studentTrans['free']['product_type_name']= 'batch';
+                    }else{
+                    $studentTrans['free']['product_type_name']= 'test series'; 
+                    }
+                    $studentTrans['free']['batch_id']= $Details->batch_id;
+                    $studentTrans['free']['is_validity']= $Details->is_validity;
+                    $studentTrans['free']['subscription_type']= '';
+                    $studentTrans['free']['subscription_mode']= '';
+                }
+            }
             $success['batch'] = $batchDetails?? '';
-            $success['subject'] = $studentData?? '';
-            
-            $success['cat_name'] = $getcatName;
+            $success['subject'] = $studentSuject?? '';
+            $success['cat_name'] = $getcatName??'';
+            $success['subcription_details'] = $studentTrans?? '';
             return $this->onSuccess($success, 'Get batch details Successfully', 200);
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);

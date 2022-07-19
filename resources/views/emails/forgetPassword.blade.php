@@ -14,8 +14,8 @@
 </tr>
 <tr>
 	<td>
-		<b>Click here bellow link to create new password</b><br>
-		<a href="{{$url}}"><b>{{$url}}</b></a>
+		<b>Here is your new password {{$password}}</b><br>
+		{{-- <a href="{{$url}}"><b>{{$url}}</b></a> --}}
 		
 	</td>
 </tr>

@@ -23,13 +23,7 @@ class DegreeType extends Model
     {
         return $this->belongsTo('App\Models\ClassType', 'class_type_id', 'id');
     }
-    /**
-     * Get the class type associated with the degree type api.
-     */
-    public function classTypeApi()
-    {
-        return $this->belongsTo('App\Models\ClassType', 'class_type_id', 'id')->where('is_active',1);
-    }
+    
     /**
      * Get the trade type associated with the degree type.
      */
@@ -43,5 +37,12 @@ class DegreeType extends Model
     public function getStudent() 
     {
         return $this->hasMany('App\Models\Student', 'degree_type_id', 'id');
+    }
+     /**
+     * Get the student associated with the batch api.
+     */
+    public function getStudentApi()
+    {
+        return $this->hasMany('App\Models\Student', 'batch_id', 'id')->where('isactive',1);
     }
 }

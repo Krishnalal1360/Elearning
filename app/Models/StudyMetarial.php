@@ -23,6 +23,13 @@ class StudyMetarial extends Model
     {
         return $this->belongsTo('App\Models\Category', 'category_id', 'id');
     }
+      /**
+     * Get the category associated with the student api.
+     */
+    public function getCategoryApi() 
+    {
+        return $this->belongsTo('App\Models\Category', 'category_id', 'id')->where('is_active',1);
+    }
     /**
      * Get the batch associated with the study meterial.
      */
@@ -79,6 +86,6 @@ class StudyMetarial extends Model
     {
 
         $url = \URL::to('/');
-        return $url . '/public/studymaterials_pdf/' . $value;
+        return $url . '/storage/studymaterials_pdf/' . $value;
     }
 }
