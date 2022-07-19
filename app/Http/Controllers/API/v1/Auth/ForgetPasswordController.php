@@ -58,16 +58,22 @@ class ForgetPasswordController extends Controller
         $student = Student::where('email', $request->email)->first();
         if ($student) {
             $studentEmail = base64_encode($student->email);
-            $cUrl = url('/') . '/api/v1/reset-password/';
-            $url = $cUrl . $studentEmail;
+           // $cUrl = url('/') . '/api/v1/reset-password/';
+           // $url = $cUrl . $studentEmail;
+           //$password=str::random(6);
+           $password='12345678';
+           $changePass=$student->fill([
+            'password' => Hash::make($password)
+        ])->save();
+        if($changePass){
             $to_email = $student->email;
             $to_name  = $student->full_name;
             $subject = 'Please Reset Your Password';
             $from_mail = $this->from_mail;
             $company_name = $this->company_name;
             $mail_data = array(
-                'url'        => $url,
-
+             //   'url'        => $url,
+                'password'=>$password,
             );
             $view_name = 'emails.forgetPassword';
             try {
@@ -78,6 +84,10 @@ class ForgetPasswordController extends Controller
             } catch (\Exception $e) {
                 return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
             }
+        }else{
+            return $this->sendError('password not change.', ['error' => 'password not change'], 400);
+        }
+           
         } else {
             return $this->sendError('email not registered.', ['error' => 'email not registered'], 400);
         }

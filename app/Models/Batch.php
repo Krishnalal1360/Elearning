@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use URL;
-
+use DateTime;
 class Batch extends Model
 {
     use HasFactory;
@@ -55,6 +55,13 @@ class Batch extends Model
     {
         return $this->hasMany('App\Models\Student', 'batch_id', 'id');
     }
+     /**
+     * Get the student associated with the batch api.
+     */
+    public function getStudentApi()
+    {
+        return $this->hasMany('App\Models\Student', 'batch_id', 'id')->where('isactive',1);
+    }
     /**
      * Get the subject associated with the batch.
      */
@@ -78,5 +85,20 @@ class Batch extends Model
         $url = \URL::to('/');
         return $url . '/admin/images/batch/' . $value;
     }
+     /**
+     * Get the transaction associated with the batch.
+     */
+    public function getTransaction()
+    {
+        return $this->hasMany('App\Models\Transaction', 'batch_id', 'id');
+    }
+     /**
+     * Get the transaction paid associated with the batch list api.
+     */
+    public function getTransactionPaidApi()
+    {
+        return $this->hasMany('App\Models\Transaction', 'batch_id', 'id')->where('paid_type',1)->where('is_validity',1)->whereDate('expiry_date', '>=', date('Y-m-d', strtotime('-15 days')))->whereDate('expiry_date', '>=', date('Y-m-d'));
+    }
+   
     
 }

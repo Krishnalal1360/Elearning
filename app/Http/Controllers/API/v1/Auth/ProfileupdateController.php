@@ -58,16 +58,16 @@ class ProfileupdateController extends Controller
             //profile update
             if ($student) {
                 $classType = ClassType::findOrFail($student->class_type_id);
-                $degreeType = $classType->degreeType()->select('degree_name','id')->first();
+                $degreeType = $classType->degreeType()->pluck('degree_name')->first();
                 $tradeType = TradeType::with(['classType' => function ($query) use ($student) {
-                    $query->select('class_name','id');
+                    $query->pluck('class_name');
                     $query->where('id', $student->class_type_id);
                 }])->with(['degreeTypes' => function ($query) use ($student) {
-                    $query->select('degree_name','id');
+                    $query->pluck('degree_name');
                     $query->where('id', $student->degree_type_id);
-                }])->where('id', $student->trade_type_id)->select('trade_name','id')->first();
+                }])->where('id', $student->trade_type_id)->pluck('trade_name')->first();
                 if($student->category_id){
-                   $studentCat= $student->getCategoryApi()->select('name','id')->first(); 
+                   $studentCat= $student->getCategoryApi()->pluck('name')->first(); 
                 }
                 $success['student'] =  $student?? '';
                 $success['student_degree'] =  $degreeType?? '';
@@ -160,7 +160,7 @@ class ProfileupdateController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'password' => 'required|min:6',
-            'new_password' => 'required|max:6|different:password',
+            'new_password' => 'required|min:6|different:password',
         ]);
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
@@ -251,4 +251,5 @@ class ProfileupdateController extends Controller
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
+    
 }

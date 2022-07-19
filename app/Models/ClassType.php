@@ -37,4 +37,11 @@ class ClassType extends Model
     {
         return $this->hasMany('App\Models\Student', 'class_type_id', 'id');
     }
+     /**
+     * Get the student associated with the batch api.
+     */
+    public function getStudentApi()
+    {
+        return $this->hasMany('App\Models\Student', 'batch_id', 'id')->where('isactive',1);
+    }
 }
