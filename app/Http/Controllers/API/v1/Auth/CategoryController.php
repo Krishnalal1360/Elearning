@@ -51,7 +51,7 @@ class CategoryController extends Controller
     {
         $success = [];
         //get classtype list 
-        $class_type = ClassType::get();
+        $class_type = ClassType::all();
         if ($class_type) {
             $success['list_of_class'] = $class_type?? '';
             return $this->onSuccess($success, 'Get all class list',200);
@@ -63,17 +63,11 @@ class CategoryController extends Controller
      * CategoryController degree type list method.
      *
      */
-    public function degreeTypeList(Request $request)
+    public function degreeTypeList()
     {
-        $validator = Validator::make($request->all(), [
-            'class_type_id' => 'required'
-        ]);
-        if ($validator->fails()) {
-            return $this->sendError("Validation required", $validator->errors(), 400);
-        }
         $success = [];
         //get category list 
-        $degree_type = DegreeType::where('class_type_id', $request->class_type_id)->get();
+        $degree_type = DegreeType::all();
         if ($degree_type) {
             $success['list_of_degree'] = $degree_type?? '';
             return $this->onSuccess($success, 'Get all degree list ',200);
@@ -87,16 +81,9 @@ class CategoryController extends Controller
      */
     public function tradeTypeList(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'class_type_id' => 'required',
-            'degree_type_id' => 'required'
-        ]);
-        if ($validator->fails()) {
-            return $this->sendError("Validation required", $validator->errors(), 400);
-        }
         $success = [];
         //get category list 
-        $trade_type = TradeType::where('class_type_id', $request->class_type_id)->where('degree_type_id', $request->degree_type_id)->get();
+        $trade_type = TradeType::all();
         if ($trade_type) {
             $success['list_of_trade'] = $trade_type?? '';
             return $this->onSuccess($success, 'Get all trade list ',200);

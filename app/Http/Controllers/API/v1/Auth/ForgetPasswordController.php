@@ -57,13 +57,15 @@ class ForgetPasswordController extends Controller
         }
         $student = Student::where('email', $request->email)->first();
         if ($student) {
-            $studentEmail = base64_encode($student->email);
+           // $studentEmail = base64_encode($student->email);
            // $cUrl = url('/') . '/api/v1/reset-password/';
            // $url = $cUrl . $studentEmail;
            //$password=str::random(6);
-           $password='12345678';
+           $pa=substr(md5(microtime()), 0, 10);
+           //dd($pa);
+          // $password='12345678';
            $changePass=$student->fill([
-            'password' => Hash::make($password)
+            'password' => Hash::make($pa)
         ])->save();
         if($changePass){
             $to_email = $student->email;
@@ -73,7 +75,7 @@ class ForgetPasswordController extends Controller
             $company_name = $this->company_name;
             $mail_data = array(
              //   'url'        => $url,
-                'password'=>$password,
+                'password'=>$pa,
             );
             $view_name = 'emails.forgetPassword';
             try {

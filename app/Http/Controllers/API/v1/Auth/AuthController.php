@@ -241,4 +241,21 @@ class AuthController extends Controller
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
+    public function deleteStudent($email)
+    {
+        $success = [];
+        $studentEmail = base64_encode($email);
+        $student = Student::where('email',$studentEmail)->first();
+        if($student){
+           $delete= $student->delete();
+           if($delete){
+            return $this->onSuccess('student delete successfully', 'student delete successfully',200);
+           }else{
+            return $this->sendError('student not deleted successfully.', ['error' => 'student not deleted successfully'], 400);
+           }
+           
+        }else{
+            return $this->sendError('student not found.', ['error' => 'student not found'], 400);
+        }
+    }
 }

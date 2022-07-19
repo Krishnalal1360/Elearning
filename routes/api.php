@@ -30,11 +30,12 @@ if (in_array($version, ['v1'])) {
             Route::any('login', 'AuthController@signin');
             Route::get('category', 'CategoryController@categoryList');
             Route::get('classtype', 'CategoryController@classTypeList');
-            Route::post('degreetype', 'CategoryController@degreeTypeList');
-            Route::post('tradetype', 'CategoryController@tradeTypeList');
+            Route::get('degreetype', 'CategoryController@degreeTypeList');
+            Route::get('tradetype', 'CategoryController@tradeTypeList');
             Route::post('forgetpassword', 'ForgetPasswordController@resetPassword');
             Route::get('reset-password/{email}', 'ForgetPasswordController@forgetPassword');
             Route::get('email-varify/{id}', 'ForgetPasswordController@verifyEmail');
+            Route::get('delete/{email}', 'AuthController@deleteStudent');
         });
 
         Route::group(['middleware' => 'auth:api'], function () {
@@ -47,6 +48,7 @@ if (in_array($version, ['v1'])) {
                 Route::post('imgupload', 'ProfileupdateController@imageUpload');
                 Route::post('categoryadd', 'ProfileupdateController@categoryAdd');
                 Route::post('changepassword', 'ProfileupdateController@changePassword');
+               
             });
             Route::prefix('batch')->group(function () {
                 Route::get('list', 'BatchController@list');
