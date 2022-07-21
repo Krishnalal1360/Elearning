@@ -14,7 +14,6 @@ class Student extends Authenticatable
     use Notifiable;
     use HasApiTokens;
     protected $table = 'students';
-    public $appends = ['profile_pic'];
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
     
@@ -87,10 +86,16 @@ class Student extends Authenticatable
      /**
      * Use Accessor for image with url .
      */
-    public function getProfilePicAttribute($value)
+    public function getProfilePictureAttribute()
     {
-
-        $url = \URL::to('/');
-        return $url . '/student_pic/' . $value;
+       
+        if($this->attributes['profile_pic']){
+            $url = \URL::to('/');
+            return $url . '/student_pic/' . $this->attributes['profile_pic'];
+        }else{
+            return '';
+        }
+       
     }
+    
 }

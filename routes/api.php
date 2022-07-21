@@ -67,7 +67,7 @@ if (in_array($version, ['v1'])) {
                 Route::post('pay', 'TransactionController@payment');  
             });
             Route::prefix('verify')->group(function () {
-                Route::post('token', 'AuthController@verifyUser');  
+                Route::get('token', 'AuthController@verifyUser');  
             });
           
              

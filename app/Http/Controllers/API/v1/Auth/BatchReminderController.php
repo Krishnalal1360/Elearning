@@ -63,7 +63,7 @@ class BatchReminderController extends Controller
                 $success['expire_date']=$endDate??'';
                 return $this->onSuccess($success, 'batch expire soon', 200);
             }else{
-                return $this->sendError('batch not expire', ['error' => 'batch not expire'], 400);
+                return $this->sendError('batch not found', ['error' => 'batch not found'], 400);
             }
           
         } else {

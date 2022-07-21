@@ -11,7 +11,7 @@ class Banner extends Model
     use HasFactory;
     use Notifiable;
     protected $table = 'banners';
-    public $appends = ['banner_image'];
+   // public $appends = ['banner_image'];
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
     protected $fillable = [
@@ -20,10 +20,14 @@ class Banner extends Model
     /**
      * Use Accessor for image with url .
      */
-    public function getBannerImageAttribute($value)
+    public function getBannerPictureAttribute($value)
     {
-
-        $url = \URL::to('/');
-        return $url . '/storage/banner_image/' . $value;
+        if($this->attributes['banner_image']){
+            $url = \URL::to('/');
+            return $url . '/storage/banner_image/' . $this->attributes['banner_image'];
+        }else{
+            return '';
+        }
+    
     }
 }

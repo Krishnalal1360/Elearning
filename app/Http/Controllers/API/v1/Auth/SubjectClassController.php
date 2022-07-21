@@ -18,6 +18,7 @@ use Exception;
 use App\Library\ApiHelpers;
 use App\Models\Classs;
 use App\Models\Subject;
+use App\Models\StudyMetarial;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
 
@@ -51,19 +52,22 @@ class SubjectClassController extends Controller
         if (Auth::check()) {
             $success = [];
             $combine=[];
-            $batch = Subject::where('id',$request->subject_id)->where('is_active',1)->first();
-            $classes = $batch->getClassApi()->get();
+            $subject = Subject::where('id',$request->subject_id)->where('is_active',1)->first();
+            $classes = $subject->getClassApi()->get();
             foreach($classes as $class => $clas){
-
-                $combine[$class]['class']=$clas->class_name?? '';
+                $studymetarial = StudyMetarial::where('subject_id',$subject->id)->where('class_id',$clas->id)->first();
+                $combine[$class]['class_name']=$clas->class_name?? '';
                 $combine[$class]['class_id']=$clas->id?? '';
-                $combine[$class]['chapter']=$clas->getChapter()->select('chapter_name','id')->first()?? '';
-                $combine[$class]['subject']=$clas->getSubjectApi()->select('subject_name','id')->first()?? '';
+                $combine[$class]['class_joinning_link']=$clas->class_link?? '';
+                $combine[$class]['studymtral_id']=$studymetarial->id?? '';
+                $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
+                $combine[$class]['youtube_link']=$studymetarial->youtube_link?? '';
+                $combine[$class]['subject_name']=$subject->subject_name??'';
 
                 
             }
           
-            $success['class'] = $combine??'';
+            $success['class_list'] = $combine??'';
             return $this->onSuccess($success, 'Get class list Successfully', 200);
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);

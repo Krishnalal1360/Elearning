@@ -55,19 +55,24 @@ class ProfileupdateController extends Controller
             $studentData = [];
             $studentCat = '';
             $student = Student::findOrFail(Auth::user()->id);
+           
             //profile update
             if ($student) {
-                $classType=ClassType::findOrFail($student->class_type_id);
-                $degreeType = DegreeType::findOrFail($student->degree_type_id);
-                $tradeType = TradeType::findOrFail($student->trade_type_id);
+               // dd($student);
+                 $classType=ClassType::findOrFail($student->class_type_id);
+                 $degreeType = DegreeType::findOrFail($student->degree_type_id);
+                // dd($student->trade_type_id);
+                 $tradeType = TradeType::findOrFail($student->trade_type_id);
+                
                 if($student->category_id){
                    $studentCat= $student->getCategoryApi()->pluck('name')->first(); 
                 }
                 $success['student'] =  $student?? '';
-                $success['student_degree'] =  $degreeType->degree_name?? '';
-                $success['student_trade'] =  $tradeType->trade_name?? '';
-                $success['stydent_class'] =  $classType->class_name?? '';
-                $success['stydent_class_id'] =  $classType->id?? '';
+                 $success['student']['profile_picture'] =  $student->profile_picture?? '';
+                 $success['student_degree'] =  $degreeType->degree_name?? '';
+                 $success['student_trade'] =  $tradeType->trade_name?? '';
+                 $success['stydent_class'] =  $classType->class_name?? '';
+                 $success['stydent_class_id'] =  $classType->id?? '';
                 $success['stydent_category'] =$studentCat?? '';
                 return $this->onSuccess($success, 'Get profile Successfully', 200);
             } else {
@@ -212,8 +217,9 @@ class ProfileupdateController extends Controller
             $update_status = $student->update($data);
 
             if ($update_status) {
-
-                return $this->onSuccess('profile image change successfully', 'profile image change successfully', 200);
+               
+                $success['profile_pic']=$student->profile_picture;
+                return $this->onSuccess($success, 'profile image change successfully', 200);
             } else {
                 return $this->sendError('profile image not uploaded successfully', ['error' => 'profile image not uploaded successfully'], 400);
             }

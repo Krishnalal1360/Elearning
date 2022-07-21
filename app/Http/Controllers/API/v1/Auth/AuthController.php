@@ -28,6 +28,7 @@ use App\Models\TradeType;
 use App\Models\Category;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
+use App\Jobs\EmailVerifyRegister;
 
 class AuthController extends Controller
 {
@@ -110,26 +111,12 @@ class AuthController extends Controller
             $studentDataDevice['is_active'] = 1;
             //create device token 
             $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
-            $to_email = $student->email;
-            $to_name  = $student->full_name;
-            $subject = 'Your Have Successfully Register';
-            $from_mail = $this->from_mail;
-            $company_name = $this->company_name;
-            $mail_data = array(
-                'studnt_id'        => $student->id,
-                'email_verified'   => $student->email_verified,
-                'full_name'  => $student->full_name,
-                'contactemail' =>  $from_mail,
-            );
-            $view_name = 'emails.successRegister';
-             try{
-                
-                $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
-             }catch(\Exception $e){
-                                
-             }
-
-
+            $student_id=$student->id;
+            try {
+                $job=EmailVerifyRegister::dispatch($student_id)
+                     ->onQueue('email_verify');
+            } catch (\Exception $e) {
+            }
             return $this->onSuccess('Student created successfully.', 'Student created successfully.', 200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
@@ -156,7 +143,7 @@ class AuthController extends Controller
        // dd($request->email);
         if ($checkLoginStudentStatus) {
             // if ($checkLoginStudentStatus->status == 1) {
-            //     if ($checkLoginStudentStatus->email_verified  == 1) {
+          //  if ($checkLoginStudentStatus->email_verified  == 1) {
             //student is authenticated or not
             if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
 
@@ -182,9 +169,9 @@ class AuthController extends Controller
             } else {
                 return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
             }
-            //     } else {
-            //         return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
-            //     }
+                // } else {
+                //     return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
+                // }
             // } else {
             //     return $this->sendError('Contact admin.', ['error' => 'Contact admin'], 400);
             // }
@@ -244,8 +231,8 @@ class AuthController extends Controller
     public function deleteStudent($email)
     {
         $success = [];
-        $studentEmail = base64_encode($email);
-        $student = Student::where('email',$studentEmail)->first();
+       
+        $student = Student::where('email',$email)->first();
         if($student){
            $delete= $student->delete();
            if($delete){

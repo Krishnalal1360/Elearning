@@ -46,7 +46,7 @@ class DashboadController extends Controller
             $data = [];
             $batch = Batch::where('is_active', 1)->where('validity_status', 1)->latest()->take(5)->get();
             $testSeriess = TestSeries::where('is_active', 1)->where('validity_status', 1)->latest()->take(5)->get();
-            $banner = Banner::where('is_active', 1)->latest()->take(5)->get();
+            $banner = Banner::where('is_active', 1)->orderBy('banner_sequence','DESC')->get();
             if ($batch) {
                 foreach ($batch as $btch => $bat) {
                     $data[$btch]['batch']['batch_id'] = $bat->id ?? '';
@@ -54,6 +54,7 @@ class DashboadController extends Controller
                     $data[$btch]['batch']['batch_price'] = $bat->batch_price ?? '';
                     $data[$btch]['batch']['batch_discount_price'] = $bat->batch_discount_price ?? '';
                     $data[$btch]['batch']['batch_image'] = $bat->batch_image ?? '';
+                    $data[$btch]['batch']['batch_picture_url'] = $bat->batch_picture?? '';
                 }
             }
             if ($testSeriess) {
@@ -63,6 +64,7 @@ class DashboadController extends Controller
                     $data[$testSeries]['testSeries']['test_series_price'] = $test->test_series_price ?? '';
                     $data[$testSeries]['testSeries']['test_series_discount_price'] = $test->test_series_discount_price ?? '';
                     $data[$testSeries]['testSeries']['test_series_image'] = $test->test_series_image ?? '';
+                    $data[$testSeries]['testSeries']['test_series_pic'] = $test->test_series_image ?? '';
                 }
             }
             if ($banner) {
@@ -71,6 +73,9 @@ class DashboadController extends Controller
                     $data[$banners]['banner']['banner_image'] = $ban->banner_image;
                     $data[$banners]['banner']['banner_sequence'] = $ban->banner_sequence;
                     $data[$banners]['banner']['is_active'] = $ban->is_active;
+                    $data[$banners]['banner']['banner_picture'] = $ban->banner_image;
+                    $data[$banners]['banner']['banner_picture_url'] = $ban->banner_picture;
+                    
                 }
             }
 

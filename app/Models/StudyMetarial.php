@@ -9,7 +9,7 @@ class StudyMetarial extends Model
 {
     use HasFactory; 
     protected $table = 'study_materials';
-    public $appends = ['pdf_file'];
+  //  public $appends = ['pdf_file'];
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
     
@@ -78,14 +78,20 @@ class StudyMetarial extends Model
     public function getClassApi()
     {
         return $this->hasMany('App\Models\Classs', 'subject_id', 'id')->where('is_active',1);
-    }
-    /**
+    }   
+      /**
      * Use Accessor for image with url .
      */
-    public function getPdfFileAttribute($value)
+    public function getPdfLinkAttribute()
     {
-
-        $url = \URL::to('/');
-        return $url . '/storage/studymaterials_pdf/' . $value;
+       
+        if($this->attributes['pdf_file']){
+            $url = \URL::to('/');
+            return $url . '/storage/studymaterials_pdf/' . $this->attributes['pdf_file'];
+        }else{
+            return '';
+        }
+       
     }
+    
 }
