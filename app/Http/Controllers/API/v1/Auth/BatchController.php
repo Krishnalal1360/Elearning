@@ -43,14 +43,31 @@ class BatchController extends Controller
     {
         if (Auth::check()) {
             $success = [];
-            $paidBatch=[];
+            $batch=[];
             if (Auth::user()->category_id) {
                 $getcatName = Category::where('id',Auth::user()->category_id)->where('is_active',1)->first();
                 //1=>paid, 0=>free batch paid
-                $batchPaid = $getcatName->getBatchApiPaid()->get();
-                $batchFree = $getcatName->getBatchApiFree()->get();
-                $success['batches_free'] = $batchFree?? '';
-                $success['batches_paid'] = $batchPaid;
+                $batch=Batch::where('cat_id',Auth::user()->category_id)->where('is_active',1)->where('validity_status',1)->get();
+                foreach($batch as $batchs => $bat){
+                    $batch[$batchs]['batch_id'] = $bat->id?? '';
+                    $batch[$batchs]['batch_name'] = $bat->batch_name?? '';
+                    $batch[$batchs]['batch_image_url'] = $bat->batch_picture?? '';
+                    $batch[$batchs]['batch_price'] = $bat->batch_price?? '';
+                    $batch[$batchs]['batch_discount_price'] = $bat->batch_discount_price?? '';
+                   
+                    switch ($bat->paid_type) {
+                        case 1:
+                            $batch[$batchs]['paid_type'] =$bat->paid_type?? '';
+                            $batch[$batchs]['paid_type_name'] = 'paid'?? '';
+                          break;
+                        case 0:
+                            $batch[$batchs]['paid_type'] =$bat->paid_type?? '';
+                            $batch[$batchs]['paid_type_name'] = 'free'?? '';
+                          break;
+                      }
+                   
+                }
+                $success['batches'] = $batch;
                 $success['cat_name'] = $getcatName->name?? '';
                 return $this->onSuccess($success, 'Get batch list Successfully', 200);
             } else {
@@ -86,49 +103,56 @@ class BatchController extends Controller
                $studentSuject[$subject]['subject_name']= $val->subject_name?? '';
                $studentSuject[$subject]['subject_class_count']=$val->getClassApi()->count()?? '';
             }
-            if($Details){   
-                if($Details->paid_type==1){
-                    $studentTrans['paid']['trans_id']= $Details->id;
-                    $studentTrans['paid']['student_id ']= $Details->id;
-                    $studentTrans['paid']['category_id ']= $Details->category_id ;
-                    $studentTrans['paid']['paid_type']= $Details->paid_type;
-                    $studentTrans['paid']['paid_type_status']= true;
-                    $studentTrans['paid']['paid_amount']= $Details->paid_amount;
-                    $studentTrans['paid']['transaction_id']= $Details->transaction_id;
-                    $studentTrans['paid']['paid_date']= date('d-M-y', strtotime($Details->paid_date));
-                    $studentTrans['paid']['expiry_date']= date('d-M-y', strtotime($Details->expiry_date));
-                    $studentTrans['paid']['product_type']= $Details->product_type;
-                    if($Details->product_type == 1){
-                    $studentTrans['paid']['product_type_name']= 'batch';
-                    }else{
-                    $studentTrans['paid']['product_type_name']= 'test series'; 
-                    }
-                    $studentTrans['paid']['batch_id']= $Details->batch_id;
-                    $studentTrans['paid']['is_validity']= $Details->is_validity;
-                    $studentTrans['paid']['subscription_type']= $Details->subscription_type;
-                    $studentTrans['paid']['subscription_mode']= $Details->subscription_mode;
+            if($batchDetails){
+                if($batchDetails->paid_type==1){
+                    $studentTrans['paid']['paid_type_status']= 'paid';
                 }else{
-                    $studentTrans['free']['trans_id']= $Details->id;
-                    $studentTrans['free']['student_id ']= $Details->id;
-                    $studentTrans['free']['category_id ']= $Details->category_id ;
-                    $studentTrans['free']['paid_type']= $Details->paid_type;
-                    $studentTrans['free']['paid_type_status']= false;
-                    $studentTrans['free']['paid_amount']= $Details->paid_amount;
-                    $studentTrans['free']['transaction_id']= '';
-                    $studentTrans['free']['paid_date']= date('d-M-y', strtotime($Details->paid_date));;
-                    $studentTrans['free']['expiry_date']= '';
-                    $studentTrans['free']['product_type']= $Details->product_type;
-                    if($Details->product_type == 1){
-                    $studentTrans['free']['product_type_name']= 'batch';
-                    }else{
-                    $studentTrans['free']['product_type_name']= 'test series'; 
-                    }
-                    $studentTrans['free']['batch_id']= $Details->batch_id;
-                    $studentTrans['free']['is_validity']= $Details->is_validity;
-                    $studentTrans['free']['subscription_type']= '';
-                    $studentTrans['free']['subscription_mode']= '';
+                    $studentTrans['free']['paid_type_status']= 'free';
                 }
             }
+            // if($Details){   
+            //     if($Details->paid_type==1){
+            //         $studentTrans['paid']['trans_id']= $Details->id;
+            //         $studentTrans['paid']['student_id ']= $Details->id;
+            //         $studentTrans['paid']['category_id ']= $Details->category_id ;
+            //         $studentTrans['paid']['paid_type']= $Details->paid_type;
+            //         $studentTrans['paid']['paid_type_status']= true;
+            //         $studentTrans['paid']['paid_amount']= $Details->paid_amount;
+            //         $studentTrans['paid']['transaction_id']= $Details->transaction_id;
+            //         $studentTrans['paid']['paid_date']= date('d-M-y', strtotime($Details->paid_date));
+            //         $studentTrans['paid']['expiry_date']= date('d-M-y', strtotime($Details->expiry_date));
+            //         $studentTrans['paid']['product_type']= $Details->product_type;
+            //         if($Details->product_type == 1){
+            //         $studentTrans['paid']['product_type_name']= 'batch';
+            //         }else{
+            //         $studentTrans['paid']['product_type_name']= 'test series'; 
+            //         }
+            //         $studentTrans['paid']['batch_id']= $Details->batch_id;
+            //         $studentTrans['paid']['is_validity']= $Details->is_validity;
+            //         $studentTrans['paid']['subscription_type']= $Details->subscription_type;
+            //         $studentTrans['paid']['subscription_mode']= $Details->subscription_mode;
+            //     }else{
+            //         $studentTrans['free']['trans_id']= $Details->id;
+            //         $studentTrans['free']['student_id ']= $Details->id;
+            //         $studentTrans['free']['category_id ']= $Details->category_id ;
+            //         $studentTrans['free']['paid_type']= $Details->paid_type;
+            //         $studentTrans['free']['paid_type_status']= false;
+            //         $studentTrans['free']['paid_amount']= $Details->paid_amount;
+            //         $studentTrans['free']['transaction_id']= '';
+            //         $studentTrans['free']['paid_date']= date('d-M-y', strtotime($Details->paid_date));;
+            //         $studentTrans['free']['expiry_date']= '';
+            //         $studentTrans['free']['product_type']= $Details->product_type;
+            //         if($Details->product_type == 1){
+            //         $studentTrans['free']['product_type_name']= 'batch';
+            //         }else{
+            //         $studentTrans['free']['product_type_name']= 'test series'; 
+            //         }
+            //         $studentTrans['free']['batch_id']= $Details->batch_id;
+            //         $studentTrans['free']['is_validity']= $Details->is_validity;
+            //         $studentTrans['free']['subscription_type']= '';
+            //         $studentTrans['free']['subscription_mode']= '';
+            //     }
+            // }
             $success['batch'] = $batchDetails?? '';
             $success['subject'] = $studentSuject?? '';
             $success['cat_name'] = $getcatName??'';

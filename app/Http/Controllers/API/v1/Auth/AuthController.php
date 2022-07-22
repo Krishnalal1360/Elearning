@@ -28,6 +28,7 @@ use App\Models\TradeType;
 use App\Models\Category;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
+use App\Jobs\EmailVerifyRegister;
 
 class AuthController extends Controller
 {
@@ -50,7 +51,7 @@ class AuthController extends Controller
     public function signup(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            
+
             'full_name' => 'required',
             'email' => 'required|email|unique:students',
             'mobile' => 'required|unique:students',
@@ -65,15 +66,15 @@ class AuthController extends Controller
             'device_token' => 'required',
         ]);
         if ($validator->fails()) {
-        
-            return $this->sendError('Error validation', $validator->errors(),400);
+
+            return $this->sendError('Error validation', $validator->errors(), 400);
         }
         $input = $request->all();
         $studentData = [];
         $studentDataDevice = [];
         $success = [];
         $splitename = explode(" ", $input['full_name']);
-        if(count($splitename) > 1) {
+        if (count($splitename) > 1) {
             $fname = $splitename[0];
             $lname = $splitename[1];
         } else {
@@ -110,26 +111,12 @@ class AuthController extends Controller
             $studentDataDevice['is_active'] = 1;
             //create device token 
             $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
-            $to_email = $student->email;
-            $to_name  = $student->full_name;
-            $subject = 'Your Have Successfully Register';
-            $from_mail = $this->from_mail;
-            $company_name = $this->company_name;
-            $mail_data = array(
-                'studnt_id'        => $student->id,
-                'email_verified'   => $student->email_verified,
-                'full_name'  => $student->full_name,
-                'contactemail' =>  $from_mail,
-            );
-            $view_name = 'emails.successRegister';
-             try{
-                
-                $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
-             }catch(\Exception $e){
-                                
-             }
-
-
+            $student_id = $student->id;
+            try {
+                $job = EmailVerifyRegister::dispatch($student_id)
+                    ->onQueue('email_verify');
+            } catch (\Exception $e) {
+            }
             return $this->onSuccess('Student created successfully.', 'Student created successfully.', 200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
@@ -153,38 +140,42 @@ class AuthController extends Controller
         $success = [];
         $checkexistUser = '';
         $checkLoginStudentStatus = Student::where('email', $request->email)->first();
-       // dd($request->email);
+        // dd($request->email);
         if ($checkLoginStudentStatus) {
-            // if ($checkLoginStudentStatus->status == 1) {
-            //     if ($checkLoginStudentStatus->email_verified  == 1) {
-            //student is authenticated or not
-            if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+            if (Hash::check($request->password, $checkLoginStudentStatus->password)) {
+                // if ($checkLoginStudentStatus->status == 1) {
+                //  if ($checkLoginStudentStatus->email_verified  == 1) {
+                //student is authenticated or not
+                if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
 
-                Auth::user()->tokens->each(function ($token, $key) {
-                    $token->delete();
-                });
-                $student = Student::findOrFail(Auth::user()->id);
-                $student->update([
-                    'isactive' => 1,
-                ]);
+                    Auth::user()->tokens->each(function ($token, $key) {
+                        $token->delete();
+                    });
+                    $student = Student::findOrFail(Auth::user()->id);
+                    $student->update([
+                        'isactive' => 1,
+                    ]);
 
-                //update device token 
-                $device_token = StudentDeviceToken::where('student_id', Auth::user()->id)->update([
-                    'device_token' => $request->device_token,
-                    'device_type' => $request->device_type,
-                    'login_status' => 1,
-                    'is_active' => 1
-                ]);
-                //create access token 
-                $success['token'] =  Auth::user()->createToken('StudentApp')->accessToken;
+                    //update device token 
+                    $device_token = StudentDeviceToken::where('student_id', Auth::user()->id)->update([
+                        'device_token' => $request->device_token,
+                        'device_type' => $request->device_type,
+                        'login_status' => 1,
+                        'is_active' => 1
+                    ]);
+                    //create access token 
+                    $success['token'] =  Auth::user()->createToken('StudentApp')->accessToken;
 
-                return  $this->onSuccess($success, "Logged in", 200);
+                    return  $this->onSuccess($success, "Logged in", 200);
+                } else {
+                    return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
+                }
             } else {
-                return $this->sendError('something went wrong.', ['error' => 'something went wrong.'], 400);
+                return $this->sendError('wrong password.', ['error' => 'wrong password'], 400);
             }
-            //     } else {
-            //         return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
-            //     }
+            // } else {
+            //     return $this->sendError('email not varified.', ['error' => 'email not varified'], 400);
+            // }
             // } else {
             //     return $this->sendError('Contact admin.', ['error' => 'Contact admin'], 400);
             // }
@@ -205,38 +196,39 @@ class AuthController extends Controller
             Auth::user()->tokens->each(function ($token, $key) {
                 $token->delete();
             });
-            return $this->onSuccess('Logged out', 'Logged out',200);
+            return $this->onSuccess('Logged out', 'Logged out', 200);
         } else {
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
-     /**
+    /**
      * AuthController Unauthorised method.
      *
      */
-    public function Unauthorised(Request $request){
+    public function Unauthorised(Request $request)
+    {
         return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
     }
-      /**
+    /**
      * AuthController VerifyUser method.
      *
      */
-    public function verifyUser(Request $request){
-      
+    public function verifyUser(Request $request)
+    {
+
         if (Auth::check()) {
-           // dd('k');
+            // dd('k');
             //check device token 
-           
+
             // dd($device_token);
             // //check access token 
-             $token=Token::findOrFail(Auth::user()->tokens);
+            $token = Token::findOrFail(Auth::user()->tokens);
             // dd($token);
-            if($token){
-                return $this->onSuccess('user exist', 'user exist',200);
-            }else{
+            if ($token) {
+                return $this->onSuccess('user exist', 'user exist', 200);
+            } else {
                 return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
             }
-            
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
@@ -244,18 +236,18 @@ class AuthController extends Controller
     public function deleteStudent($email)
     {
         $success = [];
-        $studentEmail = base64_encode($email);
-        $student = Student::where('email',$studentEmail)->first();
-        if($student){
-           $delete= $student->delete();
-           if($delete){
-            return $this->onSuccess('student delete successfully', 'student delete successfully',200);
-           }else{
-            return $this->sendError('student not deleted successfully.', ['error' => 'student not deleted successfully'], 400);
-           }
-           
-        }else{
+
+        $student = Student::where('email', $email)->first();
+        if ($student) {
+            $delete = $student->delete();
+            if ($delete) {
+                return $this->onSuccess('student delete successfully', 'student delete successfully', 200);
+            } else {
+                return $this->sendError('student not deleted successfully.', ['error' => 'student not deleted successfully'], 400);
+            }
+        } else {
             return $this->sendError('student not found.', ['error' => 'student not found'], 400);
         }
     }
+   
 }

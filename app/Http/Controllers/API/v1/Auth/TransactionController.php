@@ -86,7 +86,7 @@ class TransactionController extends Controller
             $combine['category_id'] = Auth::user()->category_id;
             $combine['paid_type'] = $input['paid_type'];
             $combine['paid_amount'] = $input['paid_amount'];
-            if($input['transaction_id']){
+            if($input['paid_type']==1){
             $combine['transaction_id'] = $input['transaction_id'];
             }
             $combine['paid_date'] =  date('Y-m-d',strtotime($input['paid_date']));

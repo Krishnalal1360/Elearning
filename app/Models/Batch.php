@@ -14,7 +14,7 @@ class Batch extends Model
     use HasFactory;
     use Notifiable;
     protected $table = 'batchs';
-    public $appends = ['batch_image'];
+   /// public $appends = ['batch_image'];
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
@@ -77,14 +77,19 @@ class Batch extends Model
     {
         return $this->hasMany('App\Models\Subject', 'batch_id', 'id')->where('is_active', 1);
     }
-    /**
+     /**
      * Use Accessor for image with url .
      */
-    public function getBatchImageAttribute($value)
+    public function getBatchPictureAttribute()
     {
-
-        $url = \URL::to('/');
-        return $url . '/admin/images/batch/' . $value;
+       
+        if($this->attributes['batch_image']){
+            $url = \URL::to('/');
+            return $url . '/admin/images/batch/' . $this->attributes['batch_image'];
+        }else{
+            return '';
+        }
+       
     }
     /**
      * Get the transaction associated with the batch.
