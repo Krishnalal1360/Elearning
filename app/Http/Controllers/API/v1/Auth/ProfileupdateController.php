@@ -27,7 +27,7 @@ use App\Models\DegreeType;
 use App\Models\TradeType;
 use App\Mail\StudentVerificationMail;
 use App\Repositories\SmsRepository;
-
+use App\Jobs\EmailVerifyRegister;
 class ProfileupdateController extends Controller
 {
     use ApiHelpers;
@@ -103,21 +103,9 @@ class ProfileupdateController extends Controller
                 if (!empty($input['email'])) {
                     $studentData = array_merge($studentData, ['email' => $input['email']]);
                     $studentData = array_merge($studentData, ['email_verified' => 0]);
-                    $to_email = $findStudentData->email;
-                    $to_name  = $findStudentData->full_name;
-                    $subject = 'Please Verify Your Mail';
-                    $from_mail = $this->from_mail;
-                    $company_name = $this->company_name;
-                    $mail_data = array(
-                        'studnt_id'        => $findStudentData->id,
-                        'email_verified'   => $findStudentData->email_verified,
-                        'full_name'  => $findStudentData->full_name,
-                        'contactemail' =>  $from_mail,
-                    );
-                    $view_name = 'emails.successRegister';
                     try {
-
-                        $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
+                        $job = EmailVerifyRegister::dispatch($findStudentData->id)
+                            ->onQueue('email_verify');
                     } catch (\Exception $e) {
                     }
                 }

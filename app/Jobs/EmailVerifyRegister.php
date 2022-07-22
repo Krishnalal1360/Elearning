@@ -74,7 +74,7 @@ class EmailVerifyRegister implements ShouldQueue
             $mail->send();
         } catch (\Exception $e) {
             // dd($e);
-            \Log::info('jobmailnotsend', json_encode($e->getMessage()));
+            \Log::info(json_encode($e->getMessage()));
         }
     }
 }

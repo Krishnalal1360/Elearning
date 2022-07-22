@@ -16,7 +16,7 @@
 		@if($email_verified == 0)
 		<p><a href="{{url('api/v1/email-varify/'.base64_encode($studnt_id))}}" target="_blank">Active Your Email</a></p>
         @else
-        <p>Active Your Email</p>
+        <p>You Have Already Active Your Email</p>
 		@endif
 
 	

@@ -60,48 +60,19 @@ class CategoryController extends Controller
      * CategoryController class type list method.
      *
      */
-    public function classTypeList(Request $request)
+    public function typeList(Request $request)
     {
         $success = [];
         //get classtype list 
         $class_type = ClassType::all();
-        if ($class_type) {
-            $success['list_of_class'] = $class_type?? '';
-            return $this->onSuccess($success, 'Get all class list',200);
-        } else {
-            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
-        }
-    }
-    /**
-     * CategoryController degree type list method.
-     *
-     */
-    public function degreeTypeList()
-    {
-        $success = [];
-        //get category list 
         $degree_type = DegreeType::all();
-        if ($degree_type) {
-            $success['list_of_degree'] = $degree_type?? '';
-            return $this->onSuccess($success, 'Get all degree list ',200);
-        } else {
-            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
-        }
-    }
-    /**
-     * CategoryController traade type list method.
-     *
-     */
-    public function tradeTypeList(Request $request)
-    {
-        $success = [];
-        //get category list 
         $trade_type = TradeType::all();
-        if ($trade_type) {
+        
+            $success['list_of_class'] = $class_type?? '';
+            $success['list_of_degree'] = $degree_type?? '';
             $success['list_of_trade'] = $trade_type?? '';
-            return $this->onSuccess($success, 'Get all trade list ',200);
-        } else {
-            return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
-        }
+            return $this->onSuccess($success, 'Get all class list',200);
+        
     }
+   
 }

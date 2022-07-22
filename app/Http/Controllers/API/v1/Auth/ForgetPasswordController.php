@@ -24,7 +24,7 @@ use App\Models\Category;
 use App\Models\DegreeType;
 use App\Models\TradeType;
 use App\Repositories\SmsRepository;
-
+use App\Jobs\EmailVerifyRegister;
 class ForgetPasswordController extends Controller
 {
     use ApiHelpers;
@@ -94,6 +94,10 @@ class ForgetPasswordController extends Controller
             return $this->sendError('email not registered.', ['error' => 'email not registered'], 400);
         }
     }
+     /**
+     * ForgetPasswordController forgot password method.
+     *
+     */
     public function forgetPassword(Request $request, $email)
     {
         $validator = Validator::make(
@@ -120,6 +124,10 @@ class ForgetPasswordController extends Controller
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }
     }
+ /**
+     * ForgetPasswordController verify email method.
+     *
+     */
     public function verifyEmail($id)
     {
 
@@ -129,6 +137,32 @@ class ForgetPasswordController extends Controller
             return view('emails.emailVerifySuccess');
         } catch (Exception $ex) {
             return view('emails.emailNotVerify');
+        }
+    }
+ /**
+     * ForgetPasswordController resend verify email.
+     *
+     */
+    public function resendverifyEmail(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'email' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        $success = [];
+        $student = Student::where('email', $request->email)->first();
+        if ($student) {
+            try {
+                $job = EmailVerifyRegister::dispatch($student->id)
+                    ->onQueue('email_verify');
+                return $this->onSuccess('verify email sent successfully', 'verify email sent successfully', 200);
+            } catch (\Exception $e) {
+                return $this->onSuccess('verify email not sent successfully', 'verify email not sent successfully', 200);
+            }
+        } else {
+            return $this->sendError('student not found.', ['error' => 'student not found'], 400);
         }
     }
 }
