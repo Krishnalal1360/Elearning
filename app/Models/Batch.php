@@ -80,12 +80,12 @@ class Batch extends Model
      /**
      * Use Accessor for image with url .
      */
-    public function getBatchPictureAttribute()
+    public function getBatchPictureAttribute($value)
     {
        
-        if($this->attributes['batch_image']){
+        if($value){
             $url = \URL::to('/');
-            return $url . '/admin/images/batch/' . $this->attributes['batch_image'];
+            return $url . '/admin/images/batch/' . $value;
         }else{
             return '';
         }

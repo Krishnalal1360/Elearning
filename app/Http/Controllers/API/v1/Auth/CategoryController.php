@@ -41,10 +41,12 @@ class CategoryController extends Controller
         if($category ||$banner || $category && $banner){
             if($banner){
                 foreach($banner as $banners => $ban){
-                    $data[$banners]['banner']['banner_id'] = $ban->id;
-                    $data[$banners]['banner']['banner_image'] = $ban->banner_image;
-                    $data[$banners]['banner']['banner_sequence'] = $ban->banner_sequence;
-                    $data[$banners]['banner']['is_active'] = $ban->is_active;  
+                    $data[$banners]['banner_id'] = $ban->id;
+                    $data[$banners]['banner_image'] = $ban->banner_image;
+                    $data[$banners]['banner_sequence'] = $ban->banner_sequence;
+                    $data[$banners]['is_active'] = $ban->is_active;
+                    $data[$banners]['banner_img_link'] = $ban->banner_picture;   
+                    
                 }
             }
                 $success['list_of_category'] = $category?? '';
@@ -71,7 +73,7 @@ class CategoryController extends Controller
             $success['list_of_class'] = $class_type?? '';
             $success['list_of_degree'] = $degree_type?? '';
             $success['list_of_trade'] = $trade_type?? '';
-            return $this->onSuccess($success, 'Get all class list',200);
+            return $this->onSuccess($success, 'Get all  list',200);
         
     }
    

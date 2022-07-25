@@ -54,7 +54,7 @@ class AuthController extends Controller
 
             'full_name' => 'required',
             'email' => 'required|email|unique:students',
-            'mobile' => 'required|unique:students',
+            'mobile' => 'required|digits:10|unique:students',
             'educational_board' => 'required',
             'college_name' => 'required',
             'class_type_id' => 'required',
@@ -95,7 +95,7 @@ class AuthController extends Controller
         $studentData['status'] = 0;
         $studentData['educational_board'] = $input['educational_board'];
         $studentData['college_name'] = $input['college_name'];
-        $studentData['category_id'] = $input['category_id'];
+      //  $studentData['category_id'] = 0;
         // $studentData['batch_id'] = $input['batch_id'];
         $studentData['class_type_id'] = $input['class_type_id'];
         $studentData['degree_type_id'] = $input['degree_type_id'];
