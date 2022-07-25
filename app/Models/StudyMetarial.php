@@ -83,15 +83,13 @@ class StudyMetarial extends Model
      * Use Accessor for image with url .
      */
     public function getPdfLinkAttribute()
-    {
-       
+    {       
         if($this->attributes['pdf_file']){
             $url = \URL::to('/');
             return $url . '/storage/studymaterials_pdf/' . $this->attributes['pdf_file'];
         }else{
             return '';
-        }
-       
-    }
-    
+        }       
+    }   
+
 }

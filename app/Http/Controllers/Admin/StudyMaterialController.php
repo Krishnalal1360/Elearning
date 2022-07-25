@@ -96,7 +96,8 @@ class StudyMaterialController extends Controller
                     }
                     $file_name = '';
                     if(isset($output->pdf_file)){ 
-                        $url = url('storage/studymaterials_pdf/'.$output->pdf_file);
+                        $url = $output->pdf_file;
+                        //$url = url('storage/studymaterials_pdf/'.$output->pdf_file);
                         $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
                        
                     }
@@ -140,7 +141,7 @@ class StudyMaterialController extends Controller
     }
 
     /**
-     * StudyMaterialController get batch list method.
+     * StudyMaterialController class get batch list method.
      *
      */
     public function getCaterogyBatch(Request $req)
@@ -156,7 +157,7 @@ class StudyMaterialController extends Controller
     }
 
     /**
-     * StudyMaterialController get subject list method.
+     * StudyMaterialController class get subject list method.
      *
     */
     public function getBatchSubject(Request $req)
@@ -171,7 +172,7 @@ class StudyMaterialController extends Controller
         }  
     }
     /**
-     * StudyMaterialController get chapter list method.
+     * StudyMaterialController class get chapter list method.
      *
     */
     public function getSubjectchapter(Request $req)
@@ -186,7 +187,7 @@ class StudyMaterialController extends Controller
         }  
     }
     /**
-     * StudyMaterialController get class list method.
+     * StudyMaterialController class get class list method.
      *
     */
     public function getsubjectclass(Request $req)
@@ -275,15 +276,36 @@ class StudyMaterialController extends Controller
                         $response = array('status' => 201, 'message' => 'no Study material created', 'result' => []);
                     }
                 } else {
-                    $class = $this->model->where('id', $edit_id)->first();
-                    if($class != null) {
+                    $studymaterial = $this->model->where('id', $edit_id)->first();                    
+                    if($studymaterial != null) {
+                        $filename = '';                                                   
+                        if($req->hasFile('pdf_file')) {
+                            //delete previous study material from directory
+                            //dd($studymaterial->pdf_file);
+                            if (file_exists(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file))) {
+                                @unlink(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file));
+                            }
+                            $files = $req->file('pdf_file');
+                            if($files->isValid()){                                
+                                $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                                $path = 'public/studymaterials_pdf/' . $uniqueFileName;
+                                if($files->getClientOriginalExtension() == 'pdf'){                              
+                                   $filename =  $uniqueFileName;                                   
+                                   if (!file_exists($path)) {                                
+                                       Storage::put($path, File::get($files));
+                                    }
+                                }
+                            }
+                        }else{
+                            $filename = $studymaterial->pdf_file;
+                        }
                         $update_arr = [
                             'category_id' => $category_name,
                             'batch_id' => $batch_name,
                             'subject_id' => $subject_name,
                             'chapter_id' => $chapter_name,                                      
                             'class_id' => $class_name,                                      
-                            'pdf_file' => $pdf_file,                                      
+                            'pdf_file' => $filename,                                      
                             'youtube_link' => $youtube_link,                                      
                             'is_active' => $status,                   
                         ];                        
@@ -307,7 +329,7 @@ class StudyMaterialController extends Controller
         die;
     }
     /**
-     * StudyMaterialController class view method.
+     * StudyMaterialController view method.
      *
      */
     public function view($id)
@@ -321,7 +343,7 @@ class StudyMaterialController extends Controller
         } 
     }
     /**
-     * StudyMaterialController class status method.
+     * StudyMaterialController status method.
      *
      */
     public function status(Request $req)
@@ -351,7 +373,7 @@ class StudyMaterialController extends Controller
         die;
     }
     /**
-     * StudyMaterialController class edit method.
+     * StudyMaterialController edit method.
      *
      */
     public function edit($id)
