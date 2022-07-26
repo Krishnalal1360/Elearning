@@ -46,8 +46,8 @@ class DashboadController extends Controller
             $dataBatch = [];
             $dataBanner = [];
             $datatestseries = [];
-            $batch = Batch::where('is_active', 1)->where('validity_status', 1)->latest()->take(5)->get();
-            $testSeriess = TestSeries::where('is_active', 1)->where('validity_status', 1)->latest()->take(5)->get();
+            $batch = Batch::where('is_active', 1)->where('validity_status', 1)->where('cat_id',Auth::user()->category_id)->latest()->take(5)->get();
+            $testSeriess = TestSeries::where('is_active', 1)->where('validity_status', 1)->where('category_id',Auth::user()->category_id)->latest()->take(5)->get();
             $banner = Banner::where('is_active', 1)->orderBy('banner_sequence','DESC')->get();
             if ($batch) {
                 foreach ($batch as $btch => $bat) {

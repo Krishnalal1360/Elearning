@@ -175,7 +175,6 @@ class ForgetPasswordController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'number' => 'required',
-            'country_code' => 'required',
         ]);
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
@@ -183,7 +182,7 @@ class ForgetPasswordController extends Controller
         $success = [];  
         $api_key = $this->apiKey;
         try{
-            $url = "https://2factor.in/API/V1/" . $api_key . "/SMS/+" . $request->country_code . "" . $request->number . "/AUTOGEN";
+            $url = "https://2factor.in/API/V1/" . $api_key . "/SMS/+" . "+91" . "" . $request->number . "/AUTOGEN";
             $curl = curl_init($url);
             curl_setopt($curl, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
             curl_setopt($curl, CURLOPT_RETURNTRANSFER, true); //raw output
