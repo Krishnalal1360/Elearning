@@ -9,7 +9,7 @@
 							<li class="breadcrumb-item active" aria-current="page">Study material Edit</li>
 						</ol>
 					</div>
-            <h1>Edit Class</h1>
+            <h1>Edit Study material</h1>
             <!-- Edit class -->
             <form id="study_material_form_add_frm" enctype="multipart/form-data">
             <div class="card">

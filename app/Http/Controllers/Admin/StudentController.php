@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\StudentVerificationMail;
 use App\Rules\DuplicateEmailCheck;
+use App\Jobs\EmailVerifyRegister;
 
 /**
  * Class BatchController.
@@ -237,7 +238,7 @@ class StudentController extends Controller
                     $studentId = DB::getPdo()->lastInsertId();                
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
                     if($insert) {
-                        try { 
+                        /*try { 
                             Mail::to($req->emailAddress)->send(new StudentVerificationMail([
                                 'name' => $req->firstName.' '.$req->lastName ?? '',                        
                                 'message' => '',
@@ -246,6 +247,10 @@ class StudentController extends Controller
                         } catch(\Exception $e) {
                            $response = ['status' => 201, 'message' => 'failure', 'result' => []];
                            return response()->json($response);
+                        }*/
+                        try {
+                            $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
+                        } catch (\Exception $e) {
                         }
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);

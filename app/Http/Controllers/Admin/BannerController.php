@@ -66,9 +66,11 @@ class BannerController extends Controller
                         $status = 'Inactive';
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
+                    $url = url('storage/banner_image/'.$output->banner_image);
                     $data[] = array(                        
                         "id"=>$output->id,
-                        "banner_image"=>$output->banner_image,
+                        "banner_image"=>$url,
+                        //"banner_image"=>$output->banner_image,
                         "banner_sequence"=>$output->banner_sequence,
                         "is_active"=>$status,                       
                         "action"=>'<a href="'.route('admin.banners.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.                            
@@ -248,7 +250,7 @@ class BannerController extends Controller
     {
         $cid = base64_decode($req->id);
         $banner = $this->model->where('id', $cid)->first();
-        //delete image from directory(remaining)
+        //delete image from directory
         if (file_exists(public_path('storage/banner_image/' . $banner->banner_image))) {
             @unlink(public_path('storage/banner_image/' . $banner->banner_image));
         }        

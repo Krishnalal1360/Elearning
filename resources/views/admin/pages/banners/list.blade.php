@@ -31,7 +31,7 @@
               <table id="banners-manager" class="stripe row-border order-column dataTable no-footer">
                 <thead>
                   <tr>                    
-                    <th>Id <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                    <th>Sl. No. <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Image <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Sequence <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Status <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>

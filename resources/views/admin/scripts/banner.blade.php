@@ -31,8 +31,18 @@ $(document).ready(function(){
             $('.total_category').html('Total No of Banners: '+response.iTotalDisplayRecords);
         },
         'columns': [            
-            { data: 'id' },
-            { data: 'banner_image' },
+            { data: 'id' },            
+            {    
+                data: null,
+                //name: "mainimage[0]['image']",
+                className: 'text-center',
+                render: function (data, type, row) { 
+                console.log(data.banner_image); 
+                    $image= '<img src="'+ data.banner_image +'" style="width:50%">';
+                    //console.log($image);                    
+                    return $image;
+                }
+            },
             { data: 'banner_sequence' },
             { data: 'is_active' },
             { data: 'action' },
