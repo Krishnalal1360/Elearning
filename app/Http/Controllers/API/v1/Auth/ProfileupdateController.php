@@ -28,17 +28,18 @@ use App\Models\TradeType;
 use App\Mail\StudentVerificationMail;
 use App\Repositories\SmsRepository;
 use App\Jobs\EmailVerifyRegister;
+use App\Models\SiteSetting;
 class ProfileupdateController extends Controller
 {
     use ApiHelpers;
     protected $from_mail;
     protected $company_name;
     protected $smsRepository;
-
+    protected $apiKey;
     public function __construct(SmsRepository $smsRepository)
     {
 
-
+        $this->apiKey = SiteSetting::where('slug', '2_factor_api_key')->first()->value;
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
         $this->smsRepository = $smsRepository;
@@ -240,5 +241,68 @@ class ProfileupdateController extends Controller
         }
     }
    
-    
+      /**
+     * ProfileupdateController number verify .
+     *
+     */
+    public function numberVerifyOtp(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'number' => 'required',
+            'country_code' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        $success = [];  
+        $api_key = $this->apiKey;
+        try{
+            $url = "https://2factor.in/API/V1/" . $api_key . "/SMS/+" . $request->country_code . "" . $request->number . "/AUTOGEN";
+            $curl = curl_init($url);
+            curl_setopt($curl, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true); //raw output
+            $result = curl_exec($curl);
+            $success['response'] = json_decode(strtolower($result));
+            return $this->onSuccess($success, 'otp send', 200);
+        }catch (Exception $e){
+            return $this->sendError('otp not send.', ['error' => 'otp not send'], 400);
+        }
+       
+    }
+    /**
+     * ProfileupdateController number verify .
+     *
+     */
+    public function otpVerify(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'otp' => 'required',
+            'sms_details' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        $success = [];  
+        $api_key = $this->apiKey;
+       
+            $url = "https://2factor.in/API/V1/" . $api_key . "/SMS/VERIFY/" . $request->sms_details . "/" . $request->otp;
+            $curl = curl_init($url);
+            curl_setopt($curl, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true); //raw output
+            $result = curl_exec($curl);
+            $data = json_decode(strtolower($result), TRUE);
+            if ($data['details'] == "otp matched") {
+                $student = Student::findOrFail(Auth::user()->id);
+                $student->update([
+                    'mobile_verified'=>1,
+                ]);
+                $success['response'] = json_decode(strtolower($result));
+                return $this->onSuccess($success, 'number verified', 200);
+            }else{
+                return $this->sendError('number not verified.', ['error' => 'number not verified'], 400);
+            }
+           
+       
+       
+    }
 }

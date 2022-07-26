@@ -86,12 +86,12 @@ class Student extends Authenticatable
      /**
      * Use Accessor for image with url .
      */
-    public function getProfilePictureAttribute()
+    public function getProfilePictureAttribute($value)
     {
        
-        if($this->attributes['profile_pic']){
+        if($value){
             $url = \URL::to('/');
-            return $url . '/student_pic/' . $this->attributes['profile_pic'];
+            return $url . '/student_pic/' . $value;
         }else{
             return '';
         }

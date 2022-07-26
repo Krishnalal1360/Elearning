@@ -28,8 +28,8 @@ class CreateStudentsTable extends Migration
             $table->tinyInteger('status')->default(0)->comment('0->not login, 1->login');
             $table->string('educational_board');
             $table->string('college_name');
-            $table->unsignedBigInteger('category_id');
-            $table->foreign('category_id')->references('id')->on('categorys')->onDelete('cascade');
+            $table->bigInteger('category_id')->default(0);
+           // $table->foreign('category_id')->references('id')->on('categorys')->onDelete('cascade');
             $table->integer('batch_id')->default(0);
             $table->unsignedBigInteger('class_type_id');
             $table->foreign('class_type_id')->references('id')->on('class_types')->onDelete('cascade');

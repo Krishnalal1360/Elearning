@@ -43,43 +43,47 @@ class DashboadController extends Controller
     {
         if (Auth::check()) {
             $success = [];
-            $data = [];
+            $dataBatch = [];
+            $dataBanner = [];
+            $datatestseries = [];
             $batch = Batch::where('is_active', 1)->where('validity_status', 1)->latest()->take(5)->get();
             $testSeriess = TestSeries::where('is_active', 1)->where('validity_status', 1)->latest()->take(5)->get();
             $banner = Banner::where('is_active', 1)->orderBy('banner_sequence','DESC')->get();
             if ($batch) {
                 foreach ($batch as $btch => $bat) {
-                    $data[$btch]['batch']['batch_id'] = $bat->id ?? '';
-                    $data[$btch]['batch']['batch_name'] = $bat->batch_name ?? '';
-                    $data[$btch]['batch']['batch_price'] = $bat->batch_price ?? '';
-                    $data[$btch]['batch']['batch_discount_price'] = $bat->batch_discount_price ?? '';
-                    $data[$btch]['batch']['batch_image'] = $bat->batch_image ?? '';
-                    $data[$btch]['batch']['batch_picture_url'] = $bat->batch_picture?? '';
+                    $dataBatch[$btch]['batch_id'] = $bat->id ?? '';
+                    $dataBatch[$btch]['batch_name'] = $bat->batch_name ?? '';
+                    $dataBatch[$btch]['batch_price'] = $bat->batch_price ?? '';
+                    $dataBatch[$btch]['batch_discount_price'] = $bat->batch_discount_price ?? '';
+                    $dataBatch[$btch]['batch_image'] = $bat->batch_image ?? '';
+                    $dataBatch[$btch]['batch_picture_url'] = $bat->batch_picture?? '';
                 }
             }
             if ($testSeriess) {
                 foreach ($testSeriess as $testSeries => $test) {
-                    $data[$testSeries]['testSeries']['testSeries_id'] = $test->id ?? '';
-                    $data[$testSeries]['testSeries']['test_series_name'] = $test->test_series_name ?? '';
-                    $data[$testSeries]['testSeries']['test_series_price'] = $test->test_series_price ?? '';
-                    $data[$testSeries]['testSeries']['test_series_discount_price'] = $test->test_series_discount_price ?? '';
-                    $data[$testSeries]['testSeries']['test_series_image'] = $test->test_series_image ?? '';
-                    $data[$testSeries]['testSeries']['test_series_pic'] = $test->test_series_image ?? '';
+                    $datatestseries[$testSeries]['testSeries_id'] = $test->id ?? '';
+                    $datatestseries[$testSeries]['test_series_name'] = $test->test_series_name ?? '';
+                    $datatestseries[$testSeries]['test_series_price'] = $test->test_series_price ?? '';
+                    $datatestseries[$testSeries]['test_series_discount_price'] = $test->test_series_discount_price ?? '';
+                    $datatestseries[$testSeries]['test_series_image'] = $test->test_series_image ?? '';
+                    $datatestseries[$testSeries]['test_series_pic'] = $test->test_series_image ?? '';
                 }
             }
-            if ($banner) {
-                foreach ($banner as $banners => $ban) {
-                    $data[$banners]['banner']['banner_id'] = $ban->id;
-                    $data[$banners]['banner']['banner_image'] = $ban->banner_image;
-                    $data[$banners]['banner']['banner_sequence'] = $ban->banner_sequence;
-                    $data[$banners]['banner']['is_active'] = $ban->is_active;
-                    $data[$banners]['banner']['banner_picture'] = $ban->banner_image;
-                    $data[$banners]['banner']['banner_picture_url'] = $ban->banner_picture;
+            // if ($banner) {
+            //     foreach ($banner as $banners => $ban) {
+            //         $dataBanner[$banners]['banner_id'] = $ban->id;
+            //         $dataBanner[$banners]['banner_image'] = $ban->banner_image;
+            //         $dataBanner[$banners]['banner_sequence'] = $ban->banner_sequence;
+            //         $dataBanner[$banners]['is_active'] = $ban->is_active;
+            //         $dataBanner[$banners]['banner_picture'] = $ban->banner_image;
+            //         $dataBanner[$banners]['banner_picture_url'] = $ban->banner_picture;
                     
-                }
-            }
+            //     }
+            // }
 
-            $success = $data ?? '';
+            $success['batch'] = $dataBatch ?? '';
+            $success['testSeries'] = $datatestseries ?? '';
+           // $success['banner'] = $dataBanner ?? '';
 
             return $this->onSuccess($success, 'Get dashboad list Successfully', 200);
         } else {
