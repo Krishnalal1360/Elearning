@@ -39,6 +39,8 @@ if (in_array($version, ['v1'])) {
             Route::post('resend-verifyemail', 'ForgetPasswordController@resendverifyEmail');
             Route::post('number-verifyemail', 'ForgetPasswordController@numberVerifyOtp');
             Route::get('delete/{email}', 'AuthController@deleteStudent');
+            Route::post('number-verify', 'ForgetPasswordController@numberVerifyOtp');
+            Route::post('verify-otp', 'ForgetPasswordController@otpVerify');
         });
 
         Route::group(['middleware' => 'auth:api'], function () {
@@ -51,8 +53,7 @@ if (in_array($version, ['v1'])) {
                 Route::post('imgupload', 'ProfileupdateController@imageUpload');
                 Route::post('categoryadd', 'ProfileupdateController@categoryAdd');
                 Route::post('changepassword', 'ProfileupdateController@changePassword');
-                Route::post('number-verify', 'ProfileupdateController@numberVerifyOtp');
-                Route::post('verify-otp', 'ProfileupdateController@otpVerify');
+              
             });
             Route::prefix('batch')->group(function () {
                 Route::get('list', 'BatchController@list');
