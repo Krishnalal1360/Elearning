@@ -84,14 +84,12 @@ class StudyMetarial extends Model
      */
     public function getPdfLinkAttribute($value)
     {
-       
         if($value){
             $url = \URL::to('/');
             return $url . '/storage/studymaterials_pdf/' . $value;
         }else{
             return '';
-        }
-       
-    }
-    
+        }       
+    }   
+
 }
