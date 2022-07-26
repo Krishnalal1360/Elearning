@@ -61,7 +61,7 @@ class AuthController extends Controller
             'degree_type_id' => 'required',
             'trade_type_id' => 'required',
             'password' => 'required|min:6',
-            // 'confirm_password' => 'required|same:password',
+            'flag' => 'required',
             'device_type' => 'required',
             'device_token' => 'required',
         ]);
@@ -90,7 +90,12 @@ class AuthController extends Controller
         // $studentData ['email_verified_at'] =$input['email_verified_at'];
         $studentData['email_verified'] = 0;
         $studentData['mobile'] = $input['mobile'];
-        $studentData['mobile_verified'] = 0;
+        if($input['flag'] == 1){
+            $studentData['mobile_verified'] = 1;
+        }else{
+            $studentData['mobile_verified'] = 0;
+        }
+        
         $studentData['password'] = Hash::make($input['password']);
         $studentData['status'] = 0;
         $studentData['educational_board'] = $input['educational_board'];
