@@ -134,9 +134,15 @@ class BannerController extends Controller
             if ($validator->fails()) {
                 $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
                 return response()->json($response);
-            }             
+            }          
             if($edit_id != '') {
                 if($edit_id == 0) {
+                    $banner_sequence_count = $this->model->where('banner_sequence', $sequence_number)->count();
+                    $banner_sequence_no = $this->model->orderBy('banner_sequence', 'desc')->first()->banner_sequence;
+                    if($banner_sequence_count > 0) {
+                        $response = ['status' => 201, 'message' => 'Banner sequence number already exist, last sequence number is '.$banner_sequence_no, 'result' => [] ];
+                        return response()->json($response);
+                    } 
                     $filename = '';                                                   
                     if($req->hasFile('banner_image')) {
                         $files = $req->file('banner_image');
