@@ -165,7 +165,9 @@ $(document).ready(function(){
         data.append( 'standard', $('#standard').val() );   
         data.append( 'degreeType', $('#degreeType').val() );   
         data.append( 'trade', $('#trade').val() );
-        data.append( 'edit_id', $('#edit_id').val() );    
+        data.append( 'edit_id', $('#edit_id').val() );  
+        var that = $(this);
+        that.attr('disabled', true);  
         if (data){     
           jQuery.ajax({          
                 url: student_save,
@@ -186,7 +188,8 @@ $(document).ready(function(){
                         window.location.href = student_list;
                     },1000);
                     
-                }else{                 
+                }else{  
+                    that.attr('disabled', false);               
                    //console.log(data.message);
                    //console.log(data.message.firstName[0].length);
                    if(typeof data.message.firstName != "undefined" && data.message.firstName[0].length > 0){
