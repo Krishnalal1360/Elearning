@@ -15,23 +15,29 @@
             <div class="card">
               <div class="card-body">
                 <div class="row">
-                  <div class="form-group col-lg-4">
-                     <label for="banner_image" class="form-label">Upload Image <span class="text-danger">*</span></label>
-                    <input type="file" accept="image/*"  name="banner_image" id="banner_image" class="form-control form_input" placeholder="Upload banner image here..." />
-                    <p class="text-danger banner_image" style="font-style: italic; font-size: small;"></p>
-                  </div>
-                  <div class="form-group col-lg-4">
+                  <div class="form-group col-lg-6">
                     <label for="sequence_number" class="form-label">Sequence Number <span class="text-danger">*</span></label>
                     <input type="number" name="sequence_number" id="sequence_number" class="form-control form_input cat_name" placeholder="Enter sequence number" min="{{$banners->banner_sequence}}" value="{{ $banners->banner_sequence }}" />
                     <p class="text-danger sequence_number" style="font-style: italic; font-size: small;"></p>
                   </div>                  
-                  <div class="form-group col-lg-4">
+                  <div class="form-group col-lg-6">
                     <label for="image_status" class="form-label">Status <span class="text-danger">*</span></label>
                     <select name="image_status" id="image_status" class="js-ExamType form-control form_input">
                       <option @if($banners->is_active == 1) selected="selected" @endif value="1">Active</option>
                       <option @if($banners->is_active == 0) selected="selected" @endif value="0">Inactive</option>
                     </select>
                   </div>
+                  <div class="form-group col-lg-6">
+                    <label for="banner_image" class="form-label">Upload Image <span class="text-danger">*</span></label>
+                    @if($banners->banner_image == '')
+                      <img src="{{asset('admin/images/no-picture.png')}}" alt=""/>
+                    @else
+                      <img src="{{url('storage/banner_image')}}/{{$banners->banner_image}}" alt=""/>
+                    @endif
+                    <input type="file" accept="image/*"  name="banner_image" id="banner_image" class="form-control form_input" placeholder="Upload banner image here..." />
+                    <p class="text-danger banner_image" style="font-style: italic; font-size: small;"></p>
+                  </div>
+                  
 
                   <input type="hidden" name="edit_id" value="{{$banners->id}}">
                   <div class="test-footer col-lg-12">

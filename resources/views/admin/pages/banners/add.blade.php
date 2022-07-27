@@ -16,11 +16,6 @@
               <div class="card-body">
                 <div class="row">
                   <div class="form-group col-lg-4">
-                     <label for="banner_image" class="form-label">Upload Image <span class="text-danger">*</span></label>
-                    <input type="file" accept="image/*"  name="banner_image" id="banner_image" class="form-control form_input" placeholder="Upload banner image here..." />
-                    <p class="text-danger banner_image" style="font-style: italic; font-size: small;"></p>
-                  </div>
-                  <div class="form-group col-lg-4">
                     <label for="sequence_number" class="form-label">Sequence Number <span class="text-danger">*</span></label>
                     <input type="number" name="sequence_number" id="sequence_number" class="form-control form_input cat_name" placeholder="Enter sequence number" min="1"/>
                     <p class="text-danger sequence_number" style="font-style: italic; font-size: small;"></p>
@@ -32,6 +27,12 @@
                       <option value="1">Active</option>
                       <option value="0">Inactive</option>
                     </select>
+                  </div>
+
+                  <div class="form-group col-lg-4">
+                     <label for="banner_image" class="form-label">Upload Image <span class="text-danger">*</span></label>
+                    <input type="file" accept="image/*"  name="banner_image" id="banner_image" class="form-control form_input" placeholder="Upload banner image here..." />
+                    <p class="text-danger banner_image" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <input type="hidden" name="edit_id" value="0">
