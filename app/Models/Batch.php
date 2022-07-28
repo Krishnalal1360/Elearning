@@ -14,7 +14,7 @@ class Batch extends Model
     use HasFactory;
     use Notifiable;
     protected $table = 'batchs';
-   /// public $appends = ['batch_image'];
+   // public $appends = ['batch_image'];
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
@@ -82,10 +82,10 @@ class Batch extends Model
      */
     public function getBatchPictureAttribute($value)
     {
-       
-        if($value){
+     
+        if($this->attributes['batch_image']){
             $url = \URL::to('/');
-            return $url . '/admin/images/batch/' . $value;
+            return $url . '/admin/images/batch/' . $this->attributes['batch_image'];
         }else{
             return '';
         }
