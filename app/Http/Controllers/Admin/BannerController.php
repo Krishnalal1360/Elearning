@@ -138,9 +138,10 @@ class BannerController extends Controller
             if($edit_id != '') {
                 if($edit_id == 0) {
                     $banner_sequence_count = $this->model->where('banner_sequence', $sequence_number)->count();
-                    $banner_sequence_no = $this->model->orderBy('banner_sequence', 'desc')->first()->banner_sequence;
+                   // $banner_sequence_no = $this->model->orderBy('banner_sequence', 'desc')->first()->banner_sequence;
+                   $banner_sequence_no = $this->model->orderBy('banner_sequence', 'desc')->first();
                     if($banner_sequence_count > 0) {
-                        $response = ['status' => 201, 'message' => 'Banner sequence number already exist, last sequence number is '.$banner_sequence_no, 'result' => [] ];
+                        $response = ['status' => 201, 'message' => 'Banner sequence number already exist, last sequence number is '.$banner_sequence_no->banner_sequence, 'result' => [] ];
                         return response()->json($response);
                     } 
                     $filename = '';                                                   
