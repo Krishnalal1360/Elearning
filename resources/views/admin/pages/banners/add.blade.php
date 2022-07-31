@@ -31,7 +31,7 @@
 
                   <div class="form-group col-lg-4">
                      <label for="banner_image" class="form-label">Upload Image <span class="text-danger">*</span></label>
-                    <input type="file" accept="image/*"  name="banner_image" id="banner_image" class="form-control form_input" placeholder="Upload banner image here..." />
+                    <input type="file" accept=".jpg, .jpeg, .png"  name="banner_image" id="banner_image" class="form-control form_input" placeholder="Upload banner image here..." />
                     <p class="text-danger banner_image" style="font-style: italic; font-size: small;"></p>
                   </div>
 

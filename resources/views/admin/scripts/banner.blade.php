@@ -66,44 +66,64 @@ $(document).ready(function(){
                 $(this).css('border', '1px solid #f00');   
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
-        });         
-        if(err == 0) {
-            $.ajax({
-                data : new FormData($('#banner_add_frm')[0]),
-                url: banners_saveOrUpdate,
-                type: "POST",
-                headers: {
-                    'X-CSRF-TOKEN': csrf_token,
-                    '_token' : csrf_token
-                }, 
-                contentType: false,
-                processData: false,    
-                dataType: 'JSON',
-                success:function (data) {
-                    if (data.status == 200) {
-                        Swal.fire({
-                        title: data.message,
-                        confirmButtonColor: '#3085d6',
-                        confirmButtonText: 'Ok'
-                        }).then((result) => {
-                            if (result.value) {
-                                window.location.href= banners_list;
-                            }
-                        })
-                    } else {
-                        $('.banner_add_error').html(data.message);
-                        that.attr('disabled', false);
+        });    
+        let allowedExtension = ['image/jpeg', 'image/jpg', 'image/png'];
+        let type = document.getElementById('banner_image').files[0].type;        
+
+        if(allowedExtension.indexOf(type)>-1)
+        {          
+            if(err == 0) {
+                $.ajax({
+                    data : new FormData($('#banner_add_frm')[0]),
+                    url: banners_saveOrUpdate,
+                    type: "POST",
+                    headers: {
+                        'X-CSRF-TOKEN': csrf_token,
+                        '_token' : csrf_token
+                    }, 
+                    contentType: false,
+                    processData: false,    
+                    dataType: 'JSON',
+                    success:function (data) {
+                        if (data.status == 200) {
+                            Swal.fire({
+                            title: data.message,
+                            confirmButtonColor: '#3085d6',
+                            confirmButtonText: 'Ok'
+                            }).then((result) => {
+                                if (result.value) {
+                                    window.location.href= banners_list;
+                                }
+                            })
+                        } else {
+                            $('.banner_add_error').html(data.message);
+                           // that.attr('disabled', false);
+                        }
+                    }, error:function (data) { 
+                        $('.banner_add_error').html(data.message);                      
+                        //that.attr('disabled', false);           
                     }
-                }, error:function (data) { 
-                    $('.banner_add_error').html(data.message);                      
-                    that.attr('disabled', false);           
-                }
-            })
-            
-        } else {
-            that.attr('disabled', false);
+                })                
+            } else {
+                //that.attr('disabled', false);
+            }
+        }else{
+            //that.attr('disabled', true);
+            $('.banner_add_error').html('Please upload valid image format like .jpeg, .jpg, .png');
+            return false;
         }
     })
+
+    $("#banner_image").change(function() {    
+        let allowedExtension = ['image/jpeg', 'image/jpg', 'image/png'];
+        let type = document.getElementById('banner_image').files[0].type; 
+        if(allowedExtension.indexOf(type)>-1){
+            $('.add_banner').attr('disabled', false);
+        }else{
+            $('.add_banner').attr('disabled', true);
+        }  
+        
+    });
 //==========================Banner Edit Start===============================//
     $('body').on('click', '.edit_banner', function(e) {
         e.preventDefault();

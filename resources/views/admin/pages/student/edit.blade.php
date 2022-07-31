@@ -110,7 +110,7 @@
 
                   <div class="test-footer col-lg-12">
                     <input type="hidden" name="edit_id" id="edit_id" value="{{$studentsData->id}}">
-                    <p class="text-danger batch_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
+                    <p class="text-danger student_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_student">Update</button>
                     <a href="{{route('admin.student.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>

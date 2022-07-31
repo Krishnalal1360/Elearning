@@ -83,7 +83,7 @@
 
                   <input type="hidden" name="edit_id" id="edit_id" value="0">
                   <div class="test-footer col-lg-12">
-                    <p class="text-danger class_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
+                    <p class="text-danger studymaterial_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <p id="success_msg" style="display: none;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_study_material">Create</button>
                     <a href="{{route('admin.studymaterial.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>

@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\StudentVerificationMail;
 use App\Rules\DuplicateEmailCheck;
+use App\Rules\DuplicatePhoneCheck;
 use App\Jobs\EmailVerifyRegister;
 
 /**
@@ -192,22 +193,24 @@ class StudentController extends Controller
     public function save(Request $req)
     {     
         try {  
-            if ($req->post()) {                 
+            if ($req->post()) {                         
                 $student_add_rules = [
                     'firstName'    => 'required|alpha',
                     'lastName' => 'required|alpha',         
                     'emailAddress' => ['required','regex:/(.+)@(.+)\.(.+)/i', new DuplicateEmailCheck($req->edit_id)],                    
-                    'phoneNumber' => 'required|digits:10',            
+                    'phoneNumber' => ['required','digits:10', new DuplicatePhoneCheck($req->edit_id)],            
+                    //'phoneNumber' => 'required|digits:10',            
                     'educationalBoard' => 'required|regex:/^[\pL\s\-]+$/u',            
                     'collegeName' => 'required|regex:/^[\pL\s\-]+$/u',            
                     'category_type_id' => 'required',            
                     //'batch_id' => 'required',        
                     'standard' => 'required'       
-                ];
+                ];                
                 $messsages = array(
                     'category_type_id.required'=>'The Category field is Required'  
                 );
-                $validator = Validator::make($req->all(), $student_add_rules, $messsages);                
+                $validator = Validator::make($req->all(), $student_add_rules, $messsages);      
+                         
                 if ($validator->fails()) {
                     $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
                     return response()->json($response);
@@ -237,17 +240,7 @@ class StudentController extends Controller
                     $insert = $this->model->create($student_arr);
                     $studentId = DB::getPdo()->lastInsertId();                
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
-                    if($insert) {
-                        /*try { 
-                            Mail::to($req->emailAddress)->send(new StudentVerificationMail([
-                                'name' => $req->firstName.' '.$req->lastName ?? '',                        
-                                'message' => '',
-                                'verification_link' => $verifilink
-                            ]));
-                        } catch(\Exception $e) {
-                           $response = ['status' => 201, 'message' => 'failure', 'result' => []];
-                           return response()->json($response);
-                        }*/
+                    if($insert) {                        
                         try {
                             $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
                         } catch (\Exception $e) {

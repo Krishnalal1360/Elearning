@@ -210,57 +210,25 @@ $(document).ready(function(){
                     'X-CSRF-TOKEN': csrf_token,
                     '_token': csrf_token
                 },
-                success: function(data){            
-                console.log(data);  
-                if(data.status == 200){
-                    jQuery('#success_msg').html("Study material added successfully").css("color", "#ffa22b").show();
-                    setTimeout(function(){
-                        window.location.href = study_material_list;
-                    },1000);                    
-                }else{                 
-                   console.log(data.message);
-                   if(typeof data.message.category_name != "undefined" && data.message.category_name[0].length > 0){
-                    $('.category_name').html(data.message.category_name[0]).show();
-                   }else{
-                    $('.category_name').html('').hide();
-                   }
-                   if(typeof data.message.batch_name != "undefined" && data.message.batch_name[0].length > 0){
-                    $('.batch_name').html(data.message.batch_name[0]).show();
-                   }else{
-                    $('.batch_name').html('').hide();
-                   }
-                   if(typeof data.message.subject_name != "undefined" && data.message.subject_name[0].length > 0){
-                    $('.subject_name').html(data.message.subject_name[0]).show();
-                   }else{
-                    $('.subject_name').html('').hide();
-                   }
-                   if(typeof data.message.chapter_name != "undefined" && data.message.chapter_name[0].length > 0){
-                    $('.chapter_name').html(data.message.chapter_name[0]).show();
-                   }else{
-                    $('.chapter_name').html('').hide();
-                   }
-                   if(typeof data.message.class_name != "undefined" && data.message.class_name[0].length > 0){
-                    $('.class_name').html(data.message.class_name[0]).show();
-                   }else{
-                    $('.class_name').html('').hide();
-                   }
-                   if(typeof data.message.pdf_file != "undefined" && data.message.pdf_file[0].length > 0){
-                    $('.pdf_file').html(data.message.pdf_file[0]).show();
-                   }else{
-                    $('.pdf_file').html('').hide();
-                   }
-                   if(typeof data.message.youtube_link != "undefined" && data.message.youtube_link[0].length > 0){
-                    $('.youtube_link').html(data.message.youtube_link[0]).show();
-                   }else{
-                    $('.youtube_link').html('').hide();
-                   }
-                   if(typeof data.message.status != "undefined" && data.message.status[0].length > 0){
-                    $('.status').html(data.message.status[0]).show();
-                   }else{
-                    $('.status').html('').hide();
-                   }
-                }        
-              }
+                success: function(data){           
+                    if(data.status == 200){                    
+                        Swal.fire({
+                            title: data.message,
+                            confirmButtonColor: '#3085d6',
+                            confirmButtonText: 'Ok'
+                            }).then((result) => {
+                              if (result.value) {
+                                window.location.href= study_material_list;
+                              }
+                        });
+                    }else{
+                        $('.studymaterial_add_error').html(data.message);
+                        that.attr('disabled', false);                   
+                    }    
+                }, error:function (data) { 
+                    $('.studymaterial_add_error').html(data.message);                      
+                    that.attr('disabled', false);         
+                }
           });
         }     
     });
