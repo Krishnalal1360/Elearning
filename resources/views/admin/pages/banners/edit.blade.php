@@ -34,7 +34,7 @@
                     @else
                       <img src="{{url('storage/banner_image')}}/{{$banners->banner_image}}" alt=""/>
                     @endif
-                    <input type="file" accept="image/*"  name="banner_image" id="banner_image" class="form-control form_input" placeholder="Upload banner image here..." />
+                    <input type="file" accept=".jpg, .jpeg, .png"  name="banner_image" id="banner_image" class="form-control form_input" placeholder="Upload banner image here..." />
                     <p class="text-danger banner_image" style="font-style: italic; font-size: small;"></p>
                   </div>
                   

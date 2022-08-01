@@ -94,7 +94,7 @@
 
                   <input type="hidden" id="edit_id" name="edit_id" value="{{$studymaterial->id}}">
                   <div class="test-footer col-lg-12">
-                    <p class="text-danger class_edit_error" style="font-style: italic; font-size: small; text-align: center;"></p>
+                    <p class="text-danger studymaterial_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 edit_study_material">Update</button>
                     <a href="{{route('admin.class.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>
