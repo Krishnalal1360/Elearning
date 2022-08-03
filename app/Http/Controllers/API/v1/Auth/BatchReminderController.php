@@ -24,6 +24,7 @@ use App\Repositories\SmsRepository;
 use DateTime;
 use DatePeriod;
 use DateInterval;
+
 class BatchReminderController extends Controller
 {
     use ApiHelpers;
@@ -51,21 +52,19 @@ class BatchReminderController extends Controller
         }
         if (Auth::check()) {
             $success = [];
-           
-            $paidBatch=Transaction::where('student_id',Auth::user()->id)->where('batch_id',$request->batch_id)->whereRaw('? between DATE_SUB( expiry_date , INTERVAL 15 DAY ) and expiry_date', [date('Y-m-d')])->first();
-            if($paidBatch){
+
+            $paidBatch = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->whereRaw('? between DATE_SUB( expiry_date , INTERVAL 15 DAY ) and expiry_date', [date('Y-m-d')])->first();
+            if ($paidBatch) {
                 $currentTime = Carbon::now();
                 $date = $currentTime->format('Y-m-d');
-                $startDate = $paidBatch->paid_date;
                 $endDate = $paidBatch->expiry_date;
-                $diffrence = Carbon::parse($startDate)->diff($endDate)->days;
-                $success['date_diff']=$diffrence??'';
-                $success['expire_date']=$endDate??'';
+                $diffrence = Carbon::parse($currentTime)->diff($endDate)->days;
+                $success['date_diff'] = $diffrence ?? '';
+                $success['expire_date'] = $endDate ?? '';
                 return $this->onSuccess($success, 'batch expire soon', 200);
-            }else{
+            } else {
                 return $this->sendError('batch not found', ['error' => 'batch not found'], 400);
             }
-          
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }

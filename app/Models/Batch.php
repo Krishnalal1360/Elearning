@@ -82,10 +82,10 @@ class Batch extends Model
      */
     public function getBatchPictureAttribute($value)
     {
-     
-        if($this->attributes['batch_image']){
+        $attributes = $this->getAttributes();
+        if($attributes['batch_iamge']){
             $url = \URL::to('/');
-            return $url . '/admin/images/batch/' . $this->attributes['batch_image'];
+            return $url . '/admin/images/batch/' . $attributes['batch_iamge'];
         }else{
             return '';
         }
