@@ -21,7 +21,7 @@ use App\Models\Subject;
 use App\Models\StudyMetarial;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
-
+use App\Models\Chapter;
 class SubjectClassController extends Controller
 {
     use ApiHelpers;
@@ -56,6 +56,7 @@ class SubjectClassController extends Controller
             $classes = $subject->getClassApi()->get();
             foreach($classes as $class => $clas){
                 $studymetarial = StudyMetarial::where('subject_id',$subject->id)->where('class_id',$clas->id)->first();
+                $chapter=Chapter::find($clas->chapter_id);
                 $combine[$class]['class_name']=$clas->class_name?? '';
                 $combine[$class]['class_id']=$clas->id?? '';
                 $combine[$class]['class_joinning_link']=$clas->class_link?? '';
@@ -63,8 +64,7 @@ class SubjectClassController extends Controller
                 $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
                 $combine[$class]['youtube_link']=$studymetarial->youtube_link?? '';
                 $combine[$class]['subject_name']=$subject->subject_name??'';
-
-                
+                $combine[$class]['chapter_name']=$chapter->chapter_name?? '';
             }
           
             $success['class_list'] = $combine??'';
