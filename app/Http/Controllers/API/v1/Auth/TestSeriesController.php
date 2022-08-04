@@ -1,0 +1,169 @@
+<?php
+
+namespace App\Http\Controllers\API\v1\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Validator;
+use DB, Hash, Mail;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Tymon\JWTAuth\Exceptions\JWTException;
+use Image;
+use Exception;
+use App\Library\ApiHelpers;
+use App\Models\Category;
+use App\Models\Transaction;
+use App\Models\TestSeries;
+use Laravel\Passport\Token;
+
+class TestSeriesController extends Controller
+{
+    use ApiHelpers;
+    protected $from_mail;
+    protected $company_name;
+    protected $smsRepository;
+
+    public function __construct()
+    {
+        $this->from_mail =  config()->get('services.sitesettings.from_mail');
+        $this->company_name =  config()->get('services.sitesettings.company_name');
+    }
+    /**
+     * BatchController batch list method.
+     *
+     */
+    public function list()
+    {
+        if (Auth::check()) {
+            $success = [];
+            $testseries = [];
+            if (Auth::user()->category_id) {
+                $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+                //1=>paid, 0=>free batch paid
+                $test = TestSeries::where('category_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->get();
+                foreach ($test as $tests => $bat) {
+                    $testseries[$tests]['testseries_id'] = $bat->id ?? '';
+                    $testseries[$tests]['test_series_name'] = $bat->test_series_name ?? '';
+                    $testseries[$tests]['testseries_image_url'] = $bat->test_series_image_url ?? '';
+                    $testseries[$tests]['test_series_description'] = $bat->test_series_description ?? '';
+                    $testseries[$tests]['test_series_price'] = $bat->test_series_price ?? '';
+                    $testseries[$tests]['test_series_discount_price'] = $bat->test_series_discount_price ?? '';
+                    switch ($bat->paid_type) {
+                        case 1:
+                            $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                            $testseries[$tests]['paid_type_name'] = 'paid' ?? '';
+                            break;
+                        case 0:
+                            $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                            $testseries[$tests]['paid_type_name'] = 'free' ?? '';
+                            break;
+                    }
+                }
+                $success['testserieses'] = $testseries;
+                $success['cat_name'] = $getcatName->name ?? '';
+                return $this->onSuccess($success, 'Get testseries list Successfully', 200);
+            } else {
+                return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
+            }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+    public function searchTestSeries(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'search_key' => 'required',
+
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+
+        if (Auth::check()) {
+            $success = [];
+            $testseries = [];
+            if (Auth::user()->category_id) {
+                //1=>paid, 0=>free batch paid
+                $test = TestSeries::where('category_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->where('test_series_name', 'LIKE', '%' . $request->search_key . '%')->get();
+                if ($test) {
+                    foreach ($test as $tests => $bat) {
+                        $testseries[$tests]['testseries_id'] = $bat->id ?? '';
+                        $testseries[$tests]['test_series_name'] = $bat->test_series_name ?? '';
+                        $testseries[$tests]['testseries_image_url'] = $bat->test_series_image_url ?? '';
+                        $testseries[$tests]['test_series_description'] = $bat->test_series_description ?? '';
+                        $testseries[$tests]['test_series_price'] = $bat->test_series_price ?? '';
+                        $testseries[$tests]['test_series_discount_price'] = $bat->test_series_discount_price ?? '';
+                        $testseries[$tests]['test_series_cat_name'] = Category::where('id', $bat->category_id)->where('is_active', 1)->first()->name ?? '';
+
+                        switch ($bat->paid_type) {
+                            case 1:
+                                $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                                $testseries[$tests]['paid_type_name'] = 'paid' ?? '';
+                                break;
+                            case 0:
+                                $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                                $testseries[$tests]['paid_type_name'] = 'free' ?? '';
+                                break;
+                        }
+                    }
+                    $success['testserieses'] = $testseries;
+                    return $this->onSuccess($success, 'Get testseries search Successfully', 200);
+                } else {
+                    return $this->sendError('not found', ['error' => 'not found'], 400);
+                }
+            } else {
+                return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
+            }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+
+    public function details(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'test_series_id' => 'required',
+
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        if (Auth::check()) {
+            $success = [];
+            $studentTrans = [];
+            $testDetails = TestSeries::where('id', $request->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
+            $getcatName = $testDetails->getCategoryApi()->select('name', 'id')->first();
+            $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
+            $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
+            if ($testDetails) {
+                if ($testDetails->paid_type == 1) {
+                    $studentTrans['paid_type_status'] = 'paid';
+                    if ($paidSubScription) {
+                        $studentTrans['subscribe_status'] = true;
+                        $studentTrans['expiry_date'] = date('d-M-y', strtotime($paidSubScription->expiry_date));
+                    } else {
+                        $studentTrans['subscribe_status'] = false;
+                    }
+                } else {
+                    $studentTrans['paid_type_status'] = 'free';
+                    if ($freesubScription) {
+                        $studentTrans['subscribe_status'] = true;
+                    } else {
+                        $studentTrans['subscribe_status'] = false;
+                        $studentTrans['expiry_date'] = '';
+                    }
+                }
+            }
+
+            $success['test'] = $testDetails ?? '';
+            $success['test']['test_series_image_url'] = $testDetails->test_series_image_url ?? '';
+            $success['cat_name'] = $getcatName ?? '';
+            $success['subcription_details'] = $studentTrans ?? '';
+            return $this->onSuccess($success, 'Get test series details Successfully', 200);
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+}
