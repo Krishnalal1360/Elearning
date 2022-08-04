@@ -181,5 +181,16 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/delete', 'BannerController@delete')->name('admin.banners.delete');
     });
 
+    //TransactionController Controller
+    Route::group(['prefix' => 'transaction'], function () {
+        Route::match(['get', 'post'], '/list', 'TransactionController@index')->name('admin.transaction.list');
+        Route::get('/view/{id}', 'TransactionController@view')->name('admin.transaction.view');
+    });
+
+    //NotificationController Controller
+    Route::group(['prefix' => 'notification'], function () {
+        Route::match(['get', 'post'], '/list', 'NotificationController@index')->name('admin.notification.list');
+    });
+
    
 });
