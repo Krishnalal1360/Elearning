@@ -51,12 +51,12 @@
 			</a>
 		</li>
 
-		{{-- <li class="slide">
+		<!-- <li class="slide">
 			<a class="side-menu__item" href="{{route('admin.test_series.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/test_series.svg')}}" alt="test series management">
 				<span class="side-menu__label">Manage Test Series </span>
 			</a>
-		</li> --}}
+		</li> -->
 
 		<li class="slide">
 			<a class="side-menu__item" href="{{route('admin.student.list')}}">
@@ -65,19 +65,26 @@
 			</a>
 		</li>
 
-		<!--<li class="slide">
-			<a class="side-menu__item" href="javascript:void(0);">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="notification management">
-				<span class="side-menu__label">Manage Notifications </span>
+		<!-- <li class="slide">
+			<a class="side-menu__item" href="{{route('admin.transaction.list')}}">
+				<img class="side-menu__icon" src="{{asset('admin/images/transaction.svg')}}" alt="transaction management">
+				<span class="side-menu__label">Manage Transaction </span>
 			</a>
 		</li>
 
 		<li class="slide">
+			<a class="side-menu__item" href="{{route('admin.notification.list')}}">
+				<img class="side-menu__icon" src="{{asset('admin/images/notification.svg')}}" alt="notification management">
+				<span class="side-menu__label">Manage Notifications </span>
+			</a>
+		</li> -->
+
+		<!-- <li class="slide">
 			<a class="side-menu__item" href="javascript:void(0);">
 				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="contact us">
 				<span class="side-menu__label">Contact Us </span>
 			</a>
-		</li> -->
+		</li> --> 
 
 		
 	</ul>

@@ -59,4 +59,11 @@ class Transaction extends Model
     {
         return $this->belongsTo('App\Models\Batch', 'batch_id', 'id')->where('is_active',1)->where('validity_status',1);
     }
+     /**
+     * Get the test series associated with the transaction.
+     */
+    public function getTestSeries()
+    {
+        return $this->belongsTo('App\Models\TestSeries', 'test_series_id', 'id')->select('test_series.*', 'test_series.created_at as start_date', 'test_series.validity as end_date');
+    }
 }
