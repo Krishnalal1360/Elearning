@@ -53,7 +53,7 @@ if (in_array($version, ['v1'])) {
             });
             Route::prefix('batch')->group(function () {
                 Route::get('list', 'BatchController@list');
-                Route::post('details', 'BatchController@details'); 
+                Route::post('details/{id}', 'BatchController@details'); 
                 //batch reminder
                 Route::post('reminder', 'BatchReminderController@reminder'); 
             });
@@ -73,9 +73,19 @@ if (in_array($version, ['v1'])) {
             }); 
             Route::prefix('testseries')->group(function () {
                 Route::get('list', 'TestSeriesController@list');
-                Route::post('details', 'TestSeriesController@details'); 
+                Route::post('details/{id}', 'TestSeriesController@details'); 
                 //batch reminder
                 Route::post('search', 'TestSeriesController@searchTestSeries'); 
+            }); 
+            Route::prefix('subjecttestseries')->group(function () {
+                Route::post('list', 'SubjectTestController@list');
+                Route::post('test-details', 'SubjectTestController@testTake');
+                
+            }); 
+            Route::prefix('notification')->group(function () {
+                Route::get('list', 'NotificationController@allNofication');
+                Route::post('read', 'NotificationController@readNofication'); 
+                Route::post('delete', 'NotificationController@deleteNofication'); 
             });  
         });
     });

@@ -29,6 +29,7 @@ use App\Models\Category;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
 use App\Jobs\EmailVerifyRegister;
+use App\Models\Notification;
 
 class AuthController extends Controller
 {
@@ -117,6 +118,15 @@ class AuthController extends Controller
             //create device token 
             $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
             $student_id = $student->id;
+            $notification['user_id '] = $student->id;
+            $notification['message'] = 'You have registered successfully by mobile'.''.$student->first_name.$student->last_name.' Today!';
+            $notification['type'] = 1;
+            $notification['product_type_id']=$student->id;
+            $notification['product_type']=0;
+            $notification['created_at'] = date('Y-m-d H:i:s');
+            $notification['updated_at'] = date('Y-m-d H:i:s');
+    
+            Notification::create($notification);
             try {
                 $job = EmailVerifyRegister::dispatch($student_id)
                     ->onQueue('email_verify');

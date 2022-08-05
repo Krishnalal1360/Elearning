@@ -14,7 +14,7 @@ class Notification extends Model
     const UPDATED_AT = 'updated_at';
     
     protected $fillable = [
-       'user_id', 'message', 'type', 'read_status', 'read_time', 'read_on', 'notify_count_status'
+       'user_id', 'message', 'product_type_id','product_type','type', 'read_status', 'read_time', 'read_on', 'notify_count_status'
     ];
     /**
      * Get the student associated with the notification.
