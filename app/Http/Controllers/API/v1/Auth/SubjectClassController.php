@@ -46,6 +46,7 @@ class SubjectClassController extends Controller
 
         $validator = Validator::make($request->all(), [
             'subject_id' => 'required',
+            'batch_id' => 'required',
 
         ]);
         if ($validator->fails()) {
@@ -54,7 +55,7 @@ class SubjectClassController extends Controller
         if (Auth::check()) {
             $success = [];
             $combine=[];
-            $subject = Subject::where('id',$request->subject_id)->where('is_active',1)->first();
+            $subject = Subject::where('id',$request->subject_id)->where('batch_id',$request->batch_id)->where('is_active',1)->first();
             if($subject)
             {
                 $classes = $subject->getClassApi()->get();
@@ -108,6 +109,7 @@ class SubjectClassController extends Controller
            
             $success['class_link']['class']['class_id'] = $classData->id?? '';
             $success['class_link']['class']['joinning_link'] = $classData->class_link?? '';
+            $success['class_link']['class']['class_date_time'] = date('d-m-Y H:i:s', strtotime($classData->class_date_time))?? '';
             $success['class_link']['class_study_metarial'] = $combine?? '';
             return $this->onSuccess($success, 'Get class link Successfully', 200);
         } else {

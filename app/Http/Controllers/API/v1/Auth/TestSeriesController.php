@@ -17,6 +17,7 @@ use App\Models\Category;
 use App\Models\Transaction;
 use App\Models\TestSeries;
 use Laravel\Passport\Token;
+use App\Models\TestSeriesSubject;
 
 class TestSeriesController extends Controller
 {
@@ -31,7 +32,7 @@ class TestSeriesController extends Controller
         $this->company_name =  config()->get('services.sitesettings.company_name');
     }
     /**
-     * BatchController batch list method.
+     * TestSeriesController test series list method.
      *
      */
     public function list()
@@ -71,6 +72,10 @@ class TestSeriesController extends Controller
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
+    /**
+     * TestSeriesController search series method.
+     *
+     */
     public function searchTestSeries(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -120,7 +125,10 @@ class TestSeriesController extends Controller
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
-
+    /**
+     * TestSeriesController details series method.
+     *
+     */
     public function details(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -133,8 +141,15 @@ class TestSeriesController extends Controller
         if (Auth::check()) {
             $success = [];
             $studentTrans = [];
+            $testSuject = [];
             $testDetails = TestSeries::where('id', $request->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $getcatName = $testDetails->getCategoryApi()->select('name', 'id')->first();
+            $getSubjectId=$testDetails->getTestSeriesSubject()->get();
+            foreach($getSubjectId as $subject => $val){
+                $testSuject[$subject]['subject_id']= $val->all_subject_id?? '';
+                $testSuject[$subject]['subject_name']= $val->all_subject_name?? '';
+                $testSuject[$subject]['subject_test_count']=$val->getTest()->count()?? '';
+             }  
             $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
             $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
             if ($testDetails) {
@@ -161,6 +176,7 @@ class TestSeriesController extends Controller
             $success['test']['test_series_image_url'] = $testDetails->test_series_image_url ?? '';
             $success['cat_name'] = $getcatName ?? '';
             $success['subcription_details'] = $studentTrans ?? '';
+            $success['subject'] = $testSuject?? '';
             return $this->onSuccess($success, 'Get test series details Successfully', 200);
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
