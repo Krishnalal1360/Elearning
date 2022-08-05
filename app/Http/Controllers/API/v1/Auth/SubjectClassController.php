@@ -22,8 +22,10 @@ use App\Models\StudyMetarial;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
 use App\Models\Chapter;
+use App\Traits\Url;
 class SubjectClassController extends Controller
 {
+    use Url;
     use ApiHelpers;
     protected $from_mail;
     protected $company_name;
@@ -53,26 +55,35 @@ class SubjectClassController extends Controller
             $success = [];
             $combine=[];
             $subject = Subject::where('id',$request->subject_id)->where('is_active',1)->first();
-            $classes = $subject->getClassApi()->get();
-            foreach($classes as $class => $clas){
-                $studymetarial = StudyMetarial::where('subject_id',$subject->id)->where('class_id',$clas->id)->first();
-                $chapter=Chapter::find($clas->chapter_id);
-                $combine[$class]['class_name']=$clas->class_name?? '';
-                $combine[$class]['class_id']=$clas->id?? '';
-                $combine[$class]['class_joinning_link']=$clas->class_link?? '';
-                $combine[$class]['studymtral_id']=$studymetarial->id?? '';
-                $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
-                $combine[$class]['youtube_link']=$studymetarial->youtube_link?? '';
-                $combine[$class]['subject_name']=$subject->subject_name??'';
-                $combine[$class]['chapter_name']=$chapter->chapter_name?? '';
+            if($subject)
+            {
+                $classes = $subject->getClassApi()->get();
+                foreach($classes as $class => $clas){
+                    $studymetarial = StudyMetarial::where('subject_id',$subject->id)->where('class_id',$clas->id)->first();
+                    $chapter=Chapter::find($clas->chapter_id);
+                    $combine[$class]['class_name']=$clas->class_name?? '';
+                    $combine[$class]['class_id']=$clas->id?? '';
+                    $combine[$class]['class_joinning_link']=$clas->class_link?? '';
+                    $combine[$class]['studymtral_id']=$studymetarial->id?? '';
+                    $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
+                    $combine[$class]['youtube_link']=$studymetarial->youtube_link?? '';
+                    $combine[$class]['subject_name']=$subject->subject_name??'';
+                    $combine[$class]['chapter_name']=$chapter->chapter_name?? '';
+                }           
+                $success['class_list'] = $combine??'';
+                return $this->onSuccess($success, 'Get class list Successfully', 200);
+            } else {
+                return $this->sendError('subject not found.', ['error' => 'subject not found'], 400);
             }
-          
-            $success['class_list'] = $combine??'';
-            return $this->onSuccess($success, 'Get class list Successfully', 200);
+            
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
     }
+     /**
+     * SubjectClassController class links method.
+     *
+     */
     public function classDetailsLinkPdfVideo(Request $request)
     {
 
@@ -89,10 +100,10 @@ class SubjectClassController extends Controller
             $classData = Classs::where('id',$request->class_id)->where('is_active',1)->first();
             $classes = $classData->getStudyMeterialApi()->select('pdf_file','youtube_link','id')->get();
             foreach($classes as $class => $clas){
-                
+                $embedUrl = $this->embedUrl($clas->youtube_link);
                 $combine['studymtral_id']=$clas->id?? '';
                 $combine['pdf_file']=$clas->pdf_file?? '';
-                $combine['youtube_link']=$clas->youtube_link?? '';
+                $combine['youtube_link']=$embedUrl?? '';
             }
            
             $success['class_link']['class']['class_id'] = $classData->id?? '';

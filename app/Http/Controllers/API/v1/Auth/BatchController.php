@@ -97,7 +97,6 @@ class BatchController extends Controller
             $batchDetails = Batch::where('id',$request->batch_id)->where('is_active',1)->where('validity_status',1)->first();
             $getcatName = $batchDetails->getCategoryApi()->select('name','id')->first();
             $subjects = $batchDetails->getSubjectApi()->select('subject_name','id')->get();
-            $Details=$batchDetails->getTransaction()->first();
             $freesubScription=Transaction::where('student_id',Auth::user()->id)->where('batch_id',$request->batch_id)->where('category_id',$batchDetails->cat_id)->where('paid_type',0)->orderby('id','DESC')->first();
             $paidSubScription=Transaction::where('student_id',Auth::user()->id)->where('batch_id',$request->batch_id)->where('category_id',$batchDetails->cat_id)->where('paid_type',1)->orderby('id','DESC')->first();
             foreach($subjects as $subject => $val){
@@ -110,7 +109,7 @@ class BatchController extends Controller
                     $studentTrans['paid_type_status']= 'paid';
                     if($paidSubScription){
                     $studentTrans['subscribe_status']= true;
-                    $studentTrans['expiry_date']= date('d-M-y', strtotime($Details->expiry_date));
+                    $studentTrans['expiry_date']= date('d-M-y', strtotime($paidSubScription->expiry_date));
                     }else{
                     $studentTrans['subscribe_status']= false;
                     }

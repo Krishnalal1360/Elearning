@@ -30,9 +30,6 @@ if (in_array($version, ['v1'])) {
             Route::any('login', 'AuthController@signin');
             Route::get('category', 'CategoryController@categoryList');
             Route::get('type-list', 'CategoryController@typeList');
-            // Route::get('classtype', 'CategoryController@classTypeList');
-            // Route::get('degreetype', 'CategoryController@degreeTypeList');
-            // Route::get('tradetype', 'CategoryController@tradeTypeList');
             Route::post('forgetpassword', 'ForgetPasswordController@resetPassword');
             Route::get('reset-password/{email}', 'ForgetPasswordController@forgetPassword');
             Route::get('email-varify/{id}', 'ForgetPasswordController@verifyEmail')->name('student.verifyemail');
@@ -52,8 +49,7 @@ if (in_array($version, ['v1'])) {
                 Route::post('update', 'ProfileupdateController@profileUpdate');
                 Route::post('imgupload', 'ProfileupdateController@imageUpload');
                 Route::post('categoryadd', 'ProfileupdateController@categoryAdd');
-                Route::post('changepassword', 'ProfileupdateController@changePassword');
-              
+                Route::post('changepassword', 'ProfileupdateController@changePassword');            
             });
             Route::prefix('batch')->group(function () {
                 Route::get('list', 'BatchController@list');
@@ -69,14 +65,18 @@ if (in_array($version, ['v1'])) {
                 Route::get('list', 'SubscriptionController@list');  
             });
             Route::prefix('transaction')->group(function () {
-                Route::post('pay', 'TransactionController@payment');  
+                Route::post('paid', 'TransactionController@paymentPaid');
+                Route::post('free', 'TransactionController@paymentFree');  
             });
             Route::prefix('verify')->group(function () {
                 Route::get('token', 'AuthController@verifyUser');  
-            });
-          
-             
-            
+            }); 
+            Route::prefix('testseries')->group(function () {
+                Route::get('list', 'TestSeriesController@list');
+                Route::post('details', 'TestSeriesController@details'); 
+                //batch reminder
+                Route::post('search', 'TestSeriesController@searchTestSeries'); 
+            });  
         });
     });
 }

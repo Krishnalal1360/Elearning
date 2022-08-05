@@ -27,14 +27,17 @@ class TransactionController extends Controller
     protected $from_mail;
     protected $company_name;
     protected $smsRepository;
-
     public function __construct(SmsRepository $smsRepository)
     {
         $this->from_mail =  config()->get('services.sitesettings.from_mail');
         $this->company_name =  config()->get('services.sitesettings.company_name');
         $this->smsRepository = $smsRepository;
     }
-    public function payment(Request $request)
+     /**
+     * TransactionController paymentPaid method.
+     *
+     */
+    public function paymentPaid(Request $request)
     {
 
         $validator = Validator::make($request->all(), [
@@ -106,6 +109,44 @@ class TransactionController extends Controller
                 return $this->onSuccess('payment Successfully', 'payment Successfully', 200);
             }else{
                 return $this->sendError('payment failed.', ['error' => 'payment failed'], 400);
+            }
+            
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+    /**
+     * TransactionController paymentFree method.
+     *
+     */
+    public function paymentFree(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'paid_type' => 'required',
+            'paid_date' => 'required',
+            'product_type' => 'required',
+            'batch_id' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        if (Auth::check()) {
+            $success = [];
+            $combine = [];
+            $input = $request->all();
+            $combine['student_id'] = Auth::user()->id;
+            $combine['category_id'] = Auth::user()->category_id;
+            $combine['paid_type'] = $input['paid_type'];
+            $combine['transaction_id'] = Str::random(10);
+            $combine['paid_date'] =  date('Y-m-d',strtotime($input['paid_date']));
+            $combine['product_type'] = $input['product_type'];
+            $combine['batch_id'] = $input['batch_id'];
+            $combine['is_validity'] = 1;
+            $create=Transaction::create($combine);
+            if($create){
+                return $this->onSuccess('free payment Successfully', 'free payment Successfully', 200);
+            }else{
+                return $this->sendError('free payment failed.', ['error' => 'free payment failed'], 400);
             }
             
         } else {
