@@ -102,9 +102,11 @@ class SubjectClassController extends Controller
             $classes = $classData->getStudyMeterialApi()->select('pdf_file','youtube_link','id')->get();
             foreach($classes as $class => $clas){
                 $embedUrl = $this->embedUrl($clas->youtube_link);
+                $uniqueDigit = $this->uniqueDigit($clas->youtube_link);
                 $combine['studymtral_id']=$clas->id?? '';
                 $combine['pdf_file']=$clas->pdf_file?? '';
                 $combine['youtube_link']=$embedUrl?? '';
+                $combine['youtube_uniqueDigit']=$uniqueDigit?? '';
             }
            
             $success['class_link']['class']['class_id'] = $classData->id?? '';
