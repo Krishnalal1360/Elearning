@@ -114,6 +114,10 @@
 
     /*************Notification Manager*************/
     var notification_list="{{route('admin.notification.list')}}";
+
+    /*************Contact Manager*************/
+    var contact_list="{{route('admin.contact.list')}}";
+    var contact_update="{{route('admin.contact.update')}}";
   </script>
 
   <script type="text/javascript">

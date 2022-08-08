@@ -79,12 +79,12 @@
 			</a>
 		</li> -->
 
-		<!-- <li class="slide">
-			<a class="side-menu__item" href="javascript:void(0);">
-				<img class="side-menu__icon" src="{{asset('admin/images/users-solid.svg')}}" alt="contact us">
-				<span class="side-menu__label">Contact Us </span>
+		<li class="slide">
+			<a class="side-menu__item" href="{{route('admin.contact.list')}}">
+				<img class="side-menu__icon" src="{{asset('admin/images/contact-us.svg')}}" alt="contact us">
+				<span class="side-menu__label">Contact Us</span>
 			</a>
-		</li> --> 
+		</li> 
 
 		
 	</ul>
