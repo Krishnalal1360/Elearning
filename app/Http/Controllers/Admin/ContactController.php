@@ -132,11 +132,11 @@ class ContactController extends Controller
                         if($update) {
                             $response = array('status' => 200, 'message' => 'contact updated successfully', 'result' => $update);
                         } else {
-                            $response = array('status' => 201, 'message' => 'no chapter updated', 'result' => []);
+                            $response = array('status' => 201, 'message' => 'no contact updated', 'result' => []);
                         }
                         
                     } else {
-                        $response = array('status' => 201, 'message' => 'no chapter found', 'result' => []);
+                        $response = array('status' => 201, 'message' => 'no contact found', 'result' => []);
                     }
                  
             } else {
