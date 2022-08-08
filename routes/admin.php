@@ -192,5 +192,13 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::match(['get', 'post'], '/list', 'NotificationController@index')->name('admin.notification.list');
     });
 
+    //ContactController Controller
+    Route::group(['prefix' => 'contact'], function () {
+        Route::match(['get', 'post'], '/list', 'ContactController@index')->name('admin.contact.list');
+        Route::get('/view/{id}', 'ContactController@view')->name('admin.contact.view');
+        Route::get('/edit/{id}', 'ContactController@edit')->name('admin.contact.edit');
+        Route::post('/update', 'ContactController@update')->name('admin.contact.update');  
+    });
+
    
 });

@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             'degree_types',
             'trade_types',
             'site_payment_types',
+            'contacts',
         ];
 
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
@@ -37,6 +38,7 @@ class DatabaseSeeder extends Seeder
 	        DegreeTypeSeeder::class,
             TradeTypeSeeder::class,
             SitePaymentTypeSeeder::class,
+            ContactSeeder::class,
 	    ]);
 
 	    // $statepath = 'sql/state.sql';
