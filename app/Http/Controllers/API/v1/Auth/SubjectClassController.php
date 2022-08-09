@@ -67,7 +67,10 @@ class SubjectClassController extends Controller
                     $combine[$class]['class_joinning_link']=$clas->class_link?? '';
                     $combine[$class]['studymtral_id']=$studymetarial->id?? '';
                     $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
-                    $combine[$class]['youtube_link']=$studymetarial->youtube_link?? '';
+                    $embedUrl = $this->embedUrl($studymetarial->youtube_link);
+                    $uniqueDigit = $this->uniqueDigit($studymetarial->youtube_link);
+                    $combine[$class]['youtube_link']=$embedUrl?? '';
+                    $combine[$class]['youtube_uniqueDigit']=$uniqueDigit?? '';
                     $combine[$class]['subject_name']=$subject->subject_name??'';
                     $combine[$class]['chapter_name']=$chapter->chapter_name?? '';
                 }           
