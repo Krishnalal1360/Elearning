@@ -142,7 +142,7 @@ class TestSeriesController extends Controller
             $success = [];
             $studentTrans = [];
             $testSuject = [];
-            $testDetails = TestSeries::where('id', $request->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
+            $testDetails = TestSeries::where('id', $request->test_series_id)->where('category_id',Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $getcatName = $testDetails->getCategoryApi()->select('name', 'id')->first();
             $getSubjectId=$testDetails->getTestSeriesSubject()->get();
             foreach($getSubjectId as $subject => $val){
@@ -181,5 +181,54 @@ class TestSeriesController extends Controller
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
+    }
+     /**
+     * TestSeriesController subcribe testseries list method.
+     *
+     */
+    public function subcribeTestSeries()
+    {
+        if (Auth::check()) {
+            $success = [];
+            $testSeries=[];
+            if (Auth::user()->category_id) {
+                $getcatName = Category::where('id',Auth::user()->category_id)->where('is_active',1)->first();
+                //1=>paid, 0=>free batch paid
+                $tests =TestSeries::where('test_series.category_id',Auth::user()->category_id)->where('test_series.is_active',1)->where('test_series.validity_status',1)
+                            ->join('transactions', 'transactions.test_series_id', '=', 'test_series.id')
+                            ->where('transactions.is_validity',1)
+                            ->get();
+                foreach($tests as $test => $bat){
+                    
+                        $testSeries[$test]['testseries_id'] = $bat->id?? '';
+                        $testSeries[$test]['testseries_name'] = $bat->test_series_name?? '';
+                        $testseries[$test]['testseries_image_url'] = $bat->test_series_image_url ?? '';
+                        $testseries[$test]['test_series_description'] = $bat->test_series_description ?? '';
+                        $testSeries[$test]['testseries_price'] = $bat->test_series_price?? '';
+                        $testSeries[$test]['testseries_discount_price'] = $bat->test_series_discount_price?? '';
+                        switch ($bat->paid_type) {
+                            case 1:
+                                $testSeries[$test]['paid_type'] =$bat->paid_type?? '';
+                                $testSeries[$test]['paid_type_name'] = 'paid'?? '';
+                                $testSeries[$test]['paid_date'] = $bat->paid_date?? '';
+                                $testSeries[$test]['expiry_date'] = $bat->expiry_date?? '';
+                              break;
+                            case 0:
+                                $testSeries[$test]['paid_type'] =$bat->paid_type?? '';
+                                $testSeries[$test]['paid_type_name'] = 'free'?? '';
+                                $testSeries[$test]['paid_date'] = $bat->paid_date?? '';
+                                $testSeries[$test]['expiry_date'] ='';
+                              break;
+                          }                 
+                }
+                $success['subscribe_test_series'] = $testSeries;
+                $success['cat_name'] = $getcatName->name?? '';
+                return $this->onSuccess($success, 'Get subscribe batch list Successfully', 200);
+            } else {
+                return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
+            }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }        
     }
 }

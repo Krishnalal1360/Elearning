@@ -56,6 +56,8 @@ if (in_array($version, ['v1'])) {
                 Route::post('details/{id}', 'BatchController@details'); 
                 //batch reminder
                 Route::post('reminder', 'BatchReminderController@reminder'); 
+                //subcribe batches
+                Route::get('subscribe-batch', 'BatchController@subcribeBatch'); 
             });
             Route::prefix('subjectclass')->group(function () {
                 Route::post('list', 'SubjectClassController@list');  
@@ -76,17 +78,21 @@ if (in_array($version, ['v1'])) {
                 Route::post('details/{id}', 'TestSeriesController@details'); 
                 //batch reminder
                 Route::post('search', 'TestSeriesController@searchTestSeries'); 
+                //subcribe testseries
+                Route::get('subscribe-test-series', 'TestSeriesController@subcribeTestSeries'); 
             }); 
             Route::prefix('subjecttestseries')->group(function () {
                 Route::post('list', 'SubjectTestController@list');
-                Route::post('test-details', 'SubjectTestController@testTake');
-                
+                Route::post('test-details', 'SubjectTestController@testTake');       
             }); 
             Route::prefix('notification')->group(function () {
                 Route::get('list', 'NotificationController@allNofication');
                 Route::post('read', 'NotificationController@readNofication'); 
                 Route::post('delete', 'NotificationController@deleteNofication'); 
-            });  
+            });
+            Route::prefix('contact')->group(function () {
+                Route::get('list', 'ContactController@list');
+            }); 
         });
     });
 }

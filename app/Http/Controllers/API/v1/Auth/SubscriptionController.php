@@ -41,10 +41,25 @@ class SubscriptionController extends Controller
     {
         if (Auth::check()) {
             $success = [];
-
-            $paymentType = SitePaymentType::select('id', 'name', 'monthly', 'half_yearly', 'annual')->groupBy('name')->get();
-
-            $success['subcriptions'] = $paymentType?? '';
+            $monthly=[];
+            $halfYearly=[];
+            $annual=[];
+            $paymentTypes = SitePaymentType::select('id', 'name', 'monthly', 'half_yearly', 'annual')->groupBy('name')->get();
+            foreach($paymentTypes as $paymentType => $payment)
+            {
+                $monthly[$paymentType]['monthly']['id']= $payment->id?? '';
+                $monthly[$paymentType]['monthly']['name']= $payment->name?? '';
+                $monthly[$paymentType]['monthly']['monthly']= $payment->monthly?? '';
+                $halfYearly[$paymentType]['half_yearly']['id']= $payment->id?? '';
+                $halfYearly[$paymentType]['half_yearly']['name']= $payment->name?? '';
+                $halfYearly[$paymentType]['half_yearly']['half_yearly']= $payment->half_yearly?? '';
+                $annual[$paymentType]['annual']['id']= $payment->id?? '';
+                $annual[$paymentType]['annual']['name']= $payment->name?? '';
+                $annual[$paymentType]['annual']['half_yearly']= $payment->annual?? '';
+            }
+            $success['subcriptions_monthly'] = $monthly?? '';
+            $success['subcriptions_half_yearly'] = $halfYearly?? '';
+            $success['subcriptions_annual'] = $annual?? '';
 
             return $this->onSuccess($success, 'Get subscription list Successfully', 200);
         } else {
