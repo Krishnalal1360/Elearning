@@ -61,12 +61,15 @@ class SubjectClassController extends Controller
                 $classes = $subject->getClassApi()->get();
                 foreach($classes as $class => $clas){
                     $studymetarial = StudyMetarial::where('subject_id',$subject->id)->where('class_id',$clas->id)->first();
+                   // dd($studymetarial);
                     $chapter=Chapter::find($clas->chapter_id);
                     $combine[$class]['class_name']=$clas->class_name?? '';
-                    $combine[$class]['class_id']=$clas->id?? '';
+                    $combine[$class]['class_id']=$clas->id;
                     $combine[$class]['class_joinning_link']=$clas->class_link?? '';
-                    $combine[$class]['studymtral_id']=$studymetarial->id?? '';
-                    $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
+                    $combine[$class]['class_date_time'] = date('d-m-Y H:i:s', strtotime($clas->class_date_time))?? '';
+                    $combine[$class]['studymtral_id']=$studymetarial->id;
+                   // $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
+                    $combine[$class]['pdf_file']=$studymetarial->pdf_file?? '';
                     $embedUrl = $this->embedUrl($studymetarial->youtube_link);
                     $uniqueDigit = $this->uniqueDigit($studymetarial->youtube_link);
                     $combine[$class]['youtube_link']=$embedUrl?? '';
