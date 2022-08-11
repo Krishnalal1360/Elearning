@@ -57,7 +57,7 @@ if (in_array($version, ['v1'])) {
                 //batch reminder
                 Route::post('reminder', 'BatchReminderController@reminder'); 
                 //subcribe batches
-                Route::get('subscribe-batch', 'BatchController@subcribeBatch'); 
+                Route::post('subscribe-batch', 'BatchController@subcribeBatch'); 
             });
             Route::prefix('subjectclass')->group(function () {
                 Route::post('list', 'SubjectClassController@list');  
