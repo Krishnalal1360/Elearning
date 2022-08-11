@@ -85,7 +85,6 @@ class BatchController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'batch_id' => 'required',
-
         ]);
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
@@ -180,5 +179,80 @@ class BatchController extends Controller
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
+    }
+
+    /**
+     * BatchController subcribe batch list method.
+     *
+     */
+    public function subcribeBatch(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'batch_type' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        if (Auth::check()) {
+            $success = [];
+            $batch=[];
+            if (Auth::user()->category_id) {
+                $getcatName = Category::where('id',Auth::user()->category_id)->where('is_active',1)->first();
+                //1=>paid, 0=>free batch paid 2  all type batch
+                switch ($request->batch_type) {
+                    case 1:
+                        $batch=Batch::where('cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
+                        ->where('batchs.paid_type',1)
+                        ->join('transactions', 'transactions.batch_id', '=', 'batchs.id')
+                        ->where('transactions.paid_type',1)
+                        ->where('transactions.is_validity',1)
+                        ->get();
+                      break;
+                    case 0:
+                        $batch=Batch::where('cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
+                        ->where('batchs.paid_type',0)
+                        ->join('transactions', 'transactions.batch_id', '=', 'batchs.id')
+                        ->where('transactions.paid_type',0)
+                        ->where('transactions.is_validity',1)
+                        ->get();
+                      break;
+                    case 2:
+                    $batch=Batch::where('cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
+                    ->join('transactions', 'transactions.batch_id', '=', 'batchs.id')
+                    ->where('transactions.is_validity',1)
+                    ->get();
+                     break;
+                  }
+                foreach($batch as $batchs => $bat){
+                        $batch[$batchs]['batch_id'] = $bat->id?? '';
+                        $batch[$batchs]['batch_name'] = $bat->batch_name?? '';
+                        $batch[$batchs]['batch_image_url'] = $bat->batch_picture?? '';
+                        $batch[$batchs]['batch_price'] = $bat->batch_price?? '';
+                        $batch[$batchs]['batch_discount_price'] = $bat->batch_discount_price?? '';
+                        switch ($bat->paid_type) {
+                            case 1:
+                                $batch[$batchs]['paid_type'] =$bat->paid_type?? '';
+                                $batch[$batchs]['paid_type_name'] = 'paid'?? '';
+                                $batch[$batchs]['paid_date'] = $bat->paid_date?? '';
+                                $batch[$batchs]['expiry_date'] = $bat->expiry_date?? '';
+                              break;
+                            case 0:
+                                $batch[$batchs]['paid_type'] =$bat->paid_type?? '';
+                                $batch[$batchs]['paid_type_name'] = 'free'?? '';
+                                $batch[$batchs]['paid_date'] = $bat->paid_date?? '';
+                                $batch[$batchs]['expiry_date'] ='';
+                              break;
+                          }
+                                
+                }
+                $success['subscribe_batches'] = $batch;
+                $success['cat_name'] = $getcatName->name?? '';
+                return $this->onSuccess($success, 'Get subscribe batch list Successfully', 200);
+            } else {
+                return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
+            }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }        
     }
 }
