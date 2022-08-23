@@ -17,11 +17,13 @@ use File;
 use Hash;
 use DB;
 use Illuminate\Support\Facades\Auth;
+use App\Traits\File as CKFile;
 /**
  * Class QuestionController.
  */
 class QuestionController extends Controller
 {
+    use CKFile;
     /**
      * @var model
      * @var testModel
@@ -304,5 +306,27 @@ class QuestionController extends Controller
         }
         return response()->json($res);
         die;
+    }
+    public function qestionckImageUpload(Request $request)
+    {
+        if($request->file('image')) 
+        {
+            //creating ckedtor image link & upload img public folder
+            $editorImg = $this->ckeditorimglink(
+                                $request->file('image'),
+                                $request->slug
+                            );
+            return response()->json([
+                'status'=>200, 
+                'message'=>'image upload',
+                'url' => $editorImg
+            ]);
+	    } else {
+            return response()->json([
+                'status'=>422, 
+                'message'=>'image not uploaded',
+                'url' => []
+            ]);
+	    }
     }
 }

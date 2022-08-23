@@ -19,7 +19,8 @@
   <script src="{{asset('admin/js/accor.js')}}"></script>
   <script src="{{asset('admin/plugins/select2/select2.full.min.js')}}"></script>
   <script src="{{asset('admin/plugins/alertify/alertify.js')}}"></script>
-  <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script>
+  {{-- <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script> --}}
+  <script src="https://cdn.ckeditor.com/ckeditor5/34.2.0/classic/ckeditor.js"></script>
 
 
   <script type="text/javascript">

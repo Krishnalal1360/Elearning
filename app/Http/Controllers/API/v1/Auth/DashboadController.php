@@ -46,46 +46,145 @@ class DashboadController extends Controller
             $dataBatch = [];
             $dataBanner = [];
             $datatestseries = [];
-            $batch = Batch::where('is_active', 1)->where('validity_status', 1)->where('cat_id',Auth::user()->category_id)->latest()->take(5)->get();
-            $testSeriess = TestSeries::where('is_active', 1)->where('validity_status', 1)->where('category_id',Auth::user()->category_id)->latest()->take(5)->get();
-            $banner = Banner::where('is_active', 1)->orderBy('banner_sequence','DESC')->get();
-            if ($batch) {
-                foreach ($batch as $btch => $bat) {
-                    $dataBatch[$btch]['batch_id'] = $bat->id ?? '';
-                    $dataBatch[$btch]['batch_name'] = $bat->batch_name ?? '';
-                    $dataBatch[$btch]['batch_price'] = $bat->batch_price ?? '';
-                    $dataBatch[$btch]['batch_discount_price'] = $bat->batch_discount_price ?? '';
-                    $dataBatch[$btch]['batch_image'] = $bat->batch_image ?? '';
-                    $dataBatch[$btch]['batch_picture_url'] = $bat->batch_picture?? '';
+            if(Auth::user()->category_id)
+            {
+                $batch = Batch::where('is_active', 1)->where('validity_status', 1)->where('cat_id',Auth::user()->category_id)->latest()->take(5)->get();
+                $testSeriess = TestSeries::where('is_active', 1)->where('validity_status', 1)->where('category_id',Auth::user()->category_id)->latest()->take(5)->get();
+                $banner = Banner::where('is_active', 1)->orderBy('banner_sequence','DESC')->get();
+                if ($batch) {
+                    foreach ($batch as $btch => $bat) {
+                        $dataBatch[$btch]['batch_id'] = $bat->id ?? '';
+                        $dataBatch[$btch]['batch_name'] = $bat->batch_name ?? '';
+                        $dataBatch[$btch]['batch_price'] = $bat->batch_price ?? '';
+                        $dataBatch[$btch]['batch_discount_price'] = $bat->batch_discount_price ?? '';
+                        $dataBatch[$btch]['batch_image'] = $bat->batch_image ?? '';
+                        $dataBatch[$btch]['batch_picture_url'] = $bat->batch_picture?? '';
+                        switch ($bat->paid_type){
+                            case 1:
+                                $dataBatch[$btch]['paid_type'] =$bat->paid_type?? '';
+                                $dataBatch[$btch]['paid_type_name'] = 'paid'?? '';
+                                $dataBatch[$btch]['paid_date'] = $bat->paid_date?? '';
+                                $dataBatch[$btch]['expiry_date'] = $bat->expiry_date?? '';
+                              break;
+                            case 0:
+                                $dataBatch[$btch]['paid_type'] =$bat->paid_type?? '';
+                                $dataBatch[$btch]['paid_type_name'] = 'free'?? '';
+                                $dataBatch[$btch]['paid_date'] = $bat->paid_date?? '';
+                                $dataBatch[$btch]['expiry_date'] ='';
+                              break;
+                        }
+                    }
                 }
-            }
-            if ($testSeriess) {
-                foreach ($testSeriess as $testSeries => $test) {
-                    $datatestseries[$testSeries]['testSeries_id'] = $test->id ?? '';
-                    $datatestseries[$testSeries]['test_series_name'] = $test->test_series_name ?? '';
-                    $datatestseries[$testSeries]['test_series_price'] = $test->test_series_price ?? '';
-                    $datatestseries[$testSeries]['test_series_discount_price'] = $test->test_series_discount_price ?? '';
-                    $datatestseries[$testSeries]['test_series_image'] = $test->test_series_image ?? '';
-                    $datatestseries[$testSeries]['test_series_pic'] = $test->test_series_image ?? '';
+                if ($testSeriess) {
+                    foreach ($testSeriess as $testSeries => $test) {
+                        $datatestseries[$testSeries]['testSeries_id'] = $test->id ?? '';
+                        $datatestseries[$testSeries]['test_series_name'] = $test->test_series_name ?? '';
+                        $datatestseries[$testSeries]['test_series_price'] = $test->test_series_price ?? '';
+                        $datatestseries[$testSeries]['test_series_discount_price'] = $test->test_series_discount_price ?? '';
+                        $datatestseries[$testSeries]['test_series_image'] = $test->test_series_image ?? '';
+                        $datatestseries[$testSeries]['test_series_pic'] = $test->test_series_image ?? '';
+                        switch ($test->paid_type){
+                            case 1:
+                                $datatestseries[$btch]['paid_type'] =$test->paid_type?? '';
+                                $datatestseries[$btch]['paid_type_name'] = 'paid'?? '';
+                                $datatestseries[$btch]['paid_date'] = $test->paid_date?? '';
+                                $datatestseries[$btch]['expiry_date'] = $test->expiry_date?? '';
+                              break;
+                            case 0:
+                                $datatestseries[$btch]['paid_type'] =$test->paid_type?? '';
+                                $datatestseries[$btch]['paid_type_name'] = 'free'?? '';
+                                $datatestseries[$btch]['paid_date'] = $test->paid_date?? '';
+                                $datatestseries[$btch]['expiry_date'] ='';
+                              break;
+                        }
+                    }
                 }
+                // if ($banner) {
+                //     foreach ($banner as $banners => $ban) {
+                //         $dataBanner[$banners]['banner_id'] = $ban->id;
+                //         $dataBanner[$banners]['banner_image'] = $ban->banner_image;
+                //         $dataBanner[$banners]['banner_sequence'] = $ban->banner_sequence;
+                //         $dataBanner[$banners]['is_active'] = $ban->is_active;
+                //         $dataBanner[$banners]['banner_picture'] = $ban->banner_image;
+                //         $dataBanner[$banners]['banner_picture_url'] = $ban->banner_picture;
+                        
+                //     }
+                // }
+    
+                $success['batch'] = $dataBatch ?? '';
+                $success['testSeries'] = $datatestseries ?? '';
+               // $success['banner'] = $dataBanner ?? '';
+    
+                return $this->onSuccess($success, 'Get dashboad list by category Successfully', 200);
+            }else{
+                $batch = Batch::where('is_active', 1)->where('validity_status', 1)->latest()->take(5)->get();
+                $testSeriess = TestSeries::where('is_active', 1)->where('validity_status', 1)->latest()->take(5)->get();
+                $banner = Banner::where('is_active', 1)->orderBy('banner_sequence','DESC')->get();
+                if ($batch) {
+                    foreach ($batch as $btch => $bat) {
+                        $dataBatch[$btch]['batch_id'] = $bat->id ?? '';
+                        $dataBatch[$btch]['batch_name'] = $bat->batch_name ?? '';
+                        $dataBatch[$btch]['batch_price'] = $bat->batch_price ?? '';
+                        $dataBatch[$btch]['batch_discount_price'] = $bat->batch_discount_price ?? '';
+                        $dataBatch[$btch]['batch_image'] = $bat->batch_image ?? '';
+                        $dataBatch[$btch]['batch_picture_url'] = $bat->batch_picture?? '';
+                        switch ($bat->paid_type){
+                            case 1:
+                                $dataBatch[$btch]['paid_type'] =$bat->paid_type?? '';
+                                $dataBatch[$btch]['paid_type_name'] = 'paid'?? '';
+                                $dataBatch[$btch]['paid_date'] = $bat->paid_date?? '';
+                                $dataBatch[$btch]['expiry_date'] = $bat->expiry_date?? '';
+                              break;
+                            case 0:
+                                $dataBatch[$btch]['paid_type'] =$bat->paid_type?? '';
+                                $dataBatch[$btch]['paid_type_name'] = 'free'?? '';
+                                $dataBatch[$btch]['paid_date'] = $bat->paid_date?? '';
+                                $dataBatch[$btch]['expiry_date'] ='';
+                              break;
+                        }
+                    }
+                }
+                if ($testSeriess) {
+                    foreach ($testSeriess as $testSeries => $test) {
+                        $datatestseries[$testSeries]['testSeries_id'] = $test->id ?? '';
+                        $datatestseries[$testSeries]['test_series_name'] = $test->test_series_name ?? '';
+                        $datatestseries[$testSeries]['test_series_price'] = $test->test_series_price ?? '';
+                        $datatestseries[$testSeries]['test_series_discount_price'] = $test->test_series_discount_price ?? '';
+                        $datatestseries[$testSeries]['test_series_image'] = $test->test_series_image ?? '';
+                        $datatestseries[$testSeries]['test_series_pic'] = $test->test_series_image ?? '';
+                        switch ($test->paid_type){
+                            case 1:
+                                $datatestseries[$btch]['paid_type'] =$test->paid_type?? '';
+                                $datatestseries[$btch]['paid_type_name'] = 'paid'?? '';
+                                $datatestseries[$btch]['paid_date'] = $test->paid_date?? '';
+                                $datatestseries[$btch]['expiry_date'] = $test->expiry_date?? '';
+                              break;
+                            case 0:
+                                $datatestseries[$btch]['paid_type'] =$test->paid_type?? '';
+                                $datatestseries[$btch]['paid_type_name'] = 'free'?? '';
+                                $datatestseries[$btch]['paid_date'] = $test->paid_date?? '';
+                                $datatestseries[$btch]['expiry_date'] ='';
+                              break;
+                        }
+                    }
+                }
+                // if ($banner) {
+                //     foreach ($banner as $banners => $ban) {
+                //         $dataBanner[$banners]['banner_id'] = $ban->id;
+                //         $dataBanner[$banners]['banner_image'] = $ban->banner_image;
+                //         $dataBanner[$banners]['banner_sequence'] = $ban->banner_sequence;
+                //         $dataBanner[$banners]['is_active'] = $ban->is_active;
+                //         $dataBanner[$banners]['banner_picture'] = $ban->banner_image;
+                //         $dataBanner[$banners]['banner_picture_url'] = $ban->banner_picture;
+                        
+                //     }
+                // }
+    
+                $success['batch'] = $dataBatch ?? '';
+                $success['testSeries'] = $datatestseries ?? '';
+                return $this->onSuccess($success, 'Get dashboad list Successfully', 200);
             }
-            // if ($banner) {
-            //     foreach ($banner as $banners => $ban) {
-            //         $dataBanner[$banners]['banner_id'] = $ban->id;
-            //         $dataBanner[$banners]['banner_image'] = $ban->banner_image;
-            //         $dataBanner[$banners]['banner_sequence'] = $ban->banner_sequence;
-            //         $dataBanner[$banners]['is_active'] = $ban->is_active;
-            //         $dataBanner[$banners]['banner_picture'] = $ban->banner_image;
-            //         $dataBanner[$banners]['banner_picture_url'] = $ban->banner_picture;
-                    
-            //     }
-            // }
-
-            $success['batch'] = $dataBatch ?? '';
-            $success['testSeries'] = $datatestseries ?? '';
-           // $success['banner'] = $dataBanner ?? '';
-
-            return $this->onSuccess($success, 'Get dashboad list Successfully', 200);
+            
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }

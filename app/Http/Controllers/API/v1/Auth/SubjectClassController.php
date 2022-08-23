@@ -58,20 +58,29 @@ class SubjectClassController extends Controller
             $subject = Subject::where('id',$request->subject_id)->where('batch_id',$request->batch_id)->where('is_active',1)->first();
             if($subject)
             {
-                $classes = $subject->getClassApi()->get();
+                $classes =Classs::where('subject_id',$subject->id)->where('batch_id',$request->batch_id)->where('is_active',1)->get();
+                //dd($classes);
                 foreach($classes as $class => $clas){
-                    $studymetarial = StudyMetarial::where('subject_id',$subject->id)->where('class_id',$clas->id)->first();
-                   // dd($studymetarial);
+                	//dd($clas->id);
+					$studymetarial=DB::select(DB::raw("
+					   SELECT * FROM `study_materials` WHERE `class_id`= '$clas->id' and `batch_id`='$request->batch_id'and `subject_id`='$subject->id'"
+					));
+                	//dd($da);
+                    // $studymetarial = StudyMetarial::where('category_id',Auth::user()->category_id)->where('subject_id',$subject->id)->where('class_id',$clas->id)->where('batch_id',$request->batch_id)->where('is_active',1)->first();
+                    // dd($studymetarial);
                     $chapter=Chapter::find($clas->chapter_id);
                     $combine[$class]['class_name']=$clas->class_name?? '';
                     $combine[$class]['class_id']=$clas->id;
                     $combine[$class]['class_joinning_link']=$clas->class_link?? '';
                     $combine[$class]['class_date_time'] = date('d-m-Y H:i:s', strtotime($clas->class_date_time))?? '';
-                    $combine[$class]['studymtral_id']=$studymetarial->id;
+                    if($studymetarial){
+                    $combine[$class]['studymtral_id']=$studymetarial[0]->id;
                    // $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
-                    $combine[$class]['pdf_file']=$studymetarial->pdf_file?? '';
-                    $embedUrl = $this->embedUrl($studymetarial->youtube_link);
-                    $uniqueDigit = $this->uniqueDigit($studymetarial->youtube_link);
+                    $combine[$class]['pdf_file']=$studymetarial[0]->pdf_file?? '';
+                    $embedUrl = $this->embedUrl($studymetarial[0]->youtube_link);
+                    $uniqueDigit = $this->uniqueDigit($studymetarial[0]->youtube_link);
+                    }
+                   
                     $combine[$class]['youtube_link']=$embedUrl?? '';
                     $combine[$class]['youtube_uniqueDigit']=$uniqueDigit?? '';
                     $combine[$class]['subject_name']=$subject->subject_name??'';

@@ -168,6 +168,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
             Route::get('/view/{id}', 'QuestionController@view')->name('admin.test_series.test.question.view');
             Route::get('/edit/{id}', 'QuestionController@edit')->name('admin.test_series.test.question.edit');
             Route::post('/delete', 'QuestionController@delete')->name('admin.test_series.test.question.delete');
+            Route::post('/ckimage-upload', 'QuestionController@qestionckImageUpload')->name('admin.test_series.test.question.qestionckImageUpload');
         });
     });
 

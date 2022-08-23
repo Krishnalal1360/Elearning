@@ -64,7 +64,7 @@
                   <input type="hidden" name="ans_id" value="0">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger question_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
-                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_question">Create</button>
+                    <button type="submit" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_question" id="submit">Create</button>
                     <a href="{{route('admin.test_series.test.question.list', $test_id)}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>
 
@@ -81,17 +81,19 @@
 <script type="text/javascript">
   var question_list = "{{route('admin.test_series.test.question.list', $test_id)}}";
   var testId = "{{$test_id}}";
-  ClassicEditor
-    .create( document.querySelector('#question'))
-    .then( newEditor => {
-        ques = newEditor;
-    })
-    .catch( error => {
-      console.error( error );
-    });
-  ques.editing.view.document.on( 'keyup', () => {
-      $(this).css('border', '1px solid #e8ebf3');
-      $('.question').html(''); // returns editor's HTML
-  });
+  
+  // ClassicEditor
+  //   .create( document.querySelector('#question'))
+  //   .then( newEditor => {
+  //       ques = newEditor;
+  //   })
+  //   .catch( error => {
+  //     console.error( error );
+  //   });
+ 
+  // ques.editing.view.document.on( 'keyup', () => {
+  //     $(this).css('border', '1px solid #e8ebf3');
+  //     $('.question').html(''); // returns editor's HTML
+  // });
 </script>
 @endsection

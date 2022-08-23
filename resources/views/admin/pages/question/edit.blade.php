@@ -18,7 +18,7 @@
                 <div class="row">
                   <div class="form-group col-lg-12">
                     <label for="batchName" class="form-label">Question <span class="text-danger">*</span></label>
-                    <textarea name="question" class="form-control question1" placeholder="Question" rows="10" cols="30" id="question">{{$question->questions}}</textarea>
+                    <textarea name="question" class="form-control question1" placeholder="Question"  id="question">{{$question->questions}}</textarea>
                     <p class="text-danger question" style="font-style: italic; font-size: small;"></p>
                   </div>
 
@@ -64,7 +64,7 @@
                   <input type="hidden" name="ans_id" value="{{$question->getAnswer->id}}">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger question_edit_error" style="font-style: italic; font-size: small; text-align: center;"></p>
-                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 edit_question">Update</button>
+                    <button type="submit" class="btn btn-primary btn-streach font-book mt-6 fs-14 edit_question">Update</button>
                     <a href="{{route('admin.test_series.test.question.list', $test_id)}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>
 
@@ -81,17 +81,17 @@
 <script type="text/javascript">
   var question_list = "{{route('admin.test_series.test.question.list', $test_id)}}";
   var testId = "{{$test_id}}";
-  ClassicEditor
-    .create( document.querySelector('#question'))
-    .then( newEditor => {
-        ques = newEditor;
-    })
-    .catch( error => {
-      console.error( error );
-    });
-  ques.editing.view.document.on( 'keyup', () => {
-      $(this).css('border', '1px solid #e8ebf3');
-      $('.question').html(''); // returns editor's HTML
-  });
+  // ClassicEditor
+  //   .create( document.querySelector('#question'))
+  //   .then( newEditor => {
+  //       ques = newEditor;
+  //   })
+  //   .catch( error => {
+  //     console.error( error );
+  //   });
+  // ques.editing.view.document.on( 'keyup', () => {
+  //     $(this).css('border', '1px solid #e8ebf3');
+  //     $('.question').html(''); // returns editor's HTML
+  // });
 </script>
 @endsection
