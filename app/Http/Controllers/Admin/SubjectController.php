@@ -100,10 +100,15 @@ class SubjectController extends Controller
                         $status = 'Inactive';
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
+                    if($output->subject_image != '') {
+                        $img = '<img src="'.asset('admin/images/subject/thumbnail').'/'.$output->subject_image.'" height=40px weight=40px>';
+                    } else {
+                        $img = '<img src="'.asset('admin/images/no-image.png').'" height=40px weight=40px>';
+                    }
                     $data[] = array(
                         "batch_name"=>$output->batch_name,
                         "subject_name"=>$output->subject_name,
-                        "subject_image"=>'<img src="'.asset('admin/images/subject/thumbnail').'/'.$output->subject_image.'" height=40px weight=40px>',                       
+                        "subject_image"=>$img,                       
                         "action"=>'<a href="'.route('admin.subject.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                         '<a href="'.route('admin.subject.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                         '<a href="javascript:void(0)" class="subject_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.

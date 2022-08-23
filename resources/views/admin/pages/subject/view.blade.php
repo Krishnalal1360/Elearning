@@ -44,7 +44,11 @@
                   <li>
                     <label>Image:</label>
                     <span>
-                      <img src="{{asset('admin/images/subject/thumbnail')}}/{{$subject->subject_image}}">
+                      @if($subject->subject_image != '')
+                        <img src="{{asset('admin/images/subject/thumbnail')}}/{{$subject->subject_image}}">
+                      @else
+                        <img src="{{asset('admin/images/no-image.png')}}" height='40px' weight='40px'>
+                      @endif
                     </span>
                   </li>               
                 </ul>
