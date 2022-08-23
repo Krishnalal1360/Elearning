@@ -81,14 +81,69 @@
 <script type="text/javascript">
   var question_list = "{{route('admin.test_series.test.question.list', $test_id)}}";
   var testId = "{{$test_id}}";
+  // ClassicEditor
+  //   .create( document.querySelector('#question'))
+  //   .then( newEditor => {
+  //       ques = newEditor;
+  //   })
+  //   .catch( error => {
+  //     console.error( error );
+  //   });
   ClassicEditor
-    .create( document.querySelector('#question'))
-    .then( newEditor => {
-        ques = newEditor;
-    })
-    .catch( error => {
-      console.error( error );
-    });
+        .create(document.querySelector('#question'), {
+            extraPlugins: [uploadPlugin1],
+        })
+        .then( newEditor => {
+         ques = newEditor;
+         })
+        .catch(error => {
+            console.error(error);
+        });
+        function uploadPlugin1(editor) {
+        editor.plugins.get("FileRepository").createUploadAdapter = (
+            loader
+        ) => {
+            return uploadAdapter(loader);
+        };
+    }
+    const uploadAdapter = (loader) => {
+        return {
+            upload: () => {
+                return new Promise((resolve, reject) => {
+                    loader.file.then((file) => {
+                        let formData = getFormData(file);
+                        jQuery.ajax({
+                            url: "{{ route('admin.test_series.test.question.qestionckImageUpload') }}",
+                            method: 'post',
+                            data: formData,
+                            processData: false,
+                            contentType: false,
+                            dataType: 'json',
+                            headers: headers,
+                            success: function(data) {
+                                resolve({
+                                    default: data.url,
+                                });
+                            },
+                            error: function(data) {
+                              console.log(data)
+                            }
+                        });
+                    });
+                });
+            },
+        };
+    };
+    const getFormData = (file) => {
+        const body = new FormData();
+        body.append("image", file);
+        body.append("slug", testId);
+        return body;
+    }
+    const headers = {
+        'X-CSRF-TOKEN': csrf_token,
+        '_token': csrf_token
+    }
   ques.editing.view.document.on( 'keyup', () => {
       $(this).css('border', '1px solid #e8ebf3');
       $('.question').html(''); // returns editor's HTML
