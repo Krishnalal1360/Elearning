@@ -84,6 +84,7 @@ class TransactionController extends Controller
                         break;
                     default:
                         $expDate = 0;
+                        break;
                 }
             }
             //dd($input['paid_date']);

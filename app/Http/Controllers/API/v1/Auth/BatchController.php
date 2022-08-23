@@ -245,7 +245,7 @@ class BatchController extends Controller
                                 $batch[$batchs]['paid_date'] = $bat->paid_date?? '';
                                 $batch[$batchs]['expiry_date'] ='';
                               break;
-                          }
+                        }
                                 
                 }
                 $success['subscribe_batches'] = $batch;
