@@ -22,6 +22,9 @@ use App\Repositories\SmsRepository;
 use App\Jobs\Transaction as TransactionJob;
 use App\Models\Notification;
 use App\Models\Batch;
+use Razorpay\Api\Api;
+use App\Models\SitePayment;
+use App\Models\PaymentMethod;
 
 class TransactionController extends Controller
 {
@@ -175,6 +178,89 @@ class TransactionController extends Controller
             } else {
                 return $this->sendError('free payment failed.', ['error' => 'free payment failed'], 400);
             }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+    public function orderDetails(Request $request)
+    {
+       
+       
+            $validator = Validator::make($request->all(), [
+                'emi' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return $this->sendError("Validation required", $validator->errors(), 400);
+            }
+            if(Auth::check()){
+
+            $paymentMethod = PaymentMethod::where('name', 'Razor Pay')->where('is_active', 1)->first();
+
+            if ($paymentMethod != '') {
+
+                $paymentKeys = SitePayment::where('pmid', $paymentMethod->id)->where('key', 'public_key_test')->first()->value;
+
+                $paymentSecretKeys = SitePayment::where('pmid', $paymentMethod->id)->where('key', 'secret_key_test')->first()->value;
+
+                $api = new Api($paymentKeys, $paymentSecretKeys);
+                if (strpos($request->emi, ".") !== false) {
+                    $amount = $request->emi;
+                    $amount1 = str_replace(".", "", $amount);
+                    if (strpos($amount1, ",") !== false) {
+                        $amount1 = str_replace(",", "", $amount1);
+                    }
+                } else {
+                    if (strpos($request->emi, ",") !== false) {
+                        $amo = str_replace(",", "", $request->emi);
+                    } else {
+                        $amo = $request->emi;
+                    }
+                    $amountintegr = (int)$amo;
+                    $amount = $amountintegr * 100;
+                    $amount1 = $amountintegr * 100;
+                }
+                $result = $api->order->create(array('receipt' => 'rcpt_emi_id', 'amount' => (int)$amount1, 'currency' => 'INR'));
+                $success = array();
+                $amount = $result->amount * 100;
+
+                if ($result) {
+                    $status_code = 1;
+                    $isValidSession = 1;
+                    $success['id'] = $result->id ?? '';
+                    $success['entity'] = $result->entity ?? '';
+                    $success['amount'] = $amount ?? '';
+                    $success['amount_paid'] = $result->amount_paid ?? '';
+                    $success['amount_due'] = $result->amount_due ?? '';
+                    $success['currency'] = $result->currency ?? '';
+                    $success['receipt'] = $result->receipt ?? '';
+                    $success['offer_id'] = $result->offer_id ?? '';
+                    $success['status'] = $result->status ?? '';
+                    $success['attempts'] = $result->attempts ?? '';
+                    $success['created_at'] = $result->created_at ?? '';
+
+                    return $this->onSuccess($success, 'get oder details Successfully', 200);
+                } else {
+                    return $this->sendError('no order data found.', ['error' => 'no order data found'], 400);
+                }
+            } else {
+                return $this->sendError('Payment Method Is Not Active.', ['error' => 'Payment Method Is Not Active'], 400);
+            }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+    public function razorpayKeyValue()
+    {
+        $status_code = 0;
+        $success = [];
+        if(Auth::check()){
+        try {
+            $razorKey=SitePayment::all();
+            $success['key_value'] = $razorKey?? '';
+            return $this->onSuccess($success, 'razorpay key data found', 200);
+        } catch (Exception $e) {
+            return $this->sendError('razorpay key data not found.', ['error' => 'razorpay key data not found'], 401);
+        }
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }

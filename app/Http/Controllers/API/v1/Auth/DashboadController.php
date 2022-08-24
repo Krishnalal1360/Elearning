@@ -85,16 +85,16 @@ class DashboadController extends Controller
                         $datatestseries[$testSeries]['test_series_pic'] = $test->test_series_image ?? '';
                         switch ($test->paid_type){
                             case 1:
-                                $datatestseries[$btch]['paid_type'] =$test->paid_type?? '';
-                                $datatestseries[$btch]['paid_type_name'] = 'paid'?? '';
-                                $datatestseries[$btch]['paid_date'] = $test->paid_date?? '';
-                                $datatestseries[$btch]['expiry_date'] = $test->expiry_date?? '';
+                                $datatestseries[$testSeries]['paid_type'] =$test->paid_type?? '';
+                                $datatestseries[$testSeries]['paid_type_name'] = 'paid'?? '';
+                                $datatestseries[$testSeries]['paid_date'] = $test->paid_date?? '';
+                                $datatestseries[$testSeries]['expiry_date'] = $test->expiry_date?? '';
                               break;
                             case 0:
-                                $datatestseries[$btch]['paid_type'] =$test->paid_type?? '';
-                                $datatestseries[$btch]['paid_type_name'] = 'free'?? '';
-                                $datatestseries[$btch]['paid_date'] = $test->paid_date?? '';
-                                $datatestseries[$btch]['expiry_date'] ='';
+                                $datatestseries[$testSeries]['paid_type'] =$test->paid_type?? '';
+                                $datatestseries[$testSeries]['paid_type_name'] = 'free'?? '';
+                                $datatestseries[$testSeries]['paid_date'] = $test->paid_date?? '';
+                                $datatestseries[$testSeries]['expiry_date'] ='';
                               break;
                         }
                     }
@@ -154,16 +154,16 @@ class DashboadController extends Controller
                         $datatestseries[$testSeries]['test_series_pic'] = $test->test_series_image ?? '';
                         switch ($test->paid_type){
                             case 1:
-                                $datatestseries[$btch]['paid_type'] =$test->paid_type?? '';
-                                $datatestseries[$btch]['paid_type_name'] = 'paid'?? '';
-                                $datatestseries[$btch]['paid_date'] = $test->paid_date?? '';
-                                $datatestseries[$btch]['expiry_date'] = $test->expiry_date?? '';
+                                $datatestseries[$testSeries]['paid_type'] =$test->paid_type?? '';
+                                $datatestseries[$testSeries]['paid_type_name'] = 'paid'?? '';
+                                $datatestseries[$testSeries]['paid_date'] = $test->paid_date?? '';
+                                $datatestseries[$testSeries]['expiry_date'] = $test->expiry_date?? '';
                               break;
                             case 0:
-                                $datatestseries[$btch]['paid_type'] =$test->paid_type?? '';
-                                $datatestseries[$btch]['paid_type_name'] = 'free'?? '';
-                                $datatestseries[$btch]['paid_date'] = $test->paid_date?? '';
-                                $datatestseries[$btch]['expiry_date'] ='';
+                                $datatestseries[$testSeries]['paid_type'] =$test->paid_type?? '';
+                                $datatestseries[$testSeries]['paid_type_name'] = 'free'?? '';
+                                $datatestseries[$testSeries]['paid_date'] = $test->paid_date?? '';
+                                $datatestseries[$testSeries]['expiry_date'] ='';
                               break;
                         }
                     }
