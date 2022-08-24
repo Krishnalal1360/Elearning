@@ -84,9 +84,9 @@ class Batch extends Model
     {
         $attributes = $this->getAttributes();
        // dd($attributes);//batch_iamge
-        if($attributes['batch_image']){
+        if($attributes['batch_iamge']){
             $url = \URL::to('/');
-            return $url . '/admin/images/batch/' . $attributes['batch_image'];
+            return $url . '/admin/images/batch/' . $attributes['batch_iamge'];
         }else{
             return '';
         }

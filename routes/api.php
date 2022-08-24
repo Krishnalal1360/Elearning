@@ -67,6 +67,8 @@ if (in_array($version, ['v1'])) {
                 Route::get('list', 'SubscriptionController@list');  
             });
             Route::prefix('transaction')->group(function () {
+                Route::post('order-details' ,'TransactionController@orderDetails');
+                Route::get('razorpay-key-value' ,'TransactionController@razorpayKeyValue');
                 Route::post('paid', 'TransactionController@paymentPaid');
                 Route::post('free', 'TransactionController@paymentFree');  
             });
@@ -79,7 +81,7 @@ if (in_array($version, ['v1'])) {
                 //batch reminder
                 Route::post('search', 'TestSeriesController@searchTestSeries'); 
                 //subcribe testseries
-                Route::get('subscribe-test-series', 'TestSeriesController@subcribeTestSeries'); 
+                Route::post('subscribe-test-series', 'TestSeriesController@subcribeTestSeries'); 
             }); 
             Route::prefix('subjecttestseries')->group(function () {
                 Route::post('list', 'SubjectTestController@list');
