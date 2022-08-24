@@ -189,6 +189,7 @@ class BatchController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'batch_type' => 'required',
+            'batch_id' => 'required',
         ]);
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
@@ -201,7 +202,7 @@ class BatchController extends Controller
                 //1=>paid, 0=>free batch paid 2  all type batch
                 switch ($request->batch_type) {
                     case 1:
-                        $batch=Batch::where('batchs.cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
+                        $batch=Batch::where('batchs.id',$request->batch_id)->where('batchs.cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
                         ->where('batchs.paid_type',1)
                         ->join('transactions', 'transactions.batch_id', '=', 'batchs.id')
                         ->where('transactions.student_id',Auth::user()->id)
@@ -210,7 +211,7 @@ class BatchController extends Controller
                         ->get();
                       break;
                     case 0:
-                        $batch=Batch::where('cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
+                        $batch=Batch::where('batchs.id',$request->batch_id)->where('cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
                         ->where('batchs.paid_type',0)
                         ->join('transactions', 'transactions.batch_id', '=', 'batchs.id')
                         ->where('transactions.student_id',Auth::user()->id)
@@ -219,7 +220,7 @@ class BatchController extends Controller
                         ->get();
                       break;
                     case 2:
-                    $batch=Batch::where('cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
+                    $batch=Batch::where('batchs.id',$request->batch_id)->where('cat_id',Auth::user()->category_id)->where('batchs.is_active',1)->where('batchs.validity_status',1)
                     ->join('transactions', 'transactions.batch_id', '=', 'batchs.id')
                     ->where('transactions.student_id',Auth::user()->id)
                     ->where('transactions.is_validity',1)

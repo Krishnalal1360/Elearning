@@ -81,7 +81,7 @@ if (in_array($version, ['v1'])) {
                 //batch reminder
                 Route::post('search', 'TestSeriesController@searchTestSeries'); 
                 //subcribe testseries
-                Route::get('subscribe-test-series', 'TestSeriesController@subcribeTestSeries'); 
+                Route::post('subscribe-test-series', 'TestSeriesController@subcribeTestSeries'); 
             }); 
             Route::prefix('subjecttestseries')->group(function () {
                 Route::post('list', 'SubjectTestController@list');

@@ -186,18 +186,44 @@ class TestSeriesController extends Controller
      * TestSeriesController subcribe testseries list method.
      *
      */
-    public function subcribeTestSeries()
+    public function subcribeTestSeries(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'test_type' => 'required',
+            'test_id' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
         if (Auth::check()) {
             $success = [];
             $testSeries=[];
             if (Auth::user()->category_id) {
                 $getcatName = Category::where('id',Auth::user()->category_id)->where('is_active',1)->first();
                 //1=>paid, 0=>free batch paid
-                $tests =TestSeries::where('test_series.category_id',Auth::user()->category_id)->where('test_series.is_active',1)->where('test_series.validity_status',1)
+                switch ($request->test_type) {
+                    case 1:
+                        $tests =TestSeries::where('test_series.id',$request->test_id)->where('test_series.category_id',Auth::user()->category_id)->where('test_series.is_active',1)->where('test_series.validity_status',1)
                             ->join('transactions', 'transactions.test_series_id', '=', 'test_series.id')
                             ->where('transactions.is_validity',1)
+                            ->where('transactions.paid_type',1)
                             ->get();
+                      break;
+                    case 0:
+                        $tests =TestSeries::where('test_series.id',$request->test_id)->where('test_series.category_id',Auth::user()->category_id)->where('test_series.is_active',1)->where('test_series.validity_status',1)
+                            ->join('transactions', 'transactions.test_series_id', '=', 'test_series.id')
+                            ->where('transactions.is_validity',1)
+                            ->where('transactions.paid_type',0)
+                            ->get();
+                      break;
+                    case 2:
+                        $tests =TestSeries::where('test_series.id',$request->test_id)->where('test_series.category_id',Auth::user()->category_id)->where('test_series.is_active',1)->where('test_series.validity_status',1)
+                        ->join('transactions', 'transactions.test_series_id', '=', 'test_series.id')
+                        ->where('transactions.is_validity',1)
+                        ->get();
+                     break;
+                  }
+               
                 foreach($tests as $test => $bat){
                     
                         $testSeries[$test]['testseries_id'] = $bat->id?? '';
