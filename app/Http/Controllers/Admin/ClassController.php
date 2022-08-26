@@ -286,7 +286,7 @@ class ClassController extends Controller
                 if($update) {
                     $batch_exist = $this->model->where('batch_id', $class->batch_id)->where('is_active', 0)->count();
                     if($batch_exist == 1) {
-                        $this->batchModel->where('id', $batch_id)->update(['is_active'=>0]);
+                        $this->batchModel->where('id', $class->batch_id)->update(['is_active'=>0]);
                     }
                     $res = array('status' => 200, 'message' => 'Class Status Change Successfully', 'result' => $update);
                 } else {

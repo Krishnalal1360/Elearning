@@ -28,13 +28,13 @@
 
                   <div class="form-group col-lg-4">
                     <label for="employeeName" class="form-label">Subjects Name <span class="text-danger">*</span></label>
-                    <select name="subject_name[]" class="js-ExamType form-control form_input subject_name1" multiple="multiple">
+                    <select name="subject_name[]" class="js-ExamType form-control subject_name1" multiple="multiple">
                       <option value="">Select Subject</option>
                       @foreach($allSubjects as $val)
                         <option value="{{$val->id}}">{{$val->subject_name}}</option>
                       @endforeach
                     </select>
-                    <p class="text-danger category_name" style="font-style: italic; font-size: small;"></p>
+                    <p class="text-danger subject_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-4">
@@ -85,7 +85,7 @@
                     <div class="row">
                       <div class="col-lg-6">
                         <div class="package-image">
-                          <label for="" class="form-label">Add Image</label>
+                          <label for="" class="form-label">Add Image (click the box for select image)</label>
                           <div class="row">
                             <div class="col-md-6 col-lg-6">
                               <div class="form-group">

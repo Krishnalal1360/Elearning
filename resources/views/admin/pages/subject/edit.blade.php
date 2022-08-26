@@ -44,7 +44,7 @@
                     <div class="row">
                       <div class="col-lg-6">
                         <div class="package-image">
-                          <label for="" class="form-label">Edit Image</label>
+                          <label for="" class="form-label">Edit Image (click the box for select image)</label>
                           <div class="row">
                             <div class="col-md-6 col-lg-6">
                               <div class="form-group">

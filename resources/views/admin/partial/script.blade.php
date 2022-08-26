@@ -181,6 +181,15 @@
       });
 
       alertify.set('notifier','position', 'top-right');
+
+      $('body').on('click', '.hid', function() {
+        $(this).css('display', 'none');
+        $('.sho').css('display', 'block');
+      })
+      $('body').on('click', '.sho', function() {
+        $(this).css('display', 'none');
+        $('.hid').css('display', 'block');
+      })
   })
   </script>
 
