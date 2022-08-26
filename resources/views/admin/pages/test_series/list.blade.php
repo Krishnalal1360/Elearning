@@ -41,8 +41,8 @@
                     <th>Subjects <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>No Of Tests <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Validity <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                    <th>Price <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                    <th>Action </th>
+                    <th>Price</th>
+                    <th style="color: #323B4F;">Action </th>
                   </tr>
                 </thead>
                 

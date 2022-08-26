@@ -50,7 +50,7 @@
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Class Date Time <span class="text-danger">*</span></label>
-                    <input type="text" name="class_date_time" class="form-control form_input" placeholder="DD-MM-YYYY HH:MM" id="class_date_time" />
+                    <input type="text" name="class_date_time" class="form-control form_input class_date" placeholder="DD-MM-YYYY HH:MM" id="class_date_time" />
                     <p class="text-danger class_date_time" style="font-style: italic; font-size: small;"></p>
                   </div>
 
@@ -88,7 +88,7 @@
 <script type="text/javascript">
   $("#class_date_time").datetimepicker({ 
       format: 'd-m-Y H:i',
-      minDate: 0, 
+      minDate: 0,
       step:1,
       changeMonth: true,
       changeYear: true,

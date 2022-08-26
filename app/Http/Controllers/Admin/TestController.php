@@ -317,9 +317,9 @@ class TestController extends Controller
                                    ];
                         }
                         $this->testSeriesModel->where('id', $test_id[0]->test_series_id)->update($upd);
-                        $res = array('status' => 200, 'message' => 'Chapter Delete Successfully', 'result' => []);
+                        $res = array('status' => 200, 'message' => 'Test Delete Successfully', 'result' => []);
                     } else {
-                        $res = array('status' => 201, 'message' => 'Chapter Delete Not Successfully', 'result' => []);
+                        $res = array('status' => 201, 'message' => 'Test Delete Not Successfully', 'result' => []);
                     }
                 }
             }

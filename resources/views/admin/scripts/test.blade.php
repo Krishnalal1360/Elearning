@@ -59,7 +59,12 @@ $(document).ready(function(){
                 $(this).css('border', '1px solid #f00');   
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
-        });         
+        }); 
+        if($.trim($('.test_name').val()) == '') {
+            err = 1;
+            $('.test_name').css('border', '1px solid #f00'); 
+            $('.name').html('name is required');
+        }        
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#test_add_frm')[0]),
@@ -111,7 +116,12 @@ $(document).ready(function(){
                 $(this).css('border', '1px solid #f00');   
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
-        });         
+        });
+        if($.trim($('.test_name').val()) == '') {
+            err = 1;
+            $('.test_name').css('border', '1px solid #f00'); 
+            $('.name').html('name is required');
+        }          
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#test_edit_frm')[0]),

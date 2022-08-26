@@ -35,7 +35,7 @@
                   </div>
 
                   <div class="form-group col-lg-6">
-                    <label for="batchName" class="form-label">Test Duration <span class="text-danger">*</span></label>
+                    <label for="batchName" class="form-label">Test Duration (In Munites)<span class="text-danger">*</span></label>
                     <input type="text" name="test_duration" class="form-control form_input test_duration1" placeholder="Test Duration" value="{{$test->test_duration}}"/>
                     <p class="text-danger test_duration" style="font-style: italic; font-size: small;"></p>
                   </div>

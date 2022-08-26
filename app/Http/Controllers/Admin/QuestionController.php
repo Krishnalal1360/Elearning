@@ -262,7 +262,8 @@ class QuestionController extends Controller
             $test = $this->testModel->where('id', $question->test_id)->first();
             $test_name = $test->test_name;
             $test_id = base64_encode($test->id);
-            return view('admin.pages.question.view', compact('question', 'test_name', 'test_id'));
+            $test_series_id = $test->test_series_id;
+            return view('admin.pages.question.view', compact('question', 'test_name', 'test_id', 'test_series_id'));
         } else {
             return redirect()->back();
         } 

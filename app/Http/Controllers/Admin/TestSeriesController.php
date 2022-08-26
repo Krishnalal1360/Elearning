@@ -138,10 +138,15 @@ class TestSeriesController extends Controller
                     } else {
                         $output->subjects = $output->subjects;
                     }
+                    if($output->test_series_image != '') {
+                        $img = '<img src="'.asset('admin/images/test_series/thumbnail').'/'.$output->test_series_image.'" height=40px weight=40px>';
+                    } else {
+                        $img = '<img src="'.asset('admin/images/no-image.png').'" height=40px weight=40px>';
+                    }
                     $data[] = array(
                         "test_series_name"=>$output->test_series_name,
                         "name"=>$output->name,
-                        "test_series_image"=>'<img src="'.asset('admin/images/test_series/thumbnail').'/'.$output->test_series_image.'" height=40px weight=40px>',
+                        "test_series_image"=>$img,
                         "test_series_description"=>substr(ucwords($output->test_series_description), 0, 30),
                         "subjects"=>$output->subjects,
                         "no_of_test"=>$output->no_of_test,
@@ -192,7 +197,7 @@ class TestSeriesController extends Controller
         $get_subjects = [];
         if($test_package_subjects){
             foreach ($test_package_subjects as $key => $xm) {
-                array_push($get_subjects, $xm->id);
+                array_push($get_subjects, $xm->all_subject_id);
             }
         }
         if($test_series != null) {
@@ -287,7 +292,7 @@ class TestSeriesController extends Controller
                     $get_subjects = [];
                     if($test_package_subjects){
                         foreach ($test_package_subjects as $key => $xm) {
-                            array_push($get_subjects, $xm->id);
+                            array_push($get_subjects, $xm->all_subject_id);
                         }
                     }
                     $test_series = $this->model->where('id', $edit_id)->first();
@@ -297,7 +302,6 @@ class TestSeriesController extends Controller
                             'test_series_name' => $name,
                             'test_series_description' => $test_series_description,
                             'validity' => $validity,                                      
-                            'is_active' => 0,                                      
                             'paid_type' => $paid_type,                                      
                             'max_test_attempt' => $maximum_test_attempt,                  
                         ];
@@ -312,8 +316,8 @@ class TestSeriesController extends Controller
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $insert_arr_type = [];
-                                $subject_new = array_diff($subjects, $get_subjects);
-                                $subject_exist_but_not_selected = array_diff($get_subjects, $subjects);
+                                $subject_new = array_diff($subject_name, $get_subjects);
+                                $subject_exist_but_not_selected = array_diff($get_subjects, $subject_name);
                                 if($subject_new) {
                                     foreach($subject_new as $subject) {
                                         $subject_name = $this->allSubjectModel->where('id', $subject)->first()->subject_name;
@@ -327,7 +331,11 @@ class TestSeriesController extends Controller
                                 }
                                 if($subject_exist_but_not_selected){
                                     foreach($subject_exist_but_not_selected as $subject_old) {
-                                        $this->testSeriesSubjectModel->where(['all_subject_id'=> $subject_old, 'test_series_id' => $edit_id])->delete();
+                                        $test_package_subject_id = $this->testSeriesSubjectModel->where(['test_series_id'=> $edit_id, 'all_subject_id' => $subject_old])->first()->id;
+                                        $exist_subject = $this->testModel->where(['test_series_subject_id'=> $test_package_subject_id, 'test_series_id' => $edit_id])->count();
+                                        if($exist_subject == 0) {
+                                            $this->testSeriesSubjectModel->where(['all_subject_id'=> $subject_old, 'test_series_id' => $edit_id])->delete();
+                                        }
                                     }
                                 }
                                 $response = array('status' => 200, 'message' => 'test series updated successfully', 'result' => $update);

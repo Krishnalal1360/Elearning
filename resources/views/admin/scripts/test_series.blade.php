@@ -134,10 +134,10 @@ $(document).ready(function(){
         $(this).css('border', '1px solid #e8ebf3'); 
         $('.'+$(this).attr('name')).html('');
     })
-    $('body').on('change', '.category_name1, .subject_name1', function() {
-        $('#'+$(this).attr('name')).css('border', '1px solid #e8ebf3'); 
-        $('.'+$(this).attr('name')).html('');
-    })
+    // $('body').on('change', '.category_name1, .subject_name1', function() {
+    //     $('#'+$(this).attr('name')).css('border', '1px solid #e8ebf3'); 
+    //     $('.'+$(this).attr('name')).html('');
+    // })
     $('.maximum_test_attempt1').keypress(function(e) {
         $('.'+$(this).attr('name')).html('');
         $(this).css('border', '1px solid #e8ebf3');
@@ -160,10 +160,15 @@ $(document).ready(function(){
         $(".form_input").each(function (item) {
             if($(this).val()=='') {
                 err = 1;
-                $(this).css('border', '1px solid #f00');   
+                $(this).css('border', '1px solid #f00'); 
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
-        });         
+        }); 
+        if($('.subject_name1').val() == '') {
+            err = 1;
+            $('.subject_name1').css('border', '1px solid #f00'); 
+            $('.subject_name').html('please select subject name');
+        }        
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#test_series_add_frm')[0]),
@@ -215,7 +220,12 @@ $(document).ready(function(){
                 $(this).css('border', '1px solid #f00');   
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
-        });         
+        }); 
+        if($('.subject_name1').val() == '') {
+            err = 1;
+            $('.subject_name1').css('border', '1px solid #f00'); 
+            $('.subject_name').html('please select subject name');
+        }         
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#test_series_edit_frm')[0]),
@@ -272,12 +282,12 @@ $(document).ready(function(){
                 var decode = imgData.split(';');
                 var decodeAgain = decode[0].split('/').pop();
                 if(decodeAgain == 'jpeg' || decodeAgain == 'png' || decodeAgain == 'jpg' ) {
-                    // if(width >= 250 && height >= 250) {
+                    if(width >= 250 && height >= 250) {
                         $('#logo_upload').parent().children().attr('src',e.target.result);
-                    // } else{
-                    //     $('.add_image').html('** Recomended image size 250px X 250px');
-                    //     that.val('');
-                    // }
+                    } else{
+                        $('.add_image').html('** Recomended image size 250px X 250px');
+                        that.val('');
+                    }
                 } else {
                     $('.add_image').html('** Image should be "Jpeg, Png, Jpg"');
                 }

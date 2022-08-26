@@ -37,7 +37,7 @@
                     <th>Batch Name <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Subject Name <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Image <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                    <th>Action </th>
+                    <th style="color: #323B4F;">Action </th>
                   </tr>
                 </thead>
                 

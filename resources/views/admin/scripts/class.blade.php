@@ -236,6 +236,26 @@ $(document).ready(function(){
         $(this).css('border', '1px solid #e8ebf3');
         $('.'+$(this).attr('name')).html('');
     })
+    $('body').on('change', '#class_date_time', function() {
+        $('.class_date_time').html('');
+        var current_date = new Date();
+        var select_date = $('.class_date').val();
+        if(select_date != '') {
+            var datetime = select_date.split(" ");
+            var date = datetime[0].split("-");
+            var formatChangeDate = date[2]+'-'+date[1]+'-'+date[0];
+            var selection_date = formatChangeDate+'T'+datetime[1]+':00.000Z';
+            const currentiso = current_date.toISOString();
+            if(selection_date < currentiso) {
+                $('.class_date').val('');
+                $('.class_date').css('border', '1px solid #e8ebf3');
+                $('.class_date_time').html('selected date should be greater than current date');
+            }
+        }
+        
+        
+        
+    })
     // $('body').on('change', '#logo_upload', function () {
     //     $('.add_image').html('');
     //     var reader = new FileReader();
@@ -286,11 +306,9 @@ $(document).ready(function(){
                                 Swal.fire(data.message);
                             } else {
                                 Swal.fire(data.message);
-                                that.attr('disabled', false);
                             }
                         }, error:function (data) { 
-                            Swal.fire('Something is wrong, please try again');
-                            that.attr('disabled', false);           
+                            Swal.fire('Something is wrong, please try again');           
                         }
                     })
                 }

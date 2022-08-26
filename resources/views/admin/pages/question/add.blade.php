@@ -6,7 +6,8 @@
 					<div class="page-header">
 						<ol class="breadcrumb">
               <li class="breadcrumb-item" ><a href="{{route('admin.test_series.list')}}">Test Series Management</a></li>
-              <li class="breadcrumb-item" ><a href="{{route('admin.test_series.test.list', $test_id)}}">Test Management</a></li>
+              <li class="breadcrumb-item" ><a href="{{route('admin.test_series.test.list', base64_encode($test_series_id))}}">Test Management</a></li>
+              <li class="breadcrumb-item" ><a href="{{route('admin.test_series.test.question.list', $test_id)}}">Question Management</a></li>
 							<li class="breadcrumb-item active" aria-current="page">Question Add</li>
 						</ol>
 					</div>

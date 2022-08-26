@@ -126,7 +126,26 @@
                 $('.question1').css('border', '1px solid #f00');   
                 $('.question').html('question is required');  
             } 
-           // console.log(editor.getData(), 'h')
+            if($.trim($('.option1').val()) == '') {
+                err = 1;
+                $('.option1').css('border', '1px solid #f00'); 
+                $('.option_1').html('option 1 is required');
+            }
+            if($.trim($('.option2').val()) == '') {
+                err = 1;
+                $('.option2').css('border', '1px solid #f00'); 
+                $('.option_2').html('option 2 is required');
+            }
+            if($.trim($('.option3').val()) == '') {
+                err = 1;
+                $('.option3').css('border', '1px solid #f00'); 
+                $('.option_3').html('option 3 is required');
+            }
+            if($.trim($('.option4').val()) == '') {
+                err = 1;
+                $('.option4').css('border', '1px solid #f00'); 
+                $('.option_4').html('option 4 is required');
+            }
             var formData = new FormData($('#question_add_frm')[0]);
             formData.append("question", editor.getData()); 
             // formData.append("question", ques.getData());    
@@ -184,6 +203,31 @@
                         .replace('_', ' ').replace('[]', ' ') + ' is required');
                 }
             });
+            if(editor.getData() == '') {
+                err = 1;
+                $('.question1').css('border', '1px solid #f00');   
+                $('.question').html('question is required');  
+            } 
+            if($.trim($('.option1').val()) == '') {
+                err = 1;
+                $('.option1').css('border', '1px solid #f00'); 
+                $('.option_1').html('option 1 is required');
+            }
+            if($.trim($('.option2').val()) == '') {
+                err = 1;
+                $('.option2').css('border', '1px solid #f00'); 
+                $('.option_2').html('option 2 is required');
+            }
+            if($.trim($('.option3').val()) == '') {
+                err = 1;
+                $('.option3').css('border', '1px solid #f00'); 
+                $('.option_3').html('option 3 is required');
+            }
+            if($.trim($('.option4').val()) == '') {
+                err = 1;
+                $('.option4').css('border', '1px solid #f00'); 
+                $('.option_4').html('option 4 is required');
+            }
             var formData = new FormData($('#question_edit_frm')[0]);
             formData.append("question", editor.getData());
             //formData.append("question", ques.getData());

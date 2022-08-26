@@ -39,7 +39,7 @@
                     <th>Subject Name <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Test Duration <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>No Of Test Questions <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                    <th>Action </th>
+                    <th style="color: #323B4F;">Action </th>
                   </tr>
                 </thead>
                 
@@ -54,7 +54,4 @@
 @endsection
 @section('scripts')
 @include('admin.scripts.test')
-<script type="text/javascript">
-  var testSeriesId = "{{$id}}";
-</script>
 @endsection
