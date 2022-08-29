@@ -61,15 +61,8 @@
                     </select>
                     <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>
-                  <div class="form-group col-lg-6">
-                    <label for="batch_id" class="form-label">Batch </label>
-                    <select name="batch_id" id="batch_id" class="js-ExamType form-control form_input" disabled="disabled">
-                      <option value="">Select Batch</option>                      
-                    </select>
-                    <p class="text-danger" style="font-style: italic; font-size: small;"></p>
-                  </div>
 
-                  <div class="form-group col-lg-4">
+                  <div class="form-group col-lg-6">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
                     <select name="standard" id="standard" class="js-ExamType form-control form_input">
                       <option value="">Standard/Class</option> 
@@ -81,7 +74,8 @@
                     </select>
                     <p class="text-danger standard_id" style="font-style: italic; font-size: small;"></p>
                   </div>
-                  <div class="form-group col-lg-4">
+
+                  <div class="form-group col-lg-6">
                     <label for="degreeType" class="form-label">Degree Type </label>
                     <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input">
                       <option value="">Degree Type</option> 
@@ -93,7 +87,8 @@
                     </select>
                     <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>
-                  <div class="form-group col-lg-4">
+
+                  <div class="form-group col-lg-6">
                     <label for="trade" class="form-label">Trade </label>
                     <select name="trade" id="trade" class="js-ExamType form-control form_input">
                       <option value="">Trade Type</option>

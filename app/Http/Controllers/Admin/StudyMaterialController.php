@@ -136,7 +136,7 @@ class StudyMaterialController extends Controller
      */
     public function add(Request $req)
     {
-        $category = $this->categoryModel->get();
+        $category = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
         return view('admin.pages.studymaterial.add', compact('category'));
     }
 
@@ -380,7 +380,7 @@ class StudyMaterialController extends Controller
     {
         $id = base64_decode($id);
         $studymaterial = $this->model->where('id', $id)->first();
-        $category = $this->categoryModel->get();        
+        $category = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();        
         $batch = $this->batchModel->get(); 
         $subject = $this->subjectModel->get();
         $chapter = $this->chapterModel->get();

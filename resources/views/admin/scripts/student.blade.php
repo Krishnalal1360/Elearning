@@ -37,7 +37,7 @@ $(document).ready(function(){
         'columns': [
             { data: 'full_name' },
             { data: 'email' },
-            { data: 'batch_name' },
+            { data: 'name' },
             { data: 'class_type' },
             { data: 'degree_type' },
             { data: 'college_name' },
@@ -52,36 +52,6 @@ $(document).ready(function(){
 
     $('body').on('keyup', '.name_search_filter', function(){
         dataTable.draw();
-    });
-
-    jQuery(document).on('change','.select_category',function(){   
-        var cateGoryId = $(this).val();       
-        if (typeof cateGoryId  !== "undefined" && cateGoryId){     
-          jQuery.ajax({          
-                url: get_batch_list,
-                method: 'post',                 
-                data : {                 
-                    "cateGoryId": cateGoryId                
-                },
-                headers: {
-                    'X-CSRF-TOKEN': csrf_token,
-                    '_token': csrf_token
-                },
-                success: function(data){            
-                var html = '';
-                if(data.result.length === 0){
-                    html += '<option value=""> No Data Found </option>';               
-                    jQuery("#batch_id").html(html).attr('disabled', 'disabled');
-                }else{
-                    jQuery.each(data.result, function(i, item) {                    
-                        html += '<option value="'+ item.id +'">'+ item.batch_name +'</option>';
-                    });
-                    jQuery('#batch_id').removeAttr('disabled'); 
-                    jQuery("#batch_id").html(html).show();  
-                }          
-              }
-          });
-        }
     });
     jQuery(document).on('change','.standard_type',function(){   
         var classTypeID = $(this).val();
@@ -161,7 +131,6 @@ $(document).ready(function(){
         data.append( 'educationalBoard', $('#educationalBoard').val() );   
         data.append( 'collegeName', $('#collegeName').val() );   
         data.append( 'category_type_id', $('#category_type_id').val() );   
-        data.append( 'batch_id', $('#batch_id').val() );   
         data.append( 'standard', $('#standard').val() );   
         data.append( 'degreeType', $('#degreeType').val() );   
         data.append( 'trade', $('#trade').val() );

@@ -81,10 +81,6 @@
                           <span>{{ isset($studentsData->getCategory['name']) ? $studentsData->getCategory['name'] : ' ' }}</span>
                         </li>
                         <li>
-                          <label>Batch Name</label>
-                          <span>{{ isset($studentsData->getBatch['batch_name']) ? $studentsData->getBatch['batch_name'] : ' '}}</span>
-                        </li>
-                        <li>
                           <label>Standard/Class</label>
                           <span>{{isset($studentsData->getStandard['class_name']) ? $studentsData->getStandard['class_name'] : ' ' }}</span>
                         </li>
@@ -111,5 +107,4 @@
 @endsection
 @section('scripts')
 @include('admin.scripts.student')
-<!-- <script type="text/javascript" src="{{asset('js/admin/student.js?v='.time())}}"></script> -->
 @endsection

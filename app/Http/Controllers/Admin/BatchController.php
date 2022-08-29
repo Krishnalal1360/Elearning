@@ -135,7 +135,7 @@ class BatchController extends Controller
      */
     public function add(Request $req)
     {
-        $category = $this->categoryModel->where('is_active', 1)->get();
+        $category = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
         return view('admin.pages.batch.add', compact('category'));
     }
     /**
@@ -146,7 +146,7 @@ class BatchController extends Controller
     {
         $id = base64_decode($id);
         $batch = $this->model->where('id', $id)->first();
-        $category = $this->categoryModel->where('is_active', 1)->get();
+        $category = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
         if($batch != null) {
             return view('admin.pages.batch.edit', compact('category', 'batch'));
         } else {

@@ -180,7 +180,7 @@ class TestSeriesController extends Controller
     public function add(Request $req)
     {
         $allSubjects = $this->allSubjectModel->get();
-        $categorys = $this->categoryModel->get();
+        $categorys = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
         return view('admin.pages.test_series.add', compact('allSubjects', 'categorys'));
     }
     /**
@@ -191,7 +191,7 @@ class TestSeriesController extends Controller
     {
         $id = base64_decode($id);
         $test_series = $this->model->where('id', $id)->first();
-        $categorys = $this->categoryModel->get();
+        $categorys = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
         $allSubjects = $this->allSubjectModel->get();
         $test_package_subjects = $this->testSeriesSubjectModel->where('test_series_id', $id)->get();
         $get_subjects = [];
