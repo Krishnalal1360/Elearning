@@ -27,7 +27,7 @@
                 <ul class="details-list">
                   <li>
                     <label>Question:</label>
-                    <span>{{strip_tags($question->questions)}}</span>
+                    <span>{!! $question->questions !!}</span>
                   </li>
                   <li>
                     <label>Option 1:</label>
