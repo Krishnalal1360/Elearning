@@ -74,18 +74,15 @@ class StudentController extends Controller
             ## Total number of records without filtering
             $outputtotalRecord = $this->model
                 ->leftJoin('categorys', 'categorys.id', '=', 'students.category_id')
-                ->leftJoin('batchs', 'batchs.id', '=', 'students.batch_id')
                 ->get()
                 ->count();
             ## Total number of record with filtering
             $outputtotalRecordwithFilter = $this->model
-                ->leftJoin('categorys', 'categorys.id', '=', 'students.category_id')
-                ->leftJoin('batchs', 'batchs.id', '=', 'students.batch_id');
+                ->leftJoin('categorys', 'categorys.id', '=', 'students.category_id');
             ## Fetch records
             $outputs = $this->model
                 ->select(DB::raw("students.*"))
                 ->leftJoin('categorys', 'categorys.id', '=', 'students.category_id')
-                ->leftJoin('batchs', 'batchs.id', '=', 'students.batch_id')
                 ->orderBy($columnName, $columnSortOrder)
                 ->skip($row)
                 ->take($rowperpage);
@@ -106,7 +103,7 @@ class StudentController extends Controller
                     $data[] = array(
                         "full_name" => $output->full_name,
                         "email" => $output->email,
-                        "batch_name" => isset($output->getBatch['batch_name']) ? $output->getBatch['batch_name'] : ' ',
+                        "name" => isset($output->getCategory['name']) ? $output->getCategory['name'] : ' ',
                         "class_type" => isset($output->getStandard['class_name']) ? $output->getStandard['class_name'] : ' ',
                         "degree_type" => isset($output->getDegree['degree_name']) ? $output->getDegree['degree_name'] : ' ',
                         "college_name" => $output->college_name,
@@ -136,26 +133,10 @@ class StudentController extends Controller
     public function add(Request $req)
     {
         $category = $this->categoryModel->where('is_active', 1)->get();
-        $batch = $this->batchModel->where('is_active', 1)->get();
         $classType = $this->classTypeModel::get();
         $degreeType = $this->degreeTypeModel::get();
         $tradeType = $this->tradeTypeModel::get();
-        return view('admin.pages.student.add', compact(['category', 'batch', 'classType', 'degreeType', 'tradeType']));
-    }
-    /**
-     * StudentController getbatch method.
-     *
-     */
-    public function getBatchCategory(Request $req)
-    {
-        try {
-            $batch = $this->batchModel->where('cat_id', $req->cateGoryId)->where('is_active', 1)->get();
-            $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch];
-            return response()->json($myArray);
-        } catch (\Exception $e) {
-            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
-            return response()->json($myArray);
-        }
+        return view('admin.pages.student.add', compact(['category', 'classType', 'degreeType', 'tradeType']));
     }
     /**
      * StudentController getDegreeType method.
@@ -204,7 +185,6 @@ class StudentController extends Controller
                     'educationalBoard' => 'required|regex:/^[\pL\s\-]+$/u',
                     'collegeName' => 'required|regex:/^[\pL\s\-]+$/u',
                     'category_type_id' => 'required',
-                    //'batch_id' => 'required',        
                     'standard' => 'required'
                 ];
                 $messsages = array(
@@ -231,7 +211,6 @@ class StudentController extends Controller
                     'educational_board' => $req->educationalBoard,
                     'college_name' => $req->collegeName,
                     'category_id' => $req->category_type_id,
-                    'batch_id' => ($req->batch_id != '') ? $req->batch_id : 0,
                     'class_type_id' => $req->standard,
                     'degree_type_id' => ($req->degreeType != '') ? $req->degreeType : 0,
                     'trade_type_id' => ($req->trade != '') ? $req->trade : 0
@@ -242,20 +221,19 @@ class StudentController extends Controller
                     $studentId = DB::getPdo()->lastInsertId();
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
                     $getStudentData = $this->model->where('id', $studentId)->first();
-                    $notification['user_id '] = $studentId;
+                    $notification['user_id'] = $studentId;
                     $notification['message'] = 'You have registered successfully by mobile' .''. $getStudentData->first_name . $getStudentData->last_name . ' Today!';
                     $notification['type'] = 1;
                     $notification['product_type_id'] = $studentId;
                     $notification['product_type'] = 0;
                     $notification['created_at'] = date('Y-m-d H:i:s');
                     $notification['updated_at'] = date('Y-m-d H:i:s');
-
                     Notification::create($notification);
                     if ($insert) {
-                        try {
-                            $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
-                        } catch (\Exception $e) {
-                        }
+                        // try {
+                        //     $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
+                        // } catch (\Exception $e) {
+                        // }
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 } else {
@@ -290,12 +268,11 @@ class StudentController extends Controller
     {
         $id = base64_decode($req->id);
         $categories = $this->categoryModel->where('is_active', 1)->get();
-        $batch = $this->batchModel->where('is_active', 1)->get();
         $classType = $this->classTypeModel::get();
         $degreeType = $this->degreeTypeModel::get();
         $tradeType = $this->tradeTypeModel::get();
         $studentsData = $this->model->where('id', $id)->first();
-        return view('admin.pages.student.edit', compact(['categories', 'batch', 'classType', 'studentsData', 'degreeType', 'tradeType']));
+        return view('admin.pages.student.edit', compact(['categories', 'classType', 'studentsData', 'degreeType', 'tradeType']));
     }
 
     /** Student Status change method.

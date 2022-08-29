@@ -50,20 +50,6 @@ class Batch extends Model
         return $this->belongsTo('App\Models\Category', 'cat_id', 'id')->where('is_active', 1);
     }
     /**
-     * Get the student associated with the batch.
-     */
-    public function getStudent()
-    {
-        return $this->hasMany('App\Models\Student', 'batch_id', 'id');
-    }
-    /**
-     * Get the student associated with the batch api.
-     */
-    public function getStudentApi()
-    {
-        return $this->hasMany('App\Models\Student', 'batch_id', 'id')->where('isactive', 1);
-    }
-    /**
      * Get the subject associated with the batch.
      */
     public function getSubject()

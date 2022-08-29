@@ -18,7 +18,7 @@ class Student extends Authenticatable
     const UPDATED_AT = 'updated_at';
     
     protected $fillable = [
-        'uname','profile_pic', 'first_name', 'last_name', 'full_name', 'email', 'email_verified_at', 'email_verified', 'mobile', 'mobile_verified', 'password', 'status', 'educational_board', 'college_name', 'category_id', 'batch_id', 'class_type_id', 'degree_type_id', 'trade_type_id', 'isactive', 'last_login'
+        'uname','profile_pic', 'first_name', 'last_name', 'full_name', 'email', 'email_verified_at', 'email_verified', 'mobile', 'mobile_verified', 'password', 'status', 'educational_board', 'college_name', 'category_id', 'class_type_id', 'degree_type_id', 'trade_type_id', 'isactive', 'last_login'
     ];
     /**
      * Get the category associated with the student.
@@ -40,20 +40,6 @@ class Student extends Authenticatable
     public function getStandard() 
     {
         return $this->belongsTo('App\Models\ClassType', 'class_type_id', 'id');
-    }
-    /**
-     * Get the batch associated with the student.
-     */
-    public function getBatch() 
-    {
-        return $this->belongsTo('App\Models\Batch', 'batch_id', 'id');
-    }
-    /**
-     * Get the batch associated with the student api.
-     */
-    public function getBatchApi() 
-    {
-        return $this->belongsTo('App\Models\Batch', 'batch_id', 'id')->where('is_active',1)->where('validity_status',1);
     }
     /**
      * Get the degree type associated with the student.

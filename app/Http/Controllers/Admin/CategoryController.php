@@ -56,13 +56,16 @@ class CategoryController extends Controller
             $columnSortOrder = $req->order[0]['dir']; // asc or desc
             ## Total number of records without filtering
             $outputtotalRecord = $this->model
+                                      ->where('show_status', 1)
                                       ->get()
                                       ->count();
             ## Total number of record with filtering
-            $outputtotalRecordwithFilter = $this->model;
+            $outputtotalRecordwithFilter = $this->model
+                                                ->where('show_status', 1);
             ## Fetch records
             $outputs = $this->model
                             ->select(DB::raw("categorys.*"))
+                            ->where('show_status', 1)
                             ->orderBy($columnName, $columnSortOrder)
                             ->skip($row)
                             ->take($rowperpage);
@@ -122,7 +125,7 @@ class CategoryController extends Controller
     public function edit($id)
     {
         $id = base64_decode($id);
-        $category = $this->model->where('id', $id)->first();
+        $category = $this->model->where('id', $id)->where('show_status', 1)->first();
         if($category != null) {
             return view('admin.pages.category.edit', compact('category'));
         } else {
@@ -146,6 +149,7 @@ class CategoryController extends Controller
                     $insert_arr = [
                         'name' => $name,
                         'is_active' => $status,                    
+                        'show_status' => 1,                    
                     ];
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
@@ -159,6 +163,7 @@ class CategoryController extends Controller
                         $update_arr = [
                             'name' => $name,
                             'is_active' => $status,                    
+                            'show_status' => 1,                    
                         ];
                         $student = $this->studentModel->where('category_id', $edit_id)->count();
                         if($student > 0) {
@@ -191,7 +196,7 @@ class CategoryController extends Controller
     public function view($id)
     {
         $id = base64_decode($id);
-        $category = $this->model->where('categorys.id', $id)->first();
+        $category = $this->model->where('categorys.id', $id)->where('show_status', 1)->first();
         if($category != null) {
             return view('admin.pages.category.view', compact('category'));
         } else {
@@ -241,7 +246,7 @@ class CategoryController extends Controller
     {
         $cid = base64_decode($req->id);
         if($cid) {
-            $category = $this->model->where('id', $cid)->count();
+            $category = $this->model->where('id', $cid)->where('show_status', 1)->count();
             if($category == 0) {
                 $res = array('status' => 201, 'message' => 'category not found', 'result' => []);
             } else {
@@ -249,7 +254,7 @@ class CategoryController extends Controller
                 if($student > 0) {
                     $res = array('status' => 201, 'message' => 'Category Attached With Student, You Cannot Delete This', 'result' => []);
                 } else {
-                    $delete = $this->model->where('id', $cid)->delete();
+                    $delete = $this->model->where('id', $cid)->where('show_status', 1)->delete();
                     $batchdelete = $this->batchModel->where('cat_id', $cid)->delete();
                     if($delete) {
                         $res = array('status' => 200, 'message' => 'Category Delete Successfully', 'result' => []);

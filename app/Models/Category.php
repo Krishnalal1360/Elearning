@@ -14,7 +14,7 @@ class Category extends Model
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
     protected $fillable = [
-        'name', 'is_active'
+        'name', 'is_active', 'show_status'
     ];
     /**
      * Get the batch associated with the category.
