@@ -230,10 +230,10 @@ class StudentController extends Controller
                     $notification['updated_at'] = date('Y-m-d H:i:s');
                     Notification::create($notification);
                     if ($insert) {
-                        // try {
-                        //     $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
-                        // } catch (\Exception $e) {
-                        // }
+                        try {
+                            $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
+                        } catch (\Exception $e) {
+                        }
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 } else {
