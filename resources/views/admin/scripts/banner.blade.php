@@ -48,7 +48,7 @@ $(document).ready(function(){
             { data: 'action' },
         ],
         'columnDefs': [ {
-            'targets': [2], /* column index */
+            'targets': [4], /* column index */
             'orderable': false, /* true or false */
         }]
     });    
@@ -61,68 +61,93 @@ $(document).ready(function(){
         $('.form_input').css('border', '1px solid #e8ebf3'); 
         $('.form-control').css('border', '1px solid #e8ebf3');   
         $(".form_input").each(function (item) {
-            if($(this).val()=='') {
+            if($(this).val()=='') {                
                 err = 1;
                 $(this).css('border', '1px solid #f00');   
-                $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
+                $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');               
+                                   
             }  
         });    
         let allowedExtension = ['image/jpeg', 'image/jpg', 'image/png'];
-        let type = document.getElementById('banner_image').files[0].type;        
+        let type = document.getElementById('banner_image').files[0].type;    
+        let imageDimension = document.getElementById('banner_image').files[0]; 
+        var img = new Image();
+        img.src = window.URL.createObjectURL( imageDimension );
+        img.onload = function() {
+            var width = img.naturalWidth,height = img.naturalHeight;            
+            if(width >= 100 && height >= 100) {
+                    $('.banner_add_error').html('').hide();
+                if(allowedExtension.indexOf(type)>-1)
+                {       
+                    const form = document.getElementById('banner_add_frm');
+                    const formData = new FormData(form);   
 
-        if(allowedExtension.indexOf(type)>-1)
-        {          
-            if(err == 0) {
-                $.ajax({
-                    data : new FormData($('#banner_add_frm')[0]),
-                    url: banners_saveOrUpdate,
-                    type: "POST",
-                    headers: {
-                        'X-CSRF-TOKEN': csrf_token,
-                        '_token' : csrf_token
-                    }, 
-                    contentType: false,
-                    processData: false,    
-                    dataType: 'JSON',
-                    success:function (data) {
-                        if (data.status == 200) {
-                            Swal.fire({
-                            title: data.message,
-                            confirmButtonColor: '#3085d6',
-                            confirmButtonText: 'Ok'
-                            }).then((result) => {
-                                if (result.value) {
-                                    window.location.href= banners_list;
+                    if(err == 0) {
+                        $.ajax({
+                            data : formData,
+                            url: banners_saveOrUpdate,
+                            type: "POST",
+                            headers: {
+                                'X-CSRF-TOKEN': csrf_token,
+                                '_token' : csrf_token
+                            }, 
+                            contentType: false,
+                            processData: false,    
+                            dataType: 'json',
+                            success:function (data) {
+                                console.log("data");
+                                if (data.status == 200) {
+                                    Swal.fire({
+                                    title: data.message,
+                                    confirmButtonColor: '#3085d6',
+                                    confirmButtonText: 'Ok'
+                                    }).then((result) => {
+                                        if (result.value) {
+                                            window.location.href= banners_list;
+                                        }
+                                    })
+                                } else {
+                                    $('.banner_add_error').html(data.message);
+                                   // that.attr('disabled', false);
                                 }
-                            })
-                        } else {
-                            $('.banner_add_error').html(data.message);
-                           // that.attr('disabled', false);
-                        }
-                    }, error:function (data) { 
-                        $('.banner_add_error').html(data.message);                      
-                        //that.attr('disabled', false);           
+                            }, error:function (data) { 
+                                console.log(data);
+                                $('.banner_add_error').html(data.message);                      
+                                //that.attr('disabled', false);           
+                            }
+                        })                
+                    } else {
+                        //that.attr('disabled', false);
                     }
-                })                
+                }else{                    
+                    $('.banner_add_error').html('Please upload valid image format like .jpeg, .jpg, .png');
+                    return false;
+                }
             } else {
-                //that.attr('disabled', false);
+                $('.banner_add_error').html('Uploaded image has valid Height and Width.400X300').show();
             }
-        }else{
-            //that.attr('disabled', true);
-            $('.banner_add_error').html('Please upload valid image format like .jpeg, .jpg, .png');
-            return false;
         }
     })
 
     $("#banner_image").change(function() {    
         let allowedExtension = ['image/jpeg', 'image/jpg', 'image/png'];
         let type = document.getElementById('banner_image').files[0].type; 
-        if(allowedExtension.indexOf(type)>-1){
-            $('.add_banner').attr('disabled', false);
-        }else{
-            $('.add_banner').attr('disabled', true);
-        }  
-        
+        let imageDimension = document.getElementById('banner_image').files[0]; 
+        var img = new Image();
+        img.src = window.URL.createObjectURL( imageDimension );
+        img.onload = function() {
+            var width = img.naturalWidth, height = img.naturalHeight; 
+            if(width >= 100 && height >= 100) {
+                $('.banner_add_error').html('').hide();
+                if(allowedExtension.indexOf(type)>-1){
+                    $('.add_banner').attr('disabled', false);
+                }else{
+                    $('.add_banner').attr('disabled', true);
+                }  
+            } else {
+                $('.banner_add_error').html('Uploaded image has valid Height and Width.400X300').show();
+            }
+        };        
     });
 //==========================Banner Edit Start===============================//
     $('body').on('click', '.edit_banner', function(e) {
@@ -134,9 +159,11 @@ $(document).ready(function(){
         $('.form-control').css('border', '1px solid #e8ebf3');   
         $(".form_input").each(function (item) {
             if($(this).val()=='') {
-                err = 1;
-                $(this).css('border', '1px solid #f00');   
-                $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
+                if(item != 2){
+                    err = 1;
+                    $(this).css('border', '1px solid #f00');   
+                    $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');        
+                }           
             }  
         });         
         if(err == 0) {

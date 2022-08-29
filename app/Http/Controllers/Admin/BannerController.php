@@ -125,11 +125,15 @@ class BannerController extends Controller
             $sequence_number = $req->sequence_number;
             $status = $req->image_status;
             $edit_id = $req->edit_id;
+            if($edit_id == 0) {
             $banner_image_add_rules = [
-                'banner_image'    => 'required',
+                'banner_image'    => 'required|dimensions:min_width=250,min_height=500'                
+                ]; 
+            }
+            $banner_image_add_rules = [                
                 'sequence_number' => 'required',
                 'image_status' => 'required',
-                ];            
+                ];
             $validator = Validator::make($req->all(), $banner_image_add_rules);                
             if ($validator->fails()) {
                 $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
@@ -138,7 +142,6 @@ class BannerController extends Controller
             if($edit_id != '') {
                 if($edit_id == 0) {
                     $banner_sequence_count = $this->model->where('banner_sequence', $sequence_number)->count();
-                   // $banner_sequence_no = $this->model->orderBy('banner_sequence', 'desc')->first()->banner_sequence;
                    $banner_sequence_no = $this->model->orderBy('banner_sequence', 'desc')->first();
                     if($banner_sequence_count > 0) {
                         $response = ['status' => 201, 'message' => 'Banner sequence number already exist, last sequence number is '.$banner_sequence_no->banner_sequence, 'result' => [] ];
@@ -166,8 +169,10 @@ class BannerController extends Controller
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {                        
                         $response = array('status' => 200, 'message' => 'Banner Image uploaded successfully', 'result' => $insert);
+                        return response()->json($response);
                     } else {
                         $response = array('status' => 201, 'message' => 'no Banner image created', 'result' => []);
+                        return response()->json($response);
                     }
                 } else {
                     $banner = $this->model->where('id', $edit_id)->first();
@@ -188,6 +193,13 @@ class BannerController extends Controller
                                     }
                                 }
                             }
+                            $update_arr = [
+                            'banner_image' => $uniqueFileName,
+                            'banner_sequence' => $sequence_number,                                                                 
+                            'is_active' => $status,                   
+                        ];                        
+                        $update = $this->model->where('id', $edit_id)->update($update_arr);
+                        
                         }
                         if($req->sequence_number != $banner->banner_sequence){
                             $update_arr = [                            
@@ -203,18 +215,23 @@ class BannerController extends Controller
                         $update = $this->model->where('id', $edit_id)->update($update_arr);
                         if($update) {
                             $response = array('status' => 200, 'message' => 'Banner Image uploaded successfully', 'result' => $update);
+                            return response()->json($response);
                         } else {
                             $response = array('status' => 201, 'message' => 'no Banner image updated', 'result' => []);
+                            return response()->json($response);
                         }                        
                     } else {
                         $response = array('status' => 201, 'message' => 'no Banner image found', 'result' => []);
+                        return response()->json($response);
                     }
                 }
             } else {
                 $response = array('status' => 201, 'message' => 'value not found', 'result' => []);
+                return response()->json($response);
             }
         } else {
             $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
+            return response()->json($response);
         }
         return response()->json($response);
         die;

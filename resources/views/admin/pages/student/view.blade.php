@@ -13,7 +13,10 @@
             <!-- Add batch -->            
             <div class="card">
               <div class="card-header pt-5">
-                <h3>Personal Details</h3>
+                <h2>Personal Details</h2>
+                <div class="filter-group">
+                <a href="{{route('admin.student.edit', base64_encode($studentsData->id))}}"><button class="btn edit-btn fs-14"><i class="fa fa-pencil"></i> Edit</button></a>
+          </div>
               </div>
             <div class="card-body pt-3">
                 <div class="details-box mb-7">

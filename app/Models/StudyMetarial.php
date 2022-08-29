@@ -90,6 +90,6 @@ class StudyMetarial extends Model
         }else{
             return '';
         }       
-    }   
+    } 
 
 }

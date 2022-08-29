@@ -95,9 +95,8 @@ class StudyMaterialController extends Controller
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
                     $file_name = '';
-                    if(isset($output->pdf_file)){ 
-                        $url = $output->pdf_file;
-                        //$url = url('storage/studymaterials_pdf/'.$output->pdf_file);
+                    if(isset($output->pdf_file)){                         
+                        $url =  \Storage::url('studymaterials_pdf/'.$output->pdf_file);
                         $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
                        
                     }

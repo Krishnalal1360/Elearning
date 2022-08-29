@@ -74,6 +74,13 @@
                     <label for="pdf_file" class="form-label">Upload Pdf <span class="text-danger">*</span></label>
                     <input type="file" accept="application/pdf"  name="pdf_file" id="pdf_file" class="form-control form_input" placeholder="Upload Pdf here..."  />
                     <p class="text-danger pdf_file" style="font-style: italic; font-size: small;"></p>
+                    @if($studymaterial->pdf_file !='')                    
+                    <div class="mt-2"> 
+                      <label for="pdf_file" class="form-label">Uploaded Pdf(s)</label>
+                      <a href="{{ \Storage::url('studymaterials_pdf/'.$studymaterial->pdf_file)  }}" target="_blank"><i class="fa fa-file-pdf-o" aria-hidden="true"></i></a>
+                    </div>
+                    @endif
+                    
                   </div>
                  
 
