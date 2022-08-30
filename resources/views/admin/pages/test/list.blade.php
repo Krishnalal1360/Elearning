@@ -54,4 +54,7 @@
 @endsection
 @section('scripts')
 @include('admin.scripts.test')
+<script type="text/javascript">
+  var testSeriesId = "{{$id}}";
+</script>
 @endsection
