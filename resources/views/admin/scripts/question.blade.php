@@ -85,7 +85,7 @@
                 editor = newEditor;
             })
             .catch(error => {
-                console.error(error);
+                console.log(error);
             });
 
         function uploadPlugin1(editor) {
