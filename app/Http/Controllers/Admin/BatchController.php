@@ -10,6 +10,12 @@ use App\Mail\EmployeeManagerCreate;
 use Carbon\Carbon;
 use App\Models\Batch;
 use App\Models\Category;
+use App\Models\Student;
+use App\Models\Subject;
+use App\Models\Chapter;
+use App\Models\Classs;
+use App\Models\Transaction;
+use App\Jobs\BatchValidityCheck;
 use Image;
 use File;
 use Hash;
@@ -23,24 +29,39 @@ class BatchController extends Controller
     /**
      * @var model
      * @var categoryModel
-
+     * @var studentModel
+     * @var classModel
+     * @var chapterModel
+     * @var transactionModel
      */
     protected $model;
     protected $categoryModel;
-    
+    protected $studentModel;
+    protected $subjectModel;
+    protected $classModel;
+    protected $chapterModel;
+    protected $transactionModel;
     /**
      * BatchController constructor.
      *
      * @param model $model
-     
+     * @param categoryModel $categoryModel
+     * @param studentModel $studentModel
+     * @param classModel $classModel
+     * @param subjectModel $subjectModel
+     * @param chapterModel $chapterModel
+     * @param transactionModel $transactionModel
      */
     public function __construct()
     {
         $this->model = new Batch;
+        $this->studentModel = new Student;
         $this->categoryModel = new Category;
-       
+        $this->classModel = new Classs;
+        $this->subjectModel = new Subject;
+        $this->chapterModel = new Chapter;
+        $this->transactionModel = new Transaction;
     }
-
     /**
      * BatchController list method.
      *
@@ -51,22 +72,17 @@ class BatchController extends Controller
             $draw = $req->draw;
             $row = $req->start;
             $rowperpage = $req->length; // Rows display per page
-
             $columnIndex = $req->order[0]['column']; // Column index
             $columnName = $req->columns[$columnIndex]['data'] ? $req->columns[$columnIndex]['data'] : 'id'; // Column name
-            // dd($columnName);
             $columnSortOrder = $req->order[0]['dir']; // asc or desc
-
             ## Total number of records without filtering
             $outputtotalRecord = $this->model
                                       ->leftJoin('categorys', 'categorys.id', '=', 'batchs.cat_id')
                                       ->get()
                                       ->count();
-
             ## Total number of record with filtering
             $outputtotalRecordwithFilter = $this->model
                                                 ->leftJoin('categorys', 'categorys.id', '=', 'batchs.cat_id');
-
             ## Fetch records
             $outputs = $this->model
                             ->select(DB::raw("batchs.*"))
@@ -74,205 +90,343 @@ class BatchController extends Controller
                             ->orderBy($columnName, $columnSortOrder)
                             ->skip($row)
                             ->take($rowperpage);
-
-            if($req->name_filter){
+            if($req->name_filter) {
                 $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('batch_name','LIKE', '%' . $req->name_filter . '%');
                 $outputs = $outputs->where('batch_name', 'LIKE', '%' . $req->name_filter . '%');
             }
-
             $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->get()->count();
             $outputs = $outputs->get();
-            // dd($outputs);
             $data = array();
-            if($outputs){
-                foreach($outputs as $output){
-                    if($output->is_active = 1) {
+            if($outputs) {
+                foreach($outputs as $output) {
+                    if($output->is_active == 1) {
                         $status = 'Active';
+                        $icon = '<i class="fa fa-toggle-on" style="color: #85bc3e"></i></a>';
                     } else {
                         $status = 'Inactive';
+                        $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
                     $data[] = array(
-                        "batch_name"=>$output->title,
+                        "batch_name"=>$output->batch_name,
                         "is_active"=>$status,                       
-                        "action"=>'<a href="'.route('admin.batch.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.'<a href="'.route('admin.batch.veiw', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.'<a href="'.route('admin.batch.status', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                                 '<a href="javascript:void(0)" class="batch_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
+                        "action"=>'<a href="'.route('admin.batch.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                        '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                        '<a href="javascript:void(0)" class="batch_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
+                        '<a href="javascript:void(0)" class="batch_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
                                 </div>
                               </div>',
 
                     );
                 }
             }
-
             $response = array(
                 "draw" => intval($draw),
                 "iTotalRecords" => $outputtotalRecord,
                 "iTotalDisplayRecords" => $outputtotalRecordwithFilter,
                 "aaData" => $data
             );
-            // dd($response);
             echo json_encode($response);die;
         }
         return view('admin.pages.batch.list');
     }
-
     /**
-     * BatchController blog add method.
+     * BatchController batch add method.
      *
      */
-
     public function add(Request $req)
     {
-        $category = $this->categoryModel->where('is_active', 1)->get();
+        $category = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
         return view('admin.pages.batch.add', compact('category'));
     }
-
-    public function blogSave(Request $req)
+    /**
+     * BatchController batch edit method.
+     *
+     */
+    public function edit(string $id)
     {
-       // dd($req);
+        $id = base64_decode($id);
+        $batch = $this->model->where('id', $id)->first();
+        $category = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
+        if($batch != null) {
+            return view('admin.pages.batch.edit', compact('category', 'batch'));
+        } else {
+            return redirect()->route('admin.batch.list');
+        } 
+    }
+    /**
+     * BatchController batch save and update method.
+     *
+     */
+    public function saveUpdate(Request $req)
+    {
         if ($req->post()) {
-            $title = $req->title;
-            $description = $req->description;
-            $link = $req->link;
-            $userfilename = '';
-                    if($req->file('blogimg')){
-                        if($req->file('blogimg')->isValid()){
-                            $userfile = $req->file('blogimg');
-                            if($userfile->getClientOriginalExtension() == 'jpeg' || $userfile->getClientOriginalExtension() == 'jpg' || $userfile->getClientOriginalExtension() == 'png'){
-                                $image_info = getimagesize($userfile);
-                                if($image_info){
-                                    // if($image_info[0] >= 250 && $image_info[1] >= 250){
-                                        $userfilename = 'blog'.time().'.'.$userfile->getClientOriginalExtension();
-                                        $path = 'blog';
-                                        $destination = public_path('admin/images/blog');
-                                        $upload_location = $path.'/'.$userfilename;
-                                        $img = Image::make($userfile->getRealPath());
+            $category = $req->category;
+            $batch_name = $req->batch_name;
+            $batch_description = $req->batch_description;
+            $start_date = $req->start_date;
+            $end_date = $req->end_date;
+            $paid_type = $req->paid_type;
+            $price = $req->price;
+            $discount_price = $req->discount_price;
+            $edit_id = $req->edit_id;
+            if($edit_id != '') {
+                if($edit_id == 0) {
+                    $insert_arr = [
+                        'cat_id' => $category,
+                        'batch_name' => $batch_name,                    
+                        'batch_desc' => $batch_description,                    
+                        'start_date' => date('Y-m-d', strtotime($start_date)),                    
+                        'end_date' => date('Y-m-d', strtotime($end_date)),  
+                        'paid_type' => $paid_type,                    
+                        'is_active' => 0,                    
+                    ];
+                    if($paid_type == 1) {
+                        $insert_arr['batch_price'] = $price;
+                        $insert_arr['batch_discount_price'] = $discount_price;
+                    }
+                    $filename = '';
+                    if($req->file('batch_image')) {
+                        if($req->file('batch_image')->isValid()){
+                            $file = $req->file('batch_image');
+                            if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                // $image_info = getimagesize($file);
+                                // if($image_info){
+                                //     if($image_info[0] >= 250 && $image_info[1] >= 250){
+                                        $filename = time().'.'.$file->getClientOriginalExtension();
+                                        $path = 'batch';
+                                        $destination = public_path('admin/images/batch');
+                                        $upload_location = $path.'/'.$filename;
+                                        $img = Image::make($file->getRealPath());
                                         $img->fit(250, 250, function ($constraint) {
                                             $constraint->aspectRatio();
-                                        })->save($destination.'/'.$userfilename);
+                                        })->save($destination.'/'.$filename);
+                                //     }
+                                // }
+                            }
+                        }
+                    }
+                    if($filename){
+                        $insert_arr['batch_image'] = $filename;
+                    }
+                    $insert = $this->model->create($insert_arr);  
+                    if($insert) {
+                        $requestArr = ['batch_id'=>$insert->id];
+                        BatchValidityCheck::dispatch($requestArr)
+                        ->delay(now()->addMinutes(2))
+                        ->onQueue('batch_insert');
+                        $response = [
+                                        'status' => 200, 
+                                        'message' => 'batch created successfully', 
+                                        'result' => $insert
+                                    ];
+                    } else {
+                        $response = array('status' => 201, 'message' => 'no batch created', 'result' => []);
+                    }
+                } else {
+                    $batch = $this->model->where('id', $edit_id)->first();
+                    if($batch != null) {
+                        $update_arr = [
+                            'cat_id' => $category,
+                            'batch_name' => $batch_name,                    
+                            'batch_desc' => $batch_description,                    
+                            'start_date' => date('Y-m-d', strtotime($start_date)),
+                            'end_date' => date('Y-m-d', strtotime($end_date)),  
+                            'paid_type' => $paid_type,                    
+                        ];
+                        if($paid_type == 1) {
+                            $update_arr['batch_price'] = $price;
+                            $update_arr['batch_discount_price'] = $discount_price;
+                        } else {
+                            $update_arr['batch_price'] = 0;
+                            $update_arr['batch_discount_price'] = 0;
+                        }
+                        $filename = '';
+                        if($req->file('batch_image')) {
+                            if($req->file('batch_image')->isValid()){
+                                $file = $req->file('batch_image');
+                                if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                    // $image_info = getimagesize($file);
+                                    // if($image_info){
+                                    //     if($image_info[0] >= 250 && $image_info[1] >= 250){
+                                            if(File::exists(public_path('admin/images/batch/'.$batch->batch_image))) {
+                                                //unlik uploaded file
+                                                @unlink(public_path('admin/images/batch/'.$batch->batch_image));
+                                            }
+                                            $filename = time().'.'.$file->getClientOriginalExtension();
+                                            $path = 'batch';
+                                            $destination = public_path('admin/images/batch');
+                                            $upload_location = $path.'/'.$filename;
+                                            $img = Image::make($file->getRealPath());
+                                            $img->fit(250, 250, function ($constraint) {
+                                                $constraint->aspectRatio();
+                                            })->save($destination.'/'.$filename);
+                                    //     }
                                     // }
                                 }
                             }
                         }
-                    }
-        
-                    
-                   // dd($insert_arr);
-                    $insert_arr = [
-                        'title' => $title,
-                        'admin_id' => Auth::guard('admin')->user()->id,
-                        'description' => $description,
-                        'link' => $link,
-                        'blog_file' =>'admin/images/blog/'.$userfilename,
-                        
-                    ];
-
-                     $insert = $this->model->create($insert_arr);
-                     $response = array('status' => 200, 'message' => 'blog created successfully', 'result' => $insert);
-            
-        }else{
-            $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
-        }
-
-        return response()->json($response);
-        die;
-    }
-
-    
-    public function viewblog($id)
-    {
-        if($id){
-            $bid = base64_decode($id);
-            $blog = $this->model->where('id', $bid)->first();
-            if($blog){
-              
-                return view('admin.pages.blog.editblog')
-                        ->withBlog($blog);
-                       
-            }else{
-                return redirect()->route('admin.broker.list');
-            }
-        }else{
-            return redirect()->route('admin.broker.list');
-        }        
-
-    }
-
-    public function updateblog(Request $req)
-    {
-       // dd($req);
-        if ($req->post()) {
-            $title = $req->title;
-            $description = $req->description;
-            $link = $req->link;
-            $userfilename = '';
-                    if($req->file('blogimg')){
-                        if($req->file('blogimg')->isValid()){
-                            $userfile = $req->file('blogimg');
-                            if($userfile->getClientOriginalExtension() == 'jpeg' || $userfile->getClientOriginalExtension() == 'jpg' || $userfile->getClientOriginalExtension() == 'png'){
-                                $image_info = getimagesize($userfile);
-                                if($image_info){
-                                    // if($image_info[0] >= 250 && $image_info[1] >= 250){
-                                        $userfilename = 'blog'.time().'.'.$userfile->getClientOriginalExtension();
-                                        $path = 'blog';
-                                        $destination = public_path('admin/images/blog');
-                                        $upload_location = $path.'/'.$userfilename;
-                                        $img = Image::make($userfile->getRealPath());
-                                        $img->fit(250, 250, function ($constraint) {
-                                            $constraint->aspectRatio();
-                                        })->save($destination.'/'.$userfilename);
-                                    // }
-                                }
+                        if($filename){
+                            $update_arr['batch_image'] = $filename;
+                        }
+                        $transaction = $this->transactionModel->where('batch_id', $edit_id)->where('is_validity', 1)->count();
+                        if($transaction > 0) {
+                            $response = [
+                                            'status' => 201, 
+                                            'message' => 'Batch Attached With Student, You Cannot Update This', 
+                                            'result' => []
+                                        ];
+                        } else {
+                            $update = $this->model->where('id', $edit_id)->update($update_arr);
+                            if($update) {
+                                $response = [
+                                                'status' => 200, 
+                                                'message' => 'batch updated successfully', 
+                                                'result' => $update
+                                            ];
+                            } else {
+                                $response = [
+                                                'status' => 201, 
+                                                'message' => 'no batch updated', 
+                                                'result' => []
+                                            ];
                             }
                         }
+                    } else {
+                        $response = [
+                                        'status' => 201, 
+                                        'message' => 'no batch found', 
+                                        'result' => []
+                                    ];
                     }
-        
-                    
-                   // dd($insert_arr);
-                    $insert_arr = [
-                        'title' => $title,
-                        //'admin_id' => Auth::guard('admin')->user()->id,
-                        'description' => $description,
-                        'link' => $link,
-                        'blog_file' =>'admin/images/blog/'.$userfilename,
-                        
-                    ];
-
-                     $update = $this->model->where('id',$req->edit_id)->update($insert_arr);
-                     $response = array('status' => 200, 'message' => 'blog update successfully', 'result' => $update);
-            
-        }else{
-            $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
+                }  
+            } else {
+                $response = [
+                                'status' => 201, 
+                                'message' => 'value not found', 
+                                'result' => []
+                            ];
+            }  
+        } else {
+            $response = ['
+                            status' => 201, 
+                            'message' => 'something is wrong', 
+                            'result' => []
+                        ];
         }
-
         return response()->json($response);
         die;
     }
-
-
-    public function delete(Request $req)
+    /**
+     * BatchController batch view method.
+     *
+     */
+    public function view($id)
     {
-    //	dd($req);
-        $bid = base64_decode($req->id);
-        if($bid){
-            $blog = $this->model->where('id', $bid)->count();
-            if($blog == 0){
-                $res = array('status' => 201, 'message' => 'blog not found', 'result' => []);
-            }else{
-                $delete = $this->model->where('id', $bid)->delete();
-                if($delete){
-                    $res = array('status' => 200, 'message' => 'blog delete successfully', 'result' => []);
-                }else{
-                    $res = array('status' => 201, 'message' => 'blog delete not successfully', 'result' => []);
+        $id = base64_decode($id);
+        $batch = $this->model->select(DB::raw("batchs.*, categorys.name"))->leftJoin('categorys', 'categorys.id', '=', 'batchs.cat_id')->where('batchs.id', $id)->first();
+        if($batch != null) {
+            return view('admin.pages.batch.view', compact('batch'));
+        } else {
+            return redirect()->route('admin.batch.list');
+        } 
+    }
+    /**
+     * BatchController batch status method.
+     *
+     */
+    public function status(Request $req)
+    {
+        $id = base64_decode($req->id);
+        $batch = $this->model->where('id', $id)->first();
+        if($batch != null) {
+            $student = $this->studentModel->where('batch_id', $id)->count();
+            if($student > 0) {
+                $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Change The Status', 'result' => []);
+            } else {
+                if($batch->is_active == 0) {
+                    $class = $this->classModel->where('batch_id', $id)->count();
+                    $transaction = $this->transactionModel->where('batch_id', $id)->where('is_validity', 1)->count();
+                    if($class == 0) {
+                        $res = array('status' => 201, 'message' => 'Please Add Atleast One Subject And Class To Change The Batch Status', 'result' => []);
+                        return response()->json($res);
+                        die;
+                    }
+                    if($transaction > 0) {
+                        $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
+                        return response()->json($res);
+                        die;
+                    }
+                    $update_arr = [
+                                      'is_active' => 1,                    
+                                  ];
+                } else {
+                    $update_arr = [
+                                      'is_active' => 0,                    
+                                  ];
+                }
+                $update = $this->model->where('id', $id)->update($update_arr);
+                if($update) {
+                    $res = [
+                               'status' => 200, 
+                               'message' => 'Batch Status Change Successfully', 
+                               'result' => $update
+                           ];
+                } else {
+                    $res = [
+                               'status' => 201, 
+                               'message' => 'Batch Status Not Change Successfully', 
+                               'result' => []
+                           ];
                 }
             }
-        }else{
-            return redirect()->route('admin.blog.bloglist');
+        } else {
+            return redirect()->route('admin.batch.list');
         }
-      
         return response()->json($res);
         die;
     }
-
-
-  
+    /**
+     * BatchController batch delete method.
+     *
+     */
+    public function delete(Request $req)
+    {
+        $bid = base64_decode($req->id);
+        if($bid) {
+            $batch = $this->model->where('id', $bid)->count();
+            if($batch == 0) {
+                $res = array('status' => 201, 'message' => 'batch not found', 'result' => []);
+            } else {
+                $transaction = $this->transactionModel->where('batch_id', $bid)->where('is_validity', 1)->count();
+                if($transaction > 0) {
+                    $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Delete This', 'result' => []);
+                } else {
+                    $delete = $this->model->where('id', $bid)->delete();
+                    if($delete) {
+                        $subject = $this->subjectModel->where('batch_id', $bid)->get();
+                        if(count($subject) > 0) {
+                            $this->subjectModel->where('batch_id', $bid)->delete();
+                        }
+                        foreach ($subject as $key => $value) {
+                            $chapter = $this->chapterModel->where('subject_id', $value->id)->count();
+                            if($chapter > 0) {
+                                $this->chapterModel->where('subject_id', $value->id)->delete();
+                            }
+                        }
+                        $class = $this->classModel->where('batch_id', $bid)->count();
+                        if($class > 0) {
+                            $this->classModel->where('batch_id', $bid)->delete();
+                        }
+                        $res = array('status' => 200, 'message' => 'Batch Delete Successfully', 'result' => []);
+                    } else {
+                        $res = array('status' => 201, 'message' => 'Batch Delete Not Successfully', 'result' => []);
+                    }
+                }
+            }
+        }else{
+            return redirect()->route('admin.batch.list');
+        }
+        return response()->json($res);
+        die;
+    }
 }

@@ -47,5 +47,6 @@
 	</div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/profile.js?v='.time())}}"></script>
+@include('admin.scripts.profile')
+<!-- <script type="text/javascript" src="{{asset('js/admin/profile.js?v='.time())}}"></script> -->
 @endsection

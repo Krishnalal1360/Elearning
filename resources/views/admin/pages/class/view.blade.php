@@ -1,0 +1,85 @@
+@extends('admin.layout.master')
+
+@section('content')
+<div class="app-content  my-3 my-md-5">
+	<div class="side-app">
+		<div class="page-header">
+			<ol class="breadcrumb">
+        <li class="breadcrumb-item" aria-current="page"><a href="{{route('admin.class.list')}}">Class Management</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Class View</li>
+			</ol>
+		</div>
+    
+      <!-- Table -->
+      <div class="card">
+        <div class="card-header pt-5">
+          <h2>Class Details</h2>
+          <div class="filter-group">
+            <a href="{{route('admin.class.edit', base64_encode($class->id))}}"><button class="btn edit-btn fs-14"><i class="fa fa-pencil"></i> Edit</button></a>
+          </div>
+        </div>
+        <div class="card-body pt-3">
+          <div class="details-box mb-7">
+            <div class="row">
+              <div class="col-lg-6">
+                <ul class="details-list">
+                  <li>
+                    <label>Class Name</label>
+                    <span>{{$class->class_name}}</span>
+                  </li>
+
+                  <li>
+                    <label>Batch Name</label>
+                    <span>{{$class->getBatch->batch_name}}</span>
+                  </li>
+
+                  <li>
+                    <label>Subject Name</label>
+                    <span>{{$class->getSubject->subject_name}}</span>
+                  </li>
+
+                  <li>
+                    <label>Chapter Name</label>
+                    <span>{{$class->getChapter->chapter_name}}</span>
+                  </li>
+
+                  <li>
+                    <label>Class Date</label>
+                    <span>{{date('d-m-Y', strtotime($class->class_date_time))}}</span>
+                  </li>
+
+                  <li>
+                    <label>Class Time</label>
+                    <span>{{date('h:i a', strtotime($class->class_date_time))}}</span>
+                  </li>
+
+                  <li>
+                    <label>Class Join Link</label>
+                    <span>{{$class->class_link}}</span>
+                  </li>
+
+                  <li>
+                    <label>Status</label>
+                    <span>
+                      @if($class->is_active == 1)
+                        Active
+                      @else
+                        Inactive
+                      @endif
+                    </span>
+                  </li>               
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-footer">
+            <a href="{{route('admin.class.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Back</a>
+          </div>
+        </div>
+      <!--// MAIN BODY CONTENT -->
+  </div>
+</div>
+@endsection
+@section('scripts')
+@endsection

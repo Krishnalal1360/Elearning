@@ -35,5 +35,9 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URL'),
     ],
+    'sitesettings' => [
+        'from_mail' => env('FROM_MAIL'),
+        'company_name' => env('COMPANY_NAME'),
+    ],
 
 ];

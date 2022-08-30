@@ -17,7 +17,7 @@
                 <div class="row">
                   <div class="form-group col-lg-6">
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
-                    <select name="category_type_id" class="js-ExamType form-control form_input">
+                    <select name="category" class="js-ExamType form-control form_input category1">
                       <option value="">Select Category</option>
                       @if($category)
                         @foreach($category as $category)
@@ -25,50 +25,64 @@
                         @endforeach
                       @endif
                     </select>
-                    <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
+                    <p class="text-danger category" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Batch Name <span class="text-danger">*</span></label>
-                    <input type="text" name="batch_name" class="form-control form_input" placeholder="Batch Name"/>
+                    <input type="text" name="batch_name" class="form-control form_input batch_name1" placeholder="Batch Name"/>
                     <p class="text-danger batch_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-12">
                     <label for="batchName" class="form-label">Batch Description <span class="text-danger">*</span></label>
-                    <textarea name="batch_desc" class="form-control form_input"></textarea>
-                    <p class="text-danger batch_desc" style="font-style: italic; font-size: small;"></p>
+                    <textarea name="batch_description" class="form-control form_input batch_description1"></textarea>
+                    <p class="text-danger batch_description" style="font-style: italic; font-size: small;"></p>
                   </div>
 
-                  <div class="form-group col-lg-4">
+                  <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Start Date <span class="text-danger">*</span></label>
                     <input type="text" name="start_date" class="form-control form_input" placeholder="DD-MM-YYYY" id="start_date" />
                     <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
                   </div>
 
-                  <div class="form-group col-lg-4">
+                  <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">End Date <span class="text-danger">*</span></label>
-                    <input type="text" name="end_date" class="form-control form_input" placeholder="DD-MM-YYYY" id="end_date" />
+                    <input type="text" name="end_date" class="form-control form_input end_date1" placeholder="DD-MM-YYYY" id="end_date" />
                     <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                   </div>
+                  
+                  <div class="form-group col-lg-6 paidt">
+                    <label for="employeeName" class="form-label">Paid Type <span class="text-danger">*</span></label>
+                    <select name="paid_type" class="js-ExamType form-control form_input paid_type">
+                      <option value="0">Free</option>
+                      <option value="1">Paid</option>
+                    </select>
+                  </div>
 
-                  <div class="form-group col-lg-4">
+                  <div class="form-group col-lg-4 paid" style="display: none;">
                     <label for="batchName" class="form-label">Price <span class="text-danger">*</span></label>
-                    <input type="text" name="price" class="form-control form_input price" placeholder="price" />
+                    <input type="text" name="price" class="form-control price1" placeholder="Price" />
                     <p class="text-danger price" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
+                  <div class="form-group col-lg-4 paid" style="display: none;">
+                    <label for="batchName" class="form-label">Discount Price</label>
+                    <input type="text" name="discount_price" class="form-control discount_price1" placeholder="Discount Price" />
+                    <p class="text-danger discount_price" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="col-lg-6">
                     <div class="row">
                       <div class="col-lg-6">
                         <div class="package-image">
-                          <label for="" class="form-label">Add Image</label>
+                          <label for="" class="form-label">Add Image (click the box for select image)</label>
                           <div class="row">
                             <div class="col-md-6 col-lg-6">
                               <div class="form-group">
                                 <label class="img-wrapper" for="logo_upload">
                                   <img src="{{asset('admin/images/no-picture.png')}}" alt=""/>
-                                  <input type="file" class="d-none " name="avatar" id="logo_upload">
+                                  <input type="file" class="d-none " name="batch_image" id="logo_upload">
                                 </label>
                               </div>
                             </div>
@@ -92,21 +106,63 @@
                     </div>
 
                   </div>
-
+                  <input type="hidden" name="edit_id" value="0">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger batch_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
-                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_brand">Create</button>
+                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_batch">Create</button>
                     <a href="{{route('admin.batch.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>
 
               </div>
             </div>
             </div>
-            <!-- //Add test practice set -->
+            <!-- //Add batch -->
             <!--// MAIN BODY CONTENT -->
 		</div>
 	</div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script>
+@include('admin.scripts.batch')
+<!-- <script type="text/javascript" src="{{asset('js/admin/batch.js?v='.time())}}"></script> -->
+<script type="text/javascript">
+  $("#start_date").datepicker({ 
+      dateFormat: 'dd-mm-yy',
+      minDate: 0, 
+      changeMonth: true,
+      changeYear: true,
+      todayHighlight: true,
+  }).on( "change", function() {
+    $("#end_date").datepicker( "option", "minDate", getDays( this ) );
+  });
+
+  $("#end_date").datepicker({ 
+      dateFormat: 'dd-mm-yy',
+      minDate: 9, 
+      changeMonth: true,
+      changeYear: true,
+      todayHighlight: true,
+  }).on( "change", function() {
+    // console.log(getDate( this ));
+    $("#start_date").datepicker( "option", "maxDate", getDays( this ) );
+  });
+
+  function getDays( element ) {
+    var date;
+    try {
+        var date1 = element.value;
+        var newdate = date1.split("-").reverse().join("-");
+        date1 = new Date(newdate);
+        date2 = new Date();
+        var milli_secs = date1.getTime() - date2.getTime();
+        console.log(milli_secs);
+        // Convert the milli seconds to Days 
+        var days = milli_secs / (1000 * 3600 * 24);
+        var days = Math.round(Math.abs(days))
+        date = days;
+    } catch( error ) {
+      date = null;
+    }
+    return date;
+  }
+</script>
 @endsection

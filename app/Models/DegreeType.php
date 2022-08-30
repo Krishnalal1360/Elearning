@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class DegreeType extends Model
+{
+    use HasFactory;       
+    protected $table = 'degree_types';
+
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'updated_at';
+    
+    protected $fillable = [
+        'degree_name'
+    ];
+    /**
+     * Get the student associated with the degree type.
+     */
+    public function getStudent() 
+    {
+        return $this->hasMany('App\Models\Student', 'degree_type_id', 'id');
+    }
+     /**
+     * Get the student associated with the batch api.
+     */
+    public function getStudentApi()
+    {
+        return $this->hasMany('App\Models\Student', 'batch_id', 'id')->where('isactive',1);
+    }
+}
