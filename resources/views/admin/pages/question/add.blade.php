@@ -1,5 +1,10 @@
 @extends('admin.layout.master')
-
+<style>
+  .ck-content ul {
+	list-style-type: disc;
+  padding: 10px;
+}
+</style>
 @section('content')
 <div class="app-content  my-3 my-md-5">
 				<div class="side-app">
@@ -21,6 +26,7 @@
                     <label for="batchName" class="form-label">Question <span class="text-danger">*</span></label>
                     <textarea name="question" class="form-control question1" placeholder="Question" rows="10" cols="30" id="question"></textarea>
                     <p class="text-danger question" style="font-style: italic; font-size: small;"></p>
+                    <span class="text-danger text-left" id="description-error"></span>{{-- ckeditor imageupload validation error div --}}
                   </div>
 
                   <div class="form-group col-lg-6">

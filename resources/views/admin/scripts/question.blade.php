@@ -50,6 +50,33 @@
         //==========================Question Add Start===============================//
         let editor;
         let editorData;
+        ClassicEditor.defaultConfig = {
+      toolbar: {
+        items: [
+          'heading',
+          '|',
+          'bold',
+          'italic',
+          '|',
+          'bulletedList',
+          'numberedList',
+          '|',
+          'imageUpload',
+          '|',
+          'undo',
+          'redo'
+        ]
+      },
+      image: {
+        toolbar: [
+          'imageStyle:full',
+          'imageStyle:side',
+          '|',
+          'imageTextAlternative'
+        ]
+      },
+      language: 'en'
+    };
         ClassicEditor
             .create(document.querySelector('#question'), {
                 extraPlugins: [uploadPlugin1],
@@ -65,14 +92,33 @@
             editor.plugins.get("FileRepository").createUploadAdapter = (
                 loader
             ) => {
-                return uploadAdapter(loader);
+                return uploadAdapter(loader, 'description-error');
             };
         }
-        const uploadAdapter = (loader) => {
+        const checkIfFileisValid = (file, errorDivId) => {
+            if ((file.type === 'image/png' || file.type === 'image/jpg' || file.type === 'image/jpeg') &&
+                file.size <
+                5242880) {
+                return true;
+            }
+            document.getElementById(errorDivId).innerText =
+                'Image must be less than 5mb and type must be png,jpg or jpeg.';
+            setTimeout(() => {
+                document.getElementById(errorDivId).innerText = '';
+            }, 5000);
+            return false;
+        }
+        const uploadAdapter = (loader,errorDivId) => {
             return {
                 upload: () => {
                     return new Promise((resolve, reject) => {
                         loader.file.then((file) => {
+                            let isFileValid = checkIfFileisValid(file, errorDivId);
+                            if (!isFileValid) {
+                                resolve({
+                                    default: ''
+                                });
+                            }
                             let formData = getFormData(file);
                             jQuery.ajax({
                                 url: "{{ route('admin.test_series.test.question.qestionckImageUpload') }}",
@@ -121,7 +167,7 @@
                         .replace('_', ' ').replace('[]', ' ') + ' is required');
                 }
             });
-            if(editor.getData() == '') {
+            if (editor.getData() == '') {
                 err = 1;
                 $('.question1').css('border', '1px solid #f00');   
                 $('.question').html('question is required');  
@@ -146,8 +192,12 @@
                 $('.option4').css('border', '1px solid #f00'); 
                 $('.option_4').html('option 4 is required');
             }
+                $('.question1').css('border', '1px solid #f00');
+                $('.question').html('question is required');
+            }
+            // console.log(editor.getData(), 'h')
             var formData = new FormData($('#question_add_frm')[0]);
-            formData.append("question", editor.getData()); 
+            formData.append("question", editor.getData());
             // formData.append("question", ques.getData());    
             if (err == 0) {
                 $.ajax({
