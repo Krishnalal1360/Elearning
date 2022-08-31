@@ -92,4 +92,11 @@ class Batch extends Model
     {
         return $this->hasMany('App\Models\Transaction', 'batch_id', 'id')->where('paid_type', 1)->where('is_validity', 1);
     }
+    /**
+     * Get the payment type associated with the batch.
+     */
+    public function getPaymentType()
+    {
+        return $this->hasMany('App\Models\BatchPaymentType', 'batch_id', 'id');
+    }
 }

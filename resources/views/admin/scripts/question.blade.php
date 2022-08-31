@@ -192,6 +192,7 @@
                 $('.option4').css('border', '1px solid #f00'); 
                 $('.option_4').html('option 4 is required');
             }
+            if($.trim($('.question1').val()) == '') {
                 $('.question1').css('border', '1px solid #f00');
                 $('.question').html('question is required');
             }

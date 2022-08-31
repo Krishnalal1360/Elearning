@@ -15,6 +15,8 @@ use App\Models\Subject;
 use App\Models\Chapter;
 use App\Models\Classs;
 use App\Models\Transaction;
+use App\Models\SitePaymentType;
+use App\Models\BatchPaymentType;
 use App\Jobs\BatchValidityCheck;
 use Image;
 use File;
@@ -32,6 +34,8 @@ class BatchController extends Controller
      * @var studentModel
      * @var classModel
      * @var chapterModel
+     * @var sitePaymentTypeModel
+     * @var batchPaymentTypeModel
      * @var transactionModel
      */
     protected $model;
@@ -40,6 +44,8 @@ class BatchController extends Controller
     protected $subjectModel;
     protected $classModel;
     protected $chapterModel;
+    protected $sitePaymentTypeModel;
+    protected $batchPaymentTypeModel;
     protected $transactionModel;
     /**
      * BatchController constructor.
@@ -50,6 +56,8 @@ class BatchController extends Controller
      * @param classModel $classModel
      * @param subjectModel $subjectModel
      * @param chapterModel $chapterModel
+     * @param sitePaymentTypeModel $sitePaymentTypeModel
+     * @param batchPaymentTypeModel $batchPaymentTypeModel
      * @param transactionModel $transactionModel
      */
     public function __construct()
@@ -60,6 +68,8 @@ class BatchController extends Controller
         $this->classModel = new Classs;
         $this->subjectModel = new Subject;
         $this->chapterModel = new Chapter;
+        $this->sitePaymentTypeModel = new SitePaymentType;
+        $this->batchPaymentTypeModel = new BatchPaymentType;
         $this->transactionModel = new Transaction;
     }
     /**
@@ -147,8 +157,14 @@ class BatchController extends Controller
         $id = base64_decode($id);
         $batch = $this->model->where('id', $id)->first();
         $category = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
+        $live = $this->sitePaymentTypeModel->where('slug', 'live')->first();
+        $video = $this->sitePaymentTypeModel->where('slug', 'video')->first();
+        $live_video = $this->sitePaymentTypeModel->where('slug', 'live_video')->first();
+        $batch_payment_live = $this->batchPaymentTypeModel->where('batch_id', $id)->where('site_payment_type_id', $live->id)->first();
+        $batch_payment_video = $this->batchPaymentTypeModel->where('batch_id', $id)->where('site_payment_type_id', $video->id)->first();
+        $batch_payment_live_video = $this->batchPaymentTypeModel->where('batch_id', $id)->where('site_payment_type_id', $live_video->id)->first();
         if($batch != null) {
-            return view('admin.pages.batch.edit', compact('category', 'batch'));
+            return view('admin.pages.batch.edit', compact('category', 'batch', 'batch_payment_live', 'batch_payment_video', 'batch_payment_live_video'));
         } else {
             return redirect()->route('admin.batch.list');
         } 
@@ -169,6 +185,9 @@ class BatchController extends Controller
             $price = $req->price;
             $discount_price = $req->discount_price;
             $edit_id = $req->edit_id;
+            $live = $this->sitePaymentTypeModel->where('slug', 'live')->first();
+            $video = $this->sitePaymentTypeModel->where('slug', 'video')->first();
+            $live_video = $this->sitePaymentTypeModel->where('slug', 'live_video')->first();
             if($edit_id != '') {
                 if($edit_id == 0) {
                     $insert_arr = [
@@ -210,6 +229,33 @@ class BatchController extends Controller
                     }
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
+                        $insert_live_arr = [];
+                        $insert_video_arr = [];
+                        $insert_live_video_arr = [];
+                        if($live != null) {
+                            $insert_live_arr['batch_id'] = $insert->id;
+                            $insert_live_arr['site_payment_type_id'] = $live->id;
+                            $insert_live_arr['monthly'] = $req->live_class_monthly;
+                            $insert_live_arr['half_yearly'] = $req->live_class_half_yearly;
+                            $insert_live_arr['yearly'] = $req->live_class_yearly;
+                            $this->batchPaymentTypeModel->create($insert_live_arr);
+                        }
+                        if($video != null) {
+                            $insert_video_arr['batch_id'] = $insert->id;
+                            $insert_video_arr['site_payment_type_id'] = $video->id;
+                            $insert_video_arr['monthly'] = $req->video_monthly;
+                            $insert_video_arr['half_yearly'] = $req->video_half_yearly;
+                            $insert_video_arr['yearly'] = $req->video_yearly;
+                            $this->batchPaymentTypeModel->create($insert_video_arr);
+                        }
+                        if($live_video != null) {
+                            $insert_live_video_arr['batch_id'] = $insert->id;
+                            $insert_live_video_arr['site_payment_type_id'] = $live_video->id;
+                            $insert_live_video_arr['monthly'] = $req->live_class_video_monthly;
+                            $insert_live_video_arr['half_yearly'] = $req->live_class_video_half_yearly;
+                            $insert_live_video_arr['yearly'] = $req->live_class_video_yearly_hidden;
+                            $this->batchPaymentTypeModel->create($insert_live_video_arr);
+                        }  
                         $requestArr = ['batch_id'=>$insert->id];
                         BatchValidityCheck::dispatch($requestArr)
                         ->delay(now()->addMinutes(2))
@@ -278,6 +324,49 @@ class BatchController extends Controller
                         } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
+                                $update_live_arr = [];
+                                $update_video_arr = [];
+                                $update_live_video_arr = [];
+                                if($live != null) {
+                                    $update_live_arr['batch_id'] = $edit_id;
+                                    $update_live_arr['site_payment_type_id'] = $live->id;
+                                    $update_live_arr['monthly'] = $req->live_class_monthly;
+                                    $update_live_arr['half_yearly'] = $req->live_class_half_yearly;
+                                    $update_live_arr['yearly'] = $req->live_class_yearly;
+                                    $live_check =  $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $live->id)->count();
+                                    if($live_check > 0) {
+                                        $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $live->id)->update($update_live_arr);
+                                    } else {
+                                        $this->batchPaymentTypeModel->create($update_live_arr);
+                                    } 
+                                }
+                                if($video != null) {
+                                    $update_video_arr['batch_id'] = $edit_id;
+                                    $update_video_arr['site_payment_type_id'] = $video->id;
+                                    $update_video_arr['monthly'] = $req->video_monthly;
+                                    $update_video_arr['half_yearly'] = $req->video_half_yearly;
+                                    $update_video_arr['yearly'] = $req->video_yearly;
+                                    $video_check =  $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $video->id)->count();
+                                    if($video_check > 0) {
+                                        $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $video->id)->update($update_video_arr);
+                                    } else {
+                                        $this->batchPaymentTypeModel->create($update_video_arr);
+                                    }
+                                    
+                                }
+                                if($live_video != null) {
+                                    $update_live_video_arr['batch_id'] = $edit_id;
+                                    $update_live_video_arr['site_payment_type_id'] = $live_video->id;
+                                    $update_live_video_arr['monthly'] = $req->live_class_video_monthly;
+                                    $update_live_video_arr['half_yearly'] = $req->live_class_video_half_yearly;
+                                    $update_live_video_arr['yearly'] = $req->live_class_video_yearly_hidden;
+                                    $live_video_check =  $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $live_video->id)->count();
+                                    if($live_video_check > 0) {
+                                        $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $live_video->id)->update($update_live_video_arr);
+                                    } else {
+                                        $this->batchPaymentTypeModel->create($update_live_video_arr);
+                                    }
+                                }
                                 $response = [
                                                 'status' => 200, 
                                                 'message' => 'batch updated successfully', 
@@ -324,8 +413,14 @@ class BatchController extends Controller
     {
         $id = base64_decode($id);
         $batch = $this->model->select(DB::raw("batchs.*, categorys.name"))->leftJoin('categorys', 'categorys.id', '=', 'batchs.cat_id')->where('batchs.id', $id)->first();
+        $live = $this->sitePaymentTypeModel->where('slug', 'live')->first();
+        $video = $this->sitePaymentTypeModel->where('slug', 'video')->first();
+        $live_video = $this->sitePaymentTypeModel->where('slug', 'live_video')->first();
+        $batch_payment_live = $this->batchPaymentTypeModel->where('batch_id', $id)->where('site_payment_type_id', $live->id)->first();
+        $batch_payment_video = $this->batchPaymentTypeModel->where('batch_id', $id)->where('site_payment_type_id', $video->id)->first();
+        $batch_payment_live_video = $this->batchPaymentTypeModel->where('batch_id', $id)->where('site_payment_type_id', $live_video->id)->first();
         if($batch != null) {
-            return view('admin.pages.batch.view', compact('batch'));
+            return view('admin.pages.batch.view', compact('batch', 'batch_payment_live', 'batch_payment_video', 'batch_payment_live_video'));
         } else {
             return redirect()->route('admin.batch.list');
         } 

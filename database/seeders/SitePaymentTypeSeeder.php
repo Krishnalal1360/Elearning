@@ -17,24 +17,18 @@ class SitePaymentTypeSeeder extends Seeder
         // Insert some stuff
         DB::table('site_payment_types')->insert(
             array(
-                [
-                 'name' => 'Live',
-            	 'monthly'=> 50,
-            	 'half_yearly'=> 250,
-            	 'annual'=> 500
-            	],
-            	[
-                 'name' => 'Live + Video',
-            	 'monthly'=> 100,
-            	 'half_yearly'=> 500,
-            	 'annual'=> 1000
-            	],
-            	[
-                 'name' => 'Video',
-            	 'monthly'=> 50,
-            	 'half_yearly'=> 250,
-            	 'annual'=> 500
-            	],
+                [ 
+                    'name' => 'Live',
+                    'slug' => 'live'
+                ],
+            	[ 
+                    'name' => 'Live + Video',
+                    'slug' => 'live_video' 
+                ],
+            	[ 
+                    'name' => 'Video',
+                    'slug' => 'video'
+                ],
             )
         );
     }

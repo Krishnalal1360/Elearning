@@ -99,6 +99,8 @@ $(document).ready(function(){
           that.val(price.toFixed(2)); 
           return false; 
         }
+        $('.live_class_video_yearly1').val($(this).val());
+        $('.live_class_video_yearly_hidden').val($(this).val());
     });
     $('.discount_price1').keypress(function(e) {
         $('.'+$(this).attr('name')).html('');
@@ -111,6 +113,8 @@ $(document).ready(function(){
             $('.price1').css('border', '1px solid #f00');
             $('.price').html('Please Insert Price First');
             $(this).val('');
+            $('.live_class_video_yearly1').val('');
+            $('.live_class_video_yearly_hidden').val('');
             return false;
         }
         if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57) && (e.which != 46 || $(this).val().indexOf('.') != -1)) {
@@ -138,7 +142,31 @@ $(document).ready(function(){
             $(this).css('border', '1px solid #f00');
             $('.'+$(this).attr('name')).html('Batch Discount Price Should Be Less From Batch Price'); 
             $(this).val('');
+            $('.live_class_video_yearly1').val('');
+            $('.live_class_video_yearly_hidden').val('');
             return false; 
+        }
+        $('.live_class_video_yearly1').val($(this).val());
+        $('.live_class_video_yearly_hidden').val($(this).val());
+    });
+    $('body').on('keypress', '.live_class_monthly1, .live_class_half_yearly1, .live_class_yearly1, .video_monthly1, .video_half_yearly1, .video_yearly1, .live_class_video_monthly1, .live_class_video_half_yearly1, .live_class_video_yearly1', function(e) {
+        $('.'+$(this).attr('name')).html('');
+        $(this).css('border', '1px solid #e8ebf3');
+        if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57) && (e.which != 46 || $(this).val().indexOf('.') != -1)) {
+            e.preventDefault();
+            var that = $(this);
+            err = 1;
+            $(this).css('border', '1px solid #f00');
+            $('.'+$(this).attr('name')).html('Price Should Be Digit');
+            return false;
+        }
+        var number = ($(this).val().split('.'));
+        if (number[1].length > 1) {
+          e.preventDefault();
+          err = 1;
+          var price = parseFloat(that.val()) || 0;
+          that.val(price.toFixed(2)); 
+          return false; 
         }
     });
     $('body').on('keyup', '.batch_description1', function() {
@@ -181,15 +209,24 @@ $(document).ready(function(){
         var err = 0;
         var that = $(this);
         that.attr('disabled', true);
+        var count = 0;
         $('.form_input').css('border', '1px solid #e8ebf3'); 
         $('.form-control').css('border', '1px solid #e8ebf3');   
         $(".form_input").each(function (item) {
             if($(this).val()=='') {
+                if($(this).hasClass('accod')) {
+                    count++;
+                }
                 err = 1;
                 $(this).css('border', '1px solid #f00');   
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
-        });         
+        }); 
+        if(count > 0) {
+            if($('.accordion-toggle').hasClass('collapsed')) {
+                $('.accordion-toggle').click();
+            }
+        }        
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#batch_add_frm')[0]),
@@ -231,17 +268,26 @@ $(document).ready(function(){
     $('body').on('click', '.edit_batch', function(e) {
         e.preventDefault();
         var err = 0;
+        var count = 0;
         var that = $(this);
         that.attr('disabled', true);
         $('.form_input').css('border', '1px solid #e8ebf3'); 
         $('.form-control').css('border', '1px solid #e8ebf3');   
         $(".form_input").each(function (item) {
             if($(this).val()=='') {
+                if($(this).hasClass('accod')) {
+                    count++;
+                }
                 err = 1;
                 $(this).css('border', '1px solid #f00');   
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
-        });         
+        });
+        if(count > 0) {
+            if($('.accordion-toggle').hasClass('collapsed')) {
+                $('.accordion-toggle').click();
+            }
+        }          
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#batch_edit_frm')[0]),
