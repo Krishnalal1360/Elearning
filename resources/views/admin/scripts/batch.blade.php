@@ -49,11 +49,13 @@ $(document).ready(function(){
         if(type == 1){
             $('.paid').show();
             $('.price1').addClass('form_input');
+            $('.accod').addClass('form_input');
             $('.paidt').removeClass('col-lg-6');
             $('.paidt').addClass('col-lg-4');
         }else{
             $('.paid').hide();
             $('.price1').removeClass('form_input');
+            $('.accod').removeClass('form_input');
             $('.paidt').removeClass('col-lg-4');
             $('.paidt').addClass('col-lg-6');
         }
@@ -91,17 +93,50 @@ $(document).ready(function(){
             $('.'+$(this).attr('name')).html('Price Should Be Digit');
             return false;
         }
-        var number = ($(this).val().split('.'));
-        if (number[1].length > 1) {
-          e.preventDefault();
-          err = 1;
-          var price = parseFloat(that.val()) || 0;
-          that.val(price.toFixed(2)); 
-          return false; 
+        if($(this).val().indexOf('.') != -1) {
+            var number = ($(this).val().split('.'));
+            if (number[1].length > 1) {
+              e.preventDefault();
+              err = 1;
+              var price = parseFloat(that.val()) || 0;
+              that.val(price.toFixed(2)); 
+              return false; 
+            }
         }
-        $('.live_class_video_yearly1').val($(this).val());
-        $('.live_class_video_yearly_hidden').val($(this).val());
     });
+    $('.price1').keyup(function(e) {
+        var timeout;
+        var delay = 1000;
+        var that = $(this);
+        e.preventDefault();
+        if(timeout) {
+            clearTimeout(timeout);
+        }
+        timeout = setTimeout(function() {
+            var input_value = that.val();
+            var discount_price = $('.discount_price1').val();
+            if(e.which != 8) {
+                myFunction(input_value, discount_price);
+            }
+            if(discount_price == '') {
+                $('.live_class_video_yearly1').val(input_value);
+                $('.live_class_video_yearly_hidden').val(input_value);
+            } else {
+                $('.live_class_video_yearly1').val(discount_price);
+                $('.live_class_video_yearly_hidden').val(discount_price);
+            }
+        }, delay);
+    });
+    function myFunction(input_value, discount_price) {
+        if(parseInt(discount_price) >= parseInt(input_value)){
+            $('.price1').css('border', '1px solid #f00');
+            $('.price').html('Batch Price Should Be Grater Thab Batch Discount Price'); 
+            $('.price1').val('');
+            $('.live_class_video_yearly1').val('');
+            $('.live_class_video_yearly_hidden').val('');
+            return false; 
+        }
+    }
     $('.discount_price1').keypress(function(e) {
         $('.'+$(this).attr('name')).html('');
         $(this).css('border', '1px solid #e8ebf3');
@@ -124,14 +159,16 @@ $(document).ready(function(){
             $('.'+$(this).attr('name')).html('Batch Discount Price Should Be Digit');
             return false;
         }   
-        var number = ($(this).val().split('.'));
-        if (number[1].length > 1) {
-          e.preventDefault();
-          err = 1;
-          var price = parseFloat(input_value) || 0;
-          $('.'+$(this).attr('name')).val(price.toFixed(2)); 
-          return false; 
-        }                          
+        if($(this).val().indexOf('.') != -1) {
+            var number = ($(this).val().split('.'));
+            if (number[1].length > 1) {
+              e.preventDefault();
+              err = 1;
+              var price = parseFloat(input_value) || 0;
+              $('.'+$(this).attr('name')).val(price.toFixed(2)); 
+              return false; 
+            }  
+        }                        
     });
     $('.discount_price1').keyup(function(e) {
         var input_value = this.value;
@@ -146,8 +183,13 @@ $(document).ready(function(){
             $('.live_class_video_yearly_hidden').val('');
             return false; 
         }
-        $('.live_class_video_yearly1').val($(this).val());
-        $('.live_class_video_yearly_hidden').val($(this).val());
+        if(input_value != '') {
+            $('.live_class_video_yearly1').val($(this).val());
+            $('.live_class_video_yearly_hidden').val($(this).val());
+        } else {
+            $('.live_class_video_yearly1').val(price);
+            $('.live_class_video_yearly_hidden').val(price);
+        } 
     });
     $('body').on('keypress', '.live_class_monthly1, .live_class_half_yearly1, .live_class_yearly1, .video_monthly1, .video_half_yearly1, .video_yearly1, .live_class_video_monthly1, .live_class_video_half_yearly1, .live_class_video_yearly1', function(e) {
         $('.'+$(this).attr('name')).html('');
@@ -160,14 +202,182 @@ $(document).ready(function(){
             $('.'+$(this).attr('name')).html('Price Should Be Digit');
             return false;
         }
-        var number = ($(this).val().split('.'));
-        if (number[1].length > 1) {
-          e.preventDefault();
-          err = 1;
-          var price = parseFloat(that.val()) || 0;
-          that.val(price.toFixed(2)); 
-          return false; 
+        if($(this).val().indexOf('.') != -1) {
+            var number = ($(this).val().split('.'));
+            if (number[1].length > 1) {
+              e.preventDefault();
+              err = 1;
+              var price = parseFloat(that.val()) || 0;
+              that.val(price.toFixed(2)); 
+              return false; 
+            }
         }
+    });
+    $('body').on('keyup', '.live_class_monthly1, .live_class_half_yearly1, .live_class_yearly1, .video_monthly1, .video_half_yearly1, .video_yearly1, .live_class_video_monthly1, .live_class_video_half_yearly1, .live_class_video_yearly1', function(e) {
+        var timeout;
+        var timeout1;
+        var delay = 800;
+        var delay1 = 100;
+        var that = $(this);
+        e.preventDefault();
+        if(timeout) {
+            clearTimeout(timeout);
+        }
+        timeout = setTimeout(function() {
+            var live_class_monthly = $('.live_class_monthly1').val();
+            var live_class_half_yearly = $('.live_class_half_yearly1').val();
+            var live_class_yearly = $('.live_class_yearly1').val();
+
+            var video_monthly = $('.video_monthly1').val();
+            var video_half_yearly = $('.video_half_yearly1').val();
+            var video_yearly = $('.video_yearly1').val();
+
+            var live_class_video_monthly = $('.live_class_video_monthly1').val();
+            var live_class_video_half_yearly = $('.live_class_video_half_yearly1').val();
+            var live_class_video_yearly = $('.live_class_video_yearly_hidden').val();
+            if(e.which != 8) {
+                //Live Class
+                if(parseFloat(live_class_monthly) >= parseFloat(live_class_half_yearly) && live_class_half_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    if($('.'+that.attr('name') == 'live_class_monthly')) {
+                        $('.'+that.attr('name')).html('Live Class Monthly Should Be Less Than Live Class Half Yearly'); 
+                    } else {
+                        $('.'+that.attr('name')).html('Live Class Monthly Should Be Greater Than Live Class Half Yearly'); 
+                    }
+                    that.val('');
+                    return false;
+                }
+                if(live_class_monthly == '' && live_class_half_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    $('.live_class_monthly1').css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Live Class Monthly Price First');
+                    that.val('');
+                    return false;
+                }
+                if(parseFloat(live_class_half_yearly) >= parseFloat(live_class_yearly) && live_class_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    if($('.'+that.attr('name') == 'live_class_half_yearly')) {
+                        $('.'+that.attr('name')).html('Live Class Half Yearly Should Be Less Than Live Class Yearly'); 
+                    } else {
+                        $('.'+that.attr('name')).html('Live Class Half Yearly Should Be Greater Than Live Class Yearly'); 
+                    }
+                    that.val('');
+                    return false;
+                }
+                if(live_class_monthly == '' && live_class_half_yearly == '' && live_class_yearly > 0) {
+                    $('.live_class_monthly1').css('border', '1px solid #f00');
+                    $('.live_class_half_yearly1').css('border', '1px solid #f00');
+                    that.css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Live Class Monthly And Live Class Half Yealy Price First');
+                    that.val('');
+                    return false;
+                }
+                if(live_class_monthly == '' && live_class_half_yearly != '' && live_class_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    $('.live_class_monthly1').css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Live Class Monthly Price First');
+                    that.val('');
+                    return false;
+                }
+                if(live_class_monthly != '' && live_class_half_yearly == '' && live_class_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    $('.live_class_half_yearly1').css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Live Class Half Yealy Price First');
+                    that.val('');
+                    return false;
+                }
+
+                //Video
+                if(parseFloat(video_monthly) >= parseFloat(video_half_yearly) && video_half_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    if($('.'+that.attr('name') == 'video_monthly')) {
+                        $('.'+that.attr('name')).html('Video Monthly Should Be Less Than Video Half Yearly'); 
+                    } else {
+                        $('.'+that.attr('name')).html('Video Monthly Should Be Greater Than Video Half Yearly'); 
+                    }
+                    that.val('');
+                    return false;
+                }
+                if(video_monthly == '' && video_half_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    $('.video_monthly1').css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Video Monthly Price First');
+                    that.val('');
+                    return false;
+                }
+                if(parseFloat(video_half_yearly) >= parseFloat(video_yearly) && video_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    if($('.'+that.attr('name') == 'video_half_yearly')) {
+                        $('.'+that.attr('name')).html('Video Half Yearly Should Be Less Than Video Yearly'); 
+                    } else {
+                        $('.'+that.attr('name')).html('Video Half Yearly Should Be Greater Than Video Yearly'); 
+                    }
+                    that.val('');
+                    return false;
+                }
+                if(video_monthly == '' && video_half_yearly == '' && video_yearly > 0) {
+                    $('.video_monthly1').css('border', '1px solid #f00');
+                    $('.video_half_yearly1').css('border', '1px solid #f00');
+                    that.css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Video Monthly And Video Half Yealy Price First');
+                    that.val('');
+                    return false;
+                }
+                if(video_monthly == '' && video_half_yearly != '' && video_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    $('.video_monthly1').css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Video Monthly Price First');
+                    that.val('');
+                    return false;
+                }
+                if(video_monthly != '' && video_half_yearly == '' && video_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    $('.video_half_yearly1').css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Video Half Yealy Price First');
+                    that.val('');
+                    return false;
+                }
+
+                //Live Class + Video
+                if(parseFloat(live_class_video_monthly) >= parseFloat(live_class_video_half_yearly) && live_class_video_half_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    if($('.'+that.attr('name') == 'live_class_video_monthly')) {
+                        $('.'+that.attr('name')).html('Live Class Video Monthly Should Be Less Than Live Class Video Half Yearly'); 
+                    } else {
+                        $('.'+that.attr('name')).html('Live Class Video Monthly Should Be Greater Than Live Class Video Half Yearly'); 
+                    }
+                    that.val('');
+                    return false;
+                }
+                if(live_class_video_monthly == '' && live_class_video_half_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    $('.live_class_video_monthly1').css('border', '1px solid #f00');
+                    $('.'+that.attr('name')).html('Please Insert Live Class Video Monthly Price First');
+                    that.val('');
+                    return false;
+                }
+                if(parseFloat(live_class_video_half_yearly) >= parseFloat(live_class_video_yearly) && live_class_video_yearly > 0) {
+                    that.css('border', '1px solid #f00');
+                    if($('.'+that.attr('name') == 'video_half_yearly')) {
+                        $('.'+that.attr('name')).html('Live Class Video Half Yearly Should Be Less Than Live Class Video Yearly'); 
+                    } else {
+                        $('.'+that.attr('name')).html('Live Class Video Half Yearly Should Be Greater Than Live Class Video Yearly'); 
+                    }
+                    that.val('');
+                    return false;
+                }
+            }
+        }, delay);
+        if(timeoutt) {
+            clearTimeout(timeoutt);
+        }
+        timeoutt = setTimeout(function() {
+            var input_value = that.val();
+            if(parseInt(input_value) == 0) {
+                that.val('');
+                return false;
+            }
+        }, delay1);
     });
     $('body').on('keyup', '.batch_description1', function() {
         $(this).css('border', '1px solid #e8ebf3'); 
@@ -213,7 +423,7 @@ $(document).ready(function(){
         $('.form_input').css('border', '1px solid #e8ebf3'); 
         $('.form-control').css('border', '1px solid #e8ebf3');   
         $(".form_input").each(function (item) {
-            if($(this).val()=='') {
+            if($.trim($(this).val())=='') {
                 if($(this).hasClass('accod')) {
                     count++;
                 }
@@ -274,7 +484,7 @@ $(document).ready(function(){
         $('.form_input').css('border', '1px solid #e8ebf3'); 
         $('.form-control').css('border', '1px solid #e8ebf3');   
         $(".form_input").each(function (item) {
-            if($(this).val()=='') {
+            if($.trim($(this).val())=='') {
                 if($(this).hasClass('accod')) {
                     count++;
                 }
