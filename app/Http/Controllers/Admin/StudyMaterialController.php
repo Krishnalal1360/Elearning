@@ -10,6 +10,7 @@ use Image;
 use File;
 use Hash;
 use DB;
+use URL;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
 use App\Models\Batch;
@@ -96,12 +97,11 @@ class StudyMaterialController extends Controller
                     }
                     $file_name = '';
                     if(isset($output->pdf_file)){                         
-                        $url =  \Storage::url('studymaterials_pdf/'.$output->pdf_file);
+                        $url =  url('storage/studymaterials_pdf/'.$output->pdf_file);
                         $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
                        
                     }
                     $data[] = array(
-                        "id"=>$output->id,
                         "category_name"=> isset($output->getCategory->name) ? $output->getCategory->name : ' ',
                         "batch_name"=> isset($output->getBatch->batch_name) ? $output->getBatch->batch_name : ' ',
                         "subject_name"=> isset($output->getSubject->subject_name) ? $output->getSubject->subject_name : ' ',                       
