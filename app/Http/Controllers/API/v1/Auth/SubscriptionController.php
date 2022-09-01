@@ -49,13 +49,13 @@ class SubscriptionController extends Controller
             {
                 $monthly[$paymentType]['id']= $payment->id?? '';
                 $monthly[$paymentType]['name']= $payment->name?? '';
-                $monthly[$paymentType]['monthly']= $payment->monthly?? '';
+                $monthly[$paymentType]['price']= $payment->monthly?? '';
                 $halfYearly[$paymentType]['id']= $payment->id?? '';
                 $halfYearly[$paymentType]['name']= $payment->name?? '';
-                $halfYearly[$paymentType]['half_yearly']= $payment->half_yearly?? '';
+                $halfYearly[$paymentType]['price']= $payment->half_yearly?? '';
                 $annual[$paymentType]['id']= $payment->id?? '';
                 $annual[$paymentType]['name']= $payment->name?? '';
-                $annual[$paymentType]['half_yearly']= $payment->annual?? '';
+                $annual[$paymentType]['price']= $payment->annual?? '';
             }
             $success['subcriptions_monthly'] = $monthly?? '';
             $success['subcriptions_half_yearly'] = $halfYearly?? '';
