@@ -107,7 +107,7 @@
 
                   </div>
 
-                  <div class="accordion-content col-lg-12">
+                  <div class="accordion-content col-lg-12 paid" style="display: none;">
                       <div class="panel-group1" id="accordion2">
                           <!-- panel for seo -->
                           <div class="panel panel-default mb-4">
@@ -122,17 +122,17 @@
                                       <h3>Live Class</h3>
                                       <div class="form-group">
                                           <label class="form-label">Monthly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input live_class_monthly1 accod" name="live_class_monthly" placeholder="Live Class Monthly Price"/>
+                                          <input type="text" class="form-control live_class_monthly1 accod" name="live_class_monthly" placeholder="Live Class Monthly Price"/>
                                           <p class="text-danger live_class_monthly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
                                           <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input live_class_half_yearly1 accod" name="live_class_half_yearly" placeholder="Live Class Half Yearly Price"/>
+                                          <input type="text" class="form-control live_class_half_yearly1 accod" name="live_class_half_yearly" placeholder="Live Class Half Yearly Price"/>
                                           <p class="text-danger live_class_half_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
                                           <label class="form-label">Yearly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input live_class_yearly1 accod" name="live_class_yearly" placeholder="Live Class Yearly Price"/>
+                                          <input type="text" class="form-control live_class_yearly1 accod" name="live_class_yearly" placeholder="Live Class Yearly Price"/>
                                           <p class="text-danger live_class_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                   </div>
@@ -140,17 +140,17 @@
                                       <h3>Video</h3>
                                       <div class="form-group">
                                           <label class="form-label">Monthly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input video_monthly1 accod" name="video_monthly" placeholder="Video Monthly Price"/>
+                                          <input type="text" class="form-control video_monthly1 accod" name="video_monthly" placeholder="Video Monthly Price"/>
                                           <p class="text-danger video_monthly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
                                           <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input video_half_yearly1 accod" name="video_half_yearly" placeholder="Video Half Yearly Price"/>
+                                          <input type="text" class="form-control video_half_yearly1 accod" name="video_half_yearly" placeholder="Video Half Yearly Price"/>
                                           <p class="text-danger video_half_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
                                           <label class="form-label">Yearly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input video_yearly1 accod" name="video_yearly" placeholder="Video Yearly Price"/>
+                                          <input type="text" class="form-control video_yearly1 accod" name="video_yearly" placeholder="Video Yearly Price"/>
                                           <p class="text-danger video_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                   </div>
@@ -158,17 +158,17 @@
                                       <h3>Live Class + Video</h3>
                                       <div class="form-group">
                                           <label class="form-label">Monthly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input live_class_video_monthly1 accod" name="live_class_video_monthly" placeholder="Live Class Video Monthly Price"/>
+                                          <input type="text" class="form-control live_class_video_monthly1 accod" name="live_class_video_monthly" placeholder="Live Class Video Monthly Price"/>
                                           <p class="text-danger live_class_video_monthly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
                                           <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input live_class_video_half_yearly1 accod" name="live_class_video_half_yearly" placeholder="Live Class Video Half Yearly Price"/>
+                                          <input type="text" class="form-control live_class_video_half_yearly1 accod" name="live_class_video_half_yearly" placeholder="Live Class Video Half Yearly Price"/>
                                           <p class="text-danger live_class_video_half_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
                                           <label class="form-label">Yearly <span class="text-danger">*</span></label>
-                                          <input type="text" class="form-control form_input live_class_video_yearly1 accod" name="live_class_video_yearly" placeholder="Live Class Video Yearly Price" disabled />
+                                          <input type="text" class="form-control live_class_video_yearly1 accod" name="live_class_video_yearly" placeholder="Live Class Video Yearly Price" disabled />
                                           <p class="text-danger live_class_video_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                   </div>
