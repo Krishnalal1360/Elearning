@@ -17,6 +17,10 @@ use Image;
 use Exception;
 use App\Library\ApiHelpers;
 use App\Models\SitePaymentType;
+use App\Models\BatchPaymentType;
+use App\Models\Batch;
+use App\Models\Classs;
+use App\Models\StudyMetarial;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
 
@@ -37,31 +41,63 @@ class SubscriptionController extends Controller
      * SubscriptionController subcription list method.
      *
      */
-    public function list()
+    public function list(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'batch_id' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
         if (Auth::check()) {
             $success = [];
-            $monthly=[];
-            $halfYearly=[];
-            $annual=[];
-            $paymentTypes = SitePaymentType::select('id', 'name', 'monthly', 'half_yearly', 'annual')->groupBy('name')->get();
-            foreach($paymentTypes as $paymentType => $payment)
-            {
-                $monthly[$paymentType]['id']= $payment->id?? '';
-                $monthly[$paymentType]['name']= $payment->name?? '';
-                $monthly[$paymentType]['price']= $payment->monthly?? '';
-                $halfYearly[$paymentType]['id']= $payment->id?? '';
-                $halfYearly[$paymentType]['name']= $payment->name?? '';
-                $halfYearly[$paymentType]['price']= $payment->half_yearly?? '';
-                $annual[$paymentType]['id']= $payment->id?? '';
-                $annual[$paymentType]['name']= $payment->name?? '';
-                $annual[$paymentType]['price']= $payment->annual?? '';
+            $data = [];
+            $annual = [];
+            $batchName = Batch::where('id', $request->batch_id)->where('cat_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
+            if ($batchName) {
+                $payments = BatchPaymentType::where('batch_id', $request->batch_id)->get();
+                if ($payments->count() > 0) {
+                    foreach ($payments as $paymentType => $payment) {
+                        $classLink = Classs::where('batch_id', $request->batch_id)->where('is_active', 1)->get();
+                        $classlnkcount=$classLink->count();
+                        $classVideoLink = StudyMetarial::where('batch_id', $request->batch_id)->where('category_id', Auth::user()->category_id)->where('is_active', 1)->count();
+                        $paymentTypeName = SitePaymentType::where('id', $payment->site_payment_type_id)->first();
+                        if ($paymentTypeName->slug == 'live') {
+                            $paymentTypeNameprice = BatchPaymentType::where('batch_id', $request->batch_id)->where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['site_payment_type_id'] = $paymentTypeNameprice->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['monthly'] = $paymentTypeNameprice->monthly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['half_yearly'] = $paymentTypeNameprice->half_yearly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['yearly'] = $paymentTypeNameprice->yearly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['total_class'] = $classlnkcount;
+                        }
+                        if ($paymentTypeName->slug == 'live_video') {
+                            $paymentTypeNameprice = BatchPaymentType::where('batch_id', $request->batch_id)->where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['site_payment_type_id'] = $paymentTypeNameprice->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['monthly'] = $paymentTypeNameprice->monthly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['half_yearly'] = $paymentTypeNameprice->half_yearly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['yearly'] = $paymentTypeNameprice->yearly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['total_class'] = $classlnkcount + $classVideoLink;
+                        }
+                        if ($paymentTypeName->slug == 'video') {
+                            $paymentTypeNameprice = BatchPaymentType::where('batch_id', $request->batch_id)->where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['site_payment_type_id'] = $paymentTypeNameprice->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['monthly'] = $paymentTypeNameprice->monthly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['half_yearly'] = $paymentTypeNameprice->half_yearly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['yearly'] = $paymentTypeNameprice->yearly;
+                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['total_class'] = $classVideoLink;
+                        }
+                    }
+                    $success['subcriptions'] = $data ?? '';
+                    return $this->onSuccess($success, 'Get subscription list Successfully', 200);
+                } else {
+                    return $this->sendError('batch payment type not found.', ['error' => 'batch payment type not found'], 400);
+                }
+            } else {
+                return $this->sendError('batch not found.', ['error' => 'batch not found'], 400);
             }
-            $success['subcriptions_monthly'] = $monthly?? '';
-            $success['subcriptions_half_yearly'] = $halfYearly?? '';
-            $success['subcriptions_annual'] = $annual?? '';
-
-            return $this->onSuccess($success, 'Get subscription list Successfully', 200);
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }

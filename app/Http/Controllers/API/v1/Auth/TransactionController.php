@@ -21,6 +21,7 @@ use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
 use App\Jobs\Transaction as TransactionJob;
 use App\Models\Notification;
+use App\Models\TestSeries;
 use App\Models\Batch;
 use Razorpay\Api\Api;
 use App\Models\SitePayment;
@@ -48,11 +49,11 @@ class TransactionController extends Controller
         $validator = Validator::make($request->all(), [
             'paid_type' => 'required',
             'paid_amount' => 'required',
-            // 'transaction_id' => 'required',
+            'transaction_id' => 'required',
             'paid_date' => 'required',
             'product_type' => 'required',
-            //'batch_id' => 'required',
-            // 'test_series_id' => 'required',
+            'batch_id' => 'required',
+            'test_series_id' => 'required',
             'subscription_type' => 'required',
             'subscription_mode' => 'required',
 
@@ -65,7 +66,6 @@ class TransactionController extends Controller
             $combine = [];
             $input = $request->all();
             $expDate = 0;
-            $subscription_type = 0;
             $subscription_type = $input['subscription_type'];
             $date = 0;
             if ($input['paid_type'] == 1) {
@@ -95,9 +95,7 @@ class TransactionController extends Controller
             $combine['category_id'] = Auth::user()->category_id;
             $combine['paid_type'] = $input['paid_type'];
             $combine['paid_amount'] = $input['paid_amount'];
-            if ($input['paid_type'] == 1) {
-                $combine['transaction_id'] = $input['transaction_id'];
-            }
+            $combine['transaction_id'] = $input['transaction_id'];
             $combine['paid_date'] =  date('Y-m-d', strtotime($input['paid_date']));
             $combine['expiry_date'] = $expDate;
             $combine['product_type'] = $input['product_type'];
@@ -107,7 +105,6 @@ class TransactionController extends Controller
             if (isset($input['test_series_id'])) {
                 $combine['test_series_id'] = $input['test_series_id'];
             }
-            //  $combine['test_series_id'] = $input['test_series_id'];
             $combine['is_validity'] = 1;
             $combine['subscription_type'] = $input['subscription_type'];
             $combine['subscription_mode'] = $input['subscription_mode'];
@@ -116,21 +113,22 @@ class TransactionController extends Controller
             $testDetails = TestSeries::where('id', $create->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $notification['user_id '] = Auth::user()->id;
             $notification['type'] = 1;
-            if (isset($input['batch_id'])) {
-                $notification['product_type_id'] = $create->batch_id;
-                $notification['product_type'] = 1;
-                $notification['message'] = 'You have  successfully subscribe'.''. $batch->batch_name . ' Today!';
+            if($batch){
+                if (isset($input['batch_id'])) {
+                    $notification['product_type_id'] = $create->batch_id;
+                    $notification['product_type'] = 1;
+                    $notification['message'] = 'You have  successfully subscribe'.''. $batch->batch_name . ' Today!';
+                }
             }
-            if (isset($input['test_series_id'])) {
-                $notification['product_type_id'] = $create->test_series_id;
-                $notification['product_type'] = 2;
-                $notification['message'] = 'You have  successfully subscribe' . $testDetails->test_series_name . ' Today!';
+            if($testDetails){
+                if (isset($input['test_series_id'])) {
+                    $notification['product_type_id'] = $create->test_series_id;
+                    $notification['product_type'] = 2;
+                    $notification['message'] = 'You have  successfully subscribe' . $testDetails->test_series_name . ' Today!';
+                }
             }
-
-
             $notification['created_at'] = date('Y-m-d H:i:s');
             $notification['updated_at'] = date('Y-m-d H:i:s');
-
             Notification::create($notification);
             if ($create->paid_type == 1) {
                 $job = TransactionJob::dispatch($create->id)

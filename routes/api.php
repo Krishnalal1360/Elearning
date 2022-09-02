@@ -64,7 +64,7 @@ if (in_array($version, ['v1'])) {
                 Route::post('details', 'SubjectClassController@classDetailsLinkPdfVideo');  
             });
             Route::prefix('subscription')->group(function () {
-                Route::get('list', 'SubscriptionController@list');  
+                Route::post('list', 'SubscriptionController@list');  
             });
             Route::prefix('transaction')->group(function () {
                 Route::post('order-details' ,'TransactionController@orderDetails');
