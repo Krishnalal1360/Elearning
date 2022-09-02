@@ -109,18 +109,18 @@ class TransactionController extends Controller
             $combine['subscription_type'] = $input['subscription_type'];
             $combine['subscription_mode'] = $input['subscription_mode'];
             $create = Transaction::create($combine);
-            $batch=Batch::where('id',$create->batch_id)->where('is_active',1)->where('validity_status',1)->first();
+            $batch = Batch::where('id', $create->batch_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $testDetails = TestSeries::where('id', $create->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $notification['user_id '] = Auth::user()->id;
             $notification['type'] = 1;
-            if($batch){
+            if ($batch) {
                 if (isset($input['batch_id'])) {
                     $notification['product_type_id'] = $create->batch_id;
                     $notification['product_type'] = 1;
-                    $notification['message'] = 'You have  successfully subscribe'.''. $batch->batch_name . ' Today!';
+                    $notification['message'] = 'You have  successfully subscribe' . '' . $batch->batch_name . ' Today!';
                 }
             }
-            if($testDetails){
+            if ($testDetails) {
                 if (isset($input['test_series_id'])) {
                     $notification['product_type_id'] = $create->test_series_id;
                     $notification['product_type'] = 2;
@@ -182,15 +182,15 @@ class TransactionController extends Controller
     }
     public function orderDetails(Request $request)
     {
-       
-       
-            $validator = Validator::make($request->all(), [
-                'emi' => 'required',
-            ]);
-            if ($validator->fails()) {
-                return $this->sendError("Validation required", $validator->errors(), 400);
-            }
-            if(Auth::check()){
+
+
+        $validator = Validator::make($request->all(), [
+            'emi' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        if (Auth::check()) {
 
             $paymentMethod = PaymentMethod::where('name', 'Razor Pay')->where('is_active', 1)->first();
 
@@ -251,14 +251,14 @@ class TransactionController extends Controller
     {
         $status_code = 0;
         $success = [];
-        if(Auth::check()){
-        try {
-            $razorKey=SitePayment::all();
-            $success['key_value'] = $razorKey?? '';
-            return $this->onSuccess($success, 'razorpay key data found', 200);
-        } catch (Exception $e) {
-            return $this->sendError('razorpay key data not found.', ['error' => 'razorpay key data not found'], 401);
-        }
+        if (Auth::check()) {
+            try {
+                $razorKey = SitePayment::all();
+                $success['key_value'] = $razorKey ?? '';
+                return $this->onSuccess($success, 'razorpay key data found', 200);
+            } catch (Exception $e) {
+                return $this->sendError('razorpay key data not found.', ['error' => 'razorpay key data not found'], 401);
+            }
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
