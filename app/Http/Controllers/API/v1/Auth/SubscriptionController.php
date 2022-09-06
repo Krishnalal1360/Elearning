@@ -62,33 +62,63 @@ class SubscriptionController extends Controller
                         $classlnkcount=$classLink->count();
                         $classVideoLink = StudyMetarial::where('batch_id', $request->batch_id)->where('category_id', Auth::user()->category_id)->where('is_active', 1)->count();
                         $paymentTypeName = SitePaymentType::where('id', $payment->site_payment_type_id)->first();
-                        if ($paymentTypeName->slug == 'live') {
-                            $paymentTypeNameprice = BatchPaymentType::where('batch_id', $request->batch_id)->where('site_payment_type_id', $paymentTypeName->id)->first();
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['batch_payment_type_id'] = $payment->id;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['site_payment_type_id'] = $paymentTypeNameprice->site_payment_type_id;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['monthly'] = $paymentTypeNameprice->monthly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['half_yearly'] = $paymentTypeNameprice->half_yearly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['yearly'] = $paymentTypeNameprice->yearly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['total_class'] = $classlnkcount;
-                        }
-                        if ($paymentTypeName->slug == 'live_video') {
-                            $paymentTypeNameprice = BatchPaymentType::where('batch_id', $request->batch_id)->where('site_payment_type_id', $paymentTypeName->id)->first();
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['batch_payment_type_id'] = $payment->id;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['site_payment_type_id'] = $paymentTypeNameprice->site_payment_type_id;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['monthly'] = $paymentTypeNameprice->monthly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['half_yearly'] = $paymentTypeNameprice->half_yearly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['yearly'] = $paymentTypeNameprice->yearly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['total_class'] = $classlnkcount + $classVideoLink;
-                        }
-                        if ($paymentTypeName->slug == 'video') {
-                            $paymentTypeNameprice = BatchPaymentType::where('batch_id', $request->batch_id)->where('site_payment_type_id', $paymentTypeName->id)->first();
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['batch_payment_type_id'] = $payment->id;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['site_payment_type_id'] = $paymentTypeNameprice->site_payment_type_id;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['monthly'] = $paymentTypeNameprice->monthly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['half_yearly'] = $paymentTypeNameprice->half_yearly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['yearly'] = $paymentTypeNameprice->yearly;
-                            $data[$batchName->batch_name][$paymentType][$paymentTypeName->name]['total_class'] = $classVideoLink;
-                        }
+                       
+                            $data[$batchName->batch_name][$paymentType]['monthly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['price'] = $payment->monthly;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['total_class'] = $classlnkcount;
+                      
+                            $data[$batchName->batch_name][$paymentType]['monthly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['price'] = $payment->half_yearly;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['total_class'] = $classlnkcount;
+                        
+                            $data[$batchName->batch_name][$paymentType]['monthly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['price'] = $payment->yearly;
+                            $data[$batchName->batch_name][$paymentType]['monthly']['total_class'] = $classlnkcount;
+                            
+                            //half_yearly
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['price'] = $payment->monthly;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['total_class'] = $classlnkcount;
+                      
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['price'] = $payment->half_yearly;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['total_class'] = $classlnkcount;
+                        
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['price'] = $payment->yearly;
+                            $data[$batchName->batch_name][$paymentType]['half_yearly']['total_class'] = $classlnkcount;
+                            //yearly
+                            $data[$batchName->batch_name][$paymentType]['yearly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['price'] = $payment->monthly;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['total_class'] = $classlnkcount;
+                      
+                            $data[$batchName->batch_name][$paymentType]['yearly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['price'] = $payment->half_yearly;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['total_class'] = $classlnkcount;
+                        
+                            $data[$batchName->batch_name][$paymentType]['yearly']['batch_payment_type_id'] = $payment->id;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['site_payment_type_id'] = $payment->site_payment_type_id;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['site_payment_type'] = $paymentTypeName->name;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['price'] = $payment->yearly;
+                            $data[$batchName->batch_name][$paymentType]['yearly']['total_class'] = $classlnkcount;
+
+                        
                     }
                     $success['subcriptions'] = $data ?? '';
                     return $this->onSuccess($success, 'Get subscription list Successfully', 200);
