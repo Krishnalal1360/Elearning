@@ -109,6 +109,17 @@ $(document).ready(function(){
         var delay = 1000;
         var that = $(this);
         e.preventDefault();
+        var inputVal = that.val();
+        if(inputVal != '') {
+            if(inputVal.length == 1 && inputVal == '.') {
+                $('.price1').css('border', '1px solid #f00');
+                $('.price').html('Price Should Be Digit'); 
+                $('.price1').val('');
+                $('.live_class_video_yearly1').val('');
+                $('.live_class_video_yearly_hidden').val('');
+                return false;
+            }
+        }
         if(timeout) {
             clearTimeout(timeout);
         }
@@ -173,6 +184,18 @@ $(document).ready(function(){
     $('.discount_price1').keyup(function(e) {
         var input_value = this.value;
         var price = $('.price1').val();
+        var inputVal = this.value;
+        if(inputVal != '') {
+            if(inputVal.length == 1 && inputVal == '.') {
+                err = 1;
+                $(this).css('border', '1px solid #f00');
+                $('.'+$(this).attr('name')).html('Batch Discount Price Should Be Digit'); 
+                $(this).val('');
+                $('.live_class_video_yearly1').val('');
+                $('.live_class_video_yearly_hidden').val('');
+                return false;
+            }
+        }
         if(parseInt(input_value) >= parseInt(price)){
             e.preventDefault();
             err = 1;
@@ -216,9 +239,18 @@ $(document).ready(function(){
     $('body').on('keyup', '.live_class_monthly1, .live_class_half_yearly1, .live_class_yearly1, .video_monthly1, .video_half_yearly1, .video_yearly1, .live_class_video_monthly1, .live_class_video_half_yearly1, .live_class_video_yearly1', function(e) {
         var timeout;
         var timeout1;
-        var delay = 800;
+        var delay = 1000;
         var delay1 = 100;
         var that = $(this);
+        var inputVal = that.val();
+        if(inputVal != '') {
+            if(inputVal.length == 1 && inputVal == '.') {
+                $(this).css('border', '1px solid #f00');
+                $('.'+$(this).attr('name')).html('Subscription Price Should Be Digit'); 
+                $(this).val('');
+                return false;
+            }
+        }
         e.preventDefault();
         if(timeout) {
             clearTimeout(timeout);
@@ -436,7 +468,7 @@ $(document).ready(function(){
             if($('.accordion-toggle').hasClass('collapsed')) {
                 $('.accordion-toggle').click();
             }
-        }        
+        }       
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#batch_add_frm')[0]),

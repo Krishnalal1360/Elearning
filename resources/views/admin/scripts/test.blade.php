@@ -64,6 +64,16 @@ $(document).ready(function(){
             err = 1;
             $('.test_name').css('border', '1px solid #f00'); 
             $('.name').html('name is required');
+        } 
+        if($.trim($('.test_duration1').val()) < 1) {
+            err = 1;
+            $('.test_duration1').css('border', '1px solid #f00'); 
+            $('.test_duration').html('test duration value should be greater than zero');
+        } 
+        if($.trim($('.test_questions_number1').val()) < 1) {
+            err = 1;
+            $('.test_questions_number1').css('border', '1px solid #f00'); 
+            $('.test_questions_number').html('test question number should be greater than zero');
         }        
         if(err == 0) {
             $.ajax({
@@ -121,7 +131,17 @@ $(document).ready(function(){
             err = 1;
             $('.test_name').css('border', '1px solid #f00'); 
             $('.name').html('name is required');
-        }          
+        } 
+        if($.trim($('.test_duration1').val()) < 1) {
+            err = 1;
+            $('.test_duration1').css('border', '1px solid #f00'); 
+            $('.test_duration').html('test duration value should be greater than zero');
+        } 
+        if($.trim($('.test_questions_number1').val()) < 1) {
+            err = 1;
+            $('.test_questions_number1').css('border', '1px solid #f00'); 
+            $('.test_questions_number').html('test question number should be greater than zero');
+        }         
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#test_edit_frm')[0]),

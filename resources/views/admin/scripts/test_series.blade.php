@@ -77,7 +77,7 @@ $(document).ready(function(){
             var that = $(this);
             err = 1;
             $(this).css('border', '1px solid #f00');
-            $('.'+$(this).attr('name')).html('Price Should Be Digit');
+            $('.'+$(this).attr('name')).html('Test Series Price Should Be Digit');
             return false;
         }
         var number = ($(this).val().split('.'));
@@ -88,6 +88,19 @@ $(document).ready(function(){
           that.val(price.toFixed(2)); 
           return false; 
         }
+    });
+    $('.price1').keyup(function(e) {
+        var that = $(this);
+        e.preventDefault();
+        var inputVal = that.val();
+        if(inputVal != '') {
+            if(inputVal.length == 1 && inputVal == '.') {
+                $('.price1').css('border', '1px solid #f00');
+                $('.price').html('Test Series Price Should Be Digit'); 
+                $('.price1').val('');
+                return false;
+            }
+        };
     });
     $('.discount_price1').keypress(function(e) {
         $('.'+$(this).attr('name')).html('');
@@ -121,6 +134,15 @@ $(document).ready(function(){
     $('.discount_price1').keyup(function(e) {
         var input_value = this.value;
         var price = $('.price1').val();
+        var inputVal = that.val();
+        if(inputVal != '') {
+            if(inputVal.length == 1 && inputVal == '.') {
+                $('.discount_price1').css('border', '1px solid #f00');
+                $('.discount_price').html('Test Series Discount Price Should Be Digit'); 
+                $('.discount_price1').val('');
+                return false;
+            }
+        };
         if(parseInt(input_value) >= parseInt(price)){
             e.preventDefault();
             err = 1;

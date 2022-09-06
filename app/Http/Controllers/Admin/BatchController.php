@@ -438,45 +438,40 @@ class BatchController extends Controller
         $id = base64_decode($req->id);
         $batch = $this->model->where('id', $id)->first();
         if($batch != null) {
-            $student = $this->studentModel->where('batch_id', $id)->count();
-            if($student > 0) {
-                $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Change The Status', 'result' => []);
+            $transaction = $this->transactionModel->where('batch_id', $id)->where('is_validity', 1)->count();
+            if($transaction > 0) {
+                $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
+                return response()->json($res);
+                die;
+            }
+            if($batch->is_active == 0) {
+                $class = $this->classModel->where('batch_id', $id)->count();
+                if($class == 0) {
+                    $res = array('status' => 201, 'message' => 'Please Add Atleast One Subject And Class To Change The Batch Status', 'result' => []);
+                    return response()->json($res);
+                    die;
+                }
+                $update_arr = [
+                                  'is_active' => 1,                    
+                              ];
             } else {
-                if($batch->is_active == 0) {
-                    $class = $this->classModel->where('batch_id', $id)->count();
-                    $transaction = $this->transactionModel->where('batch_id', $id)->where('is_validity', 1)->count();
-                    if($class == 0) {
-                        $res = array('status' => 201, 'message' => 'Please Add Atleast One Subject And Class To Change The Batch Status', 'result' => []);
-                        return response()->json($res);
-                        die;
-                    }
-                    if($transaction > 0) {
-                        $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
-                        return response()->json($res);
-                        die;
-                    }
-                    $update_arr = [
-                                      'is_active' => 1,                    
-                                  ];
-                } else {
-                    $update_arr = [
-                                      'is_active' => 0,                    
-                                  ];
-                }
-                $update = $this->model->where('id', $id)->update($update_arr);
-                if($update) {
-                    $res = [
-                               'status' => 200, 
-                               'message' => 'Batch Status Change Successfully', 
-                               'result' => $update
-                           ];
-                } else {
-                    $res = [
-                               'status' => 201, 
-                               'message' => 'Batch Status Not Change Successfully', 
-                               'result' => []
-                           ];
-                }
+                $update_arr = [
+                                  'is_active' => 0,                    
+                              ];
+            }
+            $update = $this->model->where('id', $id)->update($update_arr);
+            if($update) {
+                $res = [
+                           'status' => 200, 
+                           'message' => 'Batch Status Change Successfully', 
+                           'result' => $update
+                       ];
+            } else {
+                $res = [
+                           'status' => 201, 
+                           'message' => 'Batch Status Not Change Successfully', 
+                           'result' => []
+                       ];
             }
         } else {
             return redirect()->route('admin.batch.list');

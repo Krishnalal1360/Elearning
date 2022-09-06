@@ -86,6 +86,7 @@
 @section('scripts')
 @include('admin.scripts.class')
 <script type="text/javascript">
+  var class_date = '';
   $("#class_date_time").datetimepicker({ 
       format: 'd-m-Y H:i',
       minDate: 0,
