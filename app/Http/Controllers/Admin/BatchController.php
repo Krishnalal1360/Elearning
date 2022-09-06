@@ -237,24 +237,33 @@ class BatchController extends Controller
                                 $insert_live_arr['batch_id'] = $insert->id;
                                 $insert_live_arr['site_payment_type_id'] = $live->id;
                                 $insert_live_arr['monthly'] = $req->live_class_monthly;
+                                $insert_live_arr['monthly_promotional_text'] = $req->live_class_monthly_promotion;
                                 $insert_live_arr['half_yearly'] = $req->live_class_half_yearly;
+                                $insert_live_arr['half_yearly_promotional_text'] = $req->live_class_half_yearly_promotion;
                                 $insert_live_arr['yearly'] = $req->live_class_yearly;
+                                $insert_live_arr['yearly_promotional_text'] = $req->live_class_yearly_promotion;
                                 $this->batchPaymentTypeModel->create($insert_live_arr);
                             }
                             if($video != null) {
                                 $insert_video_arr['batch_id'] = $insert->id;
                                 $insert_video_arr['site_payment_type_id'] = $video->id;
                                 $insert_video_arr['monthly'] = $req->video_monthly;
+                                $insert_video_arr['monthly_promotional_text'] = $req->video_monthly_promotion;
                                 $insert_video_arr['half_yearly'] = $req->video_half_yearly;
+                                $insert_video_arr['half_yearly_promotional_text'] = $req->video_half_yearly_promotion;
                                 $insert_video_arr['yearly'] = $req->video_yearly;
+                                $insert_video_arr['yearly_promotional_text'] = $req->video_yearly_promotion;
                                 $this->batchPaymentTypeModel->create($insert_video_arr);
                             }
                             if($live_video != null) {
                                 $insert_live_video_arr['batch_id'] = $insert->id;
                                 $insert_live_video_arr['site_payment_type_id'] = $live_video->id;
                                 $insert_live_video_arr['monthly'] = $req->live_class_video_monthly;
+                                $insert_live_video_arr['monthly_promotional_text'] = $req->live_class_video_monthly_promotion;
                                 $insert_live_video_arr['half_yearly'] = $req->live_class_video_half_yearly;
+                                $insert_live_video_arr['half_yearly_promotional_text'] = $req->live_class_video_half_yearly_promotion;
                                 $insert_live_video_arr['yearly'] = $req->live_class_video_yearly_hidden;
+                                $insert_live_video_arr['yearly_promotional_text'] = $req->live_class_video_yearly_promotion;
                                 $this->batchPaymentTypeModel->create($insert_live_video_arr);
                             } 
                         } 
@@ -334,8 +343,11 @@ class BatchController extends Controller
                                         $update_live_arr['batch_id'] = $edit_id;
                                         $update_live_arr['site_payment_type_id'] = $live->id;
                                         $update_live_arr['monthly'] = $req->live_class_monthly;
+                                        $update_live_arr['monthly_promotional_text'] = $req->live_class_monthly_promotion;
                                         $update_live_arr['half_yearly'] = $req->live_class_half_yearly;
+                                        $update_live_arr['half_yearly_promotional_text'] = $req->live_class_half_yearly_promotion;
                                         $update_live_arr['yearly'] = $req->live_class_yearly;
+                                        $update_live_arr['yearly_promotional_text'] = $req->live_class_yearly_promotion;
                                         $live_check =  $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $live->id)->count();
                                         if($live_check > 0) {
                                             $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $live->id)->update($update_live_arr);
@@ -347,8 +359,11 @@ class BatchController extends Controller
                                         $update_video_arr['batch_id'] = $edit_id;
                                         $update_video_arr['site_payment_type_id'] = $video->id;
                                         $update_video_arr['monthly'] = $req->video_monthly;
+                                        $update_video_arr['monthly_promotional_text'] = $req->video_monthly_promotion;
                                         $update_video_arr['half_yearly'] = $req->video_half_yearly;
+                                        $update_video_arr['half_yearly_promotional_text'] = $req->video_half_yearly_promotion;
                                         $update_video_arr['yearly'] = $req->video_yearly;
+                                        $update_video_arr['yearly_promotional_text'] = $req->video_yearly_promotion;
                                         $video_check =  $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $video->id)->count();
                                         if($video_check > 0) {
                                             $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $video->id)->update($update_video_arr);
@@ -361,8 +376,11 @@ class BatchController extends Controller
                                         $update_live_video_arr['batch_id'] = $edit_id;
                                         $update_live_video_arr['site_payment_type_id'] = $live_video->id;
                                         $update_live_video_arr['monthly'] = $req->live_class_video_monthly;
+                                        $update_live_video_arr['monthly_promotional_text'] = $req->live_class_video_monthly_promotion;
                                         $update_live_video_arr['half_yearly'] = $req->live_class_video_half_yearly;
+                                        $update_live_video_arr['half_yearly_promotional_text'] = $req->live_class_video_half_yearly_promotion;
                                         $update_live_video_arr['yearly'] = $req->live_class_video_yearly_hidden;
+                                        $update_live_video_arr['yearly_promotional_text'] = $req->live_class_video_yearly_promotion;
                                         $live_video_check =  $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $live_video->id)->count();
                                         if($live_video_check > 0) {
                                             $this->batchPaymentTypeModel->where('batch_id', $edit_id)->where('site_payment_type_id', $live_video->id)->update($update_live_video_arr);

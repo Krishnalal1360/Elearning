@@ -129,14 +129,29 @@
                                           <p class="text-danger live_class_monthly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
+                                          <label class="form-label">Monthly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_monthly_promotion1 accod" name="live_class_monthly_promotion" placeholder="Live Class Monthly Promotional Text" value="@if(isset($batch_payment_live->monthly_promotional_text)){{$batch_payment_live->monthly_promotional_text}}@endif"/>
+                                          <p class="text-danger live_class_monthly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
                                           <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
                                           <input type="text" class="form-control live_class_half_yearly1 accod" name="live_class_half_yearly" placeholder="Live Class Half Yearly Price" value="@if(isset($batch_payment_live->half_yearly)){{$batch_payment_live->half_yearly}}@endif" />
                                           <p class="text-danger live_class_half_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
+                                          <label class="form-label">Half Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_half_yearly_promotion1 accod" name="live_class_half_yearly_promotion" placeholder="Live Class Half Yearly Promotional Text" value="@if(isset($batch_payment_live->half_yearly_promotional_text)){{$batch_payment_live->half_yearly_promotional_text}}@endif"/>
+                                          <p class="text-danger live_class_half_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
                                           <label class="form-label">Yearly <span class="text-danger">*</span></label>
                                           <input type="text" class="form-control live_class_yearly1 accod" name="live_class_yearly" placeholder="Live Class Yearly Price" value="@if(isset($batch_payment_live->yearly)){{$batch_payment_live->yearly}}@endif" />
                                           <p class="text-danger live_class_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_yearly_promotion1 accod" name="live_class_yearly_promotion" placeholder="Live Class Yearly Promotional Text" value="@if(isset($batch_payment_live->yearly_promotional_text)){{$batch_payment_live->yearly_promotional_text}}@endif"/>
+                                          <p class="text-danger live_class_yearly_promotion" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                   </div>
                                   <div class="panel-body">
@@ -147,14 +162,29 @@
                                           <p class="text-danger video_monthly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
+                                          <label class="form-label">Monthly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_monthly_promotion1 accod" name="video_monthly_promotion" placeholder="Video Monthly Promotional Text" value="@if(isset($batch_payment_video->monthly_promotional_text)){{$batch_payment_video->monthly_promotional_text}}@endif"/>
+                                          <p class="text-danger video_monthly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
                                           <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
                                           <input type="text" class="form-control video_half_yearly1 accod" name="video_half_yearly" placeholder="Video Half Yearly Price" value="@if(isset($batch_payment_video->half_yearly)){{$batch_payment_video->half_yearly}}@endif"/>
                                           <p class="text-danger video_half_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
+                                          <label class="form-label">Half Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_half_yearly_promotion1 accod" name="video_half_yearly_promotion" placeholder="Video Half Yearly Promotional Text" value="@if(isset($batch_payment_video->half_yearly_promotional_text)){{$batch_payment_video->half_yearly_promotional_text}}@endif"/>
+                                          <p class="text-danger video_half_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
                                           <label class="form-label">Yearly <span class="text-danger">*</span></label>
                                           <input type="text" class="form-control video_yearly1 accod" name="video_yearly" placeholder="Video Yearly Price" value="@if(isset($batch_payment_video->yearly)){{$batch_payment_video->yearly}}@endif"/>
                                           <p class="text-danger video_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_yearly_promotion1 accod" name="video_yearly_promotion" placeholder="Video Yearly Promotional Text" value="@if(isset($batch_payment_video->yearly_promotional_text)){{$batch_payment_video->yearly_promotional_text}}@endif"/>
+                                          <p class="text-danger video_yearly_promotion" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                   </div>
                                   <div class="panel-body">
@@ -165,14 +195,29 @@
                                           <p class="text-danger live_class_video_monthly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
+                                          <label class="form-label">Monthly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_monthly_promotion1 accod" name="live_class_video_monthly_promotion" placeholder="Live Class Video Monthly Promotional Text" value="@if(isset($batch_payment_live_video->monthly_promotional_text)){{$batch_payment_live_video->monthly_promotional_text}}@endif"/>
+                                          <p class="text-danger live_class_video_monthly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
                                           <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
                                           <input type="text" class="form-control live_class_video_half_yearly1 accod" name="live_class_video_half_yearly" placeholder="Live Class Video Half Yearly Price" value="@if(isset($batch_payment_live_video->half_yearly)){{$batch_payment_live_video->half_yearly}}@endif"/>
                                           <p class="text-danger live_class_video_half_yearly" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                       <div class="form-group">
+                                          <label class="form-label">Half Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_half_yearly_promotion1 accod" name="live_class_video_half_yearly_promotion" placeholder="Live Class Video Half Yearly Promotional Text" value="@if(isset($batch_payment_live_video->half_yearly_promotional_text)){{$batch_payment_live_video->half_yearly_promotional_text}}@endif" />
+                                          <p class="text-danger live_class_video_half_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
                                           <label class="form-label">Yearly <span class="text-danger">*</span></label>
                                           <input type="text" class="form-control live_class_video_yearly1 accod" name="live_class_video_yearly" placeholder="Live Class Video Yearly Price" value="@if(isset($batch_payment_live_video->yearly)){{$batch_payment_live_video->yearly}}@endif" disabled />
                                           <p class="text-danger live_class_video_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_yearly_promotion1 accod" name="live_class_video_yearly_promotion" placeholder="Live Class Video Yearly Promotional Text" value="@if(isset($batch_payment_live_video->yearly_promotional_text)){{$batch_payment_live_video->yearly_promotional_text}}@endif" />
+                                          <p class="text-danger live_class_video_yearly_promotion" style="font-style: italic; font-size: small;"></p>
                                       </div>
                                   </div>
                               </div>
