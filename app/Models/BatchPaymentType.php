@@ -12,7 +12,7 @@ class BatchPaymentType extends Model
     const UPDATED_AT = 'updated_at';
     
     protected $fillable = [
-        'batch_id', 'site_payment_type_id', 'monthly', 'half_yearly', 'yearly'
+        'batch_id', 'site_payment_type_id', 'monthly', 'monthly_promotional_text', 'half_yearly', 'half_yearly_promotional_text', 'yearly', 'yearly_promotional_text'
     ];
     /**
      * Get the batch associated with the payment type.

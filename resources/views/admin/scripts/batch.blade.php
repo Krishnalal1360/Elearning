@@ -521,8 +521,8 @@ $(document).ready(function(){
                     count++;
                 }
                 err = 1;
-                $(this).css('border', '1px solid #f00');   
-                $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
+                $(this).css('border', '1px solid #f00');  
+                $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                   
             }  
         });
         if(count > 0) {
