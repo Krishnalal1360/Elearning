@@ -68,7 +68,7 @@ $(document).ready(function(){
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'">'+ item.subject_name +'</option>';
                     });
-                    $("#subject_name").html(html).show();  
+                    $("#subject_name").html(html).attr('disabled', false);  
                 }          
               }
           });
@@ -251,10 +251,26 @@ $(document).ready(function(){
                 $('.class_date').css('border', '1px solid #e8ebf3');
                 $('.class_date_time').html('selected date should be greater than current date');
             }
-        }
-        
-        
-        
+        }   
+    })
+    $('body').on('change', '#class_date_time_edit', function() {
+        $('.class_date_time').html('');
+        var current_date = new Date();
+        var select_date = $('.class_date').val();
+        if(select_date != '') {
+            var datetime = select_date.split(" ");
+            var date = datetime[0].split("-");
+            var formatChangeDate = date[2]+'-'+date[1]+'-'+date[0];
+            var batchstartdate = batchstart+'T00:00:00.000Z';
+            var batchenddate = batchend+'T00:00:00.000Z';
+            var selection_date = formatChangeDate+'T'+datetime[1]+':00.000Z';
+            const currentiso = current_date.toISOString();
+            if(selection_date < batchstartdate || selection_date > batchenddate) {
+                $('.class_date').val('');
+                $('.class_date').css('border', '1px solid #e8ebf3');
+                $('.class_date_time').html('selected date should be between in start date '+batchstart+' and end date '+batchend);
+            }
+        }   
     })
     // $('body').on('change', '#logo_upload', function () {
     //     $('.add_image').html('');
