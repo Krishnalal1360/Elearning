@@ -106,6 +106,7 @@ class TransactionController extends Controller
                 $combine['test_series_id'] = $input['test_series_id'];
             }
             $combine['is_validity'] = 1;
+            //dd($combine['is_validity']);
             $combine['subscription_type'] = $input['subscription_type'];
             $combine['subscription_mode'] = $input['subscription_mode'];
             $create = Transaction::create($combine);
