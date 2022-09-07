@@ -226,7 +226,7 @@
                       </div>
                   </div>
                   <input type="hidden" name="edit_id" value="{{$batch->id}}">
-                  <input type="hidden" name="live_class_video_yearly_hidden" class="live_class_video_yearly_hidden">
+                  <input type="hidden" name="live_class_video_yearly_hidden" class="live_class_video_yearly_hidden" value="@if(isset($batch_payment_live_video->yearly)){{$batch_payment_live_video->yearly}}@endif">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger batch_edit_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 edit_batch">Update</button>
