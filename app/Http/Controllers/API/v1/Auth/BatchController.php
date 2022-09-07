@@ -44,7 +44,32 @@ class BatchController extends Controller
         if (Auth::check()) {
             $success = [];
             $batch = [];
-            if (Auth::user()->category_id) {
+            if (Auth::user()->category_id == 1) {
+                $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+                //1=>paid, 0=>free batch paid
+                $batch = Batch::where('is_active', 1)->where('validity_status', 1)->get();
+                foreach ($batch as $batchs => $bat) {
+                    $batch[$batchs]['batch_id'] = $bat->id ?? '';
+                    $batch[$batchs]['batch_name'] = $bat->batch_name ?? '';
+                    $batch[$batchs]['batch_image_url'] = $bat->batch_picture ?? '';
+                    $batch[$batchs]['batch_price'] = $bat->batch_price ?? '';
+                    $batch[$batchs]['batch_discount_price'] = $bat->batch_discount_price ?? '';
+
+                    switch ($bat->paid_type) {
+                        case 1:
+                            $batch[$batchs]['paid_type'] = $bat->paid_type ?? '';
+                            $batch[$batchs]['paid_type_name'] = 'paid' ?? '';
+                            break;
+                        case 0:
+                            $batch[$batchs]['paid_type'] = $bat->paid_type ?? '';
+                            $batch[$batchs]['paid_type_name'] = 'free' ?? '';
+                            break;
+                    }
+                }
+                $success['batches'] = $batch;
+                $success['cat_name'] = $getcatName->name ?? '';
+                return $this->onSuccess($success, 'Get batch list Successfully', 200);
+            } else {
                 $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
                 //1=>paid, 0=>free batch paid
                 $batch = Batch::where('cat_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->get();
@@ -69,8 +94,6 @@ class BatchController extends Controller
                 $success['batches'] = $batch;
                 $success['cat_name'] = $getcatName->name ?? '';
                 return $this->onSuccess($success, 'Get batch list Successfully', 200);
-            } else {
-                return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
             }
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
@@ -107,7 +130,7 @@ class BatchController extends Controller
                     $studentTrans['paid_type_status'] = 'paid';
                     if ($paidSubScription) {
                         $studentTrans['subscribe_status'] = true;
-                        $studentTrans['expiry_date'] = date('d-M-y', strtotime($paidSubScription->expiry_date));
+                        $studentTrans['expiry_date'] = date('d-M-y', strtotime($paidSubScription->expiry_date)) ?? '';
                     } else {
                         $studentTrans['subscribe_status'] = false;
                     }
