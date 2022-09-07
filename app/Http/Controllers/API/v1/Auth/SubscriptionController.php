@@ -64,25 +64,73 @@ class SubscriptionController extends Controller
                         $classlnkcount = $classLink->count();
                         $classVideoLink = StudyMetarial::where('batch_id', $request->batch_id)->where('category_id', Auth::user()->category_id)->where('is_active', 1)->count();
                         $paymentTypeName = SitePaymentType::where('id', $payment->site_payment_type_id)->first();
-                        $monthly[$paymentType]['batch_payment_type_id'] = $payment->id ?? '';
-                        $monthly[$paymentType]['site_payment_type_id'] = $payment->site_payment_type_id ?? '';
-                        $monthly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
-                        $monthly[$paymentType]['total_class'] = $payment->name ?? 0;
-                        $monthly[$paymentType]['price'] = $payment->monthly ?? '';
-                        $halfyarly[$paymentType]['batch_payment_type_id'] =  $payment->id ?? '';
-                        $halfyarly[$paymentType]['site_payment_type_id'] = $payment->site_payment_type_id ?? '';
-                        $halfyarly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
-                        $halfyarly[$paymentType]['total_class'] = $payment->site_payment_type_id ?? 0;
-                        $halfyarly[$paymentType]['price'] = $payment->half_yearly ?? '';
-                        $annual[$paymentType]['batch_payment_type_id'] =  $payment->id ?? '';
-                        $annual[$paymentType]['site_payment_type_id'] = $payment->site_payment_type_id ?? '';
-                        $annual[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
-                        $annual[$paymentType]['total_class'] = $payment->site_payment_type_id ?? 0;
-                        $annual[$paymentType]['price'] = $payment->yearly ?? '';
+                        if ($paymentTypeName->slug == 'live') {
+                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $monthly[$paymentType]['batch_payment_type_id'] = $batchPaymnt->id ?? '';
+                            $monthly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $monthly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $monthly[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $monthly[$paymentType]['price'] = $batchPaymnt->monthly ?? '';
+                            $monthly[$paymentType]['monthly_promotional_text'] = $batchPaymnt->monthly_promotional_text ?? '';
+                            $halfyarly[$paymentType]['batch_payment_type_id'] =  $batchPaymnt->id ?? '';
+                            $halfyarly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $halfyarly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $halfyarly[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $halfyarly[$paymentType]['price'] = $batchPaymnt->half_yearly ?? '';
+                            $halfyarly[$paymentType]['half_yearly_promotional_text'] = $batchPaymnt->half_yearly_promotional_text ?? '';
+                            $annual[$paymentType]['batch_payment_type_id'] =  $batchPaymnt->id ?? '';
+                            $annual[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $annual[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $annual[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $annual[$paymentType]['price'] = $batchPaymnt->yearly ?? '';
+                            $annual[$paymentType]['yearly_promotional_text'] = $batchPaymnt->yearly_promotional_text ?? '';
+                        }
+                        if ($paymentTypeName->slug == 'live_video') {
+                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $monthly[$paymentType]['batch_payment_type_id'] = $batchPaymnt->id ?? '';
+                            $monthly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $monthly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $monthly[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $monthly[$paymentType]['price'] = $batchPaymnt->monthly ?? '';
+                            $monthly[$paymentType]['monthly_promotional_text'] = $batchPaymnt->monthly_promotional_text ?? '';
+                            $halfyarly[$paymentType]['batch_payment_type_id'] =  $batchPaymnt->id ?? '';
+                            $halfyarly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $halfyarly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $halfyarly[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $halfyarly[$paymentType]['price'] = $batchPaymnt->half_yearly ?? '';
+                            $halfyarly[$paymentType]['half_yearly_promotional_text'] = $batchPaymnt->half_yearly_promotional_text ?? '';
+                            $annual[$paymentType]['batch_payment_type_id'] =  $batchPaymnt->id ?? '';
+                            $annual[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $annual[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $annual[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $annual[$paymentType]['price'] = $batchPaymnt->yearly ?? '';
+                            $annual[$paymentType]['yearly_promotional_text'] = $batchPaymnt->yearly_promotional_text ?? '';
+                        }
+                        if ($paymentTypeName->slug == 'video') {
+                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $monthly[$paymentType]['batch_payment_type_id'] = $batchPaymnt->id ?? '';
+                            $monthly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $monthly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $monthly[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $monthly[$paymentType]['price'] = $batchPaymnt->monthly ?? '';
+                            $monthly[$paymentType]['monthly_promotional_text'] = $batchPaymnt->monthly_promotional_text ?? '';
+                            $halfyarly[$paymentType]['batch_payment_type_id'] =  $batchPaymnt->id ?? '';
+                            $halfyarly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $halfyarly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $halfyarly[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $halfyarly[$paymentType]['price'] = $batchPaymnt->half_yearly ?? '';
+                            $halfyarly[$paymentType]['half_yearly_promotional_text'] = $batchPaymnt->half_yearly_promotional_text ?? '';
+                            $annual[$paymentType]['batch_payment_type_id'] =  $batchPaymnt->id ?? '';
+                            $annual[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
+                            $annual[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
+                            $annual[$paymentType]['total_class'] = $classlnkcount ?? 0;
+                            $annual[$paymentType]['price'] = $batchPaymnt->yearly ?? '';
+                            $annual[$paymentType]['yearly_promotional_text'] = $batchPaymnt->yearly_promotional_text ?? '';
+                        }
                     }
-                    $success['subcriptions_monthly'] = $monthly?? '';
-                    $success['subcriptions_half_yearly'] = $halfyarly?? '';
-                    $success['subcriptions_annual'] = $annual?? '';
+                    $success['subcriptions_monthly'] = $monthly ?? '';
+                    $success['subcriptions_half_yearly'] = $halfyarly ?? '';
+                    $success['subcriptions_annual'] = $annual ?? '';
                     return $this->onSuccess($success, 'Get subscription list Successfully', 200);
                 } else {
                     return $this->sendError('batch payment type not found.', ['error' => 'batch payment type not found'], 400);
