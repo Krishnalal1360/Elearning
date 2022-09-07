@@ -105,6 +105,7 @@
                   <th>Test Series Name<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                   <th>Start Date</th>
                   <th>End Date</th>
+                  <th>Paid Date</th>
                   <th>Expiration Date</th>
                   <th>Amount Paid</th>
                   <th style="color: #323B4F;">Action</th>
