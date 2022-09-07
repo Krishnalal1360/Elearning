@@ -63,12 +63,15 @@ $(document).ready(function(){
                 if(data.result.length === 0){
                     html += '<option value=""> No Data Found </option>';               
                     $("#subject_name").html(html).attr('disabled', 'disabled');
+                    $("#chapter_name").html(html).attr('disabled', 'disabled');
                 }else{
                     html += '<option value="">Select Subject</option>'; 
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'">'+ item.subject_name +'</option>';
                     });
-                    $("#subject_name").html(html).attr('disabled', false);  
+                    $("#subject_name").html(html).attr('disabled', false);
+                    html_chapter = '<option value="">Select Chapter</option>';
+                    $("#chapter_name").html(html_chapter).attr('disabled', false);
                 }          
               }
           });
@@ -123,7 +126,7 @@ $(document).ready(function(){
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'">'+ item.chapter_name +'</option>';
                     });
-                    $("#chapter_name").html(html).show();  
+                    $("#chapter_name").html(html).attr('disabled', false);  
                 }          
               }
           });
