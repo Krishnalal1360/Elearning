@@ -1,17 +1,18 @@
 <div class="app-header1 header py-1 d-flex">
 	<div class="container-fluid">
 		<div class="d-flex align-items-center">
+			<a aria-label="Hide Sidebar" class="app-sidebar__toggle sho" data-toggle="sidebar" href="#" style="display: none;"></a>
 			<a class="header-brand" href="{{route('admin.home')}}">
 				<img src="{{ asset('admin/images/elearning_logo.jpeg') }}" class="header-brand-img" alt="E-Learning">
 			</a>
 
-			<a aria-label="Hide Sidebar" class="app-sidebar__toggle" data-toggle="sidebar" href="#"></a>
+			<a aria-label="Hide Sidebar" class="app-sidebar__toggle hid" data-toggle="sidebar" href="#"></a>
 
 			<div class="d-flex order-lg-2 ml-auto">
 				<div class="dropdown d-none d-md-flex">
-					<a class="nav-link icon full-screen-link">
+					<!-- <a class="nav-link icon full-screen-link">
 						<i class="fe fe-maximize floating" id="fullscreen-button"></i>
-					</a>
+					</a> -->
 				</div>
 
 				<div class="dropdown">

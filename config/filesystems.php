@@ -69,5 +69,17 @@ return [
     'links' => [
         public_path('storage') => storage_path('app/public'),
     ],
+    'public_uploads' => [
+        'path' => [
+            'admin' => [
+                'modules' => [
+                    'testquestion' => [
+                        'ckeditor_image' =>'/admin/question/ckeditor_image/',
+                    ]
+                ]
+                    
+            ]
+        ]
+    ],
 
 ];

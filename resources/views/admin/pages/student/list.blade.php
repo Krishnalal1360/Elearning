@@ -36,10 +36,12 @@
                   <tr>
                     <th>Name<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Email<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                    <th>Category<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Standard/Class<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                    <th>Degree Type<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Collage Name<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Status<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                    <th>Action</th>
+                    <th style="color: #323B4F;">Action</th>
                   </tr>
                 </thead>
                 
@@ -53,5 +55,5 @@
 </div>
 @endsection
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/admin/student.js?v='.time())}}"></script>
+@include('admin.scripts.student')
 @endsection

@@ -28,11 +28,13 @@ class CreateStudentsTable extends Migration
             $table->tinyInteger('status')->default(0)->comment('0->not login, 1->login');
             $table->string('educational_board');
             $table->string('college_name');
-            $table->integer('category_id');
+            $table->bigInteger('category_id')->default(0);
+           // $table->foreign('category_id')->references('id')->on('categorys')->onDelete('cascade');
             $table->integer('batch_id')->default(0);
-            $table->integer('class_type_id');
-            $table->integer('degree_type_id');
-            $table->integer('trade_type_id');
+            $table->unsignedBigInteger('class_type_id');
+            $table->foreign('class_type_id')->references('id')->on('class_types')->onDelete('cascade');
+            $table->integer('degree_type_id')->default(0);
+            $table->integer('trade_type_id')->default(0);
             $table->tinyInteger('isactive')->default(1)->comment('0->Inactive, 1->Active');
             $table->datetime('last_login');
             $table->timestamps();
