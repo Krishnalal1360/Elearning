@@ -47,9 +47,10 @@ $(function(){
             { data: 'full_name' },
             { data: 'message' },
             { data: 'type'},
-            { data: 'read_status'},
+            // { data: 'read_status'},
             { data: 'read_time' },
-            { data: 'read_on' },
+            // { data: 'read_on' },
+            { data: 'created_at' },
             { data: 'action' },
         ],
         'columnDefs': [ {
