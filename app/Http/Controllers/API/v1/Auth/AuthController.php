@@ -118,15 +118,24 @@ class AuthController extends Controller
             //create device token 
             $studentdevicetoken = StudentDeviceToken::create($studentDataDevice);
             $student_id = $student->id;
-            $notification['user_id '] = $student->id;
-            $notification['message'] = 'You have registered successfully by mobile'.''.$student->first_name.$student->last_name.' Today!';
-            $notification['type'] = 1;
-            $notification['product_type_id']=$student->id;
-            $notification['product_type']=0;
-            $notification['created_at'] = date('Y-m-d H:i:s');
-            $notification['updated_at'] = date('Y-m-d H:i:s');
-    
-            Notification::create($notification);
+            // $notification['user_id'] = $student->id;
+            // $notification['message'] = 'You have registered successfully by mobile ' . $student->first_name.$student->last_name.' Today!';
+            // $notification['type'] = 1;
+            // $notification['product_type_id']=$student->id;
+            // $notification['product_type']=0;
+            // $notification['created_at'] = date('Y-m-d H:i:s');
+            // $notification['updated_at'] = date('Y-m-d H:i:s');
+            
+            Notification::create([
+                'user_id'=>$student->id,
+                'message' => 'You have registered successfully by mobile ' . $student->first_name.$student->last_name.' Today!',
+                'type' => 1,
+                'product_type_id'=>$student->id,
+                'product_type'=>0,
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+           
             try {
                 $job = EmailVerifyRegister::dispatch($student_id)
                     ->onQueue('email_verify');

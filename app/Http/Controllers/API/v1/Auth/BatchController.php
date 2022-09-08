@@ -21,6 +21,8 @@ use App\Models\Batch;
 use App\Models\Transaction;
 use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
+use App\Models\SitePaymentType;
+use App\Models\BatchPaymentType;
 
 class BatchController extends Controller
 {
@@ -115,35 +117,90 @@ class BatchController extends Controller
             $success = [];
             $studentSuject = [];
             $studentTrans = [];
-            $batchDetails = Batch::where('id', $request->batch_id)->where('is_active', 1)->where('validity_status', 1)->first();
+            $batchDetails = Batch::where('id', $request->batch_id)->where('cat_id',Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $getcatName = $batchDetails->getCategoryApi()->select('name', 'id')->first();
             $subjects = $batchDetails->getSubjectApi()->select('subject_name', 'id')->get();
-            $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
-            $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
+            $checkSubcription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->orderby('id', 'DESC')->first();
+            // $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
+            // $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
             foreach ($subjects as $subject => $val) {
                 $studentSuject[$subject]['subject_id'] = $val->id ?? '';
                 $studentSuject[$subject]['subject_name'] = $val->subject_name ?? '';
                 $studentSuject[$subject]['subject_class_count'] = $val->getClassApi()->count() ?? '';
             }
-            if ($batchDetails) {
-                if ($batchDetails->paid_type == 1) {
-                    $studentTrans['paid_type_status'] = 'paid';
-                    if ($paidSubScription) {
-                        $studentTrans['subscribe_status'] = true;
-                        $studentTrans['expiry_date'] = date('d-M-y', strtotime($paidSubScription->expiry_date)) ?? '';
-                    } else {
-                        $studentTrans['subscribe_status'] = false;
+            if($batchDetails){
+                if($checkSubcription){
+                    $typename=SitePaymentType::where('id',$checkSubcription->subscription_mode)->first();
+                    if ($checkSubcription->paid_type == 1) {
+                        $studentTrans['transaction_batch_buy_status'] =1;
+                        $studentTrans['trans_batch_type'] = 'paid';
+                        $studentTrans['expiry_date'] = date('d-M-y', strtotime($checkSubcription->expiry_date)) ?? '';
+                        if($checkSubcription->subscription_type == 1){
+                            $studentTrans['subscription_type_id'] =1;
+                            $studentTrans['subscription_type'] ='monthly';
+                        }
+                        if($checkSubcription->subscription_type == 2){
+                            $studentTrans['subscription_type_id'] =2;
+                            $studentTrans['subscription_type'] ='half_yearly';
+                        }
+                        if($checkSubcription->subscription_type == 3){
+                            $studentTrans['subscription_type_id'] =3;
+                            $studentTrans['subscription_type'] ='yearly';
+                        }
+                        $studentTrans['subscription_mode'] = $typename->name;
+                        $studentTrans['subscription_mode_id'] = $typename->id;
+                        if($checkSubcription->is_validity == 1){
+                            $studentTrans['batch_expiry_status'] ='active';
+                        }else{
+                            $studentTrans['batch_expiry_status'] ='inactive';
+                        }
+                       
+                    }else{
+                        $studentTrans['transaction_batch_buy_status'] =2;
+                        $studentTrans['trans_batch_type'] = 'free';
+                        $studentTrans['expiry_date'] ='';
+                        $studentTrans['batch_expiry_status'] ='';
+                        $studentTrans['subscription_type_id'] =null;
+                        $studentTrans['subscription_type'] ='';
+                        $studentTrans['subscription_mode'] = '';
+                        $studentTrans['subscription_mode_id'] = null;
                     }
-                } else {
-                    $studentTrans['paid_type_status'] = 'free';
-                    if ($freesubScription) {
-                        $studentTrans['subscribe_status'] = true;
-                    } else {
-                        $studentTrans['subscribe_status'] = false;
-                        $studentTrans['expiry_date'] = '';
+                }else{
+                    if($batchDetails->paid_type == 1){
+                        $studentTrans['trans_batch_type'] = 'paid';
+                    }else{
+                        $studentTrans['trans_batch_type'] = 'free';
                     }
+                    $studentTrans['transaction_batch_buy_status'] = 0;
+                    $studentTrans['expiry_date'] ='';
+                    $studentTrans['batch_expiry_status'] ='';
+                    $studentTrans['subscription_type_id'] =null;
+                    $studentTrans['subscription_type'] ='';
+                    $studentTrans['subscription_mode'] = '';
+                    $studentTrans['subscription_mode_id'] = null;
                 }
             }
+           
+
+            // if ($batchDetails) {
+            //     if ($batchDetails->paid_type == 1) {
+            //         $studentTrans['paid_type_status'] = 'paid';
+            //         if ($paidSubScription) {
+            //             $studentTrans['subscribe_status'] = true;
+            //             $studentTrans['expiry_date'] = date('d-M-y', strtotime($paidSubScription->expiry_date)) ?? '';
+            //         } else {
+            //             $studentTrans['subscribe_status'] = false;
+            //         }
+            //     } else {
+            //         $studentTrans['paid_type_status'] = 'free';
+            //         if ($freesubScription) {
+            //             $studentTrans['subscribe_status'] = true;
+            //         } else {
+            //             $studentTrans['subscribe_status'] = false;
+            //             $studentTrans['expiry_date'] = '';
+            //         }
+            //     }
+            // }
 
 
 
