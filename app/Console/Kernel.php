@@ -47,7 +47,7 @@ class Kernel extends ConsoleKernel
     private function transaction_job(Schedule $schedule)
     {
         $schedule->job(Transaction::class, QueuesConstants::$SCHEDULED_BA_AUTH_CHARGE_SD_REFUND)
-            ->everySecond()
+            ->dailyAt('03:00')
             ->name('validity_status')
             ->withoutOverlapping();
     }
