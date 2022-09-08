@@ -54,10 +54,11 @@
                   <th>Student Name <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                   <th>Message<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                   <th>Type<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                  <th>Read Status<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                  <!-- <th>Read Status<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th> -->
                   <th>Read Time<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                  <th>Read On<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
-                  <th style="color: #323B4F;">Action</th>
+                  <th>Created Date<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                  <!-- <th>Read On<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th> -->
+                  <th style="color: #323B4F;"></th>
                 </tr>
               </thead>
               

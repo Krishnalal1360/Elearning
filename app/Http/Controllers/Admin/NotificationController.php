@@ -78,34 +78,33 @@ class NotificationController extends Controller
             if($outputs) {
                 foreach($outputs as $output) {
                     if($output->read_status == 0) {
-                        $read_status = 'Unread';
+                        // $read_status = 'Unread';
                         $read_time = 'N/A';
-                        $read_on = 'N/A';
+                        // $read_on = 'N/A';
                     } else {
-                        $read_status = 'Read';
+                        // $read_status = 'Read';
                         $read_time = date('d-m-Y H:i:s', strtotime($output->read_time));
-                        if($output->read_on == 1){
-                            $read_on = 'App';
-                        } else {
-                            $read_on = 'Web';
-                        }
+                        // if($output->read_on == 1){
+                        //     $read_on = 'App';
+                        // } else {
+                        //     $read_on = 'Web';
+                        // }
                     }
-
                     if($output->type == 1) {
                         $type = 'Customer Registraion';
                     } elseif($output->type == 2) {
-                        $type = 'Subscription Successful';
+                        $type = 'Subscription Successfully';
                     } else {
                         $type = 'Renewal Reminder';
                     }
-
                     $data[] = array(
-                        "full_name"=>$output->getStudent->full_name,
+                        "full_name"=>((isset($output->getStudent->full_name)) ? $output->getStudent->full_name : 'N/A'),
                         "message"=>$output->message,
                         "type"=>$type,
-                        "read_status"=>$read_status,
+                        // "read_status"=>$read_status,
                         "read_time"=>$read_time,
-                        "read_on"=>$read_on,
+                        // "read_on"=>$read_on,
+                        "created_at"=>date('d-m-Y H:i:s', strtotime($output->created_at)),
                         "action"=>'
                                 </div>
                               </div>',

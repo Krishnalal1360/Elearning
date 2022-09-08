@@ -63,7 +63,6 @@ class TransactionController extends Controller
                             ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date, batchs.end_date"))
                             ->leftJoin('test_series', 'test_series.id', '=', 'transactions.test_series_id')
                             ->leftJoin('batchs', 'batchs.id', '=', 'transactions.batch_id')
-                            ->orderBy('transactions.created_at', 'desc')
                             ->orderBy($columnName, $columnSortOrder)
                             ->skip($row)
                             ->take($rowperpage);
