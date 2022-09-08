@@ -45,7 +45,7 @@
           </div>
         </div>
         <div class="card-body pt-0">
-          <p class="text-right font-bold total_no_transaction">Total No. of Notification: 0</p>
+          <p class="text-right font-bold total_no_notification">Total No. of Notification: 0</p>
           
           <div class="table-responsive">
             <table id="notification-management" class="stripe row-border order-column">
