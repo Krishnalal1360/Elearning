@@ -135,7 +135,6 @@ class TestController extends Controller
         } else {
             return redirect()->route('admin.test_series.list');
         }
-        
     }
     /**
      * TestController add method.

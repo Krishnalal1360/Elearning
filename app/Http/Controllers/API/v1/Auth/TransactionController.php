@@ -21,6 +21,7 @@ use Laravel\Passport\Token;
 use App\Repositories\SmsRepository;
 use App\Jobs\Transaction as TransactionJob;
 use App\Models\Notification;
+use App\Models\TestSeries;
 use App\Models\Batch;
 use Razorpay\Api\Api;
 use App\Models\SitePayment;
@@ -48,11 +49,11 @@ class TransactionController extends Controller
         $validator = Validator::make($request->all(), [
             'paid_type' => 'required',
             'paid_amount' => 'required',
-            // 'transaction_id' => 'required',
+            'transaction_id' => 'required',
             'paid_date' => 'required',
             'product_type' => 'required',
-            //'batch_id' => 'required',
-            // 'test_series_id' => 'required',
+            'batch_id' => 'required',
+            'test_series_id' => 'required',
             'subscription_type' => 'required',
             'subscription_mode' => 'required',
 
@@ -65,24 +66,23 @@ class TransactionController extends Controller
             $combine = [];
             $input = $request->all();
             $expDate = 0;
-            $subscription_type = 0;
             $subscription_type = $input['subscription_type'];
             $date = 0;
             if ($input['paid_type'] == 1) {
                 switch ($subscription_type) {
                     case 1:
                         $date = 1;
-                        $calculateDte = strtotime("+$date months", strtotime($input['paid_date']));
+                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
                         $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
                         break;
                     case 2:
                         $date = 6;
-                        $calculateDte = strtotime("+$date months", strtotime($input['paid_date']));
+                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
                         $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
                         break;
                     case 3:
                         $date = 12;
-                        $calculateDte = strtotime("+$date months", strtotime($input['paid_date']));
+                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
                         $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
                         break;
                     default:
@@ -90,15 +90,13 @@ class TransactionController extends Controller
                         break;
                 }
             }
-            //dd($input['paid_date']);
+            //dd(date('Y-m-d h:i:s'));
             $combine['student_id'] = Auth::user()->id;
             $combine['category_id'] = Auth::user()->category_id;
             $combine['paid_type'] = $input['paid_type'];
             $combine['paid_amount'] = $input['paid_amount'];
-            if ($input['paid_type'] == 1) {
-                $combine['transaction_id'] = $input['transaction_id'];
-            }
-            $combine['paid_date'] =  date('Y-m-d', strtotime($input['paid_date']));
+            $combine['transaction_id'] = $input['transaction_id'];
+            $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
             $combine['expiry_date'] = $expDate;
             $combine['product_type'] = $input['product_type'];
             if (isset($input['batch_id'])) {
@@ -107,30 +105,31 @@ class TransactionController extends Controller
             if (isset($input['test_series_id'])) {
                 $combine['test_series_id'] = $input['test_series_id'];
             }
-            //  $combine['test_series_id'] = $input['test_series_id'];
             $combine['is_validity'] = 1;
+            //dd($combine['is_validity']);
             $combine['subscription_type'] = $input['subscription_type'];
             $combine['subscription_mode'] = $input['subscription_mode'];
             $create = Transaction::create($combine);
-            $batch=Batch::where('id',$create->batch_id)->where('is_active',1)->where('validity_status',1)->first();
+            $batch = Batch::where('id', $create->batch_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $testDetails = TestSeries::where('id', $create->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
-            $notification['user_id '] = Auth::user()->id;
-            $notification['type'] = 1;
-            if (isset($input['batch_id'])) {
-                $notification['product_type_id'] = $create->batch_id;
-                $notification['product_type'] = 1;
-                $notification['message'] = 'You have  successfully subscribe'.''. $batch->batch_name . ' Today!';
+            $notification['user_id'] = Auth::user()->id;
+            $notification['type'] = 2;
+            if ($batch) {
+                if (isset($input['batch_id'])) {
+                    $notification['product_type_id'] = $create->batch_id;
+                    $notification['product_type'] = 1;
+                    $notification['message'] = 'You have successfully subscribe ' . $batch->batch_name . ' Today!';
+                }
             }
-            if (isset($input['test_series_id'])) {
-                $notification['product_type_id'] = $create->test_series_id;
-                $notification['product_type'] = 2;
-                $notification['message'] = 'You have  successfully subscribe' . $testDetails->test_series_name . ' Today!';
+            if ($testDetails) {
+                if (isset($input['test_series_id'])) {
+                    $notification['product_type_id'] = $create->test_series_id;
+                    $notification['product_type'] = 2;
+                    $notification['message'] = 'You have successfully subscribe ' . $testDetails->test_series_name . ' Today!';
+                }
             }
-
-
             $notification['created_at'] = date('Y-m-d H:i:s');
             $notification['updated_at'] = date('Y-m-d H:i:s');
-
             Notification::create($notification);
             if ($create->paid_type == 1) {
                 $job = TransactionJob::dispatch($create->id)
@@ -168,7 +167,7 @@ class TransactionController extends Controller
             $combine['category_id'] = Auth::user()->category_id;
             $combine['paid_type'] = $input['paid_type'];
             $combine['transaction_id'] = Str::random(10);
-            $combine['paid_date'] =  date('Y-m-d', strtotime($input['paid_date']));
+            $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
             $combine['product_type'] = $input['product_type'];
             $combine['batch_id'] = $input['batch_id'];
             $combine['is_validity'] = 1;
@@ -184,15 +183,15 @@ class TransactionController extends Controller
     }
     public function orderDetails(Request $request)
     {
-       
-       
-            $validator = Validator::make($request->all(), [
-                'emi' => 'required',
-            ]);
-            if ($validator->fails()) {
-                return $this->sendError("Validation required", $validator->errors(), 400);
-            }
-            if(Auth::check()){
+
+
+        $validator = Validator::make($request->all(), [
+            'emi' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        if (Auth::check()) {
 
             $paymentMethod = PaymentMethod::where('name', 'Razor Pay')->where('is_active', 1)->first();
 
@@ -253,14 +252,14 @@ class TransactionController extends Controller
     {
         $status_code = 0;
         $success = [];
-        if(Auth::check()){
-        try {
-            $razorKey=SitePayment::all();
-            $success['key_value'] = $razorKey?? '';
-            return $this->onSuccess($success, 'razorpay key data found', 200);
-        } catch (Exception $e) {
-            return $this->sendError('razorpay key data not found.', ['error' => 'razorpay key data not found'], 401);
-        }
+        if (Auth::check()) {
+            try {
+                $razorKey = SitePayment::all();
+                $success['key_value'] = $razorKey ?? '';
+                return $this->onSuccess($success, 'razorpay key data found', 200);
+            } catch (Exception $e) {
+                return $this->sendError('razorpay key data not found.', ['error' => 'razorpay key data not found'], 401);
+            }
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }

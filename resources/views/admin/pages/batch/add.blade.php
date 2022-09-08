@@ -106,7 +106,124 @@
                     </div>
 
                   </div>
+
+                  <div class="accordion-content col-lg-12 paid" style="display: none;">
+                      <div class="panel-group1" id="accordion2">
+                          <!-- panel for seo -->
+                          <div class="panel panel-default mb-4">
+                              <div class="panel-heading1 ">
+                                  <h4 class="panel-title1">
+                                      <a class="accordion-toggle collapsed" data-toggle="collapse"
+                                          data-parent="#accordion2" href="#collapseFive" aria-expanded="false">Subscription Details</a>
+                                  </h4>
+                              </div>
+                              <div id="collapseFive" class="panel-collapse collapse" role="tabpanel" aria-expanded="false">
+                                  <div class="panel-body">
+                                      <h3>Live Class</h3>
+                                      <div class="form-group">
+                                          <label class="form-label">Monthly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_monthly1 accod" name="live_class_monthly" placeholder="Live Class Monthly Price"/>
+                                          <p class="text-danger live_class_monthly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Monthly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_monthly_promotion1 accod" name="live_class_monthly_promotion" placeholder="Live Class Monthly Promotional Text"/>
+                                          <p class="text-danger live_class_monthly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_half_yearly1 accod" name="live_class_half_yearly" placeholder="Live Class Half Yearly Price"/>
+                                          <p class="text-danger live_class_half_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Half Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_half_yearly_promotion1 accod" name="live_class_half_yearly_promotion" placeholder="Live Class Half Yearly Promotional Text"/>
+                                          <p class="text-danger live_class_half_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_yearly1 accod" name="live_class_yearly" placeholder="Live Class Yearly Price"/>
+                                          <p class="text-danger live_class_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_yearly_promotion1 accod" name="live_class_yearly_promotion" placeholder="Live Class Yearly Promotional Text"/>
+                                          <p class="text-danger live_class_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                  </div>
+                                  <div class="panel-body">
+                                      <h3>Video</h3>
+                                      <div class="form-group">
+                                          <label class="form-label">Monthly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_monthly1 accod" name="video_monthly" placeholder="Video Monthly Price"/>
+                                          <p class="text-danger video_monthly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Monthly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_monthly_promotion1 accod" name="video_monthly_promotion" placeholder="Video Monthly Promotional Text"/>
+                                          <p class="text-danger video_monthly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_half_yearly1 accod" name="video_half_yearly" placeholder="Video Half Yearly Price"/>
+                                          <p class="text-danger video_half_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Half Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_half_yearly_promotion1 accod" name="video_half_yearly_promotion" placeholder="Video Half Yearly Promotional Text"/>
+                                          <p class="text-danger video_half_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_yearly1 accod" name="video_yearly" placeholder="Video Yearly Price"/>
+                                          <p class="text-danger video_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control video_yearly_promotion1 accod" name="video_yearly_promotion" placeholder="Video Yearly Promotional Text"/>
+                                          <p class="text-danger video_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                  </div>
+                                  <div class="panel-body">
+                                      <h3>Live Class + Video</h3>
+                                      <div class="form-group">
+                                          <label class="form-label">Monthly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_monthly1 accod" name="live_class_video_monthly" placeholder="Live Class Video Monthly Price"/>
+                                          <p class="text-danger live_class_video_monthly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Monthly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_monthly_promotion1 accod" name="live_class_video_monthly_promotion" placeholder="Live Class Video Monthly Promotional Text"/>
+                                          <p class="text-danger live_class_video_monthly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Half Yearly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_half_yearly1 accod" name="live_class_video_half_yearly" placeholder="Live Class Video Half Yearly Price"/>
+                                          <p class="text-danger live_class_video_half_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Half Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_half_yearly_promotion1 accod" name="live_class_video_half_yearly_promotion" placeholder="Live Class Video Half Yearly Promotional Text"/>
+                                          <p class="text-danger live_class_video_half_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly <span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_yearly1 accod" name="live_class_video_yearly" placeholder="Live Class Video Yearly Price" disabled />
+                                          <p class="text-danger live_class_video_yearly" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                      <div class="form-group">
+                                          <label class="form-label">Yearly Promotional Text<span class="text-danger">*</span></label>
+                                          <input type="text" class="form-control live_class_video_yearly_promotion1 accod" name="live_class_video_yearly_promotion" placeholder="Live Class Video Yearly Promotional Text"/>
+                                          <p class="text-danger live_class_video_yearly_promotion" style="font-style: italic; font-size: small;"></p>
+                                      </div>
+                                  </div>
+                              </div>
+                              <!-- seo end -->
+                          </div>
+                      </div>
+                  </div>
                   <input type="hidden" name="edit_id" value="0">
+                  <input type="hidden" name="live_class_video_yearly_hidden" class="live_class_video_yearly_hidden">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger batch_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_batch">Create</button>

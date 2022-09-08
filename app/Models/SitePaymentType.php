@@ -12,6 +12,13 @@ class SitePaymentType extends Model
     const UPDATED_AT = 'updated_at';
     
     protected $fillable = [
-        'name','monthly', 'half_yearly', 'annual'
+        'name', 'slug'
     ];
+    /**
+     * Get the payment type associated with the site payment.
+     */
+    public function getPaymentType()
+    {
+        return $this->hasMany('App\Models\BatchPaymentType', 'site_payment_type_id', 'id');
+    }
 }

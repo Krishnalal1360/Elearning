@@ -117,6 +117,7 @@ class TransactionController extends Controller
                         "test_series_name"=>$test_series_name,
                         "start_date"=>$start_date,
                         "end_date"=>$end_date,
+                        "paid_date"=>(($output->paid_type != 0) ? date('d-m-Y', strtotime($output->paid_date)) : 'N/A'),
                         "expiry_date"=>(($output->paid_type != 0) ? date('d-m-Y', strtotime($output->expiry_date)) : 'N/A'),
                         "paid_amount"=>(($output->paid_type != 0) ? $output->paid_amount : 'Free'),
                         "action"=>'<a href="'.route('admin.transaction.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>

@@ -74,11 +74,129 @@
               </div>
             </div>
           </div>
-
+          @if($batch->paid_type == 0)
+          <div class="test-footer">
+            <a href="{{route('admin.batch.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Back</a>
+          </div>
+          @endif
+        </div>
+        @if($batch->paid_type == 1)
+        <div class="card-header pt-5">
+          <h3>Subscription Details</h3>
+        </div>
+        <div class="card-body pt-3">
+          <div class="details-box mb-7">
+            <div class="row">
+              <div class="col-lg-6">
+                <h1>Live Class</h1>
+                <ul class="details-list">
+                  <li>
+                    <label>Monthly</label>
+                    <span>
+                      @if(isset($batch_payment_live->monthly))
+                        {{$batch_payment_live->monthly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>
+                  <li>
+                    <label>Half Yearly</label>
+                    <span>
+                      @if(isset($batch_payment_live->half_yearly))
+                        {{$batch_payment_live->half_yearly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>
+                  <li>
+                    <label>Yearly</label>
+                    <span>
+                      @if(isset($batch_payment_live->yearly))
+                        {{$batch_payment_live->yearly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>  
+                </ul>
+                <hr>
+                <h1>Video</h1>
+                <ul class="details-list">
+                  <li>
+                    <label>Monthly</label>
+                    <span>
+                      @if(isset($batch_payment_video->monthly))
+                        {{$batch_payment_video->monthly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>
+                  <li>
+                    <label>Half Yearly</label>
+                    <span>
+                      @if(isset($batch_payment_video->half_yearly))
+                        {{$batch_payment_video->half_yearly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>
+                  <li>
+                    <label>Yearly</label>
+                    <span>
+                      @if(isset($batch_payment_video->yearly))
+                        {{$batch_payment_video->yearly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>  
+                </ul>
+                <hr>
+                <h1>Live Class + Video</h1>
+                <ul class="details-list">
+                  <li>
+                    <label>Monthly</label>
+                    <span>
+                      @if(isset($batch_payment_live_video->monthly))
+                        {{$batch_payment_live_video->monthly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>
+                  <li>
+                    <label>Half Yearly</label>
+                    <span>
+                      @if(isset($batch_payment_live_video->half_yearly))
+                        {{$batch_payment_live_video->half_yearly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>
+                  <li>
+                    <label>Yearly</label>
+                    <span>
+                      @if(isset($batch_payment_live_video->yearly))
+                        {{$batch_payment_live_video->yearly}}
+                      @else
+                        N/A
+                      @endif
+                    </span>
+                  </li>  
+                </ul>
+              </div>
+            </div>
+          </div>
           <div class="test-footer">
             <a href="{{route('admin.batch.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Back</a>
           </div>
         </div>
+        @endif
       <!--// MAIN BODY CONTENT -->
   </div>
 </div>

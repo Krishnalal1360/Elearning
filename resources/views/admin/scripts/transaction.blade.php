@@ -50,12 +50,13 @@ $(function(){
             { data: 'test_series_name' },
             { data: 'start_date' },
             { data: 'end_date'},
+            { data: 'paid_date' },
             { data: 'expiry_date' },
             { data: 'paid_amount' },
             { data: 'action' },
         ],
         'columnDefs': [ {
-            'targets': [6,7,8,9,10], /* column index */
+            'targets': [6,7,8,9,10,11], /* column index */
             'orderable': false, /* true or false */
         }]
     });

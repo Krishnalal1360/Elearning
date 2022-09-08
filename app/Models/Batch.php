@@ -70,9 +70,9 @@ class Batch extends Model
     {
         $attributes = $this->getAttributes();
        // dd($attributes);//batch_iamge
-        if($attributes['batch_iamge']){
+        if($attributes['batch_image']){
             $url = \URL::to('/');
-            return $url . '/admin/images/batch/' . $attributes['batch_iamge'];
+            return $url . '/admin/images/batch/' . $attributes['batch_image'];
         }else{
             return '';
         }
@@ -91,5 +91,12 @@ class Batch extends Model
     public function getTransactionPaidApi()
     {
         return $this->hasMany('App\Models\Transaction', 'batch_id', 'id')->where('paid_type', 1)->where('is_validity', 1);
+    }
+    /**
+     * Get the payment type associated with the batch.
+     */
+    public function getPaymentType()
+    {
+        return $this->hasMany('App\Models\BatchPaymentType', 'batch_id', 'id');
     }
 }

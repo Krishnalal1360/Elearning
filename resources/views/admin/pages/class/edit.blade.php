@@ -56,7 +56,7 @@
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Class Date Time <span class="text-danger">*</span></label>
-                    <input type="text" name="class_date_time" class="form-control form_input class_date" placeholder="DD-MM-YYYY HH:MM" id="class_date_time" value="{{date('d-m-Y H:i', strtotime($class->class_date_time))}}" />
+                    <input type="text" name="class_date_time" class="form-control form_input class_date" placeholder="DD-MM-YYYY HH:MM" id="class_date_time_edit" value="{{date('d-m-Y H:i', strtotime($class->class_date_time))}}" />
                     <p class="text-danger class_date_time" style="font-style: italic; font-size: small;"></p>
                   </div>
 
@@ -90,12 +90,13 @@
 	</div>
 @endsection
 @section('scripts')
-@include('admin.scripts.class')
 <script type="text/javascript">
+  var batchstart = "{{date('Y-m-d', strtotime($select_batch->start_date))}}";
+  var batchend = "{{date('Y-m-d', strtotime($select_batch->end_date))}}";
   $(document).ready(function() {
     var start = "{{$select_batch->start_date}}";
     var end = "{{$select_batch->end_date}}";
-    $("#class_date_time").datetimepicker({ 
+    $("#class_date_time_edit").datetimepicker({ 
       format: 'd-m-Y H:i',
       minDate: start, 
       maxDate: end, 
@@ -106,4 +107,5 @@
     });
   })
 </script>
+@include('admin.scripts.class')
 @endsection

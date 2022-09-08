@@ -138,6 +138,21 @@
 @section('scripts')
 @include('admin.scripts.test_series')
 <script type="text/javascript">
+  $(document).ready(function() {
+    var test_series_paid_type = "{{$test_series->paid_type}}";
+    if(test_series_paid_type == 1){
+        $('.paid').show();
+        $('.price1').addClass('form_input');
+        $('.paidt').removeClass('col-lg-6');
+        $('.paidt').addClass('col-lg-4');
+    }else{
+        $('.paid').hide();
+        $('.price1').removeClass('form_input');
+        $('.paidt').removeClass('col-lg-4');
+        $('.paidt').addClass('col-lg-6');
+    }
+  });
+  
   $("#validity").datepicker({ 
       dateFormat: 'dd-mm-yy',
       minDate: 0, 

@@ -87,7 +87,7 @@
 		<li class="slide {{$studymaterial}}">
 			<a class="side-menu__item" href="{{route('admin.studymaterial.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/study_materials.svg')}}" alt="study meterial management">
-				<span class="side-menu__label">Manage Study Metarials</span>
+				<span class="side-menu__label">Manage Study Materials</span>
 			</a>
 		</li>
 
@@ -105,7 +105,7 @@
 			</a>
 		</li>
 
-		<!-- <li class="slide {{$transaction}}">
+		<li class="slide {{$transaction}}">
 			<a class="side-menu__item" href="{{route('admin.transaction.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/transaction.svg')}}" alt="transaction management">
 				<span class="side-menu__label">Manage Transaction </span>
@@ -117,7 +117,7 @@
 				<img class="side-menu__icon" src="{{asset('admin/images/notification.svg')}}" alt="notification management">
 				<span class="side-menu__label">Manage Notifications </span>
 			</a>
-		</li> -->
+		</li>
 
 		<li class="slide {{$contact}}">
 			<a class="side-menu__item" href="{{route('admin.contact.list')}}">
