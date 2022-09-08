@@ -72,17 +72,17 @@ class TransactionController extends Controller
                 switch ($subscription_type) {
                     case 1:
                         $date = 1;
-                        $calculateDte = strtotime("+$date months", strtotime($input['paid_date']));
+                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
                         $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
                         break;
                     case 2:
                         $date = 6;
-                        $calculateDte = strtotime("+$date months", strtotime($input['paid_date']));
+                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
                         $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
                         break;
                     case 3:
                         $date = 12;
-                        $calculateDte = strtotime("+$date months", strtotime($input['paid_date']));
+                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
                         $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
                         break;
                     default:
@@ -90,13 +90,13 @@ class TransactionController extends Controller
                         break;
                 }
             }
-            //dd($input['paid_date']);
+            //dd(date('Y-m-d h:i:s'));
             $combine['student_id'] = Auth::user()->id;
             $combine['category_id'] = Auth::user()->category_id;
             $combine['paid_type'] = $input['paid_type'];
             $combine['paid_amount'] = $input['paid_amount'];
             $combine['transaction_id'] = $input['transaction_id'];
-            $combine['paid_date'] =  date('Y-m-d', strtotime($input['paid_date']));
+            $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
             $combine['expiry_date'] = $expDate;
             $combine['product_type'] = $input['product_type'];
             if (isset($input['batch_id'])) {
@@ -112,20 +112,20 @@ class TransactionController extends Controller
             $create = Transaction::create($combine);
             $batch = Batch::where('id', $create->batch_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $testDetails = TestSeries::where('id', $create->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
-            $notification['user_id '] = Auth::user()->id;
-            $notification['type'] = 1;
+            $notification['user_id'] = Auth::user()->id;
+            $notification['type'] = 2;
             if ($batch) {
                 if (isset($input['batch_id'])) {
                     $notification['product_type_id'] = $create->batch_id;
                     $notification['product_type'] = 1;
-                    $notification['message'] = 'You have  successfully subscribe' . '' . $batch->batch_name . ' Today!';
+                    $notification['message'] = 'You have successfully subscribe ' . $batch->batch_name . ' Today!';
                 }
             }
             if ($testDetails) {
                 if (isset($input['test_series_id'])) {
                     $notification['product_type_id'] = $create->test_series_id;
                     $notification['product_type'] = 2;
-                    $notification['message'] = 'You have  successfully subscribe' . $testDetails->test_series_name . ' Today!';
+                    $notification['message'] = 'You have successfully subscribe ' . $testDetails->test_series_name . ' Today!';
                 }
             }
             $notification['created_at'] = date('Y-m-d H:i:s');
@@ -167,7 +167,7 @@ class TransactionController extends Controller
             $combine['category_id'] = Auth::user()->category_id;
             $combine['paid_type'] = $input['paid_type'];
             $combine['transaction_id'] = Str::random(10);
-            $combine['paid_date'] =  date('Y-m-d', strtotime($input['paid_date']));
+            $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
             $combine['product_type'] = $input['product_type'];
             $combine['batch_id'] = $input['batch_id'];
             $combine['is_validity'] = 1;
