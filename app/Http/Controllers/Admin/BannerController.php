@@ -208,7 +208,7 @@ class BannerController extends Controller
                             $this->model->where('banner_sequence', trim($req->sequence_number))->update($update_arr);
                         }
                         $update_arr = [
-                            'banner_image' => $uniqueFileName,
+                          //  'banner_image' => $uniqueFileName,
                             'banner_sequence' => $sequence_number,                                                                 
                             'is_active' => $status,                   
                         ];                        
