@@ -71,6 +71,123 @@
                   </div>
                 </div>
               </div>
+              <div class="card-header pt-5">
+                <h3>Batch Details</h3>
+              </div>
+              <div class="card-body pt-3">
+                <div class="details-box mb-7">
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <table id="student-manager-g" class="stripe row-border order-column  no-footer">
+                        <thead>
+                          <tr>
+                            <th>Batch Name<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Start Date<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>End date<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Paid Type<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Subscription Type<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Subscription Mode<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Amount<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Paid Date<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Expiry Date<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Status<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @if($batchtransdata->count()>0)
+                          @foreach ($batchtransdata as $item)
+                          <tr>
+                            <td>{{$item->getBatchApi->batch_name}}</td>
+                            <td>{{date('d-m-Y', strtotime($item->getBatchApi->start_date))}}</td>
+                            <td>{{date('d-m-Y', strtotime($item->getBatchApi->end_date))}}</td>
+                            @if($item->paid_type == 1)
+                            <td>Paid</td>
+                            @else
+                            <td>Free</td>
+                            @endif
+                            @if($item->subscription_type == 1)
+                            <td>Monthly</td>
+                            @endif
+                            @if($item->subscription_type == 2)
+                            <td>Half Yearly</td>
+                            @endif
+                            @if($item->subscription_type == 3)
+                            <td>Yearly</td>
+                            @endif
+                            @if($item->subscription_mode == 1)
+                            <td>Live</td>
+                            @endif
+                            @if($item->subscription_mode == 2)
+                            <td>Live + Video</td>
+                            @endif
+                            @if($item->subscription_mode == 3)
+                            <td>Video</td>
+                            @endif
+                            <td>{{$item->paid_amount}}</td>
+                            <td>{{date('d-m-Y', strtotime($item->paid_date))}}</td>
+                            <td>{{date('d-m-Y', strtotime($item->expiry_date))}}</td>
+                            @if($item->is_validity == 1)
+                            <td>Active</td>
+                            @else
+                            <td>InActive</td>
+                            @endif
+                          </tr>
+                          @endforeach  
+                          @else
+                          <td>No data found</td>
+                          @endif 
+                        </tbody>
+                        
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-header pt-5">
+                <h3>Test Series Details</h3>
+              </div>
+              <div class="card-body pt-3">
+                <div class="details-box mb-7">
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <table id="student-manager-g" class="stripe row-border order-column  no-footer">
+                        <thead>
+                          <tr>
+                            <th>Test Series Name<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Paid Type<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Amount<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                            <th>Status<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                         
+                          @if($testseriestransdata->count()>0)
+                          @foreach ($testseriestransdata as $testdata)
+                          <tr>
+                            <td>{{$testdata->getTestSeriesApi->test_series_name}}</td>
+                            @if($testdata->paid_type == 1)
+                            <td>Paid</td>
+                            @else
+                            <td>Free</td>
+                            @endif
+                            <td>{{$item->paid_amount}}</td>
+                            @if($testdata->is_validity == 1)
+                            <td>Active</td>
+                            @else
+                            <td>InActive</td>
+                            @endif
+                          </tr>
+                          @endforeach 
+                          @else
+                          <td>No data found</td>
+                          @endif 
+                        </tbody>
+                        
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>      
              <div class="card-header pt-5">
               <h3>Other Details</h3>
             </div>
