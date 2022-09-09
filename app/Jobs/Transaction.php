@@ -31,17 +31,19 @@ class Transaction implements ShouldQueue
      */
     public function handle()
     {
-        $transaction = TransactionModel::where('id', $this->data)->first();
-        $currentTime = Carbon::now();
-        $date=$currentTime->format('Y-m-d');
-        if($transaction->is_validity == 1){
-            if($transaction->expiry_date < $date){
-                $transaction->update([
-                    'is_validity'=>0
-                ]);
+        try {
+            $transaction = TransactionModel::where('id', $this->data)->first();
+            $currentTime = Carbon::now();
+            $date=$currentTime->format('Y-m-d');
+            if($transaction->is_validity == 1){
+                if($transaction->expiry_date < $date){
+                    $transaction->update([
+                        'is_validity'=>0
+                    ]);
+                }
             }
-           
+        } catch (\Exception $e) {
+            \Log::info(json_encode($e->getMessage()));
         }
-       
     }
 }

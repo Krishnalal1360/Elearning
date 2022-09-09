@@ -1,0 +1,14 @@
+1 0 * * * php artisan schedule:work
+* * * * * php artisan queue:work --queue=batch_insert
+* * * * * php artisan queue:work --queue=validity_status
+* * * * * php artisan queue:work --queue=email_verify
+* * * * * php artisan queue:work --queue=test_series_insert
+59 23 * * * wget https://foure.nodejsdapldevelopments.com/elearning/public/cron/renewnotification
+
+NOTE:
+first star ->minute field(0 to 59)
+second star -> hour field (0 to 23)
+third star -> DOM[Day of Month] (1 to 31)
+forth star ->MON[Month Field] (1 to 12)
+fifth star -> DOW[Day Of Week] (0 to 6)
+
