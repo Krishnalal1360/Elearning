@@ -48,21 +48,24 @@ class TransactionController extends Controller
             $columnSortOrder = $req->order[0]['dir']; // asc or desc
             ## Total number of records without filtering
             $outputtotalRecord = $this->model
-                                      ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date, batchs.end_date"))
+                                      ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date, batchs.end_date, students.full_name, students.email, students.mobile"))
                                       ->leftJoin('test_series', 'test_series.id', '=', 'transactions.test_series_id')
                                       ->leftJoin('batchs', 'batchs.id', '=', 'transactions.batch_id')
+                                      ->leftJoin('students', 'students.id', '=', 'transactions.student_id')
                                       ->get()
                                       ->count();
             ## Total number of record with filtering
             $outputtotalRecordwithFilter = $this->model
-                                                ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date, batchs.end_date"))
+                                                ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date, batchs.end_date, students.full_name, students.email, students.mobile"))
                                                 ->leftJoin('test_series', 'test_series.id', '=', 'transactions.test_series_id')
-                                                ->leftJoin('batchs', 'batchs.id', '=', 'transactions.batch_id');
+                                                ->leftJoin('batchs', 'batchs.id', '=', 'transactions.batch_id')
+                                                ->leftJoin('students', 'students.id', '=', 'transactions.student_id');
             ## Fetch records
             $outputs = $this->model
-                            ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date, batchs.end_date"))
+                            ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date, batchs.end_date, students.full_name, students.email, students.mobile"))
                             ->leftJoin('test_series', 'test_series.id', '=', 'transactions.test_series_id')
                             ->leftJoin('batchs', 'batchs.id', '=', 'transactions.batch_id')
+                            ->leftJoin('students', 'students.id', '=', 'transactions.student_id')
                             ->orderBy($columnName, $columnSortOrder)
                             ->skip($row)
                             ->take($rowperpage);
@@ -110,9 +113,9 @@ class TransactionController extends Controller
                     }
                     $data[] = array(
                         "transaction_id"=>$output->transaction_id,
-                        "full_name"=>$output->getStudent->full_name,
-                        "email"=>$output->getStudent->email,
-                        "mobile"=>$output->getStudent->mobile,
+                        "full_name"=>$output->full_name,
+                        "email"=>$output->email,
+                        "mobile"=>$output->mobile,
                         "batch_name"=>$batch_name,
                         "test_series_name"=>$test_series_name,
                         "start_date"=>$start_date,

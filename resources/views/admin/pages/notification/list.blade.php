@@ -29,7 +29,7 @@
 
           <div class="filter-group employee-header">
             <div class="input-group custom">
-              <input type="text"  class="form-control input-sm name_search_filter" placeholder="Search for Notification And Student Name" id="name_filter" name="name_filter"/>
+              <input type="text"  class="form-control input-sm name_search_filter" placeholder="Search Notification And Student" id="name_filter" name="name_filter"/>
             </div>
             <div class="input-group custom">
               <select class="form-control type_search_filter" id="type_filter">
