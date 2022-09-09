@@ -19,7 +19,6 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         //
     ];
-
     /**
      * Define the application's command schedule.
      *
@@ -46,15 +45,15 @@ class Kernel extends ConsoleKernel
 
     private function transaction_job(Schedule $schedule)
     {
-        $schedule->job(Transaction::class, QueuesConstants::$SCHEDULED_BA_AUTH_CHARGE_SD_REFUND)
-            ->dailyAt('03:00')
+        $schedule->job(new Transaction($data=[]), 'validity_status')
+            ->dailyAt('23:59')
             ->name('validity_status')
             ->withoutOverlapping();
     }
 
     private function email_verify(Schedule $schedule)
     {
-        $schedule->job(EmailVerifyRegister::class, QueuesConstants::$SCHEDULED_BA_AUTH_CHARGE_SD_REFUND)
+        $schedule->job(new EmailVerifyRegister($data=[]), 'email_verify')
             ->everySecond()
             ->name('email_verify')
             ->withoutOverlapping();
@@ -73,16 +72,16 @@ class Kernel extends ConsoleKernel
 
     private function batch_validity_check(Schedule $schedule)
     {
-        $schedule->job(BatchValidityCheck::class, QueuesConstants::$SCHEDULED_BA_AUTH_CHARGE_SD_REFUND)
-            ->dailyAt('01:00')
+        $schedule->job(new BatchValidityCheck($data=[]), 'batch_insert')
+            ->dailyAt('23:59')
             ->name('batch_insert')
             ->withoutOverlapping();
     }
 
     private function test_series_validity_check(Schedule $schedule)
     {
-        $schedule->job(TestSeriesValidityCheck::class, QueuesConstants::$SCHEDULED_BA_AUTH_CHARGE_SD_REFUND)
-            ->dailyAt('02:00')
+        $schedule->job(new TestSeriesValidityCheck($data=[]), 'test_series_insert')
+            ->dailyAt('23:59')
             ->name('test_series_insert')
             ->withoutOverlapping();
     }

@@ -33,16 +33,19 @@ class BatchValidityCheck implements ShouldQueue
      */
     public function handle()
     {
-        $date = new DateTime();
-        $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
-        $now_date = $date->format('Y-m-d');
-        $batch = Batch::where('id', $this->data)->where('is_active', 1)->first();
-        if($batch) {
-            if($batch->end_date > $now_date) {
-                $batch->validity_status = 0;
-                $batch->save();
+        try {
+            $date = new DateTime();
+            $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+            $now_date = $date->format('Y-m-d');
+            $batch = Batch::where('id', $this->data)->where('is_active', 1)->first();
+            if($batch) {
+                if($batch->end_date > $now_date) {
+                    $batch->validity_status = 0;
+                    $batch->save();
+                }
             }
+        } catch (\Exception $e) {
+            \Log::info(json_encode($e->getMessage()));
         }
-        
     }
 }
