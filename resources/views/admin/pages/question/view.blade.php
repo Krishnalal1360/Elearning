@@ -1,5 +1,9 @@
 @extends('admin.layout.master')
-
+{{-- <style>
+.ckeditorhtml ol li {
+	list-style-type: disc;
+}
+</style> --}}
 @section('content')
 <div class="app-content  my-3 my-md-5">
 	<div class="side-app">
@@ -23,11 +27,11 @@
         <div class="card-body pt-3">
           <div class="details-box mb-7">
             <div class="row">
-              <div class="col-lg-6">
+              <div class="col-lg-6 ">
                 <ul class="details-list">
                   <li>
                     <label>Question:</label>
-                    <span>{!! $question->questions !!}</span>
+                    <span class="ckeditorhtml">{!! html_entity_decode($question->questions) !!}</span>
                   </li>
                   <li>
                     <label>Option 1:</label>
