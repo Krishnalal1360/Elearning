@@ -24,6 +24,8 @@ use App\Rules\DuplicateEmailCheck;
 use App\Rules\DuplicatePhoneCheck;
 use App\Jobs\EmailVerifyRegister;
 use App\Models\Notification;
+use App\Models\Transaction;
+use App\Models\TestSeries;
 
 /**
  * Class BatchController.
@@ -37,6 +39,8 @@ class StudentController extends Controller
      * @var classTypeModel
      * @var tradeTypeModel
      * @var degreeTypeModel
+     * @var transaction
+     * @var testseriesModel
      */
     protected $model;
     protected $categoryModel;
@@ -44,6 +48,8 @@ class StudentController extends Controller
     protected $classTypeModel;
     protected $tradeTypeModel;
     protected $degreeTypeModel;
+    protected $transaction;
+    protected $testseriesModel;
     /**
      * StudentController constructor.
      *
@@ -54,9 +60,11 @@ class StudentController extends Controller
         $this->model = new Student;
         $this->categoryModel = new Category;
         $this->batchModel = new Batch;
+        $this->testseriesModel = new TestSeries;
         $this->classTypeModel = new ClassType;
         $this->tradeTypeModel = new TradeType;
         $this->degreeTypeModel = new DegreeType;
+        $this->transaction = new Transaction;
     }
     /**
      * StudentController list method.
@@ -222,7 +230,7 @@ class StudentController extends Controller
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
                     $getStudentData = $this->model->where('id', $studentId)->first();
                     $notification['user_id'] = $studentId;
-                    $notification['message'] = 'You have registered successfully by mobile' .''. $getStudentData->first_name . $getStudentData->last_name . ' Today!';
+                    $notification['message'] = 'You have registered successfully by mobile' . '' . $getStudentData->first_name . $getStudentData->last_name . ' Today!';
                     $notification['type'] = 1;
                     $notification['product_type_id'] = $studentId;
                     $notification['product_type'] = 0;
@@ -258,7 +266,13 @@ class StudentController extends Controller
     {
         $id = base64_decode($req->id);
         $studentsData = $this->model->where('id', $id)->first();
-        return view('admin.pages.student.view', compact(['studentsData']));
+        $batchtransdata = $this->transaction->where('student_id', $studentsData->id)->where('paid_type',1)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
+            $query->select('batchs.*');
+        }])->get();
+        $testseriestransdata = $this->transaction->where('student_id', $studentsData->id)->where('paid_type',1)->where('product_type',2)->where('is_validity', 1)->with(['getTestSeriesApi' => function ($query) {
+            $query->select('test_series.*');
+        }])->get();
+        return view('admin.pages.student.view', compact(['studentsData', 'batchtransdata','testseriestransdata']));
     }
     /**
      * StudentController edit method.

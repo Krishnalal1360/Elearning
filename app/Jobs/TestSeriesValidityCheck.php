@@ -36,7 +36,7 @@ class TestSeriesValidityCheck implements ShouldQueue
         $date = new DateTime();
         $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
         $now_date = $date->format('Y-m-d');
-        $test_series = TestSeries::where('id', $this->data)->first();
+        $test_series = TestSeries::where('id', $this->data)->where('is_active',1)->first();
         if($test_series) {
             if($test_series->validity > $now_date) {
                 $test_series->validity_status = 0;
