@@ -30,6 +30,7 @@
               <table id="studymaterial-manager" class="stripe row-border order-column dataTable no-footer">
                 <thead>
                   <tr>
+                    <th>Sl. No. <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Category <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Batch <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Subject <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>

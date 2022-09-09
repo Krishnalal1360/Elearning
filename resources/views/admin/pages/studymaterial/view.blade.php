@@ -52,8 +52,8 @@
                     <span>
                       <?php $file_name = '';
                           if($studymaterial->pdf_file){ 
-                            // $url = \Storage::url('studymaterials_pdf/'.$studymaterial->pdf_file);
-                            $url = url('storage/studymaterials_pdf/'.$studymaterial->pdf_file);
+                             $url = \Storage::url('studymaterials_pdf/'.$studymaterial->pdf_file);
+                            //$url = url('storage/studymaterials_pdf/'.$studymaterial->pdf_file);
                             echo $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';                          
                       }?>                      
                     </span>
