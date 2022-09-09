@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Http\Request;
-use App\Cron\SubscriptionReminderCronController;
+use App\Http\Controllers\Cron\SubscriptionReminderCronController;
 use Illuminate\Support\Facades\Route;
 
 /*

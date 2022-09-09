@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Cron;
+namespace App\Http\Controllers\Cron;
 
 use App\Http\Controllers\Controller;
 use Carbon\Carbon;
