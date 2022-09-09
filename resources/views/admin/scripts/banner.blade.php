@@ -270,5 +270,13 @@ $(document).ready(function(){
                 }
             })   
     })
+
+    $('#sequence_number').keypress(function(event){
+        $('.sequence_number').html('').hide();
+        if(event.which != 8 && isNaN(String.fromCharCode(event.which))){
+            $('.sequence_number').html('Please enetr postive number').show();
+            event.preventDefault();
+        }
+    });
 })
 </script>

@@ -24,6 +24,8 @@ use App\Rules\DuplicateEmailCheck;
 use App\Rules\DuplicatePhoneCheck;
 use App\Jobs\EmailVerifyRegister;
 use App\Models\Notification;
+use App\Models\Transaction;
+use App\Models\TestSeries;
 
 /**
  * Class BatchController.
@@ -37,6 +39,8 @@ class StudentController extends Controller
      * @var classTypeModel
      * @var tradeTypeModel
      * @var degreeTypeModel
+     * @var transaction
+     * @var testseriesModel
      */
     protected $model;
     protected $categoryModel;
@@ -44,6 +48,8 @@ class StudentController extends Controller
     protected $classTypeModel;
     protected $tradeTypeModel;
     protected $degreeTypeModel;
+    protected $transaction;
+    protected $testseriesModel;
     /**
      * StudentController constructor.
      *
@@ -54,9 +60,11 @@ class StudentController extends Controller
         $this->model = new Student;
         $this->categoryModel = new Category;
         $this->batchModel = new Batch;
+        $this->testseriesModel = new TestSeries;
         $this->classTypeModel = new ClassType;
         $this->tradeTypeModel = new TradeType;
         $this->degreeTypeModel = new DegreeType;
+        $this->transaction = new Transaction;
     }
     /**
      * StudentController list method.
@@ -104,8 +112,8 @@ class StudentController extends Controller
                         "full_name" => $output->full_name,
                         "email" => $output->email,
                         "name" => isset($output->getCategory['name']) ? $output->getCategory['name'] : ' ',
-                        "class_type" => isset($output->getStandard['class_name']) ? $output->getStandard['class_name'] : ' ',
-                        "degree_type" => isset($output->getDegree['degree_name']) ? $output->getDegree['degree_name'] : ' ',
+                        "class_type_id" => isset($output->getStandard['class_name']) ? $output->getStandard['class_name'] : ' ',
+                        "degree_type_id" => isset($output->getDegree['degree_name']) ? $output->getDegree['degree_name'] : ' ',
                         "college_name" => $output->college_name,
                         "is_active" => $status,
                         "action" => '<a href="' . route('admin.student.edit', base64_encode($output->id)) . '" style="padding: 5px;" title="Edit" ><i class="fa fa-pencil" style="color: #85bc3e"></i></a>' . '<a href="' . route('admin.student.veiw', base64_encode($output->id)) . '" style="padding: 5px;" title="View" ><i class="fa fa-eye" style="color: #85bc3e"></i></a>' . '<a class="change_status" data-sid="' . base64_encode($output->id) . '" data-status="' . base64_encode($output->isactive) . '" data-action="' . $output->isactive . '" href="javascript:void(0)" style="padding: 5px;" title="Change Status" ><i class="fa fa-check"  style="color: #85bc3e"></i></a>' .
@@ -222,7 +230,7 @@ class StudentController extends Controller
                     $verifilink = route('student.email.verication.link', base64_encode($studentId));
                     $getStudentData = $this->model->where('id', $studentId)->first();
                     $notification['user_id'] = $studentId;
-                    $notification['message'] = 'You have registered successfully by mobile' .''. $getStudentData->first_name . $getStudentData->last_name . ' Today!';
+                    $notification['message'] = 'You have registered successfully by mobile' . '' . $getStudentData->first_name . $getStudentData->last_name . ' Today!';
                     $notification['type'] = 1;
                     $notification['product_type_id'] = $studentId;
                     $notification['product_type'] = 0;
@@ -258,7 +266,13 @@ class StudentController extends Controller
     {
         $id = base64_decode($req->id);
         $studentsData = $this->model->where('id', $id)->first();
-        return view('admin.pages.student.view', compact(['studentsData']));
+        $batchtransdata = $this->transaction->where('student_id', $studentsData->id)->where('paid_type',1)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
+            $query->select('batchs.*');
+        }])->get();
+        $testseriestransdata = $this->transaction->where('student_id', $studentsData->id)->where('paid_type',1)->where('product_type',2)->where('is_validity', 1)->with(['getTestSeriesApi' => function ($query) {
+            $query->select('test_series.*');
+        }])->get();
+        return view('admin.pages.student.view', compact(['studentsData', 'batchtransdata','testseriestransdata']));
     }
     /**
      * StudentController edit method.

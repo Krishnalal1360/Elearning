@@ -161,6 +161,7 @@
             $('.form-control').css('border', '1px solid #e8ebf3');
             $(".form_input").each(function(item) {
                 if ($.trim($(this).val()) == '') {
+                    console.log('jj');
                     err = 1;
                     $(this).css('border', '1px solid #f00');
                     $('.' + $(this).attr('name')).html($(this).attr('name').replace('_', ' ')
@@ -168,6 +169,7 @@
                 }
             });
             if (editor.getData() == '') {
+                console.log(editor.getData())
                 err = 1;
                 $('.question1').css('border', '1px solid #f00');   
                 $('.question').html('question is required');  
@@ -192,10 +194,10 @@
                 $('.option4').css('border', '1px solid #f00'); 
                 $('.option_4').html('option 4 is required');
             }
-            if($.trim($('.question1').val()) == '') {
-                $('.question1').css('border', '1px solid #f00');
-                $('.question').html('question is required');
-            }
+            // if($.trim($('.question1').val()) == '') {
+            //     $('.question1').css('border', '1px solid #f00');
+            //     $('.question').html('question is required');
+            // }
             // console.log(editor.getData(), 'h')
             var formData = new FormData($('#question_add_frm')[0]);
             formData.append("question", editor.getData());

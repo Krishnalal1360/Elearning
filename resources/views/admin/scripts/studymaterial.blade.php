@@ -31,6 +31,7 @@ $(document).ready(function(){
             $('.total_class').html('Total No of Study Material: '+response.iTotalDisplayRecords);
         },
         'columns': [
+            { data: 'id' },
             { data: 'category_name' },
             { data: 'batch_name' },
             { data: 'subject_name' },
@@ -47,7 +48,7 @@ $(document).ready(function(){
             { data: 'action' },
         ],
         'columnDefs': [ {
-            'targets': [7], /* column index */
+            'targets': [8], /* column index */
             'orderable': false, /* true or false */
         }]
     });    
