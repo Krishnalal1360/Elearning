@@ -70,7 +70,11 @@ $(document).ready(function(){
                 if(data.result.length === 0){
                     html += '<option value=""> No Data Found </option>';               
                     $("#batch_name").html(html).attr('disabled', 'disabled');
+                    $("#subject_name").html(html).attr('disabled', 'disabled');
+                    $("#chapter_name").html(html).attr('disabled', 'disabled');
+                    $("#class_name").html(html).attr('disabled', 'disabled');
                 }else{
+                    $("#batch_name").removeAttr('disabled');
                     html += '<option value="">Select Batch</option>'; 
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'">'+ item.batch_name +'</option>';
@@ -99,7 +103,10 @@ $(document).ready(function(){
                 if(data.result.length === 0){
                     html += '<option value=""> No Data Found </option>';               
                     $("#subject_name").html(html).attr('disabled', 'disabled');
+                    $("#chapter_name").html(html).attr('disabled', 'disabled');
+                    $("#class_name").html(html).attr('disabled', 'disabled');
                 }else{
+                    $("#subject_name").removeAttr('disabled');
                     html += '<option value="">Select Subject</option>'; 
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'" data-batchid="'+ item.batch_id +'">'+ item.subject_name +'</option>';
@@ -131,8 +138,10 @@ $(document).ready(function(){
                 var html = '';
                 if(data.result.length === 0){
                     html += '<option value=""> No Data Found </option>';               
-                    $("#chapter_name").html(html).attr('disabled', 'disabled');
+                   $("#chapter_name").html(html).attr('disabled', 'disabled');
                 }else{
+                     $("#chapter_name").removeAttr('disabled');
+                     $("#class_name").removeAttr('disabled');
                     html += '<option value="">Select Chapter</option>'; 
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'">'+ item.chapter_name +'</option>';
