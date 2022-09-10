@@ -32,12 +32,12 @@ $(document).ready(function(){
         },
         'columns': [
             { data: 'id' },
-            { data: 'category_name' },
-            { data: 'batch_name' },
-            { data: 'subject_name' },
-            { data: 'chapter_name' },
-            { data: 'class_name' },
-            { data: 'pdf_file_links' },
+            { data: 'category_id' },
+            { data: 'batch_id' },
+            { data: 'subject_id' },
+            { data: 'chapter_id' },
+            { data: 'class_id' },
+            { data: 'pdf_file' },
             {
                 data: null, name: 'youtube_link',
                 render: function(data, type, row){   
