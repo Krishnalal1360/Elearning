@@ -33,6 +33,7 @@ $(document).ready(function(){
         'columns': [
             { data: 'batch_name' },
             { data: 'is_active' },
+            // { data: 'is_publish' },
             { data: 'action' },
         ],
         'columnDefs': [ {
@@ -579,6 +580,39 @@ $(document).ready(function(){
                     $.ajax({
                         data : {id: id},
                         url: batch_status,
+                        type: "POST",
+                        headers: {
+                            'X-CSRF-TOKEN': csrf_token,
+                            '_token' : csrf_token
+                        }, 
+                        success:function (data) {
+                            if (data.status == 200) {
+                                dataTable.draw();
+                                Swal.fire(data.message);
+                            } else {
+                                Swal.fire(data.message);
+                                that.attr('disabled', false);
+                            }
+                        }, error:function (data) { 
+                            Swal.fire('Something is wrong, please try again');
+                            that.attr('disabled', false);           
+                        }
+                    })
+                }
+            })   
+    })
+//==========================Batch Publish Start========================//
+    $('body').on('click', '.batch_publish', function() {
+        var id = $(this).data('id');
+        Swal.fire({
+            title: 'Are You Sure To Change This Publish Status?',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Ok'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        data : {id: id},
+                        url: batch_publish,
                         type: "POST",
                         headers: {
                             'X-CSRF-TOKEN': csrf_token,

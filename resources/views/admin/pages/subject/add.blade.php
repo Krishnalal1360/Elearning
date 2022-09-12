@@ -20,7 +20,9 @@
                     <select name="batch_name" class="js-ExamType form-control form_input">
                       <option value="">Select Batch</option>
                       @foreach($batch as $val)
+                        @if($val->count == 0)
                         <option value="{{$val->id}}">{{$val->batch_name}}</option>
+                        @endif
                       @endforeach
                     </select>
                     <p class="text-danger batch_name" style="font-style: italic; font-size: small;"></p>
