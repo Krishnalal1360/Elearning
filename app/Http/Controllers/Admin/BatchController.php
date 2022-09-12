@@ -109,20 +109,39 @@ class BatchController extends Controller
             $data = array();
             if($outputs) {
                 foreach($outputs as $output) {
+                    $delete_class = 'batch_delete';
+                    $publish_class = 'batch_publish';
+                    $status_class = 'batch_status';
+                    $scolor_code = '#85bc3e';
+                    $pcolor_code = '#85bc3e';
                     if($output->is_active == 1) {
                         $status = 'Active';
-                        $icon = '<i class="fa fa-toggle-on" style="color: #85bc3e"></i></a>';
+                        $status_icon = 'fa fa-toggle-on';
                     } else {
                         $status = 'Inactive';
-                        $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
+                        $status_icon = 'fa fa-toggle-off';
+                        $publish_class = '';
+                        $pcolor_code = '#313631';
+                    }
+                    if($output->is_publish == 1) {
+                        $publish = 'Publish';
+                        $publish_icon = 'fa fa-toggle-on';
+                        $status_class = '';
+                        $delete_class = '';
+                        $scolor_code = '#313631';
+                    } else {
+                        $publish = 'Not Publish';
+                        $publish_icon = 'fa fa-toggle-off';
                     }
                     $data[] = array(
                         "batch_name"=>$output->batch_name,
                         "is_active"=>$status,                       
+                        // "is_publish"=>$publish,                       
                         "action"=>'<a href="'.route('admin.batch.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                         '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="batch_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
-                        '<a href="javascript:void(0)" class="batch_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
+                        '<a href="javascript:void(0)" class="'.$status_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$status_icon.'" style="color: '.$scolor_code.'"></i></a>'.
+                        // '<a href="javascript:void(0)" class="'.$publish_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$publish_icon.'" style="color: '.$pcolor_code.'"></i></a>'.
+                        '<a href="javascript:void(0)" class="'.$delete_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
                                 </div>
                               </div>',
 
@@ -488,6 +507,64 @@ class BatchController extends Controller
                 $res = [
                            'status' => 201, 
                            'message' => 'Batch Status Not Change Successfully', 
+                           'result' => []
+                       ];
+            }
+        } else {
+            return redirect()->route('admin.batch.list');
+        }
+        return response()->json($res);
+        die;
+    }
+    /**
+     * BatchController batch publish method.
+     *
+     */
+    public function publish(Request $req)
+    {
+        $id = base64_decode($req->id);
+        $batch = $this->model->where('id', $id)->first();
+        if($batch != null) {
+            $transaction = $this->transactionModel->where('batch_id', $id)->where('is_validity', 1)->count();
+            if($transaction > 0) {
+                $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
+                return response()->json($res);
+                die;
+            }
+            if($batch->is_publish == 0) {
+                $class = $this->classModel->where('batch_id', $id)->count();
+                if($class == 0) {
+                    $res = array('status' => 201, 'message' => 'Please Add Atleast One Subject And Class To Change The Batch Status', 'result' => []);
+                    return response()->json($res);
+                    die;
+                }
+                $update_arr = [
+                                  'is_publish' => 1,                    
+                              ];
+            } else {
+                $update_arr = [
+                                  'is_publish' => 0,                    
+                              ];
+            }
+            if($batch->is_active == 1) {
+                $update = $this->model->where('id', $id)->update($update_arr);
+                if($update) {
+                    $res = [
+                               'status' => 200, 
+                               'message' => 'Batch Status Change Successfully', 
+                               'result' => $update
+                           ];
+                } else {
+                    $res = [
+                               'status' => 201, 
+                               'message' => 'Batch Status Not Change Successfully', 
+                               'result' => []
+                           ];
+                }
+            } else {
+                $res = [
+                           'status' => 201, 
+                           'message' => 'You Active This Batch First For Publish', 
                            'result' => []
                        ];
             }

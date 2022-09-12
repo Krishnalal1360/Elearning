@@ -92,16 +92,21 @@ class ClassController extends Controller
                         $status = 'Inactive';
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
+                    $transaction = $this->transactionModel->where('batch_id', $output->batch_id)->where('is_validity', 1)->count();
+                    if($transaction == 0) { 
+                        $action = '<a href="'.route('admin.class.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                            '<a href="'.route('admin.class.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                            '<a href="javascript:void(0)" class="class_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
+                            '<a href="javascript:void(0)" class="class_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $action = '<a href="'.route('admin.class.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    }
                     $data[] = array(
                         "class_name"=>$output->class_name,
                         "class_date_time"=>date('d-m-Y h:i a', strtotime($output->class_date_time)),
-                        "class_link"=>$output->class_link,                       
-                        "action"=>'<a href="'.route('admin.class.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.class.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="class_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
-                        '<a href="javascript:void(0)" class="class_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
-                                </div>
-                              </div>',
+                        "class_link"=>$output->class_link,                    
+                        "action"=> $action.'</div>
+                                  </div>',
 
                     );
                 }
@@ -123,6 +128,9 @@ class ClassController extends Controller
     public function add(Request $req)
     {
         $batch = $this->batchModel->get();
+        foreach ($batch as $key => $value) {
+            $batch[$key]['count'] = $this->transactionModel->where('batch_id', $value->id)->where('is_validity', 1)->count();
+        }
         return view('admin.pages.class.add', compact('batch'));
     }
     /**
@@ -255,7 +263,8 @@ class ClassController extends Controller
         $id = base64_decode($id);
         $class = $this->model->where('id', $id)->first();
         if($class != null) {
-            return view('admin.pages.class.view', compact('class'));
+            $transaction = $this->transactionModel->where('batch_id', $class->batch_id)->where('is_validity', 1)->count();
+            return view('admin.pages.class.view', compact('class', 'transaction'));
         } else {
             return redirect()->route('admin.class.list');
         } 

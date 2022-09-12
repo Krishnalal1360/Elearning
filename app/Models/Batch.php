@@ -19,7 +19,7 @@ class Batch extends Model
     const UPDATED_AT = 'updated_at';
 
     protected $fillable = [
-        'batch_name', 'batch_desc', 'cat_id', 'batch_image', 'start_date', 'end_date', 'batch_price', 'batch_discount_price', 'paid_type', 'is_active', 'validity_status'
+        'batch_name', 'batch_desc', 'cat_id', 'batch_image', 'start_date', 'end_date', 'batch_price', 'batch_discount_price', 'paid_type', 'is_active', 'validity_status', 'is_publish'
     ];
     /**
      * Get the classes associated with the batch.

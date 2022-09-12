@@ -92,13 +92,19 @@ class ChapterController extends Controller
             $data = array();
             if($outputs) {
                 foreach($outputs as $output) {
+                    $subject = $this->subjectModel->where('id', $output->subject_id)->first();
+                    $transaction = $this->transactionModel->where('batch_id', $subject->batch_id)->where('is_validity', 1)->count();
+                    if($transaction == 0) { 
+                        $action = '<a href="'.route('admin.subject.chapter.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.subject.chapter.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                                '<a href="javascript:void(0)" class="chapter_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $action = '<a href="'.route('admin.subject.chapter.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    }
                     $data[] = array(
                         "chapter_name"=>$output->chapter_name,
                         "subject_name"=>$output->getSubject->subject_name,                      
-                        "action"=>'<a href="'.route('admin.subject.chapter.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.subject.chapter.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="chapter_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
-                                </div>
+                        "action"=>$action.'</div>
                               </div>',
 
                     );
@@ -112,7 +118,9 @@ class ChapterController extends Controller
             );
             echo json_encode($response);die;
         }
-        return view('admin.pages.chapter.list', compact('id'));
+        $subject = $this->subjectModel->where('id', base64_decode($id))->first();
+        $transaction = $this->transactionModel->where('batch_id', $subject->batch_id)->where('is_validity', 1)->count();
+        return view('admin.pages.chapter.list', compact('id', 'transaction'));
     }
     /**
      * ChapterController chapter add method.
@@ -203,7 +211,9 @@ class ChapterController extends Controller
         $chapter = $this->model->where('id', $editid)->first();
         if($chapter != null) {
             $subject_id = base64_encode($chapter->subject_id);
-            return view('admin.pages.chapter.view', compact('chapter', 'id', 'subject_id'));
+            $subject = $this->subjectModel->where('id', $chapter->subject_id)->first();
+            $transaction = $this->transactionModel->where('batch_id', $subject->batch_id)->where('is_validity', 1)->count();
+            return view('admin.pages.chapter.view', compact('chapter', 'id', 'subject_id', 'transaction'));
         } else {
             return redirect()->back();
         } 
