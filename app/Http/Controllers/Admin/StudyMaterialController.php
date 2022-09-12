@@ -18,6 +18,7 @@ use App\Models\Subject;
 use App\Models\Classs;
 use App\Models\Chapter;
 use App\Models\StudyMetarial;
+use App\Models\Transaction;
 use Storage;
 /**
  * Class StudyMaterialController.
@@ -31,6 +32,7 @@ class StudyMaterialController extends Controller
      * @var subjectModel
      * @var classModel
      * @var chapterModel
+     * @var transactionModel
     */
     protected $model;
     protected $categoryModel;
@@ -38,6 +40,7 @@ class StudyMaterialController extends Controller
     protected $subjectModel;
     protected $classModel;
     protected $chapterModel;
+    protected $transactionModel;
     
     /**
      * StudyMaterialController constructor.
@@ -48,6 +51,7 @@ class StudyMaterialController extends Controller
      * @param subjectModel $subjectModel
      * @param classModel $classModel
      * @param chapterModel $chapterModel
+     * @param transactionModel $transactionModel
     */
     public function __construct()
     {
@@ -56,7 +60,8 @@ class StudyMaterialController extends Controller
         $this->batchModel = new Batch;       
         $this->subjectModel = new Subject;       
         $this->classModel = new Classs;       
-        $this->chapterModel = new Chapter;       
+        $this->chapterModel = new Chapter; 
+        $this->transactionModel = new Transaction;      
     }
     /**
      * StudyMaterialController class list method.
@@ -97,10 +102,18 @@ class StudyMaterialController extends Controller
                     }
                     $file_name = '';
                     if(isset($output->pdf_file)){                         
-                        $url =  \Storage::url('studymaterials_pdf/'.$output->pdf_file);
-                        //$url =  url('storage/studymaterials_pdf/'.$output->pdf_file);
+                        // $url =  \Storage::url('studymaterials_pdf/'.$output->pdf_file);
+                        $url =  url('storage/studymaterials_pdf/'.$output->pdf_file);
                         $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
-                       
+                    }
+                    $transaction = $this->transactionModel->where('batch_id', $output->batch_id)->where('is_validity', 1)->count();
+                    if($transaction == 0) { 
+                        $action = '<a href="'.route('admin.studymaterial.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                                '<a href="javascript:void(0)" class="study_material_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
+                                '<a href="javascript:void(0)" class="study_material_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $action = '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
                     }
                     $data[] = array(
                         "id"=>$output->id,
@@ -111,13 +124,8 @@ class StudyMaterialController extends Controller
                         "class_id"=> isset($output->getClass->class_name) ? $output->getClass->class_name : ' ',                       
                         "pdf_file"=> $file_name,                       
                         "youtube_link"=>isset($output->youtube_link) ? $output->youtube_link : ' ',                       
-                        "action"=>'<a href="'.route('admin.studymaterial.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="study_material_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
-                        '<a href="javascript:void(0)" class="study_material_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
-                                </div>
+                        "action"=>$action.'</div>
                               </div>',
-
                     );
                 }
             }
@@ -140,7 +148,6 @@ class StudyMaterialController extends Controller
         $category = $this->categoryModel->where('is_active', 1)->where('show_status', 1)->get();
         return view('admin.pages.studymaterial.add', compact('category'));
     }
-
     /**
      * StudyMaterialController class get batch list method.
      *
@@ -149,6 +156,9 @@ class StudyMaterialController extends Controller
     {
         try {
             $batch = $this->batchModel->where('cat_id',$req->catId )->where('is_active', 1)->get();
+            foreach ($batch as $key => $value) {
+                $batch[$key]['count'] = $this->transactionModel->where('batch_id', $value->id)->where('is_validity', 1)->count();
+            }
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch];
             return response()->json($myArray);
         } catch(\Exception $e) {
@@ -267,7 +277,7 @@ class StudyMaterialController extends Controller
                         'chapter_id' => $chapter_name,                                      
                         'class_id' => $class_name,                                      
                         'pdf_file' => $filename,                                      
-                        'youtube_link' => $youtube_link,                                      
+                        'youtube_link' => $youtube_link,        
                         'is_active' => $status,                                      
                     ];                    
                     $insert = $this->model->create($insert_arr);  
@@ -304,10 +314,10 @@ class StudyMaterialController extends Controller
                             'category_id' => $category_name,
                             'batch_id' => $batch_name,
                             'subject_id' => $subject_name,
-                            'chapter_id' => $chapter_name,                                      
+                            'chapter_id' => $chapter_name,              
                             'class_id' => $class_name,                                      
                             'pdf_file' => $filename,                                      
-                            'youtube_link' => $youtube_link,                                      
+                            'youtube_link' => $youtube_link,        
                             'is_active' => $status,                   
                         ];                        
                         $update = $this->model->where('id', $edit_id)->update($update_arr);
@@ -338,7 +348,8 @@ class StudyMaterialController extends Controller
         $id = base64_decode($id);
         $studymaterial = $this->model->where('id', $id)->first();
         if($studymaterial != null) {
-            return view('admin.pages.studymaterial.view', compact('studymaterial'));
+            $transaction = $this->transactionModel->where('batch_id', $studymaterial->batch_id)->where('is_validity', 1)->count();
+            return view('admin.pages.studymaterial.view', compact('studymaterial', 'transaction'));
         } else {
             return redirect()->route('admin.studymaterial.list');
         } 

@@ -14,9 +14,11 @@
       <div class="card">
         <div class="card-header pt-5">
           <h2>Test Series Details</h2>
+          @if($transaction == 0)
           <div class="filter-group">
             <a href="{{route('admin.test_series.edit', base64_encode($test_series->id))}}"><button class="btn edit-btn fs-14"><i class="fa fa-pencil"></i> Edit</button></a>
           </div>
+          @endif
         </div>
         <div class="card-body pt-3">
           <div class="details-box mb-7">

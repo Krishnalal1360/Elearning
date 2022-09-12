@@ -133,15 +133,21 @@ class BatchController extends Controller
                         $publish = 'Not Publish';
                         $publish_icon = 'fa fa-toggle-off';
                     }
+                    $transaction = $this->transactionModel->where('batch_id', $output->id)->where('is_validity', 1)->count();
+                    if($transaction == 0) { 
+                        $action = '<a href="'.route('admin.batch.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                                '<a href="javascript:void(0)" class="'.$status_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$status_icon.'" style="color: '.$scolor_code.'"></i></a>'.
+                                // '<a href="javascript:void(0)" class="'.$publish_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$publish_icon.'" style="color: '.$pcolor_code.'"></i></a>'.
+                                '<a href="javascript:void(0)" class="'.$delete_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $action = '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    }
                     $data[] = array(
                         "batch_name"=>$output->batch_name,
                         "is_active"=>$status,                       
                         // "is_publish"=>$publish,                       
-                        "action"=>'<a href="'.route('admin.batch.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="'.$status_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$status_icon.'" style="color: '.$scolor_code.'"></i></a>'.
-                        // '<a href="javascript:void(0)" class="'.$publish_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$publish_icon.'" style="color: '.$pcolor_code.'"></i></a>'.
-                        '<a href="javascript:void(0)" class="'.$delete_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
+                        "action"=>'
                                 </div>
                               </div>',
 
@@ -461,7 +467,8 @@ class BatchController extends Controller
         $batch_payment_video = $this->batchPaymentTypeModel->where('batch_id', $id)->where('site_payment_type_id', $video->id)->first();
         $batch_payment_live_video = $this->batchPaymentTypeModel->where('batch_id', $id)->where('site_payment_type_id', $live_video->id)->first();
         if($batch != null) {
-            return view('admin.pages.batch.view', compact('batch', 'batch_payment_live', 'batch_payment_video', 'batch_payment_live_video'));
+            $transaction = $this->transactionModel->where('batch_id', $id)->where('is_validity', 1)->count();
+            return view('admin.pages.batch.view', compact('batch', 'batch_payment_live', 'batch_payment_video', 'batch_payment_live_video', 'transaction'));
         } else {
             return redirect()->route('admin.batch.list');
         } 

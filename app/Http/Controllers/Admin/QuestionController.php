@@ -91,12 +91,17 @@ class QuestionController extends Controller
             $data = array();
             if($outputs) {
                 foreach($outputs as $output) {
+                    $transaction = $this->transactionModel->where('test_series_id', $output->test_series_id)->where('is_validity', 1)->count();
+                    if($transaction == 0) { 
+                        $action = '<a href="'.route('admin.test_series.test.question.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                                '<a href="javascript:void(0)" class="question_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $action = '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    }
                     $data[] = array(
                         "questions"=>strip_tags($output->questions),
-                        "action"=>'<a href="'.route('admin.test_series.test.question.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="question_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>
-                                </div>
+                        "action"=>$action.'</div>
                               </div>',
 
                     );
@@ -117,7 +122,8 @@ class QuestionController extends Controller
             $test_id = $id;
             $test_question_count = $test->no_of_questions;
             $question_count = $this->model->where('test_id', base64_decode($id))->count();
-            return view('admin.pages.question.list', compact('test_id', 'test_name', 'test_series_id', 'test_question_count', 'question_count'));
+            $transaction = $this->transactionModel->where('test_series_id', $test->test_series_id)->where('is_validity', 1)->count();
+            return view('admin.pages.question.list', compact('test_id', 'test_name', 'test_series_id', 'test_question_count', 'question_count', 'transaction'));
         } else {
             return redirect()->route('admin.test_series.test.list', $test_series_id);
         }  
@@ -263,7 +269,8 @@ class QuestionController extends Controller
             $test_name = $test->test_name;
             $test_id = base64_encode($test->id);
             $test_series_id = $test->test_series_id;
-            return view('admin.pages.question.view', compact('question', 'test_name', 'test_id', 'test_series_id'));
+            $transaction = $this->transactionModel->where('test_series_id', $test_series_id)->where('is_validity', 1)->count();
+            return view('admin.pages.question.view', compact('question', 'test_name', 'test_id', 'test_series_id', 'transaction'));
         } else {
             return redirect()->back();
         } 
