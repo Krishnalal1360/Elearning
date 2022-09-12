@@ -81,11 +81,12 @@ if (in_array($version, ['v1'])) {
                 //batch reminder
                 Route::post('search', 'TestSeriesController@searchTestSeries'); 
                 //subcribe testseries
-                Route::post('subscribe-test-series', 'TestSeriesController@subcribeTestSeries'); 
+                Route::post('subscribe-test-series', 'TestSeriesController@subcribeTestSeries');
             }); 
             Route::prefix('subjecttestseries')->group(function () {
                 Route::post('list', 'SubjectTestController@list');
-                Route::post('test-details', 'SubjectTestController@testTake');       
+                Route::post('take-test', 'SubjectTestController@testStart'); 
+                Route::post('test-question', 'SubjectTestController@testQuestion');      
             }); 
             Route::prefix('notification')->group(function () {
                 Route::get('list', 'NotificationController@allNofication');
