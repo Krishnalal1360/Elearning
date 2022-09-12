@@ -104,12 +104,12 @@ class StudyMaterialController extends Controller
                     }
                     $data[] = array(
                         "id"=>$output->id,
-                        "category_name"=> isset($output->getCategory->name) ? $output->getCategory->name : ' ',
-                        "batch_name"=> isset($output->getBatch->batch_name) ? $output->getBatch->batch_name : ' ',
-                        "subject_name"=> isset($output->getSubject->subject_name) ? $output->getSubject->subject_name : ' ',                       
-                        "chapter_name"=> isset($output->getChapter->chapter_name) ? $output->getChapter->chapter_name : ' ',                       
-                        "class_name"=> isset($output->getClass->class_name) ? $output->getClass->class_name : ' ',                       
-                        "pdf_file_links"=> $file_name,                       
+                        "category_id"=> isset($output->getCategory->name) ? $output->getCategory->name : ' ',
+                        "batch_id"=> isset($output->getBatch->batch_name) ? $output->getBatch->batch_name : ' ',
+                        "subject_id"=> isset($output->getSubject->subject_name) ? $output->getSubject->subject_name : ' ',                       
+                        "chapter_id"=> isset($output->getChapter->chapter_name) ? $output->getChapter->chapter_name : ' ',                       
+                        "class_id"=> isset($output->getClass->class_name) ? $output->getClass->class_name : ' ',                       
+                        "pdf_file"=> $file_name,                       
                         "youtube_link"=>isset($output->youtube_link) ? $output->youtube_link : ' ',                       
                         "action"=>'<a href="'.route('admin.studymaterial.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                         '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
