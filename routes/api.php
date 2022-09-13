@@ -86,7 +86,8 @@ if (in_array($version, ['v1'])) {
             Route::prefix('subjecttestseries')->group(function () {
                 Route::post('list', 'SubjectTestController@list');
                 Route::post('take-test', 'SubjectTestController@testStart'); 
-                Route::post('test-question', 'SubjectTestController@testQuestion');      
+                Route::post('test-question', 'SubjectTestController@testQuestion');   
+                Route::post('test-question-submit', 'SubjectTestController@testQuestionAnswerSubmit');   
             }); 
             Route::prefix('notification')->group(function () {
                 Route::get('list', 'NotificationController@allNofication');
