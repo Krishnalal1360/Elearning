@@ -221,7 +221,6 @@ class SubjectTestController extends Controller
                 'question_id' => 'required',
                 'attempt_number' => 'required',
                 'status' => 'required',
-                'exam_time' => 'required',
             ]);
         } else {
             $validator = Validator::make($request->all(), [
@@ -327,60 +326,76 @@ class SubjectTestController extends Controller
                     // for timeput
                     if ($request->status == 3) {
                         $insertData['check_answer_status'] = 0;
-                        $insertData['exam_time'] = $request->exam_time;
+                        $insertData['exam_time'] = $testQuestionDetails->getTest->test_duration;
                     }
-                    $createSquestionAnsTable = StudentQuestionAnswer::create($insertData);
-                    $totalcorrectQuestionCount = StudentQuestionAnswer::where('student_id', Auth::user()->id)
-                        ->where('test_series_id', $createSquestionAnsTable->test_series_id)
-                        ->where('test_id', $createSquestionAnsTable->test_id)
-                        ->where('check_answer_status', '=', 1)
-                        ->count();
-                    $totalSkipQuestionCount = StudentQuestionAnswer::where('student_id', Auth::user()->id)
-                        ->where('test_series_id', $createSquestionAnsTable->test_series_id)
-                        ->where('test_id', $createSquestionAnsTable->test_id)
-                        ->where('check_answer_status', '=', 2)
-                        ->count();
-                    $totalWrongQuestionCount = StudentQuestionAnswer::where('student_id', Auth::user()->id)
-                        ->where('test_series_id', $createSquestionAnsTable->test_series_id)
-                        ->where('test_id', $createSquestionAnsTable->test_id)
-                        ->where('check_answer_status', '=', 3)
-                        ->count();
-                    if ($createSquestionAnsTable) {
-                        if ($request->status == 2) {
-                            $examDetails['student_id'] = $createSquestionAnsTable->student_id;
-                            $examDetails['test_series_id'] = $createSquestionAnsTable->test_series_id;
-                            $examDetails['test_id'] = $createSquestionAnsTable->test_id;
-                            $examDetails['attempt_number'] = $createSquestionAnsTable->attempt_number;
-                            $examDetails['total_attempt_question'] = $testQuestionDetails->getTest->no_of_questions;
-                            $examDetails['total_correct_answer'] = $totalcorrectQuestionCount;
-                            $examDetails['total_skip_answer'] = $totalSkipQuestionCount;
-                            $examDetails['total_wrong_answer'] = $totalWrongQuestionCount;
-                            $examDetails['total_exam_time'] = $createSquestionAnsTable->exam_time;
-                            $examDetails['exam_percentage'] = ($totalcorrectQuestionCount * 100) / $testQuestionDetails->getTest->no_of_questions;
-                            $createStudentExamDetailsTable = StudentExamDetails::create($examDetails);
-                            $findTestDetails = StudentTestDetails::where('student_id', Auth::user()->id)->where('test_series_id', $createSquestionAnsTable->test_series_id)
-                                ->where('test_id', $createSquestionAnsTable->test_id)->first();
-                            if ($findTestDetails) {
-                                $testDetailsUpdate = $findTestDetails->update([
-                                    'total_attempt_number' => $createSquestionAnsTable->attempt_number,
-                                    'total_exam_percentage' => ($totalcorrectQuestionCount * 100) / $testQuestionDetails->getTest->no_of_questions,
-                                ]);
-                            } else {
-                                $createTestData = StudentTestDetails::create([
-                                    'student_id' => $createSquestionAnsTable->student_id,
-                                    'test_series_id' => $createSquestionAnsTable->test_series_id,
-                                    'test_id' => $createSquestionAnsTable->test_id,
-                                    'total_attempt_number' => $createSquestionAnsTable->attempt_number,
-                                    'total_exam_percentage' => ($totalcorrectQuestionCount * 100) / $testQuestionDetails->getTest->no_of_questions,
-                                ]);
+                    if ($request->status == 0 || $request->status == 1 || $request->status == 2 || $request->status == 3) {
+                        $createSquestionAnsTable = StudentQuestionAnswer::create($insertData);
+                        $totalcorrectQuestionCount = StudentQuestionAnswer::where('student_id', Auth::user()->id)
+                            ->where('test_series_id', $createSquestionAnsTable->test_series_id)
+                            ->where('test_id', $createSquestionAnsTable->test_id)
+                            ->where('attempt_number', $request->attempt_number)
+                            ->where('check_answer_status', '=', 1)
+                            ->count();
+                        $totalSkipQuestionCount = StudentQuestionAnswer::where('student_id', Auth::user()->id)
+                            ->where('test_series_id', $createSquestionAnsTable->test_series_id)
+                            ->where('test_id', $createSquestionAnsTable->test_id)
+                            ->where('attempt_number', $request->attempt_number)
+                            ->where('check_answer_status', '=', 2)
+                            ->count();
+                        $totalWrongQuestionCount = StudentQuestionAnswer::where('student_id', Auth::user()->id)
+                            ->where('test_series_id', $createSquestionAnsTable->test_series_id)
+                            ->where('test_id', $createSquestionAnsTable->test_id)
+                            ->where('attempt_number', $request->attempt_number)
+                            ->where('check_answer_status', '=', 3)
+                            ->count();
+                        $totalNoAnsQuestionCount = StudentQuestionAnswer::where('student_id', Auth::user()->id)
+                            ->where('test_series_id', $createSquestionAnsTable->test_series_id)
+                            ->where('test_id', $createSquestionAnsTable->test_id)
+                            ->where('attempt_number', $request->attempt_number)
+                            ->where('check_answer_status', '=', 0)
+                            ->count();
+                        $totalwronganscount=$totalNoAnsQuestionCount+$totalWrongQuestionCount;
+                        if ($createSquestionAnsTable) {
+                            if ($request->status == 2 || $request->status == 3) {
+                                $examDetails['student_id'] = $createSquestionAnsTable->student_id;
+                                $examDetails['test_series_id'] = $createSquestionAnsTable->test_series_id;
+                                $examDetails['test_id'] = $createSquestionAnsTable->test_id;
+                                $examDetails['attempt_number'] = $createSquestionAnsTable->attempt_number;
+                                $examDetails['total_attempt_question'] = $testQuestionDetails->getTest->no_of_questions;
+                                $examDetails['total_correct_answer'] = $totalcorrectQuestionCount;
+                                $examDetails['total_skip_answer'] = $totalSkipQuestionCount;
+                                $examDetails['total_wrong_answer'] = $totalwronganscount;
+                                $examDetails['total_exam_time'] = $createSquestionAnsTable->exam_time;
+                                $examDetails['exam_percentage'] = ($totalcorrectQuestionCount * 100) / $testQuestionDetails->getTest->no_of_questions;
+                                $createStudentExamDetailsTable = StudentExamDetails::create($examDetails);
+                                $totalExamPercentage = StudentExamDetails::where('student_id', Auth::user()->id)->where('test_series_id', $createSquestionAnsTable->test_series_id)
+                                    ->where('test_id', $createSquestionAnsTable->test_id)->sum('exam_percentage');
+                                $findTestDetails = StudentTestDetails::where('student_id', Auth::user()->id)->where('test_series_id', $createSquestionAnsTable->test_series_id)
+                                    ->where('test_id', $createSquestionAnsTable->test_id)->first();
+                                if ($findTestDetails) {
+                                    $testDetailsUpdate = $findTestDetails->update([
+                                        'total_attempt_number' => $createSquestionAnsTable->attempt_number,
+                                        'total_exam_percentage' => $totalExamPercentage / $request->attempt_number,
+                                    ]);
+                                } else {
+                                    $createTestData = StudentTestDetails::create([
+                                        'student_id' => $createSquestionAnsTable->student_id,
+                                        'test_series_id' => $createSquestionAnsTable->test_series_id,
+                                        'test_id' => $createSquestionAnsTable->test_id,
+                                        'total_attempt_number' => $createSquestionAnsTable->attempt_number,
+                                        'total_exam_percentage' => $totalExamPercentage / $request->attempt_number,
+                                    ]);
+                                }
                             }
+                            return $this->onSuccess('Get test question answer submit Successfully', 'Get test question answer submit Successfully', 200);
+                        } else {
+                            return $this->sendError('Get test question answer data not inserted .', ['error' => 'Get test question answer data not inserted'], 400);
                         }
-                         return $this->onSuccess('Get test question answer submit Successfully', 'Get test question answer submit Successfully', 200);
-                    }else{
-
+                    } else {
+                        return $this->sendError('please send valid status.', ['error' => 'please send valid status'], 400);
                     }
                 } else {
-                    return $this->sendError('Get test question answer not not submitted successfully .', ['error' => 'Get test question answer not not submitted successfully '], 400);
+                    return $this->sendError('Get test question answer details not found .', ['error' => 'Get test question answer details not found'], 400);
                 }
             } else {
                 return $this->sendError('test not found.', ['error' => 'test not found'], 400);
