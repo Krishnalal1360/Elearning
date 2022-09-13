@@ -15,8 +15,7 @@ class CreateSitePaymentsTable extends Migration
     {
         Schema::create('site_payments', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('pmid');
-            $table->foreign('pmid')->references('id')->on('payment_methods');
+            $table->tinyInteger('pmid');
             $table->string('key')->nullable();
             $table->string('value')->nullable();
             $table->timestamps();
