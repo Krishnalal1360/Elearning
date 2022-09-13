@@ -17,12 +17,17 @@ class DatabaseSeeder extends Seeder
     	\Eloquent::unguard();
 
         $tables = [
+            'oauth_clients',
+            'oauth_personal_access_clients',
             'class_types',
-            'degree_types',
-            'trade_types',
-            'site_payment_types',
+            'categorys',
             'contacts',
             'categorys',
+            'degree_types',
+            'site_payments',
+            'site_payment_types',
+            'site_settings',
+            'trade_types',
         ];
 
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
@@ -35,12 +40,15 @@ class DatabaseSeeder extends Seeder
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $this->call([
-	        ClassTypeSeeder::class,
-	        DegreeTypeSeeder::class,
-            TradeTypeSeeder::class,
-            SitePaymentTypeSeeder::class,
-            ContactSeeder::class,
+	        AuthApiSeeder::class,
             CategorySeeder::class,
+            ClassTypeSeeder::class,
+            ContactSeeder::class,
+	        DegreeTypeSeeder::class,
+            SitePaymentTypeSeeder::class,
+            SitePaymentSeeder::class,
+            SiteSettingSeeder::class,
+            TradeTypeSeeder::class,
 	    ]);
 
 	    // $statepath = 'sql/state.sql';
