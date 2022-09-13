@@ -62,18 +62,23 @@ class BatchReminderController extends Controller
                         if($diff_in_days == 0){
                             $reminder[$paidBat]['expire_status']=false??'';
                             $success['batch_expire'] = $reminder?? '';
-                            return $this->onSuccess($success, 'your subcription expire today', 200);
+                            return $this->onSuccess($success, 'Your Subcription Expire Today', 200);
                         }else{
                             $reminder[$paidBat]['expire_status']=false??'';
                             $success['batch_expire'] = $reminder?? '';
-                            return $this->onSuccess($success, 'your subcription expire with in ' . $diff_in_days.' days', 200);
-                        }
-                           
-                       
+                            return $this->onSuccess($success, 'Your Subcription Will Expire Within ' . $diff_in_days.' Days', 200);
+                        }       
                     }else{
-                        $reminder[$paidBat]['expire_status']=true??'';
-                        $success['batch_expire'] = $reminder?? '';
-                        return $this->onSuccess($success, 'your subcription not expire', 201);
+                        if($currentDate > $expiryDate){
+                            $reminder[$paidBat]['expire_status']=true??'';
+                            $success['batch_expire'] = $reminder?? '';
+                            return $this->onSuccess($success, 'your subcription expire', 201);
+                        }else{
+                            $reminder[$paidBat]['expire_status']=true??'';
+                            $success['batch_expire'] = $reminder?? '';
+                            return $this->onSuccess($success, 'your subcription not expire', 201);
+                        }
+                       
                     }
                 }
             }else{
