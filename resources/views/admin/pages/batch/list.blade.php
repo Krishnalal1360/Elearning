@@ -36,6 +36,7 @@
                   <tr>
                     <th>Name <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Status <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                    <!-- <th>Publish <span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th> -->
                     <th style="color: #323B4F;">Action </th>
                   </tr>
                 </thead>

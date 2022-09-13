@@ -32,12 +32,12 @@ $(document).ready(function(){
         },
         'columns': [
             { data: 'id' },
-            { data: 'category_name' },
-            { data: 'batch_name' },
-            { data: 'subject_name' },
-            { data: 'chapter_name' },
-            { data: 'class_name' },
-            { data: 'pdf_file_links' },
+            { data: 'category_id' },
+            { data: 'batch_id' },
+            { data: 'subject_id' },
+            { data: 'chapter_id' },
+            { data: 'class_id' },
+            { data: 'pdf_file' },
             {
                 data: null, name: 'youtube_link',
                 render: function(data, type, row){   
@@ -68,14 +68,22 @@ $(document).ready(function(){
                 success: function(data){            
                 var html = '';
                 if(data.result.length === 0){
-                    html += '<option value=""> No Data Found </option>';               
-                    $("#batch_name").html(html).attr('disabled', 'disabled');
+                    $("#batch_name").html('<option value=""> Select Batch </option>');
+                    $("#subject_name").html('<option value=""> Select Subject </option>');
+                    $("#chapter_name").html('<option value=""> Select Chapter </option>');
+                    $("#class_name").html('<option value=""> Select Class </option>');
                 }else{
                     html += '<option value="">Select Batch</option>'; 
-                    $.each(data.result, function(i, item) {                    
-                        html += '<option value="'+ item.id +'">'+ item.batch_name +'</option>';
+                    $.each(data.result, function(i, item) { 
+                        if(item.count == 0) {                   
+                            html += '<option value="'+ item.id +'">'+ item.batch_name +'</option>';
+                        }
                     });
-                    $("#batch_name").html(html).show();  
+                    $("#batch_name").html(html).show();
+                    $("#subject_name").html('<option value=""> Select Subject </option>');
+                    $("#chapter_name").html('<option value=""> Select Chapter </option>');
+                    $("#class_name").html('<option value=""> Select Class </option>');
+                      
                 }          
               }
           });          
@@ -97,14 +105,17 @@ $(document).ready(function(){
                 success: function(data){            
                 var html = '';
                 if(data.result.length === 0){
-                    html += '<option value=""> No Data Found </option>';               
-                    $("#subject_name").html(html).attr('disabled', 'disabled');
+                    $("#subject_name").html('<option value="">Select Subject</option>');
+                    $("#chapter_name").html('<option value="">Select Subject</option>');
+                    $("#class_name").html('<option value="">Select Subject</option>');
                 }else{
                     html += '<option value="">Select Subject</option>'; 
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'" data-batchid="'+ item.batch_id +'">'+ item.subject_name +'</option>';
                     });
-                    $("#subject_name").html(html).show();  
+                    $("#subject_name").html(html).show();
+                    $("#chapter_name").html('<option value="">Select Subject</option>');
+                    $("#class_name").html('<option value="">Select Subject</option>');  
                 }          
               }
           });          
@@ -130,8 +141,7 @@ $(document).ready(function(){
                 success: function(data){            
                 var html = '';
                 if(data.result.length === 0){
-                    html += '<option value=""> No Data Found </option>';               
-                    $("#chapter_name").html(html).attr('disabled', 'disabled');
+                    $("#chapter_name").html('<option value=""> Select Chapter </option>');
                 }else{
                     html += '<option value="">Select Chapter</option>'; 
                     $.each(data.result, function(i, item) {                    
@@ -155,8 +165,7 @@ $(document).ready(function(){
                 success: function(data){            
                 var html = '';
                 if(data.result.length === 0){
-                    html += '<option value=""> No Data Found </option>';               
-                    $("#class_name").html(html).attr('disabled', 'disabled');
+                    $("#class_name").html('<option value="">Select Class</option>');
                 }else{
                     html += '<option value="">Select Class</option>'; 
                     $.each(data.result, function(i, item) {                    
@@ -217,9 +226,9 @@ $(document).ready(function(){
                             confirmButtonColor: '#3085d6',
                             confirmButtonText: 'Ok'
                             }).then((result) => {
-                              if (result.value) {
+                            if (result.value) {
                                 window.location.href= study_material_list;
-                              }
+                            }
                         });
                     }else{
                         $('.studymaterial_add_error').html(data.message);

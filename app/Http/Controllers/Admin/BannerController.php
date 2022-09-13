@@ -11,6 +11,7 @@ use File;
 use DB;
 use Illuminate\Support\Facades\Auth;
 use Storage;
+use App\Rules\DuplicateBannerSequenceCheck;
 
 /**
  * Class BannerController.
@@ -131,13 +132,14 @@ class BannerController extends Controller
                 ]; 
             }
             $banner_image_add_rules = [                
-                'sequence_number' => 'required',
+                //'sequence_number' => 'required',
+                'sequence_number' => ['required', new DuplicateBannerSequenceCheck($req->edit_id)],
                 'image_status' => 'required',
                 ];
             $validator = Validator::make($req->all(), $banner_image_add_rules);                
             if ($validator->fails()) {
                 $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all() ];
-                return response()->json($response);
+                return response()->json($response,403);
             }          
             if($edit_id != '') {
                 if($edit_id == 0) {
@@ -177,11 +179,12 @@ class BannerController extends Controller
                 } else {
                     $banner = $this->model->where('id', $edit_id)->first();
                     if($banner != null) {
-                        if (file_exists(public_path('storage/banner_image/' . $banner->banner_image))) {
-                            @unlink(public_path('storage/banner_image/' . $banner->banner_image));
-                        }                        
+                                               
                         $filename = '';                                                   
                         if($req->hasFile('banner_image')) {
+                            if (file_exists(public_path('storage/banner_image/' . $banner->banner_image))) {
+                                @unlink(public_path('storage/banner_image/' . $banner->banner_image));
+                            }
                             $files = $req->file('banner_image');
                             if($files->isValid()){                                
                                 $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
@@ -192,26 +195,12 @@ class BannerController extends Controller
                                        Storage::put($path, File::get($files));
                                     }
                                 }
-                            }
-                            $update_arr = [
-                            'banner_image' => $uniqueFileName,
-                            'banner_sequence' => $sequence_number,                                                                 
-                            'is_active' => $status,                   
-                        ];                        
-                        $update = $this->model->where('id', $edit_id)->update($update_arr);
-                        
+                            }                           
+                        $update_arr['banner_image'] = $filename;
                         }
-                        if($req->sequence_number != $banner->banner_sequence){
-                            $update_arr = [                            
-                                'banner_sequence' => $banner->banner_sequence              
-                            ];
-                            $this->model->where('banner_sequence', trim($req->sequence_number))->update($update_arr);
-                        }
-                        $update_arr = [
-                          //  'banner_image' => $uniqueFileName,
-                            'banner_sequence' => $sequence_number,                                                                 
-                            'is_active' => $status,                   
-                        ];                        
+
+                        $update_arr['banner_sequence'] = $sequence_number;
+                        $update_arr['is_active'] = $status;                                                                                 
                         $update = $this->model->where('id', $edit_id)->update($update_arr);
                         if($update) {
                             $response = array('status' => 200, 'message' => 'Banner Image uploaded successfully', 'result' => $update);
