@@ -105,16 +105,22 @@ class SubjectController extends Controller
                     } else {
                         $img = '<img src="'.asset('admin/images/no-image.png').'" height=40px weight=40px>';
                     }
+                    $transaction = $this->transactionModel->where('batch_id', $output->batch_id)->where('is_validity', 1)->count();
+                    if($transaction == 0) { 
+                        $action = '<a href="'.route('admin.subject.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                            '<a href="'.route('admin.subject.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                            '<a href="javascript:void(0)" class="subject_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
+                            '<a href="javascript:void(0)" class="subject_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
+                            '<a href="'.route('admin.subject.chapter.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $action = '<a href="'.route('admin.subject.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                            '<a href="'.route('admin.subject.chapter.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
+                    }
                     $data[] = array(
                         "batch_name"=>$output->batch_name,
                         "subject_name"=>$output->subject_name,
                         "subject_image"=>$img,                       
-                        "action"=>'<a href="'.route('admin.subject.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.subject.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="subject_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
-                        '<a href="javascript:void(0)" class="subject_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.subject.chapter.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>
-                                </div>
+                        "action"=>$action.'</div>
                               </div>',
 
                     );
@@ -137,6 +143,9 @@ class SubjectController extends Controller
     public function add(Request $req)
     {
         $batch = $this->batchModel->get();
+        foreach ($batch as $key => $value) {
+            $batch[$key]['count'] = $this->transactionModel->where('batch_id', $value->id)->where('is_validity', 1)->count();
+        }
         return view('admin.pages.subject.add', compact('batch'));
     }
     /**
@@ -300,7 +309,8 @@ class SubjectController extends Controller
         $id = base64_decode($id);
         $subject = $this->model->select(DB::raw("subjects.*, batchs.batch_name"))->leftJoin('batchs', 'batchs.id', '=', 'subjects.batch_id')->where('subjects.id', $id)->first();
         if($subject != null) {
-            return view('admin.pages.subject.view', compact('subject'));
+            $transaction = $this->transactionModel->where('batch_id', $subject->batch_id)->where('is_validity', 1)->count();
+            return view('admin.pages.subject.view', compact('subject', 'transaction'));
         } else {
             return redirect()->route('admin.subject.list');
         } 

@@ -14,9 +14,11 @@
       <div class="card">
         <div class="card-header pt-5">
           <h2>Study Material Details</h2>
+          @if($transaction == 0)
           <div class="filter-group">
             <a href="{{route('admin.studymaterial.edit', base64_encode($studymaterial->id))}}"><button class="btn edit-btn fs-14"><i class="fa fa-pencil"></i> Edit</button></a>
           </div>
+          @endif
         </div>
         <div class="card-body pt-3">
           <div class="details-box mb-7">
@@ -52,8 +54,8 @@
                     <span>
                       <?php $file_name = '';
                           if($studymaterial->pdf_file){ 
-                             $url = \Storage::url('studymaterials_pdf/'.$studymaterial->pdf_file);
-                            //$url = url('storage/studymaterials_pdf/'.$studymaterial->pdf_file);
+                             // $url = \Storage::url('studymaterials_pdf/'.$studymaterial->pdf_file);
+                            $url = url('storage/studymaterials_pdf/'.$studymaterial->pdf_file);
                             echo $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';                          
                       }?>                      
                     </span>

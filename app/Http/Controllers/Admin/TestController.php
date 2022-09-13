@@ -104,17 +104,23 @@ class TestController extends Controller
                         $status = 'Inactive';
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
+                    $transaction = $this->transactionModel->where('test_series_id', $output->test_series_id)->where('is_validity', 1)->count();
+                    if($transaction == 0) { 
+                        $action = '<a href="'.route('admin.test_series.test.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.test_series.test.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                                '<a href="javascript:void(0)" class="test_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
+                                '<a href="javascript:void(0)" class="test_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.test_series.test.question.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-list" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $action = '<a href="'.route('admin.test_series.test.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.test_series.test.question.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-list" style="color: #85bc3e"></i></a>';
+                    }
                     $data[] = array(
                         "test_name"=>$output->test_name,
                         "all_subject_name"=>$output->all_subject_name,
                         "test_duration"=>$output->test_duration.' Mins',                      
                         "no_of_questions"=>$output->no_of_questions,                      
-                        "action"=>'<a href="'.route('admin.test_series.test.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.test_series.test.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="test_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
-                        '<a href="javascript:void(0)" class="test_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.test_series.test.question.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-list" style="color: #85bc3e"></i></a>
-                                </div>
+                        "action"=>$action.'</div>
                               </div>',
 
                     );
@@ -131,7 +137,8 @@ class TestController extends Controller
         $test_series = $this->testSeriesModel->where('id', base64_decode($id))->first();
         if($test_series != null) {
             $test_series_name = $test_series->test_series_name;
-            return view('admin.pages.test.list', compact('id', 'test_series_name'));
+            $transaction = $this->transactionModel->where('test_series_id', base64_decode($id))->where('is_validity', 1)->count();
+            return view('admin.pages.test.list', compact('id', 'test_series_name', 'transaction'));
         } else {
             return redirect()->route('admin.test_series.list');
         }
@@ -243,7 +250,8 @@ class TestController extends Controller
         $test = $this->model->where('id', $editid)->first();
         if($test != null) {
             $test_id = base64_encode($test->test_series_id);
-            return view('admin.pages.test.view', compact('test', 'id', 'test_id'));
+            $transaction = $this->transactionModel->where('test_series_id', $test->test_series_id)->where('is_validity', 1)->count();
+            return view('admin.pages.test.view', compact('test', 'id', 'test_id', 'transaction'));
         } else {
             return redirect()->back();
         } 

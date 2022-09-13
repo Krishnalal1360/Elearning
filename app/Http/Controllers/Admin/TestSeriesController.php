@@ -143,6 +143,17 @@ class TestSeriesController extends Controller
                     } else {
                         $img = '<img src="'.asset('admin/images/no-image.png').'" height=40px weight=40px>';
                     }
+                    $transaction = $this->transactionModel->where('test_series_id', $output->id)->where('is_validity', 1)->count();
+                    if($transaction == 0) { 
+                        $action = '<a href="'.route('admin.test_series.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.test_series.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                                '<a href="javascript:void(0)" class="test_series_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
+                                '<a href="javascript:void(0)" class="test_series_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
+                                '<a href="'.route('admin.test_series.test.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
+                    } else {
+                        $action = '<a href="'.route('admin.test_series.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                            '<a href="'.route('admin.test_series.test.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
+                    }
                     $data[] = array(
                         "test_series_name"=>$output->test_series_name,
                         "name"=>$output->name,
@@ -152,12 +163,7 @@ class TestSeriesController extends Controller
                         "no_of_test"=>$output->no_of_test,
                         "validity"=>date('d-m-Y', strtotime($output->validity)),
                         "price"=>$payment,                     
-                        "action"=>'<a href="'.route('admin.test_series.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.test_series.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                        '<a href="javascript:void(0)" class="test_series_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
-                        '<a href="javascript:void(0)" class="test_series_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
-                        '<a href="'.route('admin.test_series.test.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>
-                                </div>
+                        "action"=>$action.'</div>
                               </div>',
 
                     );
@@ -370,7 +376,8 @@ class TestSeriesController extends Controller
                                    ->where('test_series.id', $id)
                                    ->first();
         if($test_series != null) {
-            return view('admin.pages.test_series.view', compact('test_series'));
+            $transaction = $this->transactionModel->where('test_series_id', $id)->where('is_validity', 1)->count();
+            return view('admin.pages.test_series.view', compact('test_series', 'transaction'));
         } else {
             return redirect()->route('admin.test_series.list');
         } 

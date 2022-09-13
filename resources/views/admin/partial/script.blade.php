@@ -46,6 +46,7 @@
     var batch_list="{{route('admin.batch.list')}}";
     var batch_save_update="{{route('admin.batch.saveUpdate')}}";
     var batch_status="{{route('admin.batch.status')}}";
+    var batch_publish="{{route('admin.batch.publish')}}";
     var batch_delete="{{route('admin.batch.delete')}}";
 
     /*************Student Manager*************/

@@ -72,6 +72,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::get('/view/{id}', 'BatchController@view')->name('admin.batch.view');
         Route::get('/edit/{id}', 'BatchController@edit')->name('admin.batch.edit');
         Route::post('/status', 'BatchController@status')->name('admin.batch.status');
+        Route::post('/publish', 'BatchController@publish')->name('admin.batch.publish');
         Route::post('/delete', 'BatchController@delete')->name('admin.batch.delete');
     });
 
