@@ -47,7 +47,6 @@ class SubjectTestController extends Controller
      */
     public function list(Request $request)
     {
-
         $validator = Validator::make($request->all(), [
             'subject_id' => 'required',
             'test_series_id' => 'required',
@@ -354,7 +353,7 @@ class SubjectTestController extends Controller
                             ->where('attempt_number', $request->attempt_number)
                             ->where('check_answer_status', '=', 0)
                             ->count();
-                        $totalwronganscount=$totalNoAnsQuestionCount+$totalWrongQuestionCount;
+                        $totalwronganscount = $totalNoAnsQuestionCount + $totalWrongQuestionCount;
                         if ($createSquestionAnsTable) {
                             if ($request->status == 2 || $request->status == 3) {
                                 $examDetails['student_id'] = $createSquestionAnsTable->student_id;
@@ -397,6 +396,125 @@ class SubjectTestController extends Controller
                 } else {
                     return $this->sendError('Get test question answer details not found .', ['error' => 'Get test question answer details not found'], 400);
                 }
+            } else {
+                return $this->sendError('test not found.', ['error' => 'test not found'], 400);
+            }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+    public function testQuestionAnswerResult(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'test_id' => 'required',
+            'attempt_number' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        if (Auth::check()) {
+            $success = [];
+            $combine = [];
+            $tests = Test::where('id', $request->test_id)->where('is_active', 1)->first();
+            if ($tests) {
+                $totalExamPercentage = StudentExamDetails::where('student_id',Auth::user()->id)
+                ->where('test_series_id',$tests->test_series_id)
+                ->where('test_id',$tests->id)
+                ->where('attempt_number',$request->attempt_number)
+                ->first();
+                $getAttempFromTestseies = TestSeries::where('id', $tests->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
+                if ($totalExamPercentage) {
+                    $combine['test_exam_details_id'] = $totalExamPercentage->id ?? '';
+                    $combine['test_series_id'] = $totalExamPercentage->test_series_id ?? '';
+                    $combine['test_id'] = $totalExamPercentage->test_id ?? '';
+                    $combine['attempt_number'] = $totalExamPercentage->attempt_number ?? '';
+                    $combine['max_attempt_number'] = $getAttempFromTestseies->max_test_attempt ?? '';
+                    $combine['total_attempt_question'] = $totalExamPercentage->total_attempt_question ?? '';
+                    $combine['total_correct_answer'] = $totalExamPercentage->total_correct_answer ?? '';
+                    $combine['total_skip_answer'] = $totalExamPercentage->total_skip_answer ?? '';
+                    $combine['total_wrong_answer'] = $totalExamPercentage->total_wrong_answer ?? '';
+                    $combine['total_exam_time'] = $totalExamPercentage->total_wrong_answer ?? '';
+                    $combine['total_exam_time'] = $totalExamPercentage->exam_percentage ?? '';
+                    if ($getAttempFromTestseies->max_test_attempt == $totalExamPercentage->attempt_number) {
+                        $combine['test_start_status'] = 0;
+                    } else {
+                        $combine['test_start_status'] = 1;
+                    }
+                    $success['test_result'] = $combine ?? '';
+                    return $this->onSuccess($success, 'Get test result Successfully', 200);
+                } else {
+                    return $this->sendError('test details not found.', ['error' => 'test details not found'], 400);
+                }
+            } else {
+                return $this->sendError('test not found.', ['error' => 'test not found'], 400);
+            }
+        } else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+    }
+    public function testQuestionAnswerResultReview(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'test_id' => 'required',
+            'attempt_number' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->sendError("Validation required", $validator->errors(), 400);
+        }
+        if (Auth::check()) {
+            $success = [];
+            $combine = [];
+            $tests = Test::where('id', $request->test_id)->where('is_active', 1)->first();
+            if ($tests) {
+                $testQuestionDetails = StudentQuestionAnswer::where('student_id', Auth::user()->id)
+                    ->where('test_id', $tests->id)->where('test_series_id', $tests->test_series_id)->where('attempt_number', $request->attempt_number)
+                    ->get();
+                    if($testQuestionDetails->count()>0){
+                        foreach ($testQuestionDetails as $key => $testquestion) {
+                            $combine[$key]['student_question_answers_id']  = $testquestion->id;
+                            $combine[$key]['test_series_id']  = $testquestion->test_series_id ?? 0;
+                            $combine[$key]['test_id']  = $testquestion->test_id ?? 0;
+                            $combine[$key]['qustion_serial_number']  = $testquestion->qustion_serial_number;
+                            $combine[$key]['attempt_number']  = $testquestion->attempt_number;
+                            $combine[$key]['question_id']  = $testquestion->question_id ?? 0;
+                            $combine[$key]['questions']  = $testquestion->question ?? '';
+                            $combine[$key]['option1']  = $testquestion->option1;
+                            if ($testquestion->option1) {
+                                $combine[$key]['option1_id']  = 1;
+                            }
+                            $combine[$key]['option2']  = $testquestion->option2;
+                            if ($testquestion->option2) {
+                                $combine[$key]['option2_id']  = 2;
+                            }
+                            $combine[$key]['option3']  = $testquestion->option3;
+                            if ($testquestion->option3) {
+                                $combine[$key]['option3_id']  = 3;
+                            }
+                            $combine[$key]['option4']  = $testquestion->option4;
+                            if ($testquestion->option4) {
+                                $combine[$key]['option4_id']  = 4;
+                            }
+                            $combine[$key]['correct_answer']  = $testquestion->correct_answer;
+                            $combine[$key]['correct_answer_id'] = $testquestion->correct_answer_id;
+                            $combine[$key]['student_answer']  = $testquestion->student_answer;
+                            $combine[$key]['student_answer_id'] = $testquestion->student_answer_id;
+                            $combine[$key]['check_answer_status_id'] = $testquestion->check_answer_status;
+                            //1=>correct,2=>skip,3=>wrong,0=>no given answer	
+                            if ($testquestion->check_answer_status == 1) {
+                                $combine[$key]['check_answer_status'] = 'correct';
+                            } else if ($testquestion->check_answer_status == 2) {
+                                $combine[$key]['check_answer_status'] = 'skip';
+                            } else if ($testquestion->check_answer_status == 3) {
+                                $combine[$key]['check_answer_status'] = 'wrong';
+                            } else {
+                                $combine[$key]['check_answer_status'] = 'no given answer';
+                            }
+                        }
+                        $success['test_result_review'] = $combine ?? '';
+                        return $this->onSuccess($success, 'Get test result review Successfully', 200);
+                    }else{
+                        return $this->sendError('Get test result review not found.', ['error' => 'Get test result review not found'], 400);
+                    }
             } else {
                 return $this->sendError('test not found.', ['error' => 'test not found'], 400);
             }
