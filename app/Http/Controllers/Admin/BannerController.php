@@ -169,14 +169,14 @@ class BannerController extends Controller
                                 //     }
                                 // }
                             }                               
-                            $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
-                            $path = 'public/banner_image/' . $uniqueFileName;
-                            if($files->getClientOriginalExtension() == 'jpeg' || $files->getClientOriginalExtension() == 'jpg' || $files->getClientOriginalExtension() == 'png'){                              
-                               $filename =  $uniqueFileName;                                   
-                               if (!file_exists($path)) {                                
-                                   Storage::put($path, File::get($files));
-                                }
-                            }
+                            // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                            // $path = 'public/banner_image/' . $uniqueFileName;
+                            // if($files->getClientOriginalExtension() == 'jpeg' || $files->getClientOriginalExtension() == 'jpg' || $files->getClientOriginalExtension() == 'png'){                              
+                            //    $filename =  $uniqueFileName;                                   
+                            //    if (!file_exists($path)) {                                
+                            //        Storage::put($path, File::get($files));
+                            //     }
+                            // }
                         }
                     }                   
                     $insert_arr = [
@@ -198,12 +198,12 @@ class BannerController extends Controller
                                                
                         $filename = '';                                                   
                         if($req->hasFile('banner_image')) {
-                            if (file_exists(public_path('storage/banner_image/' . $banner->banner_image))) {
-                                @unlink(public_path('storage/banner_image/' . $banner->banner_image));
-                            }
+                            // if (file_exists(public_path('storage/banner_image/' . $banner->banner_image))) {
+                            //     @unlink(public_path('storage/banner_image/' . $banner->banner_image));
+                            // }
                             $files = $req->file('banner_image');
                             if($files->isValid()){  
-                                $file = $req->file('batch_image');
+                                $file = $req->file('banner_image');
                                 if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
                                     // $image_info = getimagesize($file);
                                     // if($image_info){
@@ -223,14 +223,14 @@ class BannerController extends Controller
                                     //     }
                                     // }
                                 }                              
-                                $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
-                                $path = 'public/banner_image/' . $uniqueFileName;
-                                if($files->getClientOriginalExtension() == 'jpeg' || $files->getClientOriginalExtension() == 'jpg' || $files->getClientOriginalExtension() == 'png'){                              
-                                   $filename =  $uniqueFileName;                                   
-                                   if (!file_exists($path)) {                                
-                                       Storage::put($path, File::get($files));
-                                    }
-                                }
+                                // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                                // $path = 'public/banner_image/' . $uniqueFileName;
+                                // if($files->getClientOriginalExtension() == 'jpeg' || $files->getClientOriginalExtension() == 'jpg' || $files->getClientOriginalExtension() == 'png'){                              
+                                //    $filename =  $uniqueFileName;                                   
+                                //    if (!file_exists($path)) {                                
+                                //        Storage::put($path, File::get($files));
+                                //     }
+                                // }
                             }                           
                         $update_arr['banner_image'] = $filename;
                         }
