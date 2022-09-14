@@ -77,7 +77,7 @@
                     @if($studymaterial->pdf_file !='')                    
                     <div class="mt-2"> 
                       <label for="pdf_file" class="form-label">View Uploaded Pdf</label>
-                      <a href="{{ \Storage::url('studymaterials_pdf/'.$studymaterial->pdf_file)  }}" target="_blank"><i class="fa fa-file-pdf-o" aria-hidden="true"></i></a>
+                      <a href="{{ asset('admin/images/studymaterials_pdf').'/'.$studymaterial->pdf_file  }}" target="_blank"><i class="fa fa-file-pdf-o" aria-hidden="true"></i></a>
                     </div>
                     @endif
                     
