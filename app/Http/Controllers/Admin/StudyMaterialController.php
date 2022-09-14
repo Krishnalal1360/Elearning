@@ -262,14 +262,16 @@ class StudyMaterialController extends Controller
                         $file = $req->file('pdf_file');
                         if($file->isValid()){ 
                             if($file->getClientOriginalExtension() == 'pdf'){
+                                // $filename = time().'.'.$file->getClientOriginalExtension();
+                                // $path = 'studymaterials_pdf';
+                                // $destination = public_path('admin/images/studymaterials_pdf');
+                                // $upload_location = $path.'/'.$filename;
+                                // $img = Image::make($file->getRealPath());
+                                // $img->fit(250, 250, function ($constraint) {
+                                //     $constraint->aspectRatio();
+                                // })->save($destination.'/'.$filename);
                                 $filename = time().'.'.$file->getClientOriginalExtension();
-                                $path = 'studymaterials_pdf';
-                                $destination = public_path('admin/images/studymaterials_pdf');
-                                $upload_location = $path.'/'.$filename;
-                                $img = Image::make($file->getRealPath());
-                                $img->fit(250, 250, function ($constraint) {
-                                    $constraint->aspectRatio();
-                                })->save($destination.'/'.$filename);
+                                $file->move(public_path('admin/images/studymaterials_pdf'), $filename);
                             }                               
                             // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
                             // $path = 'public/studymaterials_pdf/' . $uniqueFileName;
@@ -315,13 +317,16 @@ class StudyMaterialController extends Controller
                                         @unlink(public_path('admin/images/studymaterials_pdf/'.$studymaterial->pdf_file));
                                     }
                                     $filename = time().'.'.$file->getClientOriginalExtension();
-                                    $path = 'studymaterials_pdf';
-                                    $destination = public_path('admin/images/studymaterials_pdf');
-                                    $upload_location = $path.'/'.$filename;
-                                    $img = Image::make($file->getRealPath());
-                                    $img->fit(250, 250, function ($constraint) {
-                                        $constraint->aspectRatio();
-                                    })->save($destination.'/'.$filename);
+                                    $file->move(public_path('admin/images/studymaterials_pdf'), $filename);
+
+                                    
+                                    // $path = 'studymaterials_pdf';
+                                    // $destination = public_path('admin/images/studymaterials_pdf');
+                                    // $upload_location = $path.'/'.$filename;
+                                    // $img = Image::make($file->getRealPath());
+                                    // $img->fit(250, 250, function ($constraint) {
+                                    //     $constraint->aspectRatio();
+                                    // })->save($destination.'/'.$filename);
                                     
                                 }                               
                                 // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();

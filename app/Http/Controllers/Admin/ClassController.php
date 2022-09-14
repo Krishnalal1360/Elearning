@@ -158,8 +158,11 @@ class ClassController extends Controller
     public function getbatchsubject(Request $req)
     {
         try {
+            $batch = $this->batchModel->where('id',$req->batchId)->first();
+            $start_date = date('Y-m-d', strtotime($batch->start_date));
+            $end_date = date('Y-m-d', strtotime($batch->end_date));
             $subject = $this->subjectModel->where('batch_id',$req->batchId)->where('is_active', 1)->get();
-            $myArray = ['status' => 200, 'message' => 'success', 'result' => $subject];
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $subject, 'sd'=>$start_date, 'ed'=>$end_date];
             return response()->json($myArray);
         } catch(\Exception $e) {
             $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];

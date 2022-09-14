@@ -229,9 +229,10 @@ class BatchController extends Controller
                                         $destination = public_path('admin/images/batch');
                                         $upload_location = $path.'/'.$filename;
                                         $img = Image::make($file->getRealPath());
-                                        $img->fit(250, 250, function ($constraint) {
-                                            $constraint->aspectRatio();
-                                        })->save($destination.'/'.$filename);
+                                        // $img->fit(250, 250, function ($constraint) {
+                                        //     $constraint->aspectRatio();
+                                        // })->save($destination.'/'.$filename);
+                                        $img->save($destination.'/'.$filename);
                                 //     }
                                 // }
                             }
@@ -330,6 +331,7 @@ class BatchController extends Controller
                                             $img->fit(250, 250, function ($constraint) {
                                                 $constraint->aspectRatio();
                                             })->save($destination.'/'.$filename);
+                                            $img->save($destination.'/'.$filename);
                                     //     }
                                     // }
                                 }

@@ -44,6 +44,9 @@ $(document).ready(function(){
     $('body').on('keyup', '.name_search_filter', function() {
         dataTable.draw();
     })
+    $('body').bind("cut copy paste", function(e) {
+        e.preventDefault();
+    })
 //==========================Class Add Start===============================//
     $(document).on('change','.select_batch',function(){   
         var batchId = $(this).val();
@@ -60,6 +63,9 @@ $(document).ready(function(){
                 },
                 success: function(data){            
                 var html = '';
+                $('.xdsoft_prev').hide();
+                $('#start_date').val(data.sd);
+                $('#end_date').val(data.ed);
                 if(data.result.length === 0){
                     html += '<option value=""> No Data Found </option>';               
                     $("#subject_name").html(html).attr('disabled', 'disabled');
@@ -241,18 +247,48 @@ $(document).ready(function(){
     })
     $('body').on('change', '#class_date_time', function() {
         $('.class_date_time').html('');
-        var current_date = new Date();
+        var batch_start_date = $('#start_date').val();
+        var batch_end_date = $('#end_date').val();
         var select_date = $('.class_date').val();
         if(select_date != '') {
+            var currentTime = new Date();
             var datetime = select_date.split(" ");
             var date = datetime[0].split("-");
             var formatChangeDate = date[2]+'-'+date[1]+'-'+date[0];
             var selection_date = formatChangeDate+'T'+datetime[1]+':00.000Z';
-            const currentiso = current_date.toISOString();
-            if(selection_date < currentiso) {
+            var batchstartdate = batch_start_date+'T00:00:00.000Z';
+            var batchenddate = batch_end_date+'T00:00:00.000Z';
+            // const currentiso = current_date.toISOString();
+            var currentOffset = currentTime.getTimezoneOffset();
+            var ISTOffset = 330;   // IST offset UTC +5:30 
+            var ISTTime = new Date(currentTime.getTime() + (ISTOffset + currentOffset)*60000);
+            // ISTTime now represents the time in IST coordinates
+            var hoursIST = ISTTime.getHours();
+            var minutesIST = ISTTime.getMinutes();
+            if(minutesIST.length == 1) {
+                minutesIST = '0'+minutesIST;
+            }
+            var setTime = hoursIST+':'+minutesIST;
+            // const currentiso = current_date.toISOString();
+            // var timezone = currentiso.split("T");
+            // var time = timezone[1].split(":");
+            // var setTime = time[0]+':'+time[1];
+            // if(selection_date < currentiso) {
+            //     $('.class_date').val('');
+            //     $('.class_date').css('border', '1px solid #e8ebf3');
+            //     $('.class_date_time').html('selected date should be greater than current date');
+            // }
+            if(selection_date < batchstartdate || selection_date > batchenddate) {
                 $('.class_date').val('');
                 $('.class_date').css('border', '1px solid #e8ebf3');
-                $('.class_date_time').html('selected date should be greater than current date');
+                $('.class_date_time').html('selected date should be between in start date '+batch_start_date+' and end date '+batch_end_date);
+                return false;
+            }
+            if(datetime[1] < setTime) {
+                $('.class_date').val('');
+                $('.class_date').css('border', '1px solid #e8ebf3');
+                $('.class_date_time').html('selected time should be greater than current time '+ setTime);
+                return false;
             }
         }   
     })
@@ -267,11 +303,28 @@ $(document).ready(function(){
             var batchstartdate = batchstart+'T00:00:00.000Z';
             var batchenddate = batchend+'T00:00:00.000Z';
             var selection_date = formatChangeDate+'T'+datetime[1]+':00.000Z';
-            const currentiso = current_date.toISOString();
+            // const currentiso = current_date.toISOString();
+            var currentOffset = currentTime.getTimezoneOffset();
+            var ISTOffset = 330;   // IST offset UTC +5:30 
+            var ISTTime = new Date(currentTime.getTime() + (ISTOffset + currentOffset)*60000);
+            // ISTTime now represents the time in IST coordinates
+            var hoursIST = ISTTime.getHours();
+            var minutesIST = ISTTime.getMinutes();
+            if(minutesIST.length == 1) {
+                minutesIST = '0'+minutesIST;
+            }
+            var setTime = hoursIST+':'+minutesIST;
             if(selection_date < batchstartdate || selection_date > batchenddate) {
                 $('.class_date').val('');
                 $('.class_date').css('border', '1px solid #e8ebf3');
                 $('.class_date_time').html('selected date should be between in start date '+batchstart+' and end date '+batchend);
+                return false;
+            }
+            if(datetime[1] < setTime) {
+                $('.class_date').val('');
+                $('.class_date').css('border', '1px solid #e8ebf3');
+                $('.class_date_time').html('selected time should be greater than current time '+ setTime);
+                return false;
             }
         }   
     })

@@ -117,10 +117,13 @@ class BatchController extends Controller
             $success = [];
             $studentSuject = [];
             $studentTrans = [];
-            $batchDetails = Batch::where('id', $request->batch_id)->where('cat_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
+           // $batchDetails = Batch::where('id', $request->batch_id)->where('cat_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
+            $batchDetails = Batch::where('id', $request->batch_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $getcatName = $batchDetails->getCategoryApi()->select('name', 'id')->first();
             $subjects = $batchDetails->getSubjectApi()->select('subject_name', 'id')->get();
-            $checkSubcription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->orderby('id', 'DESC')->first();
+            // $checkSubcription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->orderby('id', 'DESC')->first();
+             $checkSubcription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->orderby('id', 'DESC')->first();
+            //dd($checkSubcription );
             // $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
             // $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
             foreach ($subjects as $subject => $val) {
@@ -128,6 +131,9 @@ class BatchController extends Controller
                 $studentSuject[$subject]['subject_name'] = $val->subject_name ?? '';
                 $studentSuject[$subject]['subject_class_count'] = $val->getClassApi()->count() ?? '';
             }
+         //   transaction_batch_buy_status = 0->batch not subscribe 
+//1->subcribe //batch type paid = 1
+//2->subcribe //batch type paid = 0
             if ($batchDetails) {
                 if ($checkSubcription) {
                     $typename = SitePaymentType::where('id', $checkSubcription->subscription_mode)->first();
@@ -155,6 +161,7 @@ class BatchController extends Controller
                             $studentTrans['batch_expiry_status'] = 'inactive';
                         }
                     } else {
+                    	//dd('h');
                         $studentTrans['transaction_batch_buy_status'] = 2;
                         $studentTrans['trans_batch_type'] = 'free';
                         $studentTrans['expiry_date'] = '';
@@ -165,6 +172,7 @@ class BatchController extends Controller
                         $studentTrans['subscription_mode_id'] = null;
                     }
                 } else {
+                	//dd('hfsdf');
                     if ($batchDetails->paid_type == 1) {
                         $studentTrans['trans_batch_type'] = 'paid';
                     } else {
@@ -276,6 +284,7 @@ class BatchController extends Controller
         if (Auth::check()) {
             $success = [];
             $batchsList = [];
+            $batch=[];
             if (Auth::user()->category_id) {
 
                 $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
@@ -311,6 +320,7 @@ class BatchController extends Controller
                     foreach ($batch as $batchs => $bat) {
                         $batchsList[$batchs]['batch_id'] = $bat->getBatchApi->id?? 0;
                         $batchsList[$batchs]['batch_name'] = $bat->getBatchApi->batch_name ?? '';
+                        $batchsList[$batchs]['batch_desc'] = $bat->getBatchApi->batch_desc ?? '';
                         $batchsList[$batchs]['batch_image_url'] = $bat->getBatchApi->batch_picture ?? '';
                         $batchsList[$batchs]['batch_price'] = $bat->getBatchApi->batch_price ?? '';
                         $batchsList[$batchs]['batch_discount_price'] = $bat->getBatchApi->batch_discount_price ?? '';

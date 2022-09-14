@@ -7,10 +7,10 @@
 					<ol class="breadcrumb">
             <li class="breadcrumb-item" ><a href="{{route('admin.subject.list')}}">Subject Management</a></li>
             <li class="breadcrumb-item" ><a href="{{route('admin.subject.chapter.list', $subject_id)}}">Chapter Management</a></li>
-						<li class="breadcrumb-item active" aria-current="page">Chapter Add</li>
+						<li class="breadcrumb-item active" aria-current="page">Chapter Edit</li>
 					</ol>
 				</div>
-          <h1>Add Chapter</h1>
+          <h1>Chapter Edit</h1>
           <!-- Add Chapter -->
           <form id="chapter_edit_frm">
           <div class="card">
