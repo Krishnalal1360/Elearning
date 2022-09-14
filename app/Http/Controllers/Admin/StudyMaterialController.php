@@ -103,7 +103,8 @@ class StudyMaterialController extends Controller
                     $file_name = '';
                     if(isset($output->pdf_file)){                         
                         // $url =  \Storage::url('studymaterials_pdf/'.$output->pdf_file);
-                        $url =  url('storage/studymaterials_pdf/'.$output->pdf_file);
+                        // $url =  url('storage/studymaterials_pdf/'.$output->pdf_file);
+                        $url =  asset('admin/images/studymaterials_pdf').'/'.$output->pdf_file;
                         $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
                     }
                     $transaction = $this->transactionModel->where('batch_id', $output->batch_id)->where('is_validity', 1)->count();
@@ -259,7 +260,17 @@ class StudyMaterialController extends Controller
                     $filename = '';                                                   
                     if($req->hasFile('pdf_file')) {
                         $files = $req->file('pdf_file');
-                        if($files->isValid()){                                
+                        if($files->isValid()){ 
+                            if($file->getClientOriginalExtension() == 'pdf'){
+                                $filename = time().'.'.$file->getClientOriginalExtension();
+                                $path = 'studymaterials_pdf';
+                                $destination = public_path('admin/images/studymaterials_pdf');
+                                $upload_location = $path.'/'.$filename;
+                                $img = Image::make($file->getRealPath());
+                                $img->fit(250, 250, function ($constraint) {
+                                    $constraint->aspectRatio();
+                                })->save($destination.'/'.$filename);
+                            }                               
                             $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
                             $path = 'public/studymaterials_pdf/' . $uniqueFileName;
                             if($files->getClientOriginalExtension() == 'pdf'){                              
@@ -297,7 +308,22 @@ class StudyMaterialController extends Controller
                                 @unlink(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file));
                             }
                             $files = $req->file('pdf_file');
-                            if($files->isValid()){                                
+                            if($files->isValid()){  
+                                if($file->getClientOriginalExtension() == 'pdf'){
+                                    if(File::exists(public_path('admin/images/studymaterials_pdf/'.$studymaterial->pdf_file))) {
+                                        //unlik uploaded file
+                                        @unlink(public_path('admin/images/studymaterials_pdf/'.$studymaterial->pdf_file));
+                                    }
+                                    $filename = time().'.'.$file->getClientOriginalExtension();
+                                    $path = 'studymaterials_pdf';
+                                    $destination = public_path('admin/images/studymaterials_pdf');
+                                    $upload_location = $path.'/'.$filename;
+                                    $img = Image::make($file->getRealPath());
+                                    $img->fit(250, 250, function ($constraint) {
+                                        $constraint->aspectRatio();
+                                    })->save($destination.'/'.$filename);
+                                    
+                                }                               
                                 $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
                                 $path = 'public/studymaterials_pdf/' . $uniqueFileName;
                                 if($files->getClientOriginalExtension() == 'pdf'){                              
