@@ -260,9 +260,10 @@ class TestSeriesController extends Controller
                                         $img->fit(500, 300, function ($constraint) {
                                             $constraint->aspectRatio();
                                         })->save($destination.'/'.$filename);
-                                        $img->fit(100, 80, function ($constraint) {
-                                            $constraint->aspectRatio();
-                                        })->save($destination.'/thumbnail/'.$filename);
+                                        // $img->fit(100, 80, function ($constraint) {
+                                        //     $constraint->aspectRatio();
+                                        // })->save($destination.'/thumbnail/'.$filename);
+                                        $img->save($destination.'/thumbnail/'.$filename);
                                 //     }
                                 // }
                             }

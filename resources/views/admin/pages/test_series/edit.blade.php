@@ -18,7 +18,7 @@
                   <div class="form-group col-lg-4">
                     <label for="employeeName" class="form-label">Category Name <span class="text-danger">*</span></label>
                     <select name="category_name" class="js-ExamType form-control form_input category_name1">
-                      <option value="">Select Batch</option>
+                      <!-- <option value="">Select Batch</option> -->
                       @foreach($categorys as $val)
                         <option value="{{$val->id}}" @if($test_series->category_id == $val->id){{'selected'}}@endif>{{$val->name}}</option>
                       @endforeach
@@ -29,7 +29,7 @@
                   <div class="form-group col-lg-4">
                     <label for="employeeName" class="form-label">Subjects Name <span class="text-danger">*</span></label>
                     <select name="subject_name[]" class="js-ExamType form-control subject_name1" multiple="multiple">
-                      <option value="">Select Subject</option>
+                      <!-- <option value="">Select Subject</option> -->
                       @foreach($allSubjects as $val)
                         <option value="{{$val->id}}" @if(in_array($val->id, $get_subjects)){{'selected'}}@endif>{{$val->subject_name}}</option>
                       @endforeach

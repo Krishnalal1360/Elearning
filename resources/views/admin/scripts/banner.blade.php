@@ -94,11 +94,11 @@ $(document).ready(function(){
                         })
                     } else {
                         $('.banner_add_error').html(data.message);
-                       // that.attr('disabled', false);
+                       that.attr('disabled', false);
                     }
                 }, error:function (data) { //alert(data.responseJSON.message.sequence_number[0])
                     $('.banner_add_error').html(data.responseJSON.message.sequence_number[0]).show();                      
-                    //that.attr('disabled', false);           
+                    that.attr('disabled', false);           
                 }
             })                
         }

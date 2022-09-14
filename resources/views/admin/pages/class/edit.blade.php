@@ -106,6 +106,9 @@
       todayHighlight: true,
     });
   })
+  $(document).ready(function() {
+    $('.xdsoft_prev').hide();
+  })
 </script>
 @include('admin.scripts.class')
 @endsection
