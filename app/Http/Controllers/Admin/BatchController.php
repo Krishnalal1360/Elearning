@@ -110,36 +110,24 @@ class BatchController extends Controller
             if($outputs) {
                 foreach($outputs as $output) {
                     $delete_class = 'batch_delete';
-                    $publish_class = 'batch_publish';
+                    // $publish_class = 'batch_publish';
                     $status_class = 'batch_status';
                     $scolor_code = '#85bc3e';
-                    $pcolor_code = '#85bc3e';
+                    // $pcolor_code = '#85bc3e';
                     if($output->is_active == 1) {
                         $status = 'Active';
-                        $status_icon = 'fa fa-toggle-on';
+                        $icon = '<i class="fa fa-toggle-on" style="color: #85bc3e"></i></a>';
                     } else {
                         $status = 'Inactive';
-                        $status_icon = 'fa fa-toggle-off';
-                        $publish_class = '';
-                        $pcolor_code = '#313631';
-                    }
-                    if($output->is_publish == 1) {
-                        $publish = 'Publish';
-                        $publish_icon = 'fa fa-toggle-on';
-                        $status_class = '';
-                        $delete_class = '';
-                        $scolor_code = '#313631';
-                    } else {
-                        $publish = 'Not Publish';
-                        $publish_icon = 'fa fa-toggle-off';
+                        $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
                     $transaction = $this->transactionModel->where('batch_id', $output->id)->where('is_validity', 1)->count();
                     if($transaction == 0) { 
                         $action = '<a href="'.route('admin.batch.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                                '<a href="javascript:void(0)" class="'.$status_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$status_icon.'" style="color: '.$scolor_code.'"></i></a>'.
+                                '<a href="javascript:void(0)" class="batch_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
                                 // '<a href="javascript:void(0)" class="'.$publish_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$publish_icon.'" style="color: '.$pcolor_code.'"></i></a>'.
-                                '<a href="javascript:void(0)" class="'.$delete_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
+                                '<a href="javascript:void(0)" class="batch_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
                     } else {
                         $action = '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
                     }
@@ -147,7 +135,7 @@ class BatchController extends Controller
                         "batch_name"=>$output->batch_name,
                         "is_active"=>$status,                       
                         // "is_publish"=>$publish,                       
-                        "action"=>'
+                        "action"=>$action.'
                                 </div>
                               </div>',
 

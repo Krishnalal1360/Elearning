@@ -24,7 +24,8 @@ class Banner extends Model
     {
         if($this->attributes['banner_image']){
             $url = \URL::to('/');
-            return $url . '/storage/banner_image/' . $this->attributes['banner_image'];
+            //return $url . '/storage/banner_image/' . $this->attributes['banner_image'];
+           return $url . '/admin/images/banner_image/' . $this->attributes['banner_image'];
         }else{
             return '';
         }
