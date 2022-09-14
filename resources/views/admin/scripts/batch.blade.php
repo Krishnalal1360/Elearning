@@ -83,6 +83,9 @@ $(document).ready(function(){
             $('.'+$(this).attr('name')).html('Alphabet Numeric Only');
         }
     });
+    $('body').bind("cut copy paste", function(e) {
+        e.preventDefault();
+    });
     $('.price1').keypress(function(e) {
         $('.'+$(this).attr('name')).html('');
         $(this).css('border', '1px solid #e8ebf3');

@@ -13,6 +13,7 @@ use App\Models\AllSubject;
 use App\Models\Classs;
 use App\Models\Chapter;
 use App\Models\Transaction;
+use App\Models\TestSeriesSubject;
 use Image;
 use File;
 use Hash;
@@ -30,6 +31,7 @@ class SubjectController extends Controller
      * @var chapterModel
      * @var allSubjectModel
      * @var transactionModel
+     * @var testSeriesSubjectModel
      */
     protected $model;
     protected $batchModel;
@@ -37,6 +39,7 @@ class SubjectController extends Controller
     protected $chapterModel;
     protected $allSubjectModel;
     protected $transactionModel;
+    protected $testSeriesSubjectModel;
     /**
      * SubjectController constructor.
      *
@@ -46,6 +49,7 @@ class SubjectController extends Controller
      * @param chapterModel $chapterModel
      * @param allSubjectModel $allSubjectModel
      * @param transactionModel $transactionModel
+     * @param testSeriesSubjectModel $testSeriesSubjectModel
      */
     public function __construct()
     {
@@ -55,6 +59,7 @@ class SubjectController extends Controller
         $this->chapterModel = new Chapter;
         $this->allSubjectModel = new AllSubject;
         $this->transactionModel = new Transaction;
+        $this->testSeriesSubjectModel = new TestSeriesSubject;
     }
     /**
      * SubjectController list method.
@@ -371,6 +376,15 @@ class SubjectController extends Controller
                         $chapter = $this->chapterModel->where('subject_id', $id)->count();
                         if($chapter > 0){
                             $this->chapterModel->where('subject_id', $id)->delete();
+                        }
+                        $allSubject = $this->allSubjectModel->where('subject_name', $subject[0]->subject_name)->get();
+                        if(count($allSubject) > 0){
+                            foreach ($allSubject as $key => $value) {
+                                $testSeriesSubject = $this->testSeriesSubjectModel->where('all_subject_id', $value->id)->count();
+                                if($testSeriesSubject == 0) {
+                                    $this->allSubjectModel->where('id', $value->id)->delete();
+                                }
+                            } 
                         }
                         $res = array('status' => 200, 'message' => 'Subject Delete Successfully', 'result' => []);
                     } else {

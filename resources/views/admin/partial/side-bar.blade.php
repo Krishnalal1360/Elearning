@@ -91,12 +91,12 @@
 			</a>
 		</li>
 
-		<li class="slide {{$test_series}}">
+		<!-- <li class="slide {{$test_series}}">
 			<a class="side-menu__item" href="{{route('admin.test_series.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/test_series.svg')}}" alt="test series management">
 				<span class="side-menu__label">Manage Test Series </span>
 			</a>
-		</li>
+		</li> -->
 
 		<li class="slide {{$student}}">
 			<a class="side-menu__item" href="{{route('admin.student.list')}}">

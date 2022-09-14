@@ -10,7 +10,7 @@
 							<li class="breadcrumb-item active" aria-current="page">Chapter Add</li>
 						</ol>
 					</div>
-            <h1>Add Chapter</h1>
+            <h1>Chapter Add</h1>
             <!-- Add Chapter -->
             <form id="chapter_add_frm">
             <div class="card">
