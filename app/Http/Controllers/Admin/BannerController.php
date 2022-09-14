@@ -163,9 +163,7 @@ class BannerController extends Controller
                                         $destination = public_path('admin/images/banner_image');
                                         $upload_location = $path.'/'.$filename;
                                         $img = Image::make($file->getRealPath());
-                                        $img->fit(250, 250, function ($constraint) {
-                                            $constraint->aspectRatio();
-                                        })->save($destination.'/'.$filename);
+                                        $img->save($destination.'/'.$filename);
                                 //     }
                                 // }
                             }                               
@@ -217,9 +215,7 @@ class BannerController extends Controller
                                             $destination = public_path('admin/images/banner_image');
                                             $upload_location = $path.'/'.$filename;
                                             $img = Image::make($file->getRealPath());
-                                            $img->fit(250, 250, function ($constraint) {
-                                                $constraint->aspectRatio();
-                                            })->save($destination.'/'.$filename);
+                                            $img->save($destination.'/'.$filename);
                                     //     }
                                     // }
                                 }                              

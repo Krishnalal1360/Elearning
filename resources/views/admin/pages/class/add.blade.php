@@ -71,6 +71,8 @@
                   </div>
 
                   <input type="hidden" name="edit_id" value="0">
+                  <input type="hidden" name="start_date" id="start_date">
+                  <input type="hidden" name="end_date" id="end_date">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger class_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_class">Create</button>
@@ -97,5 +99,8 @@
       changeYear: true,
       todayHighlight: true,
   });
+  $(document).ready(function() {
+    $('.xdsoft_prev').hide();
+  })
 </script>
 @endsection
