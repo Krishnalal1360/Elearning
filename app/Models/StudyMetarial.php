@@ -86,7 +86,7 @@ class StudyMetarial extends Model
     {
         if($value){
             $url = \URL::to('/');
-            return $url . '/storage/studymaterials_pdf/' . $value;
+            return $url . '/admin/images/studymaterials_pdf/' . $value;
         }else{
             return '';
         }       
