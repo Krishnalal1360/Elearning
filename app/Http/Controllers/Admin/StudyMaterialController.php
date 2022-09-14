@@ -259,8 +259,8 @@ class StudyMaterialController extends Controller
                 if($edit_id == 0) {
                     $filename = '';                                                   
                     if($req->hasFile('pdf_file')) {
-                        $files = $req->file('pdf_file');
-                        if($files->isValid()){ 
+                        $file = $req->file('pdf_file');
+                        if($file->isValid()){ 
                             if($file->getClientOriginalExtension() == 'pdf'){
                                 $filename = time().'.'.$file->getClientOriginalExtension();
                                 $path = 'studymaterials_pdf';
@@ -271,14 +271,14 @@ class StudyMaterialController extends Controller
                                     $constraint->aspectRatio();
                                 })->save($destination.'/'.$filename);
                             }                               
-                            $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
-                            $path = 'public/studymaterials_pdf/' . $uniqueFileName;
-                            if($files->getClientOriginalExtension() == 'pdf'){                              
-                               $filename =  $uniqueFileName;                                   
-                               if (!file_exists($path)) {                                
-                                   Storage::put($path, File::get($files));
-                                }
-                            }
+                            // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                            // $path = 'public/studymaterials_pdf/' . $uniqueFileName;
+                            // if($files->getClientOriginalExtension() == 'pdf'){                              
+                            //    $filename =  $uniqueFileName;                                   
+                            //    if (!file_exists($path)) {                                
+                            //        Storage::put($path, File::get($files));
+                            //     }
+                            // }
                         }
                     }                   
                     $insert_arr = [
@@ -304,11 +304,11 @@ class StudyMaterialController extends Controller
                         if($req->hasFile('pdf_file')) {
                             //delete previous study material from directory
                             //dd($studymaterial->pdf_file);
-                            if (file_exists(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file))) {
-                                @unlink(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file));
-                            }
-                            $files = $req->file('pdf_file');
-                            if($files->isValid()){  
+                            // if (file_exists(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file))) {
+                            //     @unlink(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file));
+                            // }
+                            $file = $req->file('pdf_file');
+                            if($file->isValid()){  
                                 if($file->getClientOriginalExtension() == 'pdf'){
                                     if(File::exists(public_path('admin/images/studymaterials_pdf/'.$studymaterial->pdf_file))) {
                                         //unlik uploaded file
@@ -324,14 +324,14 @@ class StudyMaterialController extends Controller
                                     })->save($destination.'/'.$filename);
                                     
                                 }                               
-                                $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
-                                $path = 'public/studymaterials_pdf/' . $uniqueFileName;
-                                if($files->getClientOriginalExtension() == 'pdf'){                              
-                                   $filename =  $uniqueFileName;                                   
-                                   if (!file_exists($path)) {                                
-                                       Storage::put($path, File::get($files));
-                                    }
-                                }
+                                // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                                // $path = 'public/studymaterials_pdf/' . $uniqueFileName;
+                                // if($files->getClientOriginalExtension() == 'pdf'){                              
+                                //    $filename =  $uniqueFileName;                                   
+                                //    if (!file_exists($path)) {                                
+                                //        Storage::put($path, File::get($files));
+                                //     }
+                                // }
                             }
                         }else{
                             $filename = $studymaterial->pdf_file;
