@@ -55,9 +55,10 @@ class SubscriptionController extends Controller
             $annual = [];
             $halfyarly = [];
             $monthly = [];
-            $batchName = Batch::where('id', $request->batch_id)->where('cat_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
+            $batchName = Batch::where('id', $request->batch_id)->where('is_active', 1)->where('validity_status', 1)->first();
             if ($batchName) {
                 $payments = BatchPaymentType::where('batch_id', $request->batch_id)->get();
+
                 if ($payments->count() > 0) {
                     foreach ($payments as $paymentType => $payment) {
                         $classLink = Classs::where('batch_id', $request->batch_id)->where('is_active', 1)->get();
@@ -65,7 +66,7 @@ class SubscriptionController extends Controller
                         $classVideoLink = StudyMetarial::where('batch_id', $request->batch_id)->where('category_id', Auth::user()->category_id)->where('is_active', 1)->count();
                         $paymentTypeName = SitePaymentType::where('id', $payment->site_payment_type_id)->first();
                         if ($paymentTypeName->slug == 'live') {
-                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->where('batch_id', $request->batch_id)->first();
                             $monthly[$paymentType]['batch_payment_type_id'] = $batchPaymnt->id ?? '';
                             $monthly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
                             $monthly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
@@ -86,7 +87,7 @@ class SubscriptionController extends Controller
                             $annual[$paymentType]['yearly_promotional_text'] = $batchPaymnt->yearly_promotional_text ?? '';
                         }
                         if ($paymentTypeName->slug == 'live_video') {
-                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->where('batch_id', $request->batch_id)->first();
                             $monthly[$paymentType]['batch_payment_type_id'] = $batchPaymnt->id ?? '';
                             $monthly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
                             $monthly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
@@ -107,7 +108,7 @@ class SubscriptionController extends Controller
                             $annual[$paymentType]['yearly_promotional_text'] = $batchPaymnt->yearly_promotional_text ?? '';
                         }
                         if ($paymentTypeName->slug == 'video') {
-                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->first();
+                            $batchPaymnt = BatchPaymentType::where('site_payment_type_id', $paymentTypeName->id)->where('batch_id', $request->batch_id)->first();
                             $monthly[$paymentType]['batch_payment_type_id'] = $batchPaymnt->id ?? '';
                             $monthly[$paymentType]['site_payment_type_id'] = $batchPaymnt->site_payment_type_id ?? '';
                             $monthly[$paymentType]['site_payment_type'] = $paymentTypeName->name ?? '';
