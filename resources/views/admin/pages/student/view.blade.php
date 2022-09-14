@@ -96,37 +96,57 @@
                       <td>{{$item->getBatchApi->batch_name}}</td>
                       <td>{{date('d-m-Y', strtotime($item->getBatchApi->start_date))}}</td>
                       <td>{{date('d-m-Y', strtotime($item->getBatchApi->end_date))}}</td>
+                      <td>
                       @if($item->paid_type == 1)
-                      <td>Paid</td>
+                        Paid
                       @else
-                      <td>Free</td>
+                        Free
                       @endif
+                      </td>
+                      <td>
                       @if($item->subscription_type == 1)
-                      <td>Monthly</td>
-                      @endif
-                      @if($item->subscription_type == 2)
-                      <td>Half Yearly</td>
-                      @endif
-                      @if($item->subscription_type == 3)
-                      <td>Yearly</td>
-                      @endif
-                      @if($item->subscription_mode == 1)
-                      <td>Live</td>
-                      @endif
-                      @if($item->subscription_mode == 2)
-                      <td>Live + Video</td>
-                      @endif
-                      @if($item->subscription_mode == 3)
-                      <td>Video</td>
-                      @endif
-                      <td>{{$item->paid_amount}}</td>
-                      <td>{{date('d-m-Y', strtotime($item->paid_date))}}</td>
-                      <td>{{date('d-m-Y', strtotime($item->expiry_date))}}</td>
-                      @if($item->is_validity == 1)
-                      <td>Active</td>
+                        Monthly
+                      @elseif($item->subscription_type == 2)
+                        Half Yearly
+                      @elseif($item->subscription_type == 3)
+                        Yearly
                       @else
-                      <td>InActive</td>
+                        Free Unlimited
                       @endif
+                      </td>
+                      <td>
+                      @if($item->subscription_mode == 1)
+                        Live
+                      @elseif($item->subscription_mode == 2)
+                        Live + Video
+                      @elseif($item->subscription_mode == 3)
+                        Video
+                      @else
+                        All
+                      @endif
+                      </td>
+                      <td>
+                        @if($item->paid_type == 1)
+                          ₹ {{$item->paid_amount}}
+                        @else
+                          Nil
+                        @endif
+                      </td>
+                      <td>{{date('d-m-Y', strtotime($item->paid_date))}}</td>
+                      <td>
+                        @if($item->paid_type == 1)
+                          {{date('d-m-Y', strtotime($item->expiry_date))}}
+                        @else
+                          Nil
+                        @endif
+                      </td>
+                      <td>
+                        @if($item->is_validity == 1)
+                          Subscribed
+                        @else
+                          Subscription Over
+                        @endif
+                      </td>
                     </tr>
                     @endforeach  
                     @else
@@ -154,17 +174,27 @@
                   @foreach ($testseriestransdata as $testdata)
                   <tr>
                     <td>{{$testdata->getTestSeriesApi->test_series_name}}</td>
-                    @if($testdata->paid_type == 1)
-                    <td>Paid</td>
-                    @else
-                    <td>Free</td>
-                    @endif
-                    <td>{{$item->paid_amount}}</td>
-                    @if($testdata->is_validity == 1)
-                    <td>Active</td>
-                    @else
-                    <td>InActive</td>
-                    @endif
+                    <td>
+                      @if($testdata->paid_type == 1)
+                        Paid
+                      @else
+                        Free
+                      @endif
+                    </td>
+                    <td>
+                      @if($item->paid_type == 1)
+                        ₹ {{$item->paid_amount}}
+                      @else
+                        Nil
+                      @endif
+                    </td>
+                    <td>
+                      @if($item->is_validity == 1)
+                        Subscribed
+                      @else
+                        Subscription Over
+                      @endif
+                    </td>
                   </tr>
                   @endforeach 
                   @else

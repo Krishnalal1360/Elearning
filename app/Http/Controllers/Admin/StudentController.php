@@ -266,10 +266,10 @@ class StudentController extends Controller
     {
         $id = base64_decode($req->id);
         $studentsData = $this->model->where('id', $id)->first();
-        $batchtransdata = $this->transaction->where('student_id', $studentsData->id)->where('paid_type',1)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
+        $batchtransdata = $this->transaction->where('student_id', $studentsData->id)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
             $query->select('batchs.*');
         }])->get();
-        $testseriestransdata = $this->transaction->where('student_id', $studentsData->id)->where('paid_type',1)->where('product_type',2)->where('is_validity', 1)->with(['getTestSeriesApi' => function ($query) {
+        $testseriestransdata = $this->transaction->where('student_id', $studentsData->id)->where('product_type',2)->where('is_validity', 1)->with(['getTestSeriesApi' => function ($query) {
             $query->select('test_series.*');
         }])->get();
         return view('admin.pages.student.view', compact(['studentsData', 'batchtransdata','testseriestransdata']));
