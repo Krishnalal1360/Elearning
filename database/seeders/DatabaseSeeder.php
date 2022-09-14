@@ -17,8 +17,6 @@ class DatabaseSeeder extends Seeder
     	\Eloquent::unguard();
 
         $tables = [
-            'oauth_clients',
-            'oauth_personal_access_clients',
             'class_types',
             'categorys',
             'contacts',
@@ -40,8 +38,7 @@ class DatabaseSeeder extends Seeder
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $this->call([
-	        AuthApiSeeder::class,
-            CategorySeeder::class,
+	        CategorySeeder::class,
             ClassTypeSeeder::class,
             ContactSeeder::class,
 	        DegreeTypeSeeder::class,
