@@ -38,7 +38,7 @@ $(document).ready(function(){
                 className: 'text-center',
                 render: function (data, type, row) { 
                 console.log(data.banner_image); 
-                    $image= '<img src="'+ data.banner_image +'" style="width:50%">';
+                    $image= '<img src="'+ data.banner_image +'" style="width:50%" height=40px weight=40px>';
                     //console.log($image);                    
                     return $image;
                 }

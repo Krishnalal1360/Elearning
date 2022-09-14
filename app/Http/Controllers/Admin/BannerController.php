@@ -59,7 +59,7 @@ class BannerController extends Controller
             $outputs = $outputs->get();            
             $data = array();
             if($outputs) {
-                foreach($outputs as $output) {
+                foreach($outputs as $key => $output) {
                     if($output->is_active == 1) {
                         $status = 'Active';
                         $icon = '<i class="fa fa-toggle-on" style="color: #85bc3e"></i></a>';
@@ -67,10 +67,10 @@ class BannerController extends Controller
                         $status = 'Inactive';
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
-                    $url = url('storage/banner_image/'.$output->banner_image);
+                    $img = asset('admin/images/banner_image').'/'.$output->banner_image;
                     $data[] = array(                        
-                        "id"=>$output->id,
-                        "banner_image"=>$url,
+                        "id"=>$key+1,
+                        "banner_image"=>$img,
                         //"banner_image"=>$output->banner_image,
                         "banner_sequence"=>$output->banner_sequence,
                         "is_active"=>$status,                       
@@ -152,7 +152,23 @@ class BannerController extends Controller
                     $filename = '';                                                   
                     if($req->hasFile('banner_image')) {
                         $files = $req->file('banner_image');
-                        if($files->isValid()){                                
+                        if($files->isValid()){ 
+                            $file = $req->file('banner_image');
+                            if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                // $image_info = getimagesize($file);
+                                // if($image_info){
+                                //     if($image_info[0] >= 250 && $image_info[1] >= 250){
+                                        $filename = time().'.'.$file->getClientOriginalExtension();
+                                        $path = 'banner_image';
+                                        $destination = public_path('admin/images/banner_image');
+                                        $upload_location = $path.'/'.$filename;
+                                        $img = Image::make($file->getRealPath());
+                                        $img->fit(250, 250, function ($constraint) {
+                                            $constraint->aspectRatio();
+                                        })->save($destination.'/'.$filename);
+                                //     }
+                                // }
+                            }                               
                             $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
                             $path = 'public/banner_image/' . $uniqueFileName;
                             if($files->getClientOriginalExtension() == 'jpeg' || $files->getClientOriginalExtension() == 'jpg' || $files->getClientOriginalExtension() == 'png'){                              
@@ -164,7 +180,7 @@ class BannerController extends Controller
                         }
                     }                   
                     $insert_arr = [
-                        'banner_image' =>$uniqueFileName,
+                        'banner_image' =>$filename,
                         'banner_sequence' => $sequence_number,                                                              
                         'is_active' => $status,                                      
                     ];                    
@@ -186,7 +202,27 @@ class BannerController extends Controller
                                 @unlink(public_path('storage/banner_image/' . $banner->banner_image));
                             }
                             $files = $req->file('banner_image');
-                            if($files->isValid()){                                
+                            if($files->isValid()){  
+                                $file = $req->file('batch_image');
+                                if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                    // $image_info = getimagesize($file);
+                                    // if($image_info){
+                                    //     if($image_info[0] >= 250 && $image_info[1] >= 250){
+                                            if(File::exists(public_path('admin/images/banner_image/'.$banner->banner_image))) {
+                                                //unlik uploaded file
+                                                @unlink(public_path('admin/images/banner_image/'.$banner->banner_image));
+                                            }
+                                            $filename = time().'.'.$file->getClientOriginalExtension();
+                                            $path = 'banner_image';
+                                            $destination = public_path('admin/images/banner_image');
+                                            $upload_location = $path.'/'.$filename;
+                                            $img = Image::make($file->getRealPath());
+                                            $img->fit(250, 250, function ($constraint) {
+                                                $constraint->aspectRatio();
+                                            })->save($destination.'/'.$filename);
+                                    //     }
+                                    // }
+                                }                              
                                 $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
                                 $path = 'public/banner_image/' . $uniqueFileName;
                                 if($files->getClientOriginalExtension() == 'jpeg' || $files->getClientOriginalExtension() == 'jpg' || $files->getClientOriginalExtension() == 'png'){                              
