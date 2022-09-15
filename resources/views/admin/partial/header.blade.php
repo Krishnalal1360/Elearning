@@ -10,8 +10,8 @@
 		<meta name="HandheldFriendly" content="True">
 		<meta name="MobileOptimized" content="320">
 		<meta name="csrf-token" content="{{ csrf_token() }}">
-		<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon"/>
-		<link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}" />
+		<link rel="icon" href="{{ asset('admin/images/favicon.ico') }}" type="image/x-icon"/>
+		<link rel="shortcut icon" type="image/x-icon" href="{{ asset('admin/images/favicon.ico') }}" />
 
 		<!-- Title -->
 		<title>Admisure Admin | Dashboard</title>
