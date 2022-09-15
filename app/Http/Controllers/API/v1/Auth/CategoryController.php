@@ -49,9 +49,10 @@ class CategoryController extends Controller
                     
                 }
             }
-                $success['list_of_category'] = $category?? '';
-                $success['dashboad_banner'] = $data?? '';
-                return $this->onSuccess($success, 'Get all category and banners list',200);
+            $success['list_of_category'] = $category?? '';
+            $success['dashboad_banner'] = $data?? '';
+            $success['app_share_link'] = config()->get('services.sitesettings.app_share_link')?? '';
+            return $this->onSuccess($success, 'Get all category and banners list',200);
         }else{
             return $this->sendError('something went wrong.', ['error' => 'something went wrong'], 400);
         }

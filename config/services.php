@@ -38,6 +38,7 @@ return [
     'sitesettings' => [
         'from_mail' => env('FROM_MAIL'),
         'company_name' => env('COMPANY_NAME'),
+        'app_share_link' => env('APP_SHARE_LINK'),
     ],
 
 ];
