@@ -203,7 +203,12 @@ class ProfileupdateController extends Controller
 
                 $data['profile_pic'] =  $imageName;
             }
-            $update_status = $student->update($data);
+            // try{
+                $update_status = $student->update($data);
+            // }catch(\Exception $e){
+            //     \Log::info("image:".$e->getMessage());
+            // }
+           
 
             if ($update_status) {
                
