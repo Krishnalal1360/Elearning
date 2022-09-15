@@ -18,7 +18,7 @@ class TradeTypeSeeder extends Seeder
         DB::table('trade_types')->insert(
             array(
                 ['trade_name' => 'Electrical'],
-            	['trade_name' => 'Electronis'],
+            	['trade_name' => 'Electronics'],
             	['trade_name' => 'Mechanical'],
             	['trade_name' => 'Civil'],
             	['trade_name' => 'Computer Science'],
