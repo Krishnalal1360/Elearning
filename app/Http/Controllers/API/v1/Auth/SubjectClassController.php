@@ -74,17 +74,20 @@ class SubjectClassController extends Controller
                     $combine[$class]['class_id']=$clas->id;
                     $combine[$class]['class_joinning_link']=$clas->class_link?? '';
                     $combine[$class]['class_date_time'] = date('d-m-Y H:i:s', strtotime($clas->class_date_time))?? '';
-                    if($studymetarial){
-                    $pdf= \URL::to('/').'/admin/images/studymaterials_pdf/' .$studymetarial[0]->pdf_file;
-                    $combine[$class]['studymtral_id']=$studymetarial[0]->id;
-                   // $combine[$class]['pdf_file']=$studymetarial->PdfLink?? '';
-                    $combine[$class]['pdf_file']=$pdf?? '';
-                    $embedUrl = $this->embedUrl($studymetarial[0]->youtube_link);
-                    $uniqueDigit = $this->uniqueDigit($studymetarial[0]->youtube_link);
+                    $pdf = '';
+                    $studyMaterialId = 0;
+                    $embedUrl = '';
+                    $uniqueDigit = '';
+                    if(count($studymetarial) > 0){
+                        $pdf= \URL::to('/').'/admin/images/studymaterials_pdf/' .$studymetarial[0]->pdf_file;
+                        $studyMaterialId = $studymetarial[0]->id;
+                        $embedUrl = $this->embedUrl($studymetarial[0]->youtube_link);
+                        $uniqueDigit = $this->uniqueDigit($studymetarial[0]->youtube_link);
                     }
-                   
-                    $combine[$class]['youtube_link']=$embedUrl?? '';
-                    $combine[$class]['youtube_uniqueDigit']=$uniqueDigit?? '';
+                    $combine[$class]['studymtral_id']= $studyMaterialId;
+                    $combine[$class]['pdf_file']=$pdf;
+                    $combine[$class]['youtube_link']=$embedUrl;
+                    $combine[$class]['youtube_uniqueDigit']=$uniqueDigit;
                     $combine[$class]['subject_name']=$subject->subject_name??'';
                     $combine[$class]['chapter_name']=$chapter->chapter_name?? '';
                 }           
@@ -117,9 +120,21 @@ class SubjectClassController extends Controller
             $combine=[];
             $classData = Classs::where('id',$request->class_id)->where('is_active',1)->first();
             $classes = $classData->getStudyMeterialApi()->select('pdf_file','youtube_link','id')->get();
+            //dd($classes);
             foreach($classes as $class => $clas){
-                $embedUrl = $this->embedUrl($clas->youtube_link);
-                $uniqueDigit = $this->uniqueDigit($clas->youtube_link);
+                $shortUrlRegex = '/youtu.be\/([a-zA-Z0-9_-]+)\??/i';
+                $longUrlRegex = '/youtube.com\/((?:embed)|(?:watch))((?:\?v\=)|(?:\/))([a-zA-Z0-9_-]+)/i';
+               if (preg_match($longUrlRegex, $clas->youtube_link, $matches)) {
+                   $youtube_id = $matches[count($matches) - 1];
+               }
+           
+               if (preg_match($shortUrlRegex, $clas->youtube_link, $matches)) {
+                   $youtube_id = $matches[count($matches) - 1];
+               }
+               $embedUrl ='https://www.youtube.com/embed/' . $youtube_id;
+               $uniqueDigit =$youtube_id;
+                //$embedUrl = $this->embedUrl($clas->youtube_link);
+               // $uniqueDigit = $this->uniqueDigit($clas->youtube_link);
                 $combine['studymtral_id']=$clas->id?? '';
                 $combine['pdf_file']=$clas->pdf_file?? '';
                 $combine['youtube_link']=$embedUrl?? '';

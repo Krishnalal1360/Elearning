@@ -291,7 +291,8 @@ class BatchController extends Controller
                 //1=>paid, 0=>free batch paid 2  all type batch
                 switch ($request->batch_type) {
                     case 1:
-                        $batch = Transaction::where('student_id', Auth::user()->id)->where('paid_type',1)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
+                        $batch = Transaction::where('student_id', Auth::user()->id)->where('paid_type',1)->where('product_type',1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
+                        ->with(['getBatchApi' => function ($query) {
                             $query->select('batchs.*');
                         }])->get();
                         // $batch = Batch::where('batchs.cat_id', Auth::user()->category_id)->where('batchs.is_active', 1)->where('batchs.validity_status', 1)
@@ -304,14 +305,16 @@ class BatchController extends Controller
                           //  dd($batch);
                         break;
                     case 0:
-                        $batch = Transaction::where('student_id', Auth::user()->id)->where('paid_type',0)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
+                        $batch = Transaction::where('student_id', Auth::user()->id)->where('paid_type',0)->where('product_type',1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
+                       ->with(['getBatchApi' => function ($query) {
                             $query->select('batchs.*');
                         }])->get();
 
 
                         break;
                     case 2:
-                        $batch = Transaction::where('student_id', Auth::user()->id)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
+                        $batch = Transaction::where('student_id', Auth::user()->id)->where('product_type',1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
+                        ->with(['getBatchApi' => function ($query) {
                             $query->select('batchs.*');
                         }])->get();
                         break;
