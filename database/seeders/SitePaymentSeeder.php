@@ -27,6 +27,11 @@ class SitePaymentSeeder extends Seeder
              'key'=> 'secret_key_test',
              'value'=> 't30SlqkCZK81aNlS7S1X7Qzm',
             ],
+            [
+             'pmid' => '1',
+             'key'=> 'public_key_live',
+             'value'=> 'rzp_live_VLJ99GCP2AKWOQ',
+            ],
         )
     );
     }
