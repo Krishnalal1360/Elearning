@@ -3,7 +3,7 @@
 		<div class="d-flex align-items-center">
 			<a aria-label="Hide Sidebar" class="app-sidebar__toggle sho" data-toggle="sidebar" href="#" style="display: none;"></a>
 			<a class="header-brand" href="{{route('admin.home')}}">
-				<img src="{{ asset('admin/images/elearning_logo.jpeg') }}" class="header-brand-img" alt="E-Learning">
+				<img src="{{ asset('admin/images/elearning_logo.png') }}" class="header-brand-img" alt="E-Learning">
 			</a>
 
 			<a aria-label="Hide Sidebar" class="app-sidebar__toggle hid" data-toggle="sidebar" href="#"></a>
