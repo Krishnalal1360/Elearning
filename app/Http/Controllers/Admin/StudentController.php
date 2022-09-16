@@ -15,6 +15,8 @@ use Image;
 use File;
 use Hash;
 use DB;
+use DateTime;
+use DateTimeZone;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Input;
@@ -147,6 +149,25 @@ class StudentController extends Controller
         return view('admin.pages.student.add', compact(['category', 'classType', 'degreeType', 'tradeType']));
     }
     /**
+     * StudentController getBatchCategory method.
+     *
+     */
+    public function getBatchCategory(Request $req)
+    {
+        try {
+            if($req->catId == 1) {
+                $batch = $this->batchModel->where('is_active', 1)->get();
+            } else {
+                $batch = $this->batchModel->where('cat_id', $req->catId)->where('is_active', 1)->get();
+            }
+            $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch];
+            return response()->json($myArray);
+        } catch(\Exception $e) {
+            $myArray = ['status' => 200, 'message' => 'failure', 'result' => []];
+            return response()->json($myArray);
+        }  
+    }
+    /**
      * StudentController getDegreeType method.
      *
      */
@@ -205,7 +226,7 @@ class StudentController extends Controller
                     return response()->json($response);
                 }
                 $student_arr = [
-                    'uname' => $req->emailAddress,
+                    'uname' => $req->firstName,
                     'first_name' => $req->firstName,
                     'last_name' => $req->lastName,
                     'full_name' => $req->firstName . ' ' . $req->lastName,
@@ -237,6 +258,36 @@ class StudentController extends Controller
                     $notification['created_at'] = date('Y-m-d H:i:s');
                     $notification['updated_at'] = date('Y-m-d H:i:s');
                     Notification::create($notification);
+                    if($req->batch_id != '') {
+                        $date = new DateTime();
+                        $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+                        $now_date = $date->format('Y-m-d');
+                        $batchDetails = Batch::where('id', $req->batch_id)->first();
+                        if($batchDetails->batch_discount_price > 0) {
+                            $paid_amount = $batchDetails->batch_discount_price;
+                        } else {
+                            $paid_amount = $batchDetails->batch_price;
+                        }
+                        $combine['student_id'] = $studentId;
+                        $combine['category_id'] = $batchDetails->cat_id;
+                        $combine['paid_type'] = $batchDetails->paid_type;
+                        $combine['paid_amount'] = $paid_amount;
+                        $combine['transaction_id'] = 'activate_from_admin';
+                        $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
+                        $combine['expiry_date'] = date('Y-m-d', strtotime($batchDetails->end_date));
+                        $combine['product_type'] = 1;
+                        $combine['batch_id'] = $batchDetails->id;
+                        $combine['test_series_id'] = 0;
+                        if($now_date > $batchDetails->end_date) {
+                            $is_validity = 0;
+                        } else {
+                            $is_validity = 1;
+                        }
+                        $combine['is_validity'] = $is_validity;
+                        $combine['subscription_type'] = 3;
+                        $combine['subscription_mode'] = 2;
+                        Transaction::create($combine);
+                    }
                     if ($insert) {
                         try {
                             $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
@@ -245,6 +296,44 @@ class StudentController extends Controller
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 } else {
+                    if($req->batch_id != '') {
+                        $date = new DateTime();
+                        $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+                        $now_date = $date->format('Y-m-d');
+                        $batchDetails = Batch::where('id', $req->batch_id)->first();
+                        if($batchDetails->batch_discount_price > 0) {
+                            $paid_amount = $batchDetails->batch_discount_price;
+                        } else {
+                            $paid_amount = $batchDetails->batch_price;
+                        }
+                        $combine['student_id'] = $req->edit_id;
+                        $combine['category_id'] = $batchDetails->cat_id;
+                        $combine['paid_type'] = $batchDetails->paid_type;
+                        $combine['paid_amount'] = $paid_amount;
+                        $combine['transaction_id'] = 'activate_from_admin';
+                        $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
+                        $combine['expiry_date'] = date('Y-m-d', strtotime($batchDetails->end_date));
+                        $combine['product_type'] = 1;
+                        $combine['batch_id'] = $batchDetails->id;
+                        $combine['test_series_id'] = 0;
+                        if($now_date > $batchDetails->end_date) {
+                            $is_validity = 0;
+                        } else {
+                            $is_validity = 1;
+                        }
+                        $combine['is_validity'] = $is_validity;
+                        $combine['subscription_type'] = 3;
+                        $combine['subscription_mode'] = 2;
+                        $existTransaction = Transaction::where('student_id', $req->edit_id)->where('transaction_id', 'activate_from_admin')->where('batch_id', $batchDetails->id)->get();
+                        if($existTransaction->count() == 0) {
+                            Transaction::create($combine);
+                        } else {
+                            Transaction::where('id', $existTransaction[0]->id)->delete();
+                            Transaction::create($combine);
+                        }
+                    } else {
+                        $transaction = Transaction::where('student_id', $req->edit_id)->where('transaction_id', 'activate_from_admin')->delete();
+                    }
                     $update = $this->model->where('id', $req->edit_id)->update($student_arr);
                     $response = array('status' => 200, 'message' => 'Student updated successfully', 'result' => $update);
                 }
@@ -254,7 +343,7 @@ class StudentController extends Controller
                 return response()->json($response);
             }
         } catch (\Exception $e) {
-            $response = ['status' => 201, 'message' => 'failure', 'result' => []];
+            $response = ['status' => 201, 'message' => $e->getMessage(), 'result' => []];
             return response()->json($response);
         }
     }
@@ -281,12 +370,29 @@ class StudentController extends Controller
     public function edit(Request $req)
     {
         $id = base64_decode($req->id);
+        $batch = [];
+        $batchId = 0;
         $categories = $this->categoryModel->where('is_active', 1)->get();
         $classType = $this->classTypeModel::get();
         $degreeType = $this->degreeTypeModel::get();
         $tradeType = $this->tradeTypeModel::get();
         $studentsData = $this->model->where('id', $id)->first();
-        return view('admin.pages.student.edit', compact(['categories', 'classType', 'studentsData', 'degreeType', 'tradeType']));
+        $transactionData = Transaction::where('student_id', $id)->get();
+        if($transactionData->count() > 0) {
+            foreach ($transactionData as $key => $value) {
+                if($value->transaction_id != 'activate_from_admin' && $value->batch_id != 0) {
+                    array_push($batch, $value->batch_id);
+                } else {
+                    $batchId = $value->batch_id;
+                }
+            }
+        }
+        if($studentsData->category_id == 1) {
+            $batchData = $this->batchModel->whereNotIn('id', $batch)->where('is_active', 1)->get();
+        } else {
+            $batchData = $this->batchModel->whereNotIn('id', $batch)->where('cat_id', $studentsData->category_id)->where('is_active', 1)->get();
+        }
+        return view('admin.pages.student.edit', compact(['categories', 'classType', 'studentsData', 'degreeType', 'tradeType', 'batchData', 'batchId']));
     }
 
     /** Student Status change method.
