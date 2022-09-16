@@ -155,10 +155,13 @@ class StudentController extends Controller
     public function getBatchCategory(Request $req)
     {
         try {
+            $date = new DateTime();
+            $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+            $now_date = $date->format('Y-m-d');
             if($req->catId == 1) {
-                $batch = $this->batchModel->where('is_active', 1)->get();
+                $batch = $this->batchModel->where('is_active', 1)->where('end_date', '>', $now_date)->get();
             } else {
-                $batch = $this->batchModel->where('cat_id', $req->catId)->where('is_active', 1)->get();
+                $batch = $this->batchModel->where('cat_id', $req->catId)->where('is_active', 1)->where('end_date', '>', $now_date)->get();
             }
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch];
             return response()->json($myArray);
@@ -355,12 +358,26 @@ class StudentController extends Controller
     {
         $id = base64_decode($req->id);
         $studentsData = $this->model->where('id', $id)->first();
-        $batchtransdata = $this->transaction->where('student_id', $studentsData->id)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
-            $query->select('batchs.*');
-        }])->get();
-        $testseriestransdata = $this->transaction->where('student_id', $studentsData->id)->where('product_type',2)->where('is_validity', 1)->with(['getTestSeriesApi' => function ($query) {
-            $query->select('test_series.*');
-        }])->get();
+        // $batchtransdata = $this->transaction->where('student_id', $studentsData->id)->where('product_type',1)->where('is_validity', 1)->with(['getBatchApi' => function ($query) {
+        //     $query->select('batchs.*');
+        // }])->get();
+        $batchtransdata = $this->transaction
+                               ->select(DB::raw("transactions.*, batchs.batch_name, batchs.start_date, batchs.end_date"))
+                               ->leftJoin('batchs', 'batchs.id', '=', 'transactions.batch_id')
+                               ->where('student_id', $studentsData->id)
+                               ->where('product_type',1)
+                               ->where('is_validity', 1)
+                               ->get();
+        // $testseriestransdata = $this->transaction->where('student_id', $studentsData->id)->where('product_type',2)->where('is_validity', 1)->with(['getTestSeriesApi' => function ($query) {
+        //     $query->select('test_series.*');
+        // }])->get();
+        $testseriestransdata = $this->transaction
+                               ->select(DB::raw("transactions.*, test_series.test_series_name"))
+                               ->leftJoin('test_series', 'test_series.id', '=', 'transactions.test_series_id')
+                               ->where('student_id', $studentsData->id)
+                               ->where('product_type',2)
+                               ->where('is_validity', 1)
+                               ->get();;
         return view('admin.pages.student.view', compact(['studentsData', 'batchtransdata','testseriestransdata']));
     }
     /**
@@ -372,6 +389,9 @@ class StudentController extends Controller
         $id = base64_decode($req->id);
         $batch = [];
         $batchId = 0;
+        $date = new DateTime();
+        $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+        $now_date = $date->format('Y-m-d');
         $categories = $this->categoryModel->where('is_active', 1)->get();
         $classType = $this->classTypeModel::get();
         $degreeType = $this->degreeTypeModel::get();
@@ -388,9 +408,9 @@ class StudentController extends Controller
             }
         }
         if($studentsData->category_id == 1) {
-            $batchData = $this->batchModel->whereNotIn('id', $batch)->where('is_active', 1)->get();
+            $batchData = $this->batchModel->whereNotIn('id', $batch)->where('is_active', 1)->where('end_date', '>', $now_date)->get();
         } else {
-            $batchData = $this->batchModel->whereNotIn('id', $batch)->where('cat_id', $studentsData->category_id)->where('is_active', 1)->get();
+            $batchData = $this->batchModel->whereNotIn('id', $batch)->where('cat_id', $studentsData->category_id)->where('is_active', 1)->where('end_date', '>', $now_date)->get();
         }
         return view('admin.pages.student.edit', compact(['categories', 'classType', 'studentsData', 'degreeType', 'tradeType', 'batchData', 'batchId']));
     }
