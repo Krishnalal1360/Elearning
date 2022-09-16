@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             'contacts',
             'categorys',
             'degree_types',
+            'payment_methods',
             'site_payments',
             'site_payment_types',
             'site_settings',

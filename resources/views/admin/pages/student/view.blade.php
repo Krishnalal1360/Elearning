@@ -93,9 +93,9 @@
                     @if($batchtransdata->count()>0)
                     @foreach ($batchtransdata as $item)
                     <tr>
-                      <td>{{$item->getBatchApi->batch_name}}</td>
-                      <td>{{date('d-m-Y', strtotime($item->getBatchApi->start_date))}}</td>
-                      <td>{{date('d-m-Y', strtotime($item->getBatchApi->end_date))}}</td>
+                      <td>{{$item->batch_name}}</td>
+                      <td>{{date('d-m-Y', strtotime($item->start_date))}}</td>
+                      <td>{{date('d-m-Y', strtotime($item->end_date))}}</td>
                       <td>
                       @if($item->paid_type == 1)
                         Paid
@@ -173,7 +173,7 @@
                   @if($testseriestransdata->count()>0)
                   @foreach ($testseriestransdata as $testdata)
                   <tr>
-                    <td>{{$testdata->getTestSeriesApi->test_series_name}}</td>
+                    <td>{{$testdata->test_series_name}}</td>
                     <td>
                       @if($testdata->paid_type == 1)
                         Paid
