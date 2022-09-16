@@ -44,9 +44,9 @@ $(document).ready(function(){
     $('body').on('keyup', '.name_search_filter', function() {
         dataTable.draw();
     })
-    $('body').bind("cut copy paste", function(e) {
-        e.preventDefault();
-    })
+    // $('body').bind("cut copy paste", function(e) {
+    //     e.preventDefault();
+    // })
 //==========================Class Add Start===============================//
     $(document).on('change','.select_batch',function(){   
         var batchId = $(this).val();
