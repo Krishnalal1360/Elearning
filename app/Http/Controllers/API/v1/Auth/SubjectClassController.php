@@ -80,6 +80,8 @@ class SubjectClassController extends Controller
                     $uniqueDigit = '';
                     if(count($studymetarial) > 0){
                         $pdf= \URL::to('/').'/admin/images/studymaterials_pdf/' .$studymetarial[0]->pdf_file;
+                        // $pdf= asset('admin/images/studymaterials_pdf').'/'.$studymetarial[0]->pdf_file;
+                        // $pdf= url('/admin/images/studymaterials_pdf').'/'.$studymetarial[0]->pdf_file;
                         $studyMaterialId = $studymetarial[0]->id;
                         $embedUrl = $this->embedUrl($studymetarial[0]->youtube_link);
                         $uniqueDigit = $this->uniqueDigit($studymetarial[0]->youtube_link);

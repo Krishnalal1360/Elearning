@@ -151,21 +151,86 @@ $(document).ready(function(){
             $("#batch_id").html('<option value=""> Select Batch </option>');
         }
     });
+    $('body').on('change', '#batch_id', function() {
+        if($(this).val() > 0) {
+            $('.subscribe').show();
+            $('#start_date').addClass('form_input');
+            $('#end_date').addClass('form_input');
+            $.ajax({          
+                url: get_batch_days,
+                method: 'post',                 
+                data : {batch_id: $(this).val()},
+                headers: {
+                    'X-CSRF-TOKEN': csrf_token,
+                    '_token': csrf_token
+                },
+                success: function(data){  
+                if(data.success == true){
+                    if(data.result.paid_type == 0) {
+                        $('#ed').val(data.result.end_date);
+                        $('#end_date').val(data.result.end_date);
+                        $('#end_date').prop('disabled', true);
+                    }
+                    $("#start_date").datepicker({ 
+                      dateFormat: 'dd-mm-yy',
+                      minDate: data.result.start, 
+                      maxDate: data.result.end, 
+                      changeMonth: true,
+                      changeYear: true,
+                      todayHighlight: true,
+                  }).on( "change", function() {
+                    $("#end_date").datepicker( "option", "minDate", getDays( this ) );
+                  });
+
+                  $("#end_date").datepicker({ 
+                      dateFormat: 'dd-mm-yy',
+                      minDate: data.result.start, 
+                      maxDate: data.result.end,
+                      changeMonth: true,
+                      changeYear: true,
+                      todayHighlight: true,
+                  }).on( "change", function() {
+                    // console.log(getDate( this ));
+                    $("#start_date").datepicker( "option", "maxDate", getDays( this ) );
+                  });
+                }       
+              }
+            });
+        } else {
+            $('.subscribe').hide();
+            $('#start_date').removeClass('form_input');
+            $('#end_date').removeClass('form_input');
+        }
+        
+    })
+    $('body').on('change', '#category_type_id, #start_date, #end_date, #standard, #degreeType, #trade', function() {
+        $('#'+$(this).attr('name')).css('border', '1px solid #e8ebf3'); 
+        $('.'+$(this).attr('name')).html('');
+    })
+    $('body').on('click', '#first_name, #last_name, #email_address, #phone_number, #educational_board, #college_name', function() {
+        $('#'+$(this).attr('name')).css('border', '1px solid #e8ebf3'); 
+        $('.'+$(this).attr('name')).html('');
+    })
     $('body').on('click', '.add_student', function (e) {
         var data;
         data = new FormData();
-        data.append( 'firstName', $('#firstName').val() );   
-        data.append( 'lastName', $('#lastName').val() );   
-        data.append( 'emailAddress', $('#emailAddress').val() );   
-        data.append( 'phoneNumber', $('#phoneNumber').val() );   
-        data.append( 'educationalBoard', $('#educationalBoard').val() );   
-        data.append( 'collegeName', $('#collegeName').val() );   
+        data.append( 'firstName', $('#first_name').val() );   
+        data.append( 'lastName', $('#last_name').val() );   
+        data.append( 'emailAddress', $('#email_address').val() );   
+        data.append( 'phoneNumber', $('#phone_number').val() );   
+        data.append( 'educationalBoard', $('#educational_board').val() );   
+        data.append( 'collegeName', $('#college_name').val() );   
         data.append( 'category_type_id', $('#category_type_id').val() );   
         data.append( 'standard', $('#standard').val() );   
         data.append( 'degreeType', $('#degreeType').val() );   
         data.append( 'trade', $('#trade').val() );
         data.append( 'edit_id', $('#edit_id').val() );  
-        data.append( 'batch_id', $('#batch_id').val() );  
+        data.append( 'batch_id', $('#batch_id').val() );
+        if($('#batch_id').val() != '') {
+            data.append( 'start_date', $('#start_date').val() );
+            data.append( 'end_date', $('#end_date').val() );
+            data.append( 'ed', $('#ed').val() );
+        }  
         var that = $(this);
         that.attr('disabled', true);  
         $(".form_input").each(function (item) {            

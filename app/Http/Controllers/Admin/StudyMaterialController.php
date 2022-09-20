@@ -108,14 +108,14 @@ class StudyMaterialController extends Controller
                         $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
                     }
                     $transaction = $this->transactionModel->where('batch_id', $output->batch_id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.studymaterial.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                                 '<a href="javascript:void(0)" class="study_material_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
                                 '<a href="javascript:void(0)" class="study_material_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "id"=>$key+1,
                         "category_id"=> isset($output->getCategory->name) ? $output->getCategory->name : ' ',

@@ -5,7 +5,7 @@
 				<div class="side-app">
 					<div class="page-header">
 						<ol class="breadcrumb">
-              <li class="breadcrumb-item" ><a href="{{route('admin.batch.list')}}">Student Management</a></li>
+              <li class="breadcrumb-item" ><a href="{{route('admin.student.list')}}">Student Management</a></li>
 							<li class="breadcrumb-item active" aria-current="page">Student Add</li>
 						</ol>
 					</div>
@@ -17,35 +17,35 @@
                 <div class="row"> 
 
                   <div class="form-group col-lg-6">
-                    <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
-                    <input type="text" id="firstName" name="first_name" class="form-control form_input" placeholder="First Name"/>
+                    <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
+                    <input type="text" id="first_name" name="first_name" class="form-control form_input" placeholder="First Name"/>
                     <p class="text-danger first_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
-                    <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
-                    <input type="text" id="lastName" name="last_name" class="form-control form_input" placeholder="Last Name"/>                    
+                    <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
+                    <input type="text" id="last_name" name="last_name" class="form-control form_input" placeholder="Last Name"/>                    
                     <p class="text-danger last_name" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
-                    <label for="emailAddress" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input type="email" id="emailAddress" name="email_address" class="form-control form_input" placeholder="Email Address"/>                    
+                    <label for="email_address" class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" id="email_address" name="email_address" class="form-control form_input" placeholder="Email Address"/>                    
                     <p class="text-danger email_address" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
-                    <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
-                    <input type="text" id="phoneNumber" name="phone_number" class="form-control form_input" pattern="[1-9]{1}[0-9]{9}"  maxlength="10" placeholder="Phone Number"/>                    
+                    <label for="phone_number" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                    <input type="text" id="phone_number" name="phone_number" class="form-control form_input" pattern="[1-9]{1}[0-9]{9}"  maxlength="10" placeholder="Phone Number"/>                    
                     <p class="text-danger phone_number" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
-                    <label for="educationalBoard" class="form-label">Educational Board <span class="text-danger">*</span></label>
-                    <input type="text" id="educationalBoard" name="educational_board" class="form-control form_input" placeholder="Educational Board"/>                    
+                    <label for="educational_board" class="form-label">Educational Board <span class="text-danger">*</span></label>
+                    <input type="text" id="educational_board" name="educational_board" class="form-control form_input" placeholder="Educational Board"/>                    
                     <p class="text-danger educational_board" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
-                    <label for="collegeName" class="form-label">College Name <span class="text-danger">*</span></label>
-                    <input type="text" id="collegeName" name="college_name" class="form-control form_input" placeholder="College Name"/>                    
+                    <label for="college_name" class="form-label">College Name <span class="text-danger">*</span></label>
+                    <input type="text" id="college_name" name="college_name" class="form-control form_input" placeholder="College Name"/>                    
                     <p class="text-danger college_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
@@ -70,6 +70,18 @@
                     <p class="text-danger batch_id" style="font-style: italic; font-size: small;"></p>
                   </div>
 
+                  <div class="form-group col-lg-6 subscribe" style="display: none;">
+                    <label for="batchName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
+                    <input type="text" name="start_date" class="form-control" placeholder="DD-MM-YYYY" id="start_date" />
+                    <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
+                  <div class="form-group col-lg-6 subscribe" style="display: none;">
+                    <label for="batchName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
+                    <input type="text" name="end_date" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date" />
+                    <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
                   <div class="form-group col-lg-4">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
                     <select name="standard" id="standard" class="js-ExamType form-control form_input">
@@ -80,7 +92,7 @@
                         @endforeach
                       @endif                     
                     </select>
-                    <p class="text-danger standard_id" style="font-style: italic; font-size: small;"></p>
+                    <p class="text-danger standard" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-4">
@@ -93,7 +105,7 @@
                         @endforeach
                       @endif                     
                     </select>
-                    <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
+                    <p class="text-danger degree_type" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-4">
@@ -106,11 +118,12 @@
                         @endforeach
                       @endif
                     </select>
-                    <p class="text-danger degree_type_id" style="font-style: italic; font-size: small;"></p>
+                    <p class="text-danger trade" style="font-style: italic; font-size: small;"></p>
                   </div>                
 
                   <div class="test-footer col-lg-12">
                     <input type="hidden" name="edit_id" id="edit_id" value="0">
+                    <input type="hidden"  name='ed' id="ed" value="0">
                     <p id="success_msg" style="display: none;"></p>
                     <p class="text-danger student_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_student">Create</button>
@@ -127,4 +140,24 @@
 @endsection
 @section('scripts')
 @include('admin.scripts.student')
+<script type="text/javascript">
+  function getDays( element ) {
+    var date;
+    try {
+        var date1 = element.value;
+        var newdate = date1.split("-").reverse().join("-");
+        date1 = new Date(newdate);
+        date2 = new Date();
+        var milli_secs = date1.getTime() - date2.getTime();
+        console.log(milli_secs);
+        // Convert the milli seconds to Days 
+        var days = milli_secs / (1000 * 3600 * 24);
+        var days = Math.round(Math.abs(days))
+        date = days;
+    } catch( error ) {
+      date = null;
+    }
+    return date;
+  }
+</script>
 @endsection
