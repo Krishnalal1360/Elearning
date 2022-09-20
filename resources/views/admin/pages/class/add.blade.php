@@ -99,8 +99,8 @@
       changeYear: true,
       todayHighlight: true,
   });
-  $(document).ready(function() {
-    $('.xdsoft_prev').hide();
-  })
+  // $(document).ready(function() {
+  //   $('.xdsoft_prev').hide();
+  // })
 </script>
 @endsection
