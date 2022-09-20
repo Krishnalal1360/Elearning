@@ -92,7 +92,7 @@ class StudyMaterialController extends Controller
             $outputs = $outputs->get();
             $data = array();
             if($outputs) {
-                foreach($outputs as $output) {
+                foreach($outputs as $key=>$output) {
                     if($output->is_active == 1) {
                         $status = 'Active';
                         $icon = '<i class="fa fa-toggle-on" style="color: #85bc3e"></i></a>';
@@ -117,7 +117,7 @@ class StudyMaterialController extends Controller
                         $action = '<a href="'.route('admin.studymaterial.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
                     }
                     $data[] = array(
-                        "id"=>$output->id,
+                        "id"=>$key+1,
                         "category_id"=> isset($output->getCategory->name) ? $output->getCategory->name : ' ',
                         "batch_id"=> isset($output->getBatch->batch_name) ? $output->getBatch->batch_name : ' ',
                         "subject_id"=> isset($output->getSubject->subject_name) ? $output->getSubject->subject_name : ' ',                       
