@@ -178,6 +178,7 @@ $(document).ready(function(){
     $('body').on('click', '.add_study_material, .edit_study_material', function (e) {         
         e.preventDefault();
         var data;
+        var that = $(this);
         var form=document.getElementById('study_material_form_add_frm');
         var edited_val = $('#edit_id').val();        
         data = new FormData(form);
