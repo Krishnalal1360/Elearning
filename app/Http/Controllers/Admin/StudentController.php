@@ -293,7 +293,20 @@ class StudentController extends Controller
                     }
                     if ($insert) {
                         try {
-                            $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
+                            $student = $this->model->where('id', $studentId)->first();
+                            $from_mail =  config()->get('services.sitesettings.from_mail');
+                            $view_name = 'emails.successRegister';
+                            $to_email = $student->email;
+                            $to_name  = $student->full_name;
+                            $subject = 'Your Have Successfully Register';
+                            $mail_data = array(
+                                'studnt_id'        => $student->id,
+                                'email_verified'   => $student->email_verified,
+                                'full_name'  => $student->full_name,
+                                'contactemail' =>  $from_mail,
+                            );
+                            $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
+                            // $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
                         } catch (\Exception $e) {
                         }
                     }
