@@ -90,6 +90,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/getbatchcategory', 'StudentController@getBatchCategory')->name('admin.student.getbatchcategory');
         Route::post('/getdegreetype', 'StudentController@getDegreeType')->name('admin.student.getdegreetype');
         Route::post('/gettradetype', 'StudentController@getTradeType')->name('admin.student.gettradetrade');
+        Route::post('/getbatchdays', 'StudentController@getBatchDays')->name('admin.student.getbatchdays');
     });
 
     //Subject Controller

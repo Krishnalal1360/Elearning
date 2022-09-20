@@ -93,14 +93,14 @@ class ClassController extends Controller
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
                     $transaction = $this->transactionModel->where('batch_id', $output->batch_id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.class.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                             '<a href="'.route('admin.class.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                             '<a href="javascript:void(0)" class="class_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
                             '<a href="javascript:void(0)" class="class_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.class.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.class.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "class_name"=>$output->class_name,
                         "class_date_time"=>date('d-m-Y h:i a', strtotime($output->class_date_time)),
@@ -234,16 +234,16 @@ class ClassController extends Controller
                             'is_active' => $status,                   
                         ];
                         $transaction = $this->transactionModel->where('batch_id', $batch_id)->where('is_validity', 1)->count();
-                        if($transaction > 0) {
-                            $response = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Update This', 'result' => []);
-                        } else {
+                        // if($transaction > 0) {
+                        //     $response = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Update This', 'result' => []);
+                        // } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $response = array('status' => 200, 'message' => 'class updated successfully', 'result' => $update);
                             } else {
                                 $response = array('status' => 201, 'message' => 'no class updated', 'result' => []);
                             }
-                        }
+                        // }
                     } else {
                         $response = array('status' => 201, 'message' => 'no class found', 'result' => []);
                     }
@@ -282,9 +282,9 @@ class ClassController extends Controller
         $class = $this->model->where('id', $id)->first();
         if($class != null) {
             $transaction = $this->transactionModel->where('batch_id', $class->batch_id)->where('is_validity', 1)->count();
-            if($transaction > 0) {
-                $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Change The Status', 'result' => []);
-            } else {
+            // if($transaction > 0) {
+            //     $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Change The Status', 'result' => []);
+            // } else {
                 if($class->is_active == 0) {
                     $update_arr = [
                         'is_active' => 1,                    
@@ -304,7 +304,7 @@ class ClassController extends Controller
                 } else {
                     $res = array('status' => 201, 'message' => 'Class Status Not Change Successfully', 'result' => []);
                 }
-            }
+            // }
         } else {
             return redirect()->route('admin.class.list');
         }
@@ -324,9 +324,9 @@ class ClassController extends Controller
                 $res = array('status' => 201, 'message' => 'class not found', 'result' => []);
             } else {
                 $transaction = $this->transactionModel->where('batch_id', $class->batch_id)->where('is_validity', 1)->count();
-                if($transaction > 0) {
-                    $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Delete This', 'result' => []);
-                } else {
+                // if($transaction > 0) {
+                //     $res = array('status' => 201, 'message' => 'Class Attached With Student, You Cannot Delete This', 'result' => []);
+                // } else {
                     $delete = $this->model->where('id', $id)->delete();
                     if($delete) {
                         $batch_exist = $this->model->where('batch_id', $class->batch_id)->where('is_active', 1)->count();
@@ -337,7 +337,7 @@ class ClassController extends Controller
                     } else {
                         $res = array('status' => 201, 'message' => 'CLass Delete Not Successfully', 'result' => []);
                     }
-                }
+                // }
             }
         }else{
             return redirect()->route('admin.class.list');

@@ -14,11 +14,11 @@
       <div class="card">
         <div class="card-header pt-5">
           <h2>Class Details</h2>
-          @if($transaction == 0)
+          <!-- @if($transaction == 0) -->
           <div class="filter-group">
             <a href="{{route('admin.class.edit', base64_encode($class->id))}}"><button class="btn edit-btn fs-14"><i class="fa fa-pencil"></i> Edit</button></a>
           </div>
-          @endif
+          <!-- @endif -->
         </div>
         <div class="card-body pt-3">
           <div class="details-box mb-7">

@@ -111,16 +111,16 @@ class SubjectController extends Controller
                         $img = '<img src="'.asset('admin/images/no-image.png').'" height=40px weight=40px>';
                     }
                     $transaction = $this->transactionModel->where('batch_id', $output->batch_id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.subject.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                             '<a href="'.route('admin.subject.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                             '<a href="javascript:void(0)" class="subject_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
                             '<a href="javascript:void(0)" class="subject_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
                             '<a href="'.route('admin.subject.chapter.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.subject.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                            '<a href="'.route('admin.subject.chapter.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.subject.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                    //         '<a href="'.route('admin.subject.chapter.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "batch_name"=>$output->batch_name,
                         "subject_name"=>$output->subject_name,
@@ -270,9 +270,9 @@ class SubjectController extends Controller
                             $update_arr['subject_image'] = $filename;
                         }
                         $transaction = $this->transactionModel->where('batch_id', $batch_id)->where('is_validity', 1)->count();
-                        if($transaction > 0) {
-                            $response = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Update This', 'result' => []);
-                        } else {
+                        // if($transaction > 0) {
+                        //     $response = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Update This', 'result' => []);
+                        // } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $all_subject = $this->allSubjectModel->where('subject_name', trim($name))->count();
@@ -291,7 +291,7 @@ class SubjectController extends Controller
                             } else {
                                 $response = array('status' => 201, 'message' => 'no subject updated', 'result' => []);
                             }
-                        }
+                        // }
                     } else {
                         $response = array('status' => 201, 'message' => 'no subject found', 'result' => []);
                     }
@@ -330,9 +330,9 @@ class SubjectController extends Controller
         $subject = $this->model->where('id', $id)->first();
         if($subject != null) {
             $transaction = $this->transactionModel->where('batch_id', $subject->batch_id)->where('is_validity', 1)->count();
-            if($transaction > 0) {
-                $res = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Change The Status', 'result' => []);
-            } else {
+            // if($transaction > 0) {
+            //     $res = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Change The Status', 'result' => []);
+            // } else {
                 if($subject->is_active == 0) {
                     $update_arr = [
                         'is_active' => 1,                    
@@ -348,7 +348,7 @@ class SubjectController extends Controller
                 } else {
                     $res = array('status' => 201, 'message' => 'Subject Status Not Change Successfully', 'result' => []);
                 }
-            }
+            // }
         } else {
             return redirect()->route('admin.subject.list');
         }

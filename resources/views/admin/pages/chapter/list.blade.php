@@ -21,11 +21,11 @@
         <div class="card">
           <div class="card-header pt-5"> 
             <h2>Chapter List</h2>
-            @if($transaction == 0)
+            <!-- @if($transaction == 0) -->
             <div class="filter-group">
               <a href="{{route('admin.subject.chapter.add', $id)}}" ><button type="button" class="btn btn-primary add-btn add-btn-sm"><i class="fa fa-plus-circle"></i>Add Chapter</button></a>
             </div>
-            @endif
+            <!-- @endif -->
           </div>
           <div class="card-body">
             	<input type="text"  class="form-control input-sm name_search_filter" placeholder="Search for subject or chapter name..." id="name_filter" name="name_filter"/>
