@@ -121,6 +121,36 @@ $(document).ready(function(){
           });
         }
     });
+    $(document).on('change','.select_category',function(){   
+        var catId = $(this).val();
+        if (catId != ''){   
+          $.ajax({          
+                url: get_batch_list,
+                method: 'post',                 
+                data : {                 
+                    "catId": catId                
+                },
+                headers: {
+                    'X-CSRF-TOKEN': csrf_token,
+                    '_token': csrf_token
+                },
+                success: function(data){            
+                var html = '';
+                if(data.result.length == 0){
+                    $("#batch_id").html('<option value=""> Select Batch </option>');
+                }else{
+                    html += '<option value="">Select Batch</option>'; 
+                    $.each(data.result, function(i, item) {
+                        html += '<option value="'+ item.id +'">'+ item.batch_name +'</option>';
+                    });
+                    $("#batch_id").html(html).show();                      
+                }          
+              }
+          });          
+        } else {
+            $("#batch_id").html('<option value=""> Select Batch </option>');
+        }
+    });
     $('body').on('click', '.add_student', function (e) {
         var data;
         data = new FormData();
@@ -135,6 +165,7 @@ $(document).ready(function(){
         data.append( 'degreeType', $('#degreeType').val() );   
         data.append( 'trade', $('#trade').val() );
         data.append( 'edit_id', $('#edit_id').val() );  
+        data.append( 'batch_id', $('#batch_id').val() );  
         var that = $(this);
         that.attr('disabled', true);  
         $(".form_input").each(function (item) {            

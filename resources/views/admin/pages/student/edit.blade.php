@@ -60,6 +60,18 @@
                     <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
+                    <label for="employeeName" class="form-label">Batch</label>
+                    <select name="batch_id" id="batch_id" class="js-ExamType form-control">
+                      <option value="">Select Batch</option>
+                      @if(count($batchData) > 0)
+                        @foreach($batchData as $batch)
+                          <option value="{{$batch->id}}" @if($batch->id == $batchId ) selected="selected" @endif >{{$batch->batch_name}}</option>
+                        @endforeach
+                      @endif                     
+                      </select>
+                    <p class="text-danger batch_id" style="font-style: italic; font-size: small;"></p>
+                  </div>
+                  <div class="form-group col-lg-6">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
                     <select name="standard" id="standard" class="js-ExamType form-control form_input">
                       <option value="">Standard/Class</option> 
