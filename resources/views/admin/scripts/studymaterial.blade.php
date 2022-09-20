@@ -74,10 +74,8 @@ $(document).ready(function(){
                     $("#class_name").html('<option value=""> Select Class </option>');
                 }else{
                     html += '<option value="">Select Batch</option>'; 
-                    $.each(data.result, function(i, item) { 
-                        if(item.count == 0) {                   
-                            html += '<option value="'+ item.id +'">'+ item.batch_name +'</option>';
-                        }
+                    $.each(data.result, function(i, item) {                 
+                        html += '<option value="'+ item.id +'">'+ item.batch_name +'</option>';
                     });
                     $("#batch_name").html(html).show();
                     $("#subject_name").html('<option value=""> Select Subject </option>');

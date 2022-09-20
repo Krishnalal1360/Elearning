@@ -157,9 +157,9 @@ class StudyMaterialController extends Controller
     {
         try {
             $batch = $this->batchModel->where('cat_id',$req->catId )->where('is_active', 1)->get();
-            foreach ($batch as $key => $value) {
-                $batch[$key]['count'] = $this->transactionModel->where('batch_id', $value->id)->where('is_validity', 1)->count();
-            }
+            // foreach ($batch as $key => $value) {
+            //     $batch[$key]['count'] = $this->transactionModel->where('batch_id', $value->id)->where('is_validity', 1)->count();
+            // }
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $batch];
             return response()->json($myArray);
         } catch(\Exception $e) {
