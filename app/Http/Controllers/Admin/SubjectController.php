@@ -148,9 +148,9 @@ class SubjectController extends Controller
     public function add(Request $req)
     {
         $batch = $this->batchModel->get();
-        foreach ($batch as $key => $value) {
-            $batch[$key]['count'] = $this->transactionModel->where('batch_id', $value->id)->where('is_validity', 1)->count();
-        }
+        // foreach ($batch as $key => $value) {
+        //     $batch[$key]['count'] = $this->transactionModel->where('batch_id', $value->id)->where('is_validity', 1)->count();
+        // }
         return view('admin.pages.subject.add', compact('batch'));
     }
     /**
