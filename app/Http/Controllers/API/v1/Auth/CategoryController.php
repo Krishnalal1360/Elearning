@@ -37,7 +37,8 @@ class CategoryController extends Controller
         $data=[];
         //get category list 
         $category = Category::where('is_active', 1)->get();
-        $banner = Banner::where('is_active',1)->latest()->take(5)->get();
+        // $banner = Banner::where('is_active',1)->latest()->take(5)->get();
+        $banner = Banner::where('is_active',1)->latest()->get();
         if($category ||$banner || $category && $banner){
             if($banner){
                 foreach($banner as $banners => $ban){
