@@ -43,8 +43,8 @@ class EmailVerifyRegister implements ShouldQueue
         $to_email = $student->email;
         $to_name  = $student->full_name;
         $subject = 'Your Have Successfully Register';
-        $from_mail =  config()->get('services.sitesettings.from_mail');;
-        $company_name = config()->get('services.sitesettings.company_name');;
+        $from_mail =  config()->get('services.sitesettings.from_mail');
+        $company_name = config()->get('services.sitesettings.company_name');
         $mail_data = array(
             'studnt_id'        => $student->id,
             'email_verified'   => $student->email_verified,
