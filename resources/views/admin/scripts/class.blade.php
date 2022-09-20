@@ -63,7 +63,7 @@ $(document).ready(function(){
                 },
                 success: function(data){            
                 var html = '';
-                $('.xdsoft_prev').hide();
+                // $('.xdsoft_prev').hide();
                 $('#start_date').val(data.sd);
                 $('#end_date').val(data.ed);
                 if(data.result.length === 0){
@@ -284,12 +284,12 @@ $(document).ready(function(){
                 $('.class_date_time').html('selected date should be between in start date '+batch_start_date+' and end date '+batch_end_date);
                 return false;
             }
-            if(datetime[1] < setTime) {
-                $('.class_date').val('');
-                $('.class_date').css('border', '1px solid #e8ebf3');
-                $('.class_date_time').html('selected time should be greater than current time '+ setTime);
-                return false;
-            }
+            // if(datetime[1] < setTime) {
+            //     $('.class_date').val('');
+            //     $('.class_date').css('border', '1px solid #e8ebf3');
+            //     $('.class_date_time').html('selected time should be greater than current time '+ setTime);
+            //     return false;
+            // }
         }   
     })
     $('body').on('change', '#class_date_time_edit', function() {
@@ -320,12 +320,12 @@ $(document).ready(function(){
                 $('.class_date_time').html('selected date should be between in start date '+batchstart+' and end date '+batchend);
                 return false;
             }
-            if(datetime[1] < setTime) {
-                $('.class_date').val('');
-                $('.class_date').css('border', '1px solid #e8ebf3');
-                $('.class_date_time').html('selected time should be greater than current time '+ setTime);
-                return false;
-            }
+            // if(datetime[1] < setTime) {
+            //     $('.class_date').val('');
+            //     $('.class_date').css('border', '1px solid #e8ebf3');
+            //     $('.class_date_time').html('selected time should be greater than current time '+ setTime);
+            //     return false;
+            // }
         }   
     })
     // $('body').on('change', '#logo_upload', function () {
