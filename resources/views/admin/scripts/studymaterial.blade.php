@@ -274,6 +274,38 @@ $(document).ready(function(){
             })   
     })
 
-
+    //==========================Study material Delete Start===============================//
+    $('body').on('click', '.study_material_delete', function() {
+        var id = $(this).data('id');
+        Swal.fire({
+            title: 'Are You Sure To Delete?',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Ok'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        data : {id: id},
+                        url: study_material_delete,
+                        type: "POST",
+                        headers: {
+                            'X-CSRF-TOKEN': csrf_token,
+                            '_token' : csrf_token
+                        }, 
+                        success:function (data) {
+                            if (data.status == 200) {
+                                dataTable.draw();
+                                Swal.fire(data.message);
+                            } else {
+                                Swal.fire(data.message);
+                                that.attr('disabled', false);
+                            }
+                        }, error:function (data) { 
+                            Swal.fire('Something is wrong, please try again');
+                            that.attr('disabled', false);           
+                        }
+                    })
+                }
+            })   
+    })
 })
 </script>
