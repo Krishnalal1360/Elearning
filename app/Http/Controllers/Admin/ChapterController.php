@@ -94,13 +94,13 @@ class ChapterController extends Controller
                 foreach($outputs as $output) {
                     $subject = $this->subjectModel->where('id', $output->subject_id)->first();
                     $transaction = $this->transactionModel->where('batch_id', $subject->batch_id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.subject.chapter.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.subject.chapter.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                                 '<a href="javascript:void(0)" class="chapter_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.subject.chapter.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.subject.chapter.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "chapter_name"=>$output->chapter_name,
                         "subject_name"=>$output->getSubject->subject_name,                      
@@ -178,16 +178,16 @@ class ChapterController extends Controller
                         ];
                         $subject = $this->subjectModel->where('id', $subject_id)->get();
                         $transaction = $this->transactionModel->where('batch_id', $subject[0]->batch_id)->where('is_validity', 1)->count();
-                        if($transaction > 0) {
-                            $response = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Update This', 'result' => []);
-                        } else {
+                        // if($transaction > 0) {
+                        //     $response = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Update This', 'result' => []);
+                        // } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $response = array('status' => 200, 'message' => 'chapter updated successfully', 'result' => $update);
                             } else {
                                 $response = array('status' => 201, 'message' => 'no chapter updated', 'result' => []);
                             }
-                        }
+                        // }
                     } else {
                         $response = array('status' => 201, 'message' => 'no chapter found', 'result' => []);
                     }
@@ -232,16 +232,16 @@ class ChapterController extends Controller
             } else {
                 $subject = $this->subjectModel->where('id', $chapter[0]->subject_id)->get();
                 $transaction = $this->transactionModel->where('batch_id', $subject[0]->batch_id)->where('is_validity', 1)->count();
-                if($transaction > 0) {
-                    $res = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Delete This', 'result' => []);
-                } else {
+                // if($transaction > 0) {
+                //     $res = array('status' => 201, 'message' => 'Subject Attached With Student, You Cannot Delete This', 'result' => []);
+                // } else {
                     $delete = $this->model->where('id', $editid)->delete();
                     if($delete) {
                         $res = array('status' => 200, 'message' => 'Chapter Delete Successfully', 'result' => []);
                     } else {
                         $res = array('status' => 201, 'message' => 'Chapter Delete Not Successfully', 'result' => []);
                     }
-                }
+                // }
             }
         }else{
             return redirect()->back();

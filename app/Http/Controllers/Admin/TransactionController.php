@@ -62,7 +62,7 @@ class TransactionController extends Controller
                                                 ->leftJoin('students', 'students.id', '=', 'transactions.student_id');
             ## Fetch records
             $outputs = $this->model
-                            ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date, batchs.end_date, students.full_name, students.email, students.mobile"))
+                            ->select(DB::raw("transactions.*, test_series.created_at as start_date, test_series.validity as end_date, batchs.start_date as sd, batchs.end_date as ed, students.full_name, students.email, students.mobile"))
                             ->leftJoin('test_series', 'test_series.id', '=', 'transactions.test_series_id')
                             ->leftJoin('batchs', 'batchs.id', '=', 'transactions.batch_id')
                             ->leftJoin('students', 'students.id', '=', 'transactions.student_id')
@@ -102,8 +102,8 @@ class TransactionController extends Controller
                 foreach($outputs as $output) {
                     if($output->product_type == 1) {
                         $batch_name = $output->getBatch->batch_name;
-                        $start_date = date('d-m-Y', strtotime($output->getBatch->start_date));
-                        $end_date = date('d-m-Y', strtotime($output->getBatch->end_date));
+                        $start_date = date('d-m-Y', strtotime($output->sd));
+                        $end_date = date('d-m-Y', strtotime($output->ed));
                         $test_series_name = 'N/A';
                     } else {
                         $batch_name = 'N/A';
@@ -120,8 +120,10 @@ class TransactionController extends Controller
                         "test_series_name"=>$test_series_name,
                         "start_date"=>$start_date,
                         "end_date"=>$end_date,
-                        "paid_date"=>(($output->paid_type != 0) ? date('d-m-Y', strtotime($output->paid_date)) : 'N/A'),
-                        "expiry_date"=>(($output->paid_type != 0) ? date('d-m-Y', strtotime($output->expiry_date)) : 'N/A'),
+                        // "paid_date"=>(($output->paid_type != 0) ? date('d-m-Y', strtotime($output->paid_date)) : 'N/A'),
+                        "paid_date"=> date('d-m-Y', strtotime($output->paid_date)),
+                        // "expiry_date"=>(($output->paid_type != 0) ? date('d-m-Y', strtotime($output->expiry_date)) : 'N/A'),
+                        "expiry_date"=> date('d-m-Y', strtotime($output->expiry_date)),
                         "paid_amount"=>(($output->paid_type != 0) ? $output->paid_amount : 'Free'),
                         "action"=>'<a href="'.route('admin.transaction.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>
                                 </div>
