@@ -136,6 +136,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::get('/view/{id}', 'StudyMaterialController@view')->name('admin.studymaterial.view');
         Route::get('/edit/{id}', 'StudyMaterialController@edit')->name('admin.studymaterial.edit');
         Route::post('/status', 'StudyMaterialController@status')->name('admin.studymaterial.status');
+        Route::post('/delete', 'StudyMaterialController@delete')->name('admin.studymaterial.delete');
        // Route::post('/delete', 'StudyMaterialController@delete')->name('admin.studymaterial.delete');
         Route::post('/get-caterogy-batch-list', 'StudyMaterialController@getCaterogyBatch')->name('admin.studymaterial.getcaterogybatch');
         Route::post('/get-studymaterial-subject-list', 'StudyMaterialController@getBatchSubject')->name('admin.studymaterial.getbatchsubject');
