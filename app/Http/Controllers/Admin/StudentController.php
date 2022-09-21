@@ -276,8 +276,12 @@ class StudentController extends Controller
                         $combine['paid_type'] = $batchDetails->paid_type;
                         $combine['paid_amount'] = $paid_amount;
                         $combine['transaction_id'] = 'activate_from_admin';
-                        $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
-                        $combine['expiry_date'] = date('Y-m-d', strtotime($batchDetails->end_date));
+                        $combine['paid_date'] =  date('Y-m-d', strtotime($req->start_date));
+                        if($batchDetails->paid_type == 0) {
+                            $combine['expiry_date'] = date('Y-m-d', strtotime($req->ed));
+                        } else {
+                            $combine['expiry_date'] = date('Y-m-d', strtotime($req->end_date));
+                        }
                         $combine['product_type'] = 1;
                         $combine['batch_id'] = $batchDetails->id;
                         $combine['test_series_id'] = 0;
@@ -327,8 +331,12 @@ class StudentController extends Controller
                         $combine['paid_type'] = $batchDetails->paid_type;
                         $combine['paid_amount'] = $paid_amount;
                         $combine['transaction_id'] = 'activate_from_admin';
-                        $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
-                        $combine['expiry_date'] = date('Y-m-d', strtotime($batchDetails->end_date));
+                        $combine['paid_date'] =  date('Y-m-d', strtotime($req->start_date));
+                        if($batchDetails->paid_type == 0) {
+                            $combine['expiry_date'] = date('Y-m-d', strtotime($req->ed));
+                        } else {
+                            $combine['expiry_date'] = date('Y-m-d', strtotime($req->end_date));
+                        }
                         $combine['product_type'] = 1;
                         $combine['batch_id'] = $batchDetails->id;
                         $combine['test_series_id'] = 0;
@@ -340,6 +348,7 @@ class StudentController extends Controller
                         $combine['is_validity'] = $is_validity;
                         $combine['subscription_type'] = 3;
                         $combine['subscription_mode'] = 2;
+
                         $existTransaction = Transaction::where('student_id', $req->edit_id)->where('transaction_id', 'activate_from_admin')->where('batch_id', $batchDetails->id)->get();
                         if($existTransaction->count() == 0) {
                             Transaction::create($combine);
@@ -402,6 +411,8 @@ class StudentController extends Controller
         $id = base64_decode($req->id);
         $batch = [];
         $batchId = 0;
+        $batchStartDate = '';
+        $batchEndDate = '';
         $date = new DateTime();
         $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
         $now_date = $date->format('Y-m-d');
@@ -410,13 +421,15 @@ class StudentController extends Controller
         $degreeType = $this->degreeTypeModel::get();
         $tradeType = $this->tradeTypeModel::get();
         $studentsData = $this->model->where('id', $id)->first();
-        $transactionData = Transaction::where('student_id', $id)->get();
+        $transactionData = Transaction::where('student_id', $id)->where('batch_id', '!=', 0)->get();
         if($transactionData->count() > 0) {
             foreach ($transactionData as $key => $value) {
-                if($value->transaction_id != 'activate_from_admin' && $value->batch_id != 0) {
-                    array_push($batch, $value->batch_id);
-                } else {
+                if($value->transaction_id == 'activate_from_admin') {
                     $batchId = $value->batch_id;
+                    $batchStartDate = $value->paid_date;
+                    $batchEndDate = $value->expiry_date;
+                } else {
+                    array_push($batch, $value->batch_id);
                 }
             }
         }
@@ -425,7 +438,7 @@ class StudentController extends Controller
         } else {
             $batchData = $this->batchModel->whereNotIn('id', $batch)->where('cat_id', $studentsData->category_id)->where('is_active', 1)->where('end_date', '>', $now_date)->get();
         }
-        return view('admin.pages.student.edit', compact(['categories', 'classType', 'studentsData', 'degreeType', 'tradeType', 'batchData', 'batchId']));
+        return view('admin.pages.student.edit', compact(['categories', 'classType', 'studentsData', 'degreeType', 'tradeType', 'batchData', 'batchId', 'batchStartDate', 'batchEndDate']));
     }
 
     /** Student Status change method.
@@ -464,6 +477,68 @@ class StudentController extends Controller
                 $id = base64_decode($req->id);
                 $this->model->where('id', $id)->delete();
                 $response = array('status' => 200, 'message' => 'success', 'result' => []);
+                return response()->json(['success' => true, 'result' => $response], 200);
+            }
+        } catch (Exception $ex) {
+            return response()->json(['success' => false, 'result' => []], 201);
+        }
+    }
+    /** Student get batch days method.
+     *
+     * @param $req
+     *
+     * @return json
+     */
+    public function getBatchDays(Request $req)
+    {
+        try {
+            $response = [];
+            if ($req->post()) {
+                $id = $req->batch_id;
+                $eid = $req->edit_id;
+                $date = new DateTime();
+                $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+                $now_date = $date->format('Y-m-d');
+                $batch = $this->batchModel->where('is_active', 1)->where('id', $id)->first();
+                $startDate = $batch->start_date;
+                $endDate = $batch->end_date;
+                $sto = Carbon::createFromFormat('Y-m-d', $now_date);
+                $sfrom = Carbon::createFromFormat('Y-m-d', $batch->start_date);
+                $start = $sto->diffInDays($sfrom);
+                if($now_date > $batch->start_date) {
+                    $start = '-'.$start;
+                }
+                $startMin = $start;
+                $endMin = $start;
+                $eto = Carbon::createFromFormat('Y-m-d', $now_date);
+                $efrom = Carbon::createFromFormat('Y-m-d', $batch->end_date);
+                $end = $eto->diffInDays($efrom);
+                if($now_date > $batch->end_date) {
+                    $end = '-'.$end;
+                }
+                $startMax = $end;
+                $endMax = $end;
+                $paid_type = $batch->paid_type;
+                $transactionData = Transaction::where('student_id', $eid)->where('batch_id', $id)->where('transaction_id', 'activate_from_admin')->get();
+                $start_date = '';
+                $end_date = '';
+                if($transactionData->count() > 0) {
+                    $start_date = date('d-m-Y', strtotime($transactionData[0]->paid_date));
+                    $end_date = date('d-m-Y', strtotime($transactionData[0]->expiry_date));
+                    // $smto = Carbon::createFromFormat('Y-m-d', $transactionData[0]->paid_date);
+                    // $smfrom = Carbon::createFromFormat('Y-m-d', $batch->end_date);
+                    // $smdate = $smto->diffInDays($smfrom);
+                    $startMax = $end_date;
+                    // $emto = Carbon::createFromFormat('Y-m-d', $transactionData[0]->paid_date);
+                    // $emfrom = Carbon::createFromFormat('Y-m-d', $transactionData[0]->expiry_date);
+                    // $emdate = $emto->diffInDays($emfrom);
+                    $endMin = $start_date;
+                } else {
+                    if($paid_type == 0) {
+                        $end_date = date('d-m-Y', strtotime($batch->end_date));
+                    }
+                }
+                $response = array('status' => 200, 'message' => 'success', 'result' => [], 'startMin'=>$startMin, 'endMin'=>$endMin, 'startMax'=>$startMax, 'endMax'=>$endMax, 'start_date'=>$start_date, 'end_date'=>$end_date, 'paid_type' => $paid_type);
                 return response()->json(['success' => true, 'result' => $response], 200);
             }
         } catch (Exception $ex) {

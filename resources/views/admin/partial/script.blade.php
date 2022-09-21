@@ -54,6 +54,7 @@
     var get_batch_list="{{route('admin.student.getbatchcategory')}}";
     var get_degree_type_by_class_types_id="{{route('admin.student.getdegreetype')}}";
     var get_trade_type_by_degree_types_id="{{route('admin.student.gettradetrade')}}";
+    var get_batch_days="{{route('admin.student.getbatchdays')}}";
     var student_save="{{route('admin.student.save')}}";
 
     var student_view="{{route('admin.student.veiw')}}";
