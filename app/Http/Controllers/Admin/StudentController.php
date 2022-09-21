@@ -494,6 +494,7 @@ class StudentController extends Controller
             $response = [];
             if ($req->post()) {
                 $id = $req->batch_id;
+                $eid = $req->edit_id;
                 $date = new DateTime();
                 $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
                 $now_date = $date->format('Y-m-d');
@@ -512,9 +513,25 @@ class StudentController extends Controller
                 if($now_date > $batch->end_date) {
                     $end = '-'.$end;
                 }
-                $end_date = date('d-m-Y', strtotime($batch->end_date));
                 $paid_type = $batch->paid_type;
-                $response = array('status' => 200, 'message' => 'success', 'result' => [], 'start'=>$start, 'end'=>$end, 'end_date'=>$end_date, 'paid_type' => $paid_type);
+                $transactionData = Transaction::where('student_id', $eid)->where('batch_id', '!=', 0)->where('transaction_id', 'activate_from_admin')->get();
+                $start_date = '';
+                $end_date = '';
+                if($transactionData->count() > 0) {
+                    if($transactionData[0]->batch_id == $id) {
+                        $start_date = date('d-m-Y', strtotime($transactionData[0]->paid_date));
+                        $end_date = date('d-m-Y', strtotime($transactionData[0]->expiry_date));
+                    } else {
+                        if($paid_type == 0) {
+                            $end_date = date('d-m-Y', strtotime($batch->end_date));
+                        }
+                    }
+                } else {
+                    if($paid_type == 0) {
+                        $end_date = date('d-m-Y', strtotime($batch->end_date));
+                    }
+                }
+                $response = array('status' => 200, 'message' => 'success', 'result' => [], 'start'=>$start, 'end'=>$end, 'start_date'=>$start_date, 'end_date'=>$end_date, 'paid_type' => $paid_type);
                 return response()->json(['success' => true, 'result' => $response], 200);
             }
         } catch (Exception $ex) {
