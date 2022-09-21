@@ -434,4 +434,29 @@ class StudyMaterialController extends Controller
             return redirect()->route('admin.studymaterial.list');
         } 
     }
+    /**
+     * StudyMaterialController delete method.
+     *
+     */
+    public function delete(Request $req)
+    {
+        $id = base64_decode($req->id);
+        if($id) {
+            $studymaterial = $this->model->where('id', $id)->first();
+            if($studymaterial == null) {
+                $res = array('status' => 201, 'message' => 'study material not found', 'result' => []);
+            } else {
+                $delete = $this->model->where('id', $id)->delete();
+                if($delete) {
+                    $res = array('status' => 200, 'message' => 'Study Material Delete Successfully', 'result' => []);
+                } else {
+                    $res = array('status' => 201, 'message' => 'Study Material Delete Not Successfully', 'result' => []);
+                }
+            }
+        }else{
+            return redirect()->route('admin.studymaterial.list');
+        }
+        return response()->json($res);
+        die;
+    }
 }
