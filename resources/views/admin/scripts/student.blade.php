@@ -53,7 +53,7 @@ $(document).ready(function(){
     $('body').on('keyup', '.name_search_filter', function(){
         dataTable.draw();
     });
-    jQuery(document).on('change','.standard_type',function(){   
+    jQuery(document).on('change', '.standard_type',function(){   
         var classTypeID = $(this).val();
         if (typeof classTypeID  !== "undefined" && classTypeID){     
           jQuery.ajax({          
@@ -68,27 +68,30 @@ $(document).ready(function(){
                 },
                 success: function(data){            
                 var html = '';
+                console.log(data.result);
                 if(data.result.length === 0){
-                    html += '<option value=""> No Data Found </option>';   
-                    jQuery('body').find("select#degreeType").prop('selectedIndex', 0);            
-                    jQuery('body').find("#degreeType").html(html).attr('disabled', 'disabled');
-                    jQuery('body').find("select#trade").prop('selectedIndex', 0);
-                    jQuery('body').find("#trade").html(html).attr('disabled', 'disabled'); 
+                    $('#degree_type').removeClass('form_input');
+                    // html += '<option value=""> No Data Found </option>';   
+                    // jQuery('body').find("select#degreeType").prop('selectedIndex', 0);            
+                    // jQuery('body').find("#degreeType").html(html).attr('disabled', 'disabled');
+                    // jQuery('body').find("select#trade").prop('selectedIndex', 0);
+                    // jQuery('body').find("#trade").html(html).attr('disabled', 'disabled'); 
                 }else{
-                    html += '<option value="">Degree Type</option>'; 
-                    jQuery.each(data.result, function(i, item) { 
-                        html += '<option value="'+ item.id +'" data-classtypeid="'+ item.class_type_id +'">'+ item.degree_name +'</option>';
-                    });
-                    jQuery('#degreeType').removeAttr('disabled'); 
-                    jQuery("#degreeType").html(html).show(); 
-                    jQuery('body').find("select#trade").prop('selectedIndex', 0);
-                    jQuery('body').find("#trade").html(html).attr('disabled', 'disabled'); 
+                    $('#degree_type').addClass('form_input');
+                    // html += '<option value="">Degree Type</option>'; 
+                    // jQuery.each(data.result, function(i, item) { 
+                    //     html += '<option value="'+ item.id +'" data-classtypeid="'+ item.class_type_id +'">'+ item.degree_name +'</option>';
+                    // });
+                    // jQuery('#degreeType').removeAttr('disabled'); 
+                    // jQuery("#degreeType").html(html).show(); 
+                    // jQuery('body').find("select#trade").prop('selectedIndex', 0);
+                    // jQuery('body').find("#trade").html(html).attr('disabled', 'disabled'); 
                 }          
               }
           });
         }
     });
-    jQuery(document).on('change','.degree_type',function(){
+    jQuery(document).on('change', '.degree_type1',function(){
         var degreeTypeID = $(this).val();
         var classTypeID = $(this).find(':selected').data("classtypeid");        
         if (typeof degreeTypeID  !== "undefined" && degreeTypeID && classTypeID !=='undefined' && classTypeID){     
@@ -105,17 +108,20 @@ $(document).ready(function(){
                 },
                 success: function(data){            
                 var html = '';
+                console.log(data.result)
                 if(data.result.length === 0){
-                    html += '<option value=""> No Data Found </option>';  
-                    jQuery("select#trade").prop('selectedIndex', 0);             
-                    jQuery("#trade").html(html).attr('disabled', 'disabled');
+                    $('#trade').removeClass('form_input');
+                    // html += '<option value=""> No Data Found </option>';  
+                    // jQuery("select#trade").prop('selectedIndex', 0);             
+                    // jQuery("#trade").html(html).attr('disabled', 'disabled');
                 }else{
-                    html += '<option value="">Trade</option>'; 
-                    jQuery.each(data.result, function(i, item) {
-                        html += '<option value="'+ item.id +'">'+ item.trade_name +'</option>';
-                    });
-                    jQuery('#trade').removeAttr('disabled'); 
-                    jQuery("#trade").html(html).show();  
+                    $('#trade').addClass('form_input');
+                    // html += '<option value="">Trade</option>'; 
+                    // jQuery.each(data.result, function(i, item) {
+                    //     html += '<option value="'+ item.id +'">'+ item.trade_name +'</option>';
+                    // });
+                    // jQuery('#trade').removeAttr('disabled'); 
+                    // jQuery("#trade").html(html).show();  
                 }          
               }
           });
@@ -225,6 +231,7 @@ $(document).ready(function(){
     $('body').on('click', '.add_student', function (e) {
         var data;
         data = new FormData();
+        var err = 0;
         data.append( 'firstName', $('#first_name').val() );   
         data.append( 'lastName', $('#last_name').val() );   
         data.append( 'emailAddress', $('#email_address').val() );   
@@ -233,7 +240,7 @@ $(document).ready(function(){
         data.append( 'collegeName', $('#college_name').val() );   
         data.append( 'category_type_id', $('#category_type_id').val() );   
         data.append( 'standard', $('#standard').val() );   
-        data.append( 'degreeType', $('#degreeType').val() );   
+        data.append( 'degreeType', $('#degree_type').val() );   
         data.append( 'trade', $('#trade').val() );
         data.append( 'edit_id', $('#edit_id').val() );  
         data.append( 'batch_id', $('#batch_id').val() );
@@ -251,7 +258,7 @@ $(document).ready(function(){
                 $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');                                  
             }  
         });
-        if (data){     
+        if (err == 0){     
           jQuery.ajax({          
                 url: student_save,
                 method: 'post',                 
@@ -264,7 +271,6 @@ $(document).ready(function(){
                     '_token': csrf_token
                 },
                 success: function(data){            
-                console.log(data);  
                 if(data.status == 200){                    
                     Swal.fire({
                         title: data.message,
@@ -289,7 +295,9 @@ $(document).ready(function(){
                     that.attr('disabled', false);           
                 }
           });
-        }     
+        } else {
+            that.attr('disabled', false);
+        }    
     });   
     $('body').on('click', '.change_status', function (e) {
         var data;
