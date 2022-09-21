@@ -84,7 +84,7 @@
 
                   <div class="form-group col-lg-4">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
-                    <select name="standard" id="standard" class="js-ExamType form-control form_input">
+                    <select name="standard" id="standard" class="js-ExamType form-control form_input standard_type">
                       <option value="">Standard/Class</option> 
                       @if($classType)
                         @foreach($classType as $item)
@@ -97,7 +97,7 @@
 
                   <div class="form-group col-lg-4">
                     <label for="degreeType" class="form-label">Degree Type </label>
-                    <select name="degree_type" id="degreeType" class="js-ExamType form-control form_input">
+                    <select name="degree_type" id="degree_type" class="js-ExamType form-control degree_type1">
                       <option value="">Degree Type</option> 
                       @if($degreeType)
                         @foreach($degreeType as $item)
@@ -110,7 +110,7 @@
 
                   <div class="form-group col-lg-4">
                     <label for="trade" class="form-label">Trade </label>
-                    <select name="trade" id="trade" class="js-ExamType form-control form_input">
+                    <select name="trade" id="trade" class="js-ExamType form-control">
                       <option value="">Trade Type</option>
                       @if($tradeType)
                         @foreach($tradeType as $item)

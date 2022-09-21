@@ -96,6 +96,7 @@
     var study_material_class_list="{{route('admin.studymaterial.getsubjectclass')}}";
     var study_material_save_update="{{route('admin.studymaterial.saveUpdate')}}";
     var study_material_status="{{route('admin.studymaterial.status')}}";
+    var study_material_delete="{{route('admin.studymaterial.delete')}}";
 
     /*************Test Manager*************/
     var test_save_update="{{route('admin.test_series.test.saveUpdate')}}";
