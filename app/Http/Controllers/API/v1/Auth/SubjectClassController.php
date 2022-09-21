@@ -137,8 +137,9 @@ class SubjectClassController extends Controller
                $uniqueDigit =$youtube_id;
                 //$embedUrl = $this->embedUrl($clas->youtube_link);
                // $uniqueDigit = $this->uniqueDigit($clas->youtube_link);
+               $pdf= \URL::to('/').'/admin/images/studymaterials_pdf/' .$clas->pdf_file;
                 $combine['studymtral_id']=$clas->id?? '';
-                $combine['pdf_file']=$clas->pdf_file?? '';
+                $combine['pdf_file']=$pdf?? '';
                 $combine['youtube_link']=$embedUrl?? '';
                 $combine['youtube_uniqueDigit']=$uniqueDigit?? '';
             }
