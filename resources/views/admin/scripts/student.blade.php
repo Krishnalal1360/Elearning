@@ -156,20 +156,24 @@ $(document).ready(function(){
             $('.subscribe').show();
             $('#start_date').addClass('form_input');
             $('#end_date').addClass('form_input');
+            var edit_id = $('#edit_id').val();
             $.ajax({          
                 url: get_batch_days,
                 method: 'post',                 
-                data : {batch_id: $(this).val()},
+                data : {batch_id: $(this).val(), edit_id: edit_id},
                 headers: {
                     'X-CSRF-TOKEN': csrf_token,
                     '_token': csrf_token
                 },
                 success: function(data){  
                 if(data.success == true){
+                    $('#ed').val(data.result.end_date);
+                    $('#start_date').val(data.result.start_date);
+                    $('#end_date').val(data.result.end_date);
                     if(data.result.paid_type == 0) {
-                        $('#ed').val(data.result.end_date);
-                        $('#end_date').val(data.result.end_date);
                         $('#end_date').prop('disabled', true);
+                    } else {
+                        $('#end_date').prop('disabled', false);
                     }
                     $("#start_date").datepicker({ 
                       dateFormat: 'dd-mm-yy',
