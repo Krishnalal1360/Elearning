@@ -348,6 +348,7 @@ class StudentController extends Controller
                         $combine['is_validity'] = $is_validity;
                         $combine['subscription_type'] = 3;
                         $combine['subscription_mode'] = 2;
+
                         $existTransaction = Transaction::where('student_id', $req->edit_id)->where('transaction_id', 'activate_from_admin')->where('batch_id', $batchDetails->id)->get();
                         if($existTransaction->count() == 0) {
                             Transaction::create($combine);
@@ -507,31 +508,37 @@ class StudentController extends Controller
                 if($now_date > $batch->start_date) {
                     $start = '-'.$start;
                 }
+                $startMin = $start;
+                $endMin = $start;
                 $eto = Carbon::createFromFormat('Y-m-d', $now_date);
                 $efrom = Carbon::createFromFormat('Y-m-d', $batch->end_date);
                 $end = $eto->diffInDays($efrom);
                 if($now_date > $batch->end_date) {
                     $end = '-'.$end;
                 }
+                $startMax = $end;
+                $endMax = $end;
                 $paid_type = $batch->paid_type;
-                $transactionData = Transaction::where('student_id', $eid)->where('batch_id', '!=', 0)->where('transaction_id', 'activate_from_admin')->get();
+                $transactionData = Transaction::where('student_id', $eid)->where('batch_id', $id)->where('transaction_id', 'activate_from_admin')->get();
                 $start_date = '';
                 $end_date = '';
                 if($transactionData->count() > 0) {
-                    if($transactionData[0]->batch_id == $id) {
-                        $start_date = date('d-m-Y', strtotime($transactionData[0]->paid_date));
-                        $end_date = date('d-m-Y', strtotime($transactionData[0]->expiry_date));
-                    } else {
-                        if($paid_type == 0) {
-                            $end_date = date('d-m-Y', strtotime($batch->end_date));
-                        }
-                    }
+                    $start_date = date('d-m-Y', strtotime($transactionData[0]->paid_date));
+                    $end_date = date('d-m-Y', strtotime($transactionData[0]->expiry_date));
+                    // $smto = Carbon::createFromFormat('Y-m-d', $transactionData[0]->paid_date);
+                    // $smfrom = Carbon::createFromFormat('Y-m-d', $batch->end_date);
+                    // $smdate = $smto->diffInDays($smfrom);
+                    $startMax = $end_date;
+                    // $emto = Carbon::createFromFormat('Y-m-d', $transactionData[0]->paid_date);
+                    // $emfrom = Carbon::createFromFormat('Y-m-d', $transactionData[0]->expiry_date);
+                    // $emdate = $emto->diffInDays($emfrom);
+                    $endMin = $start_date;
                 } else {
                     if($paid_type == 0) {
                         $end_date = date('d-m-Y', strtotime($batch->end_date));
                     }
                 }
-                $response = array('status' => 200, 'message' => 'success', 'result' => [], 'start'=>$start, 'end'=>$end, 'start_date'=>$start_date, 'end_date'=>$end_date, 'paid_type' => $paid_type);
+                $response = array('status' => 200, 'message' => 'success', 'result' => [], 'startMin'=>$startMin, 'endMin'=>$endMin, 'startMax'=>$startMax, 'endMax'=>$endMax, 'start_date'=>$start_date, 'end_date'=>$end_date, 'paid_type' => $paid_type);
                 return response()->json(['success' => true, 'result' => $response], 200);
             }
         } catch (Exception $ex) {
