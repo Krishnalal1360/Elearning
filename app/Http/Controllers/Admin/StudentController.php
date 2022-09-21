@@ -28,6 +28,7 @@ use App\Jobs\EmailVerifyRegister;
 use App\Models\Notification;
 use App\Models\Transaction;
 use App\Models\TestSeries;
+use App\Repositories\SmsRepository;
 
 /**
  * Class BatchController.
@@ -52,12 +53,13 @@ class StudentController extends Controller
     protected $degreeTypeModel;
     protected $transaction;
     protected $testseriesModel;
+    protected $smsRepository;
     /**
      * StudentController constructor.
      *
      * @param model $model     
      */
-    public function __construct()
+    public function __construct(SmsRepository $smsRepository)
     {
         $this->model = new Student;
         $this->categoryModel = new Category;
@@ -67,6 +69,7 @@ class StudentController extends Controller
         $this->tradeTypeModel = new TradeType;
         $this->degreeTypeModel = new DegreeType;
         $this->transaction = new Transaction;
+        $this->smsRepository = $smsRepository;
     }
     /**
      * StudentController list method.
