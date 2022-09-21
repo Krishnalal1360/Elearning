@@ -136,6 +136,13 @@ $(document).ready(function(){
                 },
                 success: function(data){            
                 var html = '';
+                $('.subscribe').hide();
+                $('#start_date').removeClass('form_input');
+                $('#end_date').removeClass('form_input');
+                $('#ed').val('');
+                $('#start_date').val('');
+                $('#end_date').val('');
+                $('#end_date').prop('disabled', false);
                 if(data.result.length == 0){
                     $("#batch_id").html('<option value=""> Select Batch </option>');
                 }else{
@@ -143,7 +150,7 @@ $(document).ready(function(){
                     $.each(data.result, function(i, item) {
                         html += '<option value="'+ item.id +'">'+ item.batch_name +'</option>';
                     });
-                    $("#batch_id").html(html).show();                      
+                    $("#batch_id").html(html).show();                
                 }          
               }
           });          
@@ -177,8 +184,8 @@ $(document).ready(function(){
                     }
                     $("#start_date").datepicker({ 
                       dateFormat: 'dd-mm-yy',
-                      minDate: data.result.start, 
-                      maxDate: data.result.end, 
+                      minDate: data.result.startMin, 
+                      maxDate: data.result.startMax, 
                       changeMonth: true,
                       changeYear: true,
                       todayHighlight: true,
@@ -188,8 +195,8 @@ $(document).ready(function(){
 
                   $("#end_date").datepicker({ 
                       dateFormat: 'dd-mm-yy',
-                      minDate: data.result.start, 
-                      maxDate: data.result.end,
+                      minDate: data.result.endMin, 
+                      maxDate: data.result.endMax,
                       changeMonth: true,
                       changeYear: true,
                       todayHighlight: true,

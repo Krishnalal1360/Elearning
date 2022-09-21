@@ -165,8 +165,8 @@
               }
               $("#start_date").datepicker({ 
                 dateFormat: 'dd-mm-yy',
-                minDate: data.result.start, 
-                maxDate: data.result.end, 
+                minDate: data.result.startMin, 
+                maxDate: data.result.startMax, 
                 changeMonth: true,
                 changeYear: true,
                 todayHighlight: true,
@@ -176,8 +176,8 @@
 
             $("#end_date").datepicker({ 
                 dateFormat: 'dd-mm-yy',
-                minDate: data.result.start, 
-                maxDate: data.result.end,
+                minDate: data.result.endMin, 
+                maxDate: data.result.endMax,
                 changeMonth: true,
                 changeYear: true,
                 todayHighlight: true,
@@ -185,6 +185,10 @@
               // console.log(getDate( this ));
               $("#start_date").datepicker( "option", "maxDate", getDays( this ) );
             });
+            // console.log(data.result.startMin);
+            // console.log(data.result.startMax);
+            // console.log(data.result.endMin);
+            // console.log(data.result.endMax);
           }       
         }
       });
@@ -226,7 +230,7 @@
         var dayss = milli_secs / (1000 * 3600 * 24);
         var days = Math.round(Math.abs(dayss))
         if(milli_secs < 0) {
-          days = parseInt(days) - 2;
+          days = parseInt(days);
           date = '-'+days;
         } else {
           date = days;
