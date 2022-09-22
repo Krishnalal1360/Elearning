@@ -187,7 +187,8 @@ $(document).ready(function(){
         data.append( 'subject_name', $('#subject_name').val() );   
         data.append( 'chapter_name', $('#chapter_name').val() );   
         data.append( 'class_name', $('#class_name').val() );   
-        data.append( 'pdf_file', $('#pdf_file').val() );   
+        // data.append( 'pdf_file', $('#pdf_file').val() );   
+        data.append( 'pdf_link', $('#pdf_link').val() );   
         data.append( 'youtube_link', $('#youtube_link').val() );   
         data.append( 'status', $('#status').val() );           
         data.append( 'edit_id', $('#edit_id').val() );
