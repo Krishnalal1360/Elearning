@@ -231,26 +231,27 @@ class StudentController extends Controller
                     $response = ['status' => 201, 'message' => $validator->errors(), 'result' => $req->all()];
                     return response()->json($response);
                 }
-                $student_arr = [
-                    'uname' => $req->firstName,
-                    'first_name' => $req->firstName,
-                    'last_name' => $req->lastName,
-                    'full_name' => $req->firstName . ' ' . $req->lastName,
-                    'email' => $req->emailAddress,
-                    'email_verified_at' => date('Y-m-d'),
-                    'email_verified' => 0,
-                    'mobile' => $req->phoneNumber,
-                    'mobile_verified' => 0,
-                    'password' => null,
-                    'status' => 0,
-                    'educational_board' => $req->educationalBoard,
-                    'college_name' => $req->collegeName,
-                    'category_id' => $req->category_type_id,
-                    'class_type_id' => $req->standard,
-                    'degree_type_id' => ($req->degreeType != '') ? $req->degreeType : 0,
-                    'trade_type_id' => ($req->trade != '') ? $req->trade : 0
-                ];
                 if ($req->edit_id == 0) {
+                    $pass=substr(md5(microtime()), 0, 10);
+                    $student_arr = [
+                        'uname' => $req->firstName,
+                        'first_name' => $req->firstName,
+                        'last_name' => $req->lastName,
+                        'full_name' => $req->firstName . ' ' . $req->lastName,
+                        'email' => $req->emailAddress,
+                        'email_verified_at' => date('Y-m-d'),
+                        'email_verified' => 0,
+                        'mobile' => $req->phoneNumber,
+                        'mobile_verified' => 0,
+                        'password' => Hash::make($pass),
+                        'status' => 0,
+                        'educational_board' => $req->educationalBoard,
+                        'college_name' => $req->collegeName,
+                        'category_id' => $req->category_type_id,
+                        'class_type_id' => $req->standard,
+                        'degree_type_id' => ($req->degreeType != '') ? $req->degreeType : 0,
+                        'trade_type_id' => ($req->trade != '') ? $req->trade : 0
+                    ];
                     $student_arr['isactive'] = 1;
                     $insert = $this->model->create($student_arr);
                     $studentId = DB::getPdo()->lastInsertId();
@@ -311,6 +312,8 @@ class StudentController extends Controller
                                 'email_verified'   => $student->email_verified,
                                 'full_name'  => $student->full_name,
                                 'contactemail' =>  $from_mail,
+                                'email' =>  $student->email,
+                                'password' => $pass,
                             );
                             $this->smsRepository->sendEmail($to_email, $to_name, $subject, $mail_data, $view_name);
                             // $job = EmailVerifyRegister::dispatch($studentId)->onQueue('email_verify');
@@ -320,6 +323,7 @@ class StudentController extends Controller
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 } else {
                     if($req->batch_id != '') {
+                        
                         $date = new DateTime();
                         $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
                         $now_date = $date->format('Y-m-d');
@@ -362,7 +366,25 @@ class StudentController extends Controller
                     } else {
                         $transaction = Transaction::where('student_id', $req->edit_id)->where('transaction_id', 'activate_from_admin')->delete();
                     }
-                    $update = $this->model->where('id', $req->edit_id)->update($student_arr);
+                    $student_ar= [
+                        'uname' => $req->firstName,
+                        'first_name' => $req->firstName,
+                        'last_name' => $req->lastName,
+                        'full_name' => $req->firstName . ' ' . $req->lastName,
+                        'email' => $req->emailAddress,
+                        'email_verified_at' => date('Y-m-d'),
+                        'email_verified' => 0,
+                        'mobile' => $req->phoneNumber,
+                        'mobile_verified' => 0,
+                        'status' => 0,
+                        'educational_board' => $req->educationalBoard,
+                        'college_name' => $req->collegeName,
+                        'category_id' => $req->category_type_id,
+                        'class_type_id' => $req->standard,
+                        'degree_type_id' => ($req->degreeType != '') ? $req->degreeType : 0,
+                        'trade_type_id' => ($req->trade != '') ? $req->trade : 0
+                    ];
+                    $update = $this->model->where('id', $req->edit_id)->update($student_ar);
                     $response = array('status' => 200, 'message' => 'Student updated successfully', 'result' => $update);
                 }
                 return response()->json($response);
