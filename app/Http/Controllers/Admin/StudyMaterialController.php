@@ -105,7 +105,8 @@ class StudyMaterialController extends Controller
                         // $url =  \Storage::url('studymaterials_pdf/'.$output->pdf_file);
                         // $url =  url('storage/studymaterials_pdf/'.$output->pdf_file);
                         $url =  asset('admin/images/studymaterials_pdf').'/'.$output->pdf_file;
-                        $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
+                        // $file_name = '<a href="'. $url.'" target="_blank">Pdf </a>';
+                        $file_name = '<a href="'. $output->pdf_file.'" target="_blank">Pdf </a>';
                     }
                     $transaction = $this->transactionModel->where('batch_id', $output->batch_id)->where('is_validity', 1)->count();
                     // if($transaction == 0) { 
@@ -225,7 +226,8 @@ class StudyMaterialController extends Controller
             $subject_name = $req->subject_name;
             $chapter_name = $req->chapter_name;
             $class_name = $req->class_name;
-            $pdf_file = $req->pdf_file;
+            // $pdf_file = $req->pdf_file;
+            $pdf_link = $req->pdf_link;
             $youtube_link = $req->youtube_link;
             $status = $req->status;
             $edit_id = $req->edit_id;
@@ -235,18 +237,18 @@ class StudyMaterialController extends Controller
                 'subject_name' => 'required',                    
                 'chapter_name' => 'required',            
                 'class_name' => 'required',            
-               // 'pdf_file' => 'required',            
+               'pdf_link' => 'required',            
                 //'pdf_file' => 'required|mimes:pdf',            
                 'youtube_link' => 'required|url',            
                 'status' => 'required',
                 ];
-            if($edit_id != '') {
-                if($edit_id == 0) {
-                    $study_material_add_rules = [
-                        'pdf_file' => 'required', 
-                    ];
-                }
-            }
+            // if($edit_id != '') {
+            //     if($edit_id == 0) {
+            //         $study_material_add_rules = [
+            //             'pdf_file' => 'required', 
+            //         ];
+            //     }
+            // }
             $messsages = array(
                 'category_name.required'=>'The Category field is Required'  
             );
@@ -257,39 +259,40 @@ class StudyMaterialController extends Controller
             }                
             if($edit_id != '') {
                 if($edit_id == 0) {
-                    $filename = '';                                                   
-                    if($req->hasFile('pdf_file')) {
-                        $file = $req->file('pdf_file');
-                        if($file->isValid()){ 
-                            if($file->getClientOriginalExtension() == 'pdf'){
-                                // $filename = time().'.'.$file->getClientOriginalExtension();
-                                // $path = 'studymaterials_pdf';
-                                // $destination = public_path('admin/images/studymaterials_pdf');
-                                // $upload_location = $path.'/'.$filename;
-                                // $img = Image::make($file->getRealPath());
-                                // $img->fit(250, 250, function ($constraint) {
-                                //     $constraint->aspectRatio();
-                                // })->save($destination.'/'.$filename);
-                                $filename = time().'.'.$file->getClientOriginalExtension();
-                                $file->move(public_path('admin/images/studymaterials_pdf'), $filename);
-                            }                               
-                            // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
-                            // $path = 'public/studymaterials_pdf/' . $uniqueFileName;
-                            // if($files->getClientOriginalExtension() == 'pdf'){                              
-                            //    $filename =  $uniqueFileName;                                   
-                            //    if (!file_exists($path)) {                                
-                            //        Storage::put($path, File::get($files));
-                            //     }
-                            // }
-                        }
-                    }                   
+                    // $filename = '';                                                   
+                    // if($req->hasFile('pdf_file')) {
+                    //     $file = $req->file('pdf_file');
+                    //     if($file->isValid()){ 
+                    //         if($file->getClientOriginalExtension() == 'pdf'){
+                    //             // $filename = time().'.'.$file->getClientOriginalExtension();
+                    //             // $path = 'studymaterials_pdf';
+                    //             // $destination = public_path('admin/images/studymaterials_pdf');
+                    //             // $upload_location = $path.'/'.$filename;
+                    //             // $img = Image::make($file->getRealPath());
+                    //             // $img->fit(250, 250, function ($constraint) {
+                    //             //     $constraint->aspectRatio();
+                    //             // })->save($destination.'/'.$filename);
+                    //             $filename = time().'.'.$file->getClientOriginalExtension();
+                    //             $file->move(public_path('admin/images/studymaterials_pdf'), $filename);
+                    //         }                               
+                    //         // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                    //         // $path = 'public/studymaterials_pdf/' . $uniqueFileName;
+                    //         // if($files->getClientOriginalExtension() == 'pdf'){                              
+                    //         //    $filename =  $uniqueFileName;                                   
+                    //         //    if (!file_exists($path)) {                                
+                    //         //        Storage::put($path, File::get($files));
+                    //         //     }
+                    //         // }
+                    //     }
+                    // }                   
                     $insert_arr = [
                         'category_id' => $category_name,
                         'batch_id' => $batch_name,
                         'subject_id' => $subject_name,
                         'chapter_id' => $chapter_name,                                      
                         'class_id' => $class_name,                                      
-                        'pdf_file' => $filename,                                      
+                        // 'pdf_file' => $filename,                                      
+                        'pdf_file' => $pdf_link,                                      
                         'youtube_link' => $youtube_link,        
                         'is_active' => $status,                                      
                     ];                    
@@ -302,52 +305,53 @@ class StudyMaterialController extends Controller
                 } else {
                     $studymaterial = $this->model->where('id', $edit_id)->first();                    
                     if($studymaterial != null) {
-                        $filename = '';                                                   
-                        if($req->hasFile('pdf_file')) {
-                            //delete previous study material from directory
-                            //dd($studymaterial->pdf_file);
-                            // if (file_exists(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file))) {
-                            //     @unlink(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file));
-                            // }
-                            $file = $req->file('pdf_file');
-                            if($file->isValid()){  
-                                if($file->getClientOriginalExtension() == 'pdf'){
-                                    if(File::exists(public_path('admin/images/studymaterials_pdf/'.$studymaterial->pdf_file))) {
-                                        //unlik uploaded file
-                                        @unlink(public_path('admin/images/studymaterials_pdf/'.$studymaterial->pdf_file));
-                                    }
-                                    $filename = time().'.'.$file->getClientOriginalExtension();
-                                    $file->move(public_path('admin/images/studymaterials_pdf'), $filename);
+                        // $filename = '';                                                   
+                        // if($req->hasFile('pdf_file')) {
+                        //     //delete previous study material from directory
+                        //     //dd($studymaterial->pdf_file);
+                        //     // if (file_exists(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file))) {
+                        //     //     @unlink(public_path('storage/studymaterials_pdf/' . $studymaterial->pdf_file));
+                        //     // }
+                        //     $file = $req->file('pdf_file');
+                        //     if($file->isValid()){  
+                        //         if($file->getClientOriginalExtension() == 'pdf'){
+                        //             if(File::exists(public_path('admin/images/studymaterials_pdf/'.$studymaterial->pdf_file))) {
+                        //                 //unlik uploaded file
+                        //                 @unlink(public_path('admin/images/studymaterials_pdf/'.$studymaterial->pdf_file));
+                        //             }
+                        //             $filename = time().'.'.$file->getClientOriginalExtension();
+                        //             $file->move(public_path('admin/images/studymaterials_pdf'), $filename);
 
                                     
-                                    // $path = 'studymaterials_pdf';
-                                    // $destination = public_path('admin/images/studymaterials_pdf');
-                                    // $upload_location = $path.'/'.$filename;
-                                    // $img = Image::make($file->getRealPath());
-                                    // $img->fit(250, 250, function ($constraint) {
-                                    //     $constraint->aspectRatio();
-                                    // })->save($destination.'/'.$filename);
+                        //             // $path = 'studymaterials_pdf';
+                        //             // $destination = public_path('admin/images/studymaterials_pdf');
+                        //             // $upload_location = $path.'/'.$filename;
+                        //             // $img = Image::make($file->getRealPath());
+                        //             // $img->fit(250, 250, function ($constraint) {
+                        //             //     $constraint->aspectRatio();
+                        //             // })->save($destination.'/'.$filename);
                                     
-                                }                               
-                                // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
-                                // $path = 'public/studymaterials_pdf/' . $uniqueFileName;
-                                // if($files->getClientOriginalExtension() == 'pdf'){                              
-                                //    $filename =  $uniqueFileName;                                   
-                                //    if (!file_exists($path)) {                                
-                                //        Storage::put($path, File::get($files));
-                                //     }
-                                // }
-                            }
-                        }else{
-                            $filename = $studymaterial->pdf_file;
-                        }
+                        //         }                               
+                        //         // $uniqueFileName = time().'.'.$files->getClientOriginalExtension();
+                        //         // $path = 'public/studymaterials_pdf/' . $uniqueFileName;
+                        //         // if($files->getClientOriginalExtension() == 'pdf'){                              
+                        //         //    $filename =  $uniqueFileName;                                   
+                        //         //    if (!file_exists($path)) {                                
+                        //         //        Storage::put($path, File::get($files));
+                        //         //     }
+                        //         // }
+                        //     }
+                        // }else{
+                        //     $filename = $studymaterial->pdf_file;
+                        // }
                         $update_arr = [
                             'category_id' => $category_name,
                             'batch_id' => $batch_name,
                             'subject_id' => $subject_name,
                             'chapter_id' => $chapter_name,              
                             'class_id' => $class_name,                                      
-                            'pdf_file' => $filename,                                      
+                            // 'pdf_file' => $filename,                                      
+                            'pdf_file' => $pdf_link,                                      
                             'youtube_link' => $youtube_link,        
                             'is_active' => $status,                   
                         ];                        
