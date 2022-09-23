@@ -60,10 +60,15 @@
                     <p class="text-danger class_name" style="font-style: italic; font-size: small;"></p>
                   </div> 
                   <div class="form-group col-lg-4">
+                    <label for="pdf_file" class="form-label">Pdf Link (Only Google Drive Link)<span class="text-danger">*</span></label>
+                    <input type="text" name="pdf_link" id="pdf_link" class="form-control form_input" placeholder="Upload Pdf Link Here..." />
+                    <p class="text-danger pdf_link" style="font-style: italic; font-size: small;"></p>
+                  </div>
+                  <!-- <div class="form-group col-lg-4">
                     <label for="pdf_file" class="form-label">Upload Pdf <span class="text-danger">*</span></label>
                     <input type="file" accept="application/pdf"  name="pdf_file" id="pdf_file" class="form-control form_input" placeholder="Upload Pdf here..." />
                     <p class="text-danger pdf_file" style="font-style: italic; font-size: small;"></p>
-                  </div>
+                  </div> -->
                  
 
                   <div class="form-group col-lg-4">
