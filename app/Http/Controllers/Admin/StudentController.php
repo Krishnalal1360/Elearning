@@ -120,6 +120,7 @@ class StudentController extends Controller
                         "class_type_id" => isset($output->getStandard['class_name']) ? $output->getStandard['class_name'] : ' ',
                         "degree_type_id" => isset($output->getDegree['degree_name']) ? $output->getDegree['degree_name'] : 'N/A',
                         "college_name" => $output->college_name,
+                        "created_at" => date('d-m-Y', strtotime($output->created_at)),
                         "is_active" => $status,
                         "action" => '<a href="' . route('admin.student.edit', base64_encode($output->id)) . '" style="padding: 5px;" title="Edit" ><i class="fa fa-pencil" style="color: #85bc3e"></i></a>' . '<a href="' . route('admin.student.veiw', base64_encode($output->id)) . '" style="padding: 5px;" title="View" ><i class="fa fa-eye" style="color: #85bc3e"></i></a>' . '<a class="change_status" data-sid="' . base64_encode($output->id) . '" data-status="' . base64_encode($output->isactive) . '" data-action="' . $output->isactive . '" href="javascript:void(0)" style="padding: 5px;" title="Change Status" ><i class="fa fa-check"  style="color: #85bc3e"></i></a>' .
                             '<a href="javascript:void(0)" class="student_delete" data-id="' . base64_encode($output->id) . '" style="padding: 5px;" title="Delete" ><i class="fa fa-trash" style="color: #85bc3e"></i></a>
