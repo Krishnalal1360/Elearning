@@ -40,6 +40,7 @@
                     <th>Standard/Class<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Degree Type<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Collage Name<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                    <th>Registration Date<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Status<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th style="color: #323B4F;">Action</th>
                   </tr>

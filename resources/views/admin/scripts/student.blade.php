@@ -5,7 +5,7 @@ $(document).ready(function(){
         scrollY:        false,
         scrollX:        true,
         scrollCollapse: true,
-       
+        order: [[ 6 , "desc" ]],
         fixedColumns:{
             leftColumns: 0,
             rightColumns: 1
@@ -41,11 +41,12 @@ $(document).ready(function(){
             { data: 'class_type_id' },
             { data: 'degree_type_id' },
             { data: 'college_name' },
+            { data: 'created_at' },
             { data: 'is_active' },
             { data: 'action' },
         ],
         'columnDefs': [ {
-            'targets': [7], /* column index */
+            'targets': [8], /* column index */
             'orderable': false, /* true or false */
         }]
     });
