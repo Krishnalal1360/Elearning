@@ -122,15 +122,15 @@ class BatchController extends Controller
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
                     $transaction = $this->transactionModel->where('batch_id', $output->id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.batch.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                                 '<a href="javascript:void(0)" class="batch_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
                                 // '<a href="javascript:void(0)" class="'.$publish_class.'" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="'.$publish_icon.'" style="color: '.$pcolor_code.'"></i></a>'.
                                 '<a href="javascript:void(0)" class="batch_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.batch.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "batch_name"=>$output->batch_name,
                         "is_active"=>$status,                       
@@ -341,13 +341,13 @@ class BatchController extends Controller
                             $update_arr['batch_image'] = $filename;
                         }
                         $transaction = $this->transactionModel->where('batch_id', $edit_id)->where('is_validity', 1)->count();
-                        if($transaction > 0) {
-                            $response = [
-                                            'status' => 201, 
-                                            'message' => 'Batch Attached With Student, You Cannot Update This', 
-                                            'result' => []
-                                        ];
-                        } else {
+                        // if($transaction > 0) {
+                        //     $response = [
+                        //                     'status' => 201, 
+                        //                     'message' => 'Batch Attached With Student, You Cannot Update This', 
+                        //                     'result' => []
+                        //                 ];
+                        // } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $update_live_arr = [];
@@ -416,7 +416,7 @@ class BatchController extends Controller
                                                 'result' => []
                                             ];
                             }
-                        }
+                        // }
                     } else {
                         $response = [
                                         'status' => 201, 
@@ -473,11 +473,11 @@ class BatchController extends Controller
         $batch = $this->model->where('id', $id)->first();
         if($batch != null) {
             $transaction = $this->transactionModel->where('batch_id', $id)->where('is_validity', 1)->count();
-            if($transaction > 0) {
-                $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
-                return response()->json($res);
-                die;
-            }
+            // if($transaction > 0) {
+            //     $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
+            //     return response()->json($res);
+            //     die;
+            // }
             if($batch->is_active == 0) {
                 $class = $this->classModel->where('batch_id', $id)->count();
                 if($class == 0) {
@@ -523,11 +523,11 @@ class BatchController extends Controller
         $batch = $this->model->where('id', $id)->first();
         if($batch != null) {
             $transaction = $this->transactionModel->where('batch_id', $id)->where('is_validity', 1)->count();
-            if($transaction > 0) {
-                $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
-                return response()->json($res);
-                die;
-            }
+            // if($transaction > 0) {
+            //     $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Update This', 'result' => []);
+            //     return response()->json($res);
+            //     die;
+            // }
             if($batch->is_publish == 0) {
                 $class = $this->classModel->where('batch_id', $id)->count();
                 if($class == 0) {
@@ -584,9 +584,9 @@ class BatchController extends Controller
                 $res = array('status' => 201, 'message' => 'batch not found', 'result' => []);
             } else {
                 $transaction = $this->transactionModel->where('batch_id', $bid)->where('is_validity', 1)->count();
-                if($transaction > 0) {
-                    $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Delete This', 'result' => []);
-                } else {
+                // if($transaction > 0) {
+                //     $res = array('status' => 201, 'message' => 'Batch Attached With Student, You Cannot Delete This', 'result' => []);
+                // } else {
                     $delete = $this->model->where('id', $bid)->delete();
                     if($delete) {
                         $subject = $this->subjectModel->where('batch_id', $bid)->get();
@@ -607,7 +607,7 @@ class BatchController extends Controller
                     } else {
                         $res = array('status' => 201, 'message' => 'Batch Delete Not Successfully', 'result' => []);
                     }
-                }
+                // }
             }
         }else{
             return redirect()->route('admin.batch.list');
