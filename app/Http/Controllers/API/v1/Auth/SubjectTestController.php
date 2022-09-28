@@ -392,7 +392,7 @@ class SubjectTestController extends Controller
                     $combine['total_skip_answer'] = $totalExamPercentage->total_skip_answer ?? '';
                     $combine['total_wrong_answer'] = $totalExamPercentage->total_wrong_answer ?? '';
                     $combine['total_exam_time'] = $totalExamPercentage->total_wrong_answer ?? '';
-                    $combine['total_exam_time'] = $totalExamPercentage->exam_percentage ?? '';
+                    $combine['total_exam_percentage'] = $totalExamPercentage->exam_percentage ?? '';
                     if ($getAttempFromTestseies->max_test_attempt == $totalExamPercentage->attempt_number) {
                         $combine['test_start_status'] = 0;
                     } else {
@@ -435,22 +435,22 @@ class SubjectTestController extends Controller
                         $combine[$key]['qustion_serial_number']  = $testquestion->qustion_serial_number;
                         $combine[$key]['attempt_number']  = $testquestion->attempt_number;
                         $combine[$key]['question_id']  = $testquestion->question_id ?? 0;
-                        $combine[$key]['questions']  = $testquestion->question ?? '';
-                        $combine[$key]['option1']  = $testquestion->option1;
+                        $combine[$key]['questions']  = strip_tags($testquestion->question) ?? '';
+                        $combine[$key]['ans1']['option1']  = $testquestion->option1;
                         if ($testquestion->option1) {
-                            $combine[$key]['option1_id']  = 1;
+                            $combine[$key]['ans1']['option1_id']  = 1;
                         }
-                        $combine[$key]['option2']  = $testquestion->option2;
+                        $combine[$key]['ans2']['option2']  = $testquestion->option2;
                         if ($testquestion->option2) {
-                            $combine[$key]['option2_id']  = 2;
+                            $combine[$key]['ans2']['option2_id']  = 2;
                         }
-                        $combine[$key]['option3']  = $testquestion->option3;
+                        $combine[$key]['ans3']['option3']  = $testquestion->option3;
                         if ($testquestion->option3) {
-                            $combine[$key]['option3_id']  = 3;
+                            $combine[$key]['ans3']['option3_id']  = 3;
                         }
-                        $combine[$key]['option4']  = $testquestion->option4;
+                        $combine[$key]['ans4']['option4']  = $testquestion->option4;
                         if ($testquestion->option4) {
-                            $combine[$key]['option4_id']  = 4;
+                            $combine[$key]['ans4']['option4_id']  = 4;
                         }
                         $combine[$key]['correct_answer']  = $testquestion->correct_answer;
                         $combine[$key]['correct_answer_id'] = $testquestion->correct_answer_id;
