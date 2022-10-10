@@ -100,16 +100,22 @@ class SubjectTestController extends Controller
             $tests = Test::where('id', $request->test_id)->where('is_active', 1)->first();
             if ($tests) {
                 $testDetails = TestSeries::where('id', $tests->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
-                $testAttempted = 0;
+                $testAttempted = StudentQuestionAnswer::where('student_id', Auth::user()->id)->where('test_series_id', $tests->test_series_id)->where('test_id', $tests->test_series_id)->orderBy('id', 'DESC')->first();
+                if ($testAttempted) {
+                    $testAttemptedcount = (int)$testAttempted->attempt_number;
+                } else {
+                    $testAttemptedcount = 0;
+                }
                 $combine['test_series_id'] = $tests->test_series_id ?? 0;
                 $combine['test_id'] = $tests->id ?? 0;
                 $combine['test_name'] = $tests->test_name ?? '';
                 $combine['test_duration'] = $tests->test_duration ?? '';
                 $combine['no_of_questions'] = $tests->no_of_questions ?? '';
                 $combine['max_test_attempt'] = $testDetails->max_test_attempt ?? '';
-                $combine['max_test_attempted'] = $testAttempted;
+                $combine['max_test_attempted'] =  $testAttemptedcount;
                 $combine['test_series_name'] = $testDetails->test_series_name ?? '';
-                if ($testAttempted == $testDetails->max_test_attempt) {
+
+                if ($testAttemptedcount == $testDetails->max_test_attempt) {
                     $combine['test_start_status'] = 0;
                 } else {
                     $combine['test_start_status'] = 1;
@@ -237,59 +243,91 @@ class SubjectTestController extends Controller
                         $insertData['student_id'] = Auth::user()->id;
                         $insertData['question_id'] = $testQuestionDetails->id;
                         $insertData['question'] = $testQuestionDetails->questions;
-                        //0-skip (student anser id  blank) 1-next (student anser id required) 2->complete (student anser id required) 3->timeout (student anser id optional)
-                        //for skip
-                        if ($d['status'] == 0) {
-                            $insertData['check_answer_status'] = 2;
-                        }
-                        // //for next
-                        if ($d['status'] == 1) {
-                            if ($d['student_answer_id'] == $testQuestionDetails->getAnswer->answer) {
-                                $insertData['check_answer_status'] = 1;
-                            } else {
-                                $insertData['check_answer_status'] = 3;
+                         //status-> 0 skip 1 next
+                         // complete status-o-normal 1- complete 2- timeout
+                        if ($b['complete_status'] == 1) {
+                            //0-skip (student anser id  blank) 1-next (student anser id required) 2->complete (student anser id required) 3->timeout (student anser id optional)
+                            //for skip
+                            if ($d['status'] == 0) {
+                                $insertData['check_answer_status'] = 2;
                             }
-                            $insertData['student_answer_id'] =  $d['student_answer_id'];
-                            if ($d['student_answer_id'] == 1) {
-                                $insertData['student_answer'] = $testQuestionDetails->getAnswer->option1;
+                            // //for next
+                            if ($d['status'] == 1) {
+                                if ($d['student_answer_id'] == $testQuestionDetails->getAnswer->answer) {
+                                    $insertData['check_answer_status'] = 1;
+                                } else {
+                                    $insertData['check_answer_status'] = 3;
+                                }
+                                $insertData['student_answer_id'] =  $d['student_answer_id'];
+                                if ($d['student_answer_id'] == 1) {
+                                    $insertData['student_answer'] = $testQuestionDetails->getAnswer->option1;
+                                }
+                                if ($d['student_answer_id'] == 2) {
+                                    $insertData['student_answer'] = $testQuestionDetails->getAnswer->option2;
+                                }
+                                if ($d['student_answer_id'] == 3) {
+                                    $insertData['student_answer'] = $testQuestionDetails->getAnswer->option3;
+                                }
+                                if ($d['student_answer_id'] == 4) {
+                                    $insertData['student_answer'] = $testQuestionDetails->getAnswer->option4;
+                                }
                             }
-                            if ($d['student_answer_id'] == 2) {
-                                $insertData['student_answer'] = $testQuestionDetails->getAnswer->option2;
+                            $insertData['exam_time'] = $d['exam_time'];
+                        } elseif ($b['complete_status'] == 2) {
+                            if ($d['status'] == 0) {
+                                $insertData['check_answer_status'] = 2;
                             }
-                            if ($d['student_answer_id'] == 3) {
-                                $insertData['student_answer'] = $testQuestionDetails->getAnswer->option3;
-                            }
-                            if ($d['student_answer_id'] == 4) {
-                                $insertData['student_answer'] = $testQuestionDetails->getAnswer->option4;
-                            }
-                        }
-                        // //for complete
-                        if ($d['status'] == 2) {
-                            if ($d['student_answer_id'] == $testQuestionDetails->getAnswer->answer) {
-                                $insertData['check_answer_status'] = 1;
-                            } else {
-                                $insertData['check_answer_status'] = 3;
-                            }
-                            $insertData['student_answer_id'] =  $d['student_answer_id'];
-                            if ($d['student_answer_id'] == 1) {
-                                $insertData['student_answer'] = $testQuestionDetails->getAnswer->option1;
-                            }
-                            if ($d['student_answer_id'] == 2) {
-                                $insertData['student_answer'] = $testQuestionDetails->getAnswer->option2;
-                            }
-                            if ($d['student_answer_id'] == 3) {
-                                $insertData['student_answer'] = $testQuestionDetails->getAnswer->option3;
-                            }
-                            if ($d['student_answer_id'] == 4) {
-                                $insertData['student_answer'] = $testQuestionDetails->getAnswer->option4;
+                            // //for next
+                            if ($d['status'] == 1) {
+                                if ($d['student_answer_id'] == $testQuestionDetails->getAnswer->answer) {
+                                    $insertData['check_answer_status'] = 1;
+                                } else {
+                                    $insertData['check_answer_status'] = 3;
+                                }
+                                $insertData['student_answer_id'] =  $d['student_answer_id'];
+                                if ($d['student_answer_id'] == 1) {
+                                    $insertData['student_answer'] = $testQuestionDetails->getAnswer->option1;
+                                }
+                                if ($d['student_answer_id'] == 2) {
+                                    $insertData['student_answer'] = $testQuestionDetails->getAnswer->option2;
+                                }
+                                if ($d['student_answer_id'] == 3) {
+                                    $insertData['student_answer'] = $testQuestionDetails->getAnswer->option3;
+                                }
+                                if ($d['student_answer_id'] == 4) {
+                                    $insertData['student_answer'] = $testQuestionDetails->getAnswer->option4;
+                                }
                             }
                             $insertData['exam_time'] = $d['exam_time'];
                         }
+
+                        // // //for complete
+                        // if ($d['status'] == 2) {
+                        //     if ($d['student_answer_id'] == $testQuestionDetails->getAnswer->answer) {
+                        //         $insertData['check_answer_status'] = 1;
+                        //     } else {
+                        //         $insertData['check_answer_status'] = 3;
+                        //     }
+                        //     $insertData['student_answer_id'] =  $d['student_answer_id'];
+                        //     if ($d['student_answer_id'] == 1) {
+                        //         $insertData['student_answer'] = $testQuestionDetails->getAnswer->option1;
+                        //     }
+                        //     if ($d['student_answer_id'] == 2) {
+                        //         $insertData['student_answer'] = $testQuestionDetails->getAnswer->option2;
+                        //     }
+                        //     if ($d['student_answer_id'] == 3) {
+                        //         $insertData['student_answer'] = $testQuestionDetails->getAnswer->option3;
+                        //     }
+                        //     if ($d['student_answer_id'] == 4) {
+                        //         $insertData['student_answer'] = $testQuestionDetails->getAnswer->option4;
+                        //     }
+                        //     $insertData['exam_time'] = $d['exam_time'];
+                        // }
                         // // for timeput
-                        if ($d['status'] == 3) {
-                            $insertData['check_answer_status'] = 0;
-                            $insertData['exam_time'] = $testQuestionDetails->getTest->test_duration;
-                        }
+                        // if ($d['status'] == 3) {
+                        //     $insertData['check_answer_status'] = 0;
+                        //     $insertData['exam_time'] = $testQuestionDetails->getTest->test_duration;
+                        // }
                         $createSquestionAnsTable = StudentQuestionAnswer::create($insertData);
                     } else {
                         return $this->sendError('Get test question answer details not found .', ['error' => 'Get test question answer details not found'], 400);
@@ -374,14 +412,14 @@ class SubjectTestController extends Controller
             $success = [];
             $combine = [];
             $tests = Test::where('id', $request->test_id)->where('is_active', 1)->first();
-          //  dd($tests);
+            //  dd($tests);
             if ($tests) {
                 $totalExamPercentage = StudentExamDetails::where('student_id', Auth::user()->id)
                     ->where('test_series_id', $tests->test_series_id)
                     ->where('test_id', $tests->id)
                     ->where('attempt_number', $request->attempt_number)
                     ->first();
-                   // dd($totalExamPercentage);
+                // dd($totalExamPercentage);
                 $getAttempFromTestseies = TestSeries::where('id', $tests->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
                 if ($totalExamPercentage) {
                     $combine['test_exam_details_id'] = $totalExamPercentage->id ?? '';
@@ -434,9 +472,9 @@ class SubjectTestController extends Controller
                         $combine[$key]['student_question_answers_id']  = $testquestion->id;
                         $combine[$key]['test_series_id']  = $testquestion->test_series_id ?? 0;
                         $combine[$key]['test_id']  = $testquestion->test_id ?? 0;
-                        $combine[$key]['qustion_serial_number']  = (int)$testquestion->qustion_serial_number??0;
+                        $combine[$key]['qustion_serial_number']  = (int)$testquestion->qustion_serial_number ?? 0;
                         $combine[$key]['attempt_number']  = (int)$testquestion->attempt_number;
-                        $combine[$key]['no_of_questions']  = $tests->no_of_questions??0;
+                        $combine[$key]['no_of_questions']  = $tests->no_of_questions ?? 0;
                         $combine[$key]['question_id']  = $testquestion->question_id ?? 0;
                         $combine[$key]['questions']  = strip_tags($testquestion->question) ?? '';
                         $combine[$key]['ans1']['option1']  = $testquestion->option1;
