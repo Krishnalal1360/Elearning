@@ -320,6 +320,28 @@ class TestSeriesController extends Controller
                         if($transaction > 0) {
                             $response = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Update This', 'result' => []);
                         } else {
+                            $filename = '';
+                            if($req->file('test_series_image')) {
+                                if($req->file('test_series_image')->isValid()){
+                                    $file = $req->file('test_series_image');
+                                    if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                                $filename = time().'.'.$file->getClientOriginalExtension();
+                                                $path = 'test_series';
+                                                $destination = public_path('admin/images/test_series');
+                                                $upload_location = $path.'/'.$filename;
+                                                $img = Image::make($file->getRealPath());
+                                                @unlink(public_path('admin/images/test_series/' . $test_series->test_series_image));
+                                                @unlink(public_path('admin/images/test_series/thumbnail/' . $test_series->test_series_image));
+                                                $img->fit(500, 300, function ($constraint) {
+                                                    $constraint->aspectRatio();
+                                                })->save($destination.'/'.$filename);
+                                               
+                                                $img->save($destination.'/thumbnail/'.$filename);
+                                       
+                                    }
+                                }
+                            }  
+                            $update_arr['test_series_image'] = $filename; 
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $insert_arr_type = [];

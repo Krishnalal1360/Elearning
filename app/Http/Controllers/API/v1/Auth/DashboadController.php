@@ -76,13 +76,13 @@ class DashboadController extends Controller
                             }
                         }
                     }
-                    if ($testSeriess) {
+                    if ($testSeriess) { 
                         foreach ($testSeriess as $testSeries => $test) {
                             $datatestseries[$testSeries]['testSeries_id'] = $test->id ?? '';
                             $datatestseries[$testSeries]['test_series_name'] = $test->test_series_name ?? '';
                             $datatestseries[$testSeries]['test_series_price'] = $test->test_series_price ?? '';
                             $datatestseries[$testSeries]['test_series_discount_price'] = $test->test_series_discount_price ?? '';
-                            $datatestseries[$testSeries]['test_series_image'] = $test->test_series_image ?? '';
+                            $datatestseries[$testSeries]['test_series_image'] = $test->test_series_image_url ?? '';
                             $datatestseries[$testSeries]['test_series_pic'] = $test->test_series_image ?? '';
                             switch ($test->paid_type){
                                 case 1:
@@ -138,7 +138,7 @@ class DashboadController extends Controller
                             $datatestseries[$testSeries]['test_series_name'] = $test->test_series_name ?? '';
                             $datatestseries[$testSeries]['test_series_price'] = $test->test_series_price ?? '';
                             $datatestseries[$testSeries]['test_series_discount_price'] = $test->test_series_discount_price ?? '';
-                            $datatestseries[$testSeries]['test_series_image'] = $test->test_series_image ?? '';
+                            $datatestseries[$testSeries]['test_series_image'] = $test->test_series_image_url ?? '';
                             $datatestseries[$testSeries]['test_series_pic'] = $test->test_series_image ?? '';
                             switch ($test->paid_type){
                                 case 1:

@@ -62,6 +62,12 @@ class SubjectTestController extends Controller
             if ($subject) {
                 $tests = $subject->getTest()->get();
                 foreach ($tests as $class => $clas) {
+                    $testAttempted = StudentQuestionAnswer::where('student_id', Auth::user()->id)->where('test_series_id', $clas->test_series_id)->where('test_id', $clas->test_series_id)->orderBy('id', 'DESC')->first();
+                    if ($testAttempted) {
+                        $testAttemptedcount = (int)$testAttempted->attempt_number;
+                    } else {
+                        $testAttemptedcount = 0;
+                    }
                     $combine[$class]['test_name'] = $clas->test_name ?? '';
                     $combine[$class]['test_id'] = $clas->id ?? '';
                     $combine[$class]['test_series_id'] = $clas->test_series_id ?? '';
@@ -69,6 +75,7 @@ class SubjectTestController extends Controller
                     $combine[$class]['test_duration'] = $clas->test_duration ?? '';
                     $combine[$class]['no_of_questions'] = $clas->no_of_questions ?? '';
                     $combine[$class]['subject_name'] = $subject->all_subject_name ?? '';
+                    $combine[$class]['max_test_attempted'] =  $testAttemptedcount;
                 }
                 $success['class_list'] = $combine ?? '';
                 return $this->onSuccess($success, 'Get test list Successfully', 200);

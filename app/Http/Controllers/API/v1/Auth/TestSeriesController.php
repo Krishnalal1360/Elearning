@@ -18,6 +18,7 @@ use App\Models\Transaction;
 use App\Models\TestSeries;
 use Laravel\Passport\Token;
 use App\Models\TestSeriesSubject;
+use App\Models\Test;
 
 class TestSeriesController extends Controller
 {
@@ -41,30 +42,62 @@ class TestSeriesController extends Controller
             $success = [];
             $testseries = [];
             if (Auth::user()->category_id) {
-                $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
-                //1=>paid, 0=>free batch paid
-                $test = TestSeries::where('category_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->get();
-                foreach ($test as $tests => $bat) {
-                    $testseries[$tests]['testseries_id'] = $bat->id ?? '';
-                    $testseries[$tests]['test_series_name'] = $bat->test_series_name ?? '';
-                    $testseries[$tests]['testseries_image_url'] = $bat->test_series_image_url ?? '';
-                    $testseries[$tests]['test_series_description'] = $bat->test_series_description ?? '';
-                    $testseries[$tests]['test_series_price'] = $bat->test_series_price ?? '';
-                    $testseries[$tests]['test_series_discount_price'] = $bat->test_series_discount_price ?? '';
-                    switch ($bat->paid_type) {
-                        case 1:
-                            $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
-                            $testseries[$tests]['paid_type_name'] = 'paid' ?? '';
-                            break;
-                        case 0:
-                            $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
-                            $testseries[$tests]['paid_type_name'] = 'free' ?? '';
-                            break;
+                if(Auth::user()->category_id == 1){
+                    $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+                    //1=>paid, 0=>free batch paid
+                    $test = TestSeries::where('is_active', 1)->where('validity_status', 1)->get();
+                   
+                    foreach ($test as $tests => $bat) {
+                        $testCount=Test::where('test_series_id',$bat->id)->count();
+                        $testseries[$tests]['testseries_id'] = $bat->id ?? '';
+                        $testseries[$tests]['test_series_name'] = $bat->test_series_name ?? '';
+                        $testseries[$tests]['testseries_image_url'] = $bat->test_series_image_url ?? '';
+                        $testseries[$tests]['test_series_description'] = $bat->test_series_description ?? '';
+                        $testseries[$tests]['test_series_price'] = $bat->test_series_price ?? '';
+                        $testseries[$tests]['test_series_discount_price'] = $bat->test_series_discount_price ?? '';
+                        $testseries[$tests]['test_count'] = $testCount ?? '';
+                        switch ($bat->paid_type) {
+                            case 1:
+                                $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                                $testseries[$tests]['paid_type_name'] = 'paid' ?? '';
+                                break;
+                            case 0:
+                                $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                                $testseries[$tests]['paid_type_name'] = 'free' ?? '';
+                                break;
+                        }
                     }
+                    $success['testserieses'] = $testseries;
+                    $success['cat_name'] = $getcatName->name ?? '';
+                    return $this->onSuccess($success, 'Get testseries list Successfully', 200);
+                }else{
+                    $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+                    //1=>paid, 0=>free batch paid
+                    $test = TestSeries::where('category_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->get();
+                    foreach ($test as $tests => $bat) {
+                        $testCount=Test::where('test_series_id',$bat->id)->count();
+                        $testseries[$tests]['testseries_id'] = $bat->id ?? '';
+                        $testseries[$tests]['test_series_name'] = $bat->test_series_name ?? '';
+                        $testseries[$tests]['testseries_image_url'] = $bat->test_series_image_url ?? '';
+                        $testseries[$tests]['test_series_description'] = $bat->test_series_description ?? '';
+                        $testseries[$tests]['test_series_price'] = $bat->test_series_price ?? '';
+                        $testseries[$tests]['test_series_discount_price'] = $bat->test_series_discount_price ?? '';
+                        $testseries[$tests]['test_count'] = $testCount ?? '';
+                        switch ($bat->paid_type) {
+                            case 1:
+                                $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                                $testseries[$tests]['paid_type_name'] = 'paid' ?? '';
+                                break;
+                            case 0:
+                                $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                                $testseries[$tests]['paid_type_name'] = 'free' ?? '';
+                                break;
+                        }
+                    }
+                    $success['testserieses'] = $testseries;
+                    $success['cat_name'] = $getcatName->name ?? '';
+                    return $this->onSuccess($success, 'Get testseries list Successfully', 200);
                 }
-                $success['testserieses'] = $testseries;
-                $success['cat_name'] = $getcatName->name ?? '';
-                return $this->onSuccess($success, 'Get testseries list Successfully', 200);
             } else {
                 return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
             }
