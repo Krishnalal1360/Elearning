@@ -1,9 +1,17 @@
 @extends('admin.layout.master')
-{{-- <style>
-.ckeditorhtml ol li {
-	list-style-type: disc;
+<style>
+.ckeditorhtml ul{
+	list-style-type: disc !important;
 }
-</style> --}}
+.ckeditorhtml  li{
+	display: list-item !important;
+  text-align: initial !important;
+}
+.ckeditorhtml ol{
+  list-style-type: decimal !important;
+}
+
+</style>
 @section('content')
 <div class="app-content  my-3 my-md-5">
 	<div class="side-app">

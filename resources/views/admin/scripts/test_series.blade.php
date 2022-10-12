@@ -190,7 +190,12 @@ $(document).ready(function(){
             err = 1;
             $('.subject_name1').css('border', '1px solid #f00'); 
             $('.subject_name').html('please select subject name');
-        }        
+        }
+        if($('.price1').val() < $('.discount_price1').val()) {
+            err = 1;
+            $('.discount_price1').css('border','1px solid #f00');
+            $('.discount_price').html('discount price must be less then price');
+        }       
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#test_series_add_frm')[0]),
@@ -247,7 +252,12 @@ $(document).ready(function(){
             err = 1;
             $('.subject_name1').css('border', '1px solid #f00'); 
             $('.subject_name').html('please select subject name');
-        }         
+        }  
+        if($('.price1').val() < $('.discount_price1').val()) {
+            err = 1;
+            $('.discount_price1').css('border','1px solid #f00');
+            $('.discount_price').html('discount price must be less then price');
+        }              
         if(err == 0) {
             $.ajax({
                 data : new FormData($('#test_series_edit_frm')[0]),
