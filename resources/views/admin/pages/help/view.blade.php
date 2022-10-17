@@ -42,7 +42,7 @@
                   </li>
                   <li>
                     <label>Sent Message:</label>
-                    <span>{{date('Y-m-d', $help->created_at)}}</span>
+                    <span>{{date('Y-m-d', strtotime($help->created_at))}}</span>
                   </li>             
                 </ul>
               </div>
