@@ -204,5 +204,11 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::post('/update', 'ContactController@update')->name('admin.contact.update');  
     });
 
+    //ContactHelpCenterController Controller
+    Route::group(['prefix' => 'help-center'], function () {
+        Route::match(['get', 'post'], '/list', 'ContactHelpCenterController@index')->name('admin.help.list');  
+        Route::get('/view/{id}', 'ContactHelpCenterController@view')->name('admin.help.view');
+    });
+
    
 });
