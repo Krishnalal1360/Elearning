@@ -62,7 +62,8 @@ class SubjectTestController extends Controller
             if ($subject) {
                 $tests = $subject->getTest()->get();
                 foreach ($tests as $class => $clas) {
-                    $testAttempted = StudentQuestionAnswer::where('student_id', Auth::user()->id)->where('test_series_id', $clas->test_series_id)->where('test_id', $clas->test_series_id)->orderBy('id', 'DESC')->first();
+                    $testAttempted = StudentQuestionAnswer::where('student_id', Auth::user()->id)->where('test_series_id', $clas->test_series_id)->where('test_id', $clas->id)->orderBy('id', 'DESC')->first();
+                 //   dd($testAttempted);
                     if ($testAttempted) {
                         $testAttemptedcount = (int)$testAttempted->attempt_number;
                     } else {
@@ -107,7 +108,7 @@ class SubjectTestController extends Controller
             $tests = Test::where('id', $request->test_id)->where('is_active', 1)->first();
             if ($tests) {
                 $testDetails = TestSeries::where('id', $tests->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
-                $testAttempted = StudentQuestionAnswer::where('student_id', Auth::user()->id)->where('test_series_id', $tests->test_series_id)->where('test_id', $tests->test_series_id)->orderBy('id', 'DESC')->first();
+                $testAttempted = StudentQuestionAnswer::where('student_id', Auth::user()->id)->where('test_series_id', $tests->test_series_id)->where('test_id', $tests->id)->orderBy('id', 'DESC')->first();
                 if ($testAttempted) {
                     $testAttemptedcount = (int)$testAttempted->attempt_number;
                 } else {

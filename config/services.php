@@ -41,5 +41,8 @@ return [
         'app_share_link' => env('APP_SHARE_LINK'),
         'app_share_msg' => 'Download the Eazy Electrical Learning app from the given link. For any queries please contact Debashis Bose on 8335067725 or 8910918936.',
     ],
+    'tohelpcenter' => [
+        'to_mail' => env('HELPCENTER_TO_MAIL'),
+    ],
 
 ];
