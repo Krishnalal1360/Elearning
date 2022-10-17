@@ -172,45 +172,88 @@ class TestSeriesController extends Controller
             return $this->sendError("Validation required", $validator->errors(), 400);
         }
         if (Auth::check()) {
-            $success = [];
-            $studentTrans = [];
-            $testSuject = [];
-            $testDetails = TestSeries::where('id', $request->test_series_id)->where('category_id',Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
-            $getcatName = $testDetails->getCategoryApi()->select('name', 'id')->first();
-            $getSubjectId=$testDetails->getTestSeriesSubject()->get();
-            foreach($getSubjectId as $subject => $val){
-                $testSuject[$subject]['subject_id']= $val->all_subject_id?? '';
-                $testSuject[$subject]['subject_name']= $val->all_subject_name?? '';
-                $testSuject[$subject]['subject_test_count']=$val->getTest()->count()?? '';
-             }  
-            $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
-            $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
-            if ($testDetails) {
-                if ($testDetails->paid_type == 1) {
-                    $studentTrans['paid_type_status'] = 'paid';
-                    if ($paidSubScription) {
-                        $studentTrans['subscribe_status'] = true;
-                        $studentTrans['expiry_date'] = date('d-M-y', strtotime($paidSubScription->expiry_date));
+            if(Auth::user()->category_id == 1){
+                $success = [];
+                $studentTrans = [];
+                $testSuject = [];
+                $testDetails = TestSeries::where('id', $request->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
+                $getcatName = $testDetails->getCategoryApi()->select('name', 'id')->first();
+                $getSubjectId=$testDetails->getTestSeriesSubject()->get();
+                foreach($getSubjectId as $subject => $val){
+                    $testSuject[$subject]['subject_id']= $val->all_subject_id?? '';
+                    $testSuject[$subject]['subject_name']= $val->all_subject_name?? '';
+                    $testSuject[$subject]['subject_test_count']=$val->getTest()->count()?? '';
+                 }  
+                $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
+                $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
+                if ($testDetails) {
+                    if ($testDetails->paid_type == 1) {
+                        $studentTrans['paid_type_status'] = 'paid';
+                        if ($paidSubScription) {
+                            $studentTrans['subscribe_status'] = true;
+                            $studentTrans['expiry_date'] = date('d-M-y', strtotime($paidSubScription->expiry_date));
+                        } else {
+                            $studentTrans['subscribe_status'] = false;
+                        }
                     } else {
-                        $studentTrans['subscribe_status'] = false;
-                    }
-                } else {
-                    $studentTrans['paid_type_status'] = 'free';
-                    if ($freesubScription) {
-                        $studentTrans['subscribe_status'] = true;
-                    } else {
-                        $studentTrans['subscribe_status'] = false;
-                        $studentTrans['expiry_date'] = '';
+                        $studentTrans['paid_type_status'] = 'free';
+                        if ($freesubScription) {
+                            $studentTrans['subscribe_status'] = true;
+                        } else {
+                            $studentTrans['subscribe_status'] = false;
+                            $studentTrans['expiry_date'] = '';
+                        }
                     }
                 }
+    
+                $success['test'] = $testDetails ?? '';
+                $success['test']['test_series_image_url'] = $testDetails->test_series_image_url ?? '';
+                $success['cat_name'] = $getcatName ?? '';
+                $success['subcription_details'] = $studentTrans ?? '';
+                $success['subject'] = $testSuject?? '';
+                return $this->onSuccess($success, 'Get test series details Successfully', 200);
+            }else{
+                $success = [];
+                $studentTrans = [];
+                $testSuject = [];
+                $testDetails = TestSeries::where('id', $request->test_series_id)->where('category_id',Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
+                $getcatName = $testDetails->getCategoryApi()->select('name', 'id')->first();
+                $getSubjectId=$testDetails->getTestSeriesSubject()->get();
+                foreach($getSubjectId as $subject => $val){
+                    $testSuject[$subject]['subject_id']= $val->all_subject_id?? '';
+                    $testSuject[$subject]['subject_name']= $val->all_subject_name?? '';
+                    $testSuject[$subject]['subject_test_count']=$val->getTest()->count()?? '';
+                 }  
+                $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
+                $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('test_series_id', $request->test_series_id)->where('category_id', $testDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
+                if ($testDetails) {
+                    if ($testDetails->paid_type == 1) {
+                        $studentTrans['paid_type_status'] = 'paid';
+                        if ($paidSubScription) {
+                            $studentTrans['subscribe_status'] = true;
+                            $studentTrans['expiry_date'] = date('d-M-y', strtotime($paidSubScription->expiry_date));
+                        } else {
+                            $studentTrans['subscribe_status'] = false;
+                        }
+                    } else {
+                        $studentTrans['paid_type_status'] = 'free';
+                        if ($freesubScription) {
+                            $studentTrans['subscribe_status'] = true;
+                        } else {
+                            $studentTrans['subscribe_status'] = false;
+                            $studentTrans['expiry_date'] = '';
+                        }
+                    }
+                }
+    
+                $success['test'] = $testDetails ?? '';
+                $success['test']['test_series_image_url'] = $testDetails->test_series_image_url ?? '';
+                $success['cat_name'] = $getcatName ?? '';
+                $success['subcription_details'] = $studentTrans ?? '';
+                $success['subject'] = $testSuject?? '';
+                return $this->onSuccess($success, 'Get test series details Successfully', 200);
             }
-
-            $success['test'] = $testDetails ?? '';
-            $success['test']['test_series_image_url'] = $testDetails->test_series_image_url ?? '';
-            $success['cat_name'] = $getcatName ?? '';
-            $success['subcription_details'] = $studentTrans ?? '';
-            $success['subject'] = $testSuject?? '';
-            return $this->onSuccess($success, 'Get test series details Successfully', 200);
+           
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
