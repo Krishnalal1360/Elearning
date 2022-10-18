@@ -156,10 +156,10 @@ class SubjectTestController extends Controller
             $combine = [];
             $tests = Test::where('id', $request->test_id)->where('is_active', 1)->first();
             if ($tests) {
-                $testQuestionDetails = Question::where('test_id', $tests->id)->with(['getAnswer' => function ($query) use ($tests) {
+                $testQuestionDetails = Question::where('test_id', $tests->id)->groupBy('id')->with(['getAnswer' => function ($query) use ($tests) {
                     $query->where('test_series_id', '=', $tests->test_series_id);
                     $query->where('test_id', '=', $tests->id);
-                }])->inRandomOrder()->get();
+                }])->get();
 
                 foreach ($testQuestionDetails as $key => $question) {
                     $combine[$key]['serial_no']  = $key + 1;
