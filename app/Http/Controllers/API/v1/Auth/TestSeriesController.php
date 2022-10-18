@@ -124,7 +124,7 @@ class TestSeriesController extends Controller
             $testseries = [];
             if (Auth::user()->category_id) {
                 //1=>paid, 0=>free batch paid
-                $test = TestSeries::where('category_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->where('test_series_name', 'LIKE', '%' . $request->search_key . '%')->get();
+                $test = TestSeries::where('is_active', 1)->where('validity_status', 1)->where('test_series_name', 'LIKE', '%' . $request->search_key . '%')->get();
                 if ($test) {
                     foreach ($test as $tests => $bat) {
                         $testseries[$tests]['testseries_id'] = $bat->id ?? '';
