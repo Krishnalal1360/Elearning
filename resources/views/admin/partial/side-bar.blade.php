@@ -34,7 +34,7 @@
 		$transaction = 'active';
 	} elseif($url_segment == 'notification') {
 		$notification = 'active';
-	} elseif($url_segment == 'contact') {
+	} elseif($url_segment == 'contact' || $url_segment == 'help-center') {
 		$contact = 'active';
 	}
 ?>
