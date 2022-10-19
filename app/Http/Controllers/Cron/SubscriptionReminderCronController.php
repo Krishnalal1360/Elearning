@@ -59,15 +59,22 @@ class SubscriptionReminderCronController extends Controller
             //     Notification::create($notification);
             // }
 
-            $userDeviceToken = StudentDeviceToken::where('student_id', $batch->student_id)->pluck('device_type')->toArray();
+            $userDeviceToken = StudentDeviceToken::where('student_id', $batch->student_id)->pluck('device_type')->first();
             $androidUserArr[0]['user_id']        = $batch->student_id;
-            $androidUserArr[0]['device_token']   = $userDeviceToken[0];
+            $androidUserArr[0]['device_token']   = $userDeviceToken;
             $msg_arr['title'] = 'admin-send-push-notification';
             $msg_arr['body']  = 'admin-send-push-notification-for-batch-subcription';
             $paramArr['type']    = 'batch';
             $paramArr['batch_id'] = $batch->batch_id;
             $push_response                          =  $this->getPushNotification($androidUserArr, $msg_arr, $paramArr);
-           
+            // $userDeviceToken = StudentDeviceToken::where('student_id', 1)->pluck('device_type')->first();
+            // // dd($userDeviceToken);
+            // $androidUserArr[0]['user_id']        = 1;
+            // $androidUserArr[0]['device_token']   = '477b3479-f847-4313-ad21-a72d7622e559';
+            // $msg_arr['title'] = 'admin-send-push-notification';
+            // $msg_arr['body']  = 'admin-send-push-notification-for-batch-subcription';
+            // $paramArr['type']    = 'batch';
+            // $paramArr['batch_id'] = 2;
             dd($push_response);
         }
     }

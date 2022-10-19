@@ -155,6 +155,7 @@ class TransactionController extends Controller
             'paid_date' => 'required',
             'product_type' => 'required',
             'batch_id' => 'required',
+            'test_series_id' => 'required',
         ]);
         if ($validator->fails()) {
             return $this->sendError("Validation required", $validator->errors(), 400);
@@ -169,7 +170,12 @@ class TransactionController extends Controller
             $combine['transaction_id'] = Str::random(10);
             $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
             $combine['product_type'] = $input['product_type'];
-            $combine['batch_id'] = $input['batch_id'];
+            if (isset($input['batch_id'])) {
+                $combine['batch_id'] = $input['batch_id'];
+            }
+            if (isset($input['test_series_id'])) {
+                $combine['test_series_id'] = $input['test_series_id'];
+            }
             $combine['is_validity'] = 1;
             $create = Transaction::create($combine);
             if ($create) {
