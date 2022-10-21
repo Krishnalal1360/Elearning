@@ -24,15 +24,10 @@ class SubscriptionReminderCronController extends Controller
     protected $serverKey;
     public function __construct()
     {
-        $this->serverKey = "AAAArunV5Oc:APA91bGDYymjXLoyZGLXQnAZAMV2OxCSCYSSoPQogNYUo-O9g-yslieOqorty1SaKXusiz2znc_MXe2zlIN4ogU89HOJYoPAB-fI5f9Wkr3kEi4L90dOqQ0tuO3blhGkep0KyuULbnE-";
-    }
-    public function pRsh()
-    {
-        return view('fire');
+        $this->serverKey = 'AAAAG5ZFZqI:APA91bEe4OEKPmpsCV31v94T8WZBmNPjw1ytpvahQPbwjv6k-Shs_kGPuQoPTCe1cRCDUB-ZE5f6YMr2_3yTjtEd-ODwdrdC97Co9gkccRKGRv-Q5PZOwgfhAvqJ_Tl0_p8xvgvz6BJc';
     }
     public function subscriptionReminder()
     {
-        //dd($r);
         $msg_arr = [];
         $paramArr = [];
         $androidUserArr = [];
@@ -44,38 +39,38 @@ class SubscriptionReminderCronController extends Controller
             $expiryPreviousDay = date('Y-m-d', strtotime($expiryDate . ' -8 day'));
             $datetime1 = new DateTime($expiryDate);
             $datetime2 = new DateTime($currentDate);
-            // if ($currentDate > $expiryPreviousDay && $currentDate < $expiryNextDate) {
-            //     $to = Carbon::createFromFormat('Y-m-d', $currentDate);
-            //     $from = Carbon::createFromFormat('Y-m-d', $expiryDate);
-            //     $diff_in_days = $to->diffInDays($from);
-            //     $notification['user_id'] = $batch->student_id;
-            //     $notification['type'] = 3;
-            //     $notification['product_type_id'] = $batch->batch_id;
-            //     $notification['product_type'] =$batch->product_type;
-            //     if($diff_in_days == 0){
-            //         $msg='your subcription expire today';
-            //     }else{
-            //         $msg='your subcription expire with in ' . $diff_in_days.' days';
-            //     }
-            //     $notification['message'] = $msg;
-            //     $notification['created_at'] = date('Y-m-d H:i:s');
-            //     $notification['updated_at'] = date('Y-m-d H:i:s');
+            if ($currentDate > $expiryPreviousDay && $currentDate < $expiryNextDate) {
+                $to = Carbon::createFromFormat('Y-m-d', $currentDate);
+                $from = Carbon::createFromFormat('Y-m-d', $expiryDate);
+                $diff_in_days = $to->diffInDays($from);
+                $notification['user_id'] = $batch->student_id;
+                $notification['type'] = 3;
+                $notification['product_type_id'] = $batch->batch_id;
+                $notification['product_type'] = $batch->product_type;
+                if ($diff_in_days == 0) {
+                    $msg = 'your subcription expire today';
+                } else {
+                    $msg = 'your subcription expire with in ' . $diff_in_days . ' days';
+                }
+                $notification['message'] = $msg;
+                $notification['created_at'] = date('Y-m-d H:i:s');
+                $notification['updated_at'] = date('Y-m-d H:i:s');
 
-            //     $noti=Notification::create($notification);
-            //     if($noti){
-            $userDeviceToken = StudentDeviceToken::where('student_id', $batch->student_id)->pluck('device_type')->first();
-            $androidUserArr[0]['user_id']        = $batch->student_id;
-            //$androidUserArr[0]['device_token']   = $userDeviceToken;
-            $androidUserArr[0]['device_token']   = 'dF2m-Idmin-send-push-notificati4C9E6S590l5oy_-w:APA91bE2FjXrWp_YUu2EgN-0FzIVQPBwNTuN3kR69vs7lv54apNxc9eiubkyPHQLp0xvnJTqz7lQlA6ZYPeHZd-ECm7T8jzqvka9IJPVITWq2wmbkP--Y5AxviiBu9AXdP7WSaAe8-IF';
-            $msg_arr['title'] = 'Batch Subscription Reminder';
-            // $msg_arr['body']  = $msg;
-            $msg_arr['body']  = 'Batch reminder';
-            $paramArr['type'] = 'Renewal Reminder';
-            $paramArr['product_type_id'] = $batch->batch_id;
-            $push_response                          =  $this->getPushNotification($androidUserArr, $msg_arr, $paramArr);
-            //         }
-            //     }
-            dd($push_response);
+                $noti = Notification::create($notification);
+                if ($noti) {
+                    $userDeviceToken = StudentDeviceToken::where('student_id', $batch->student_id)->pluck('device_type')->first();
+                    $androidUserArr[0]['user_id']        = $batch->student_id;
+                    $androidUserArr[0]['device_token']   = $userDeviceToken;
+                    //  $androidUserArr[0]['device_token'] = 'dTfs4kQNTXm-HLxqt_gLD3:APA91bHUfzN6zFLqNDuivbHQ84TqEAqJsPmeNqdEOR4xG8jmL9Gvx4dO0uEKBwhERnwW8m8WXq_t1lNYGlcD8cQm6lUp3Ft3xZNKlxZ9IU7XdlY41VqIyivwzaUhPAgnJwXSO1I69iNk';
+                    $msg_arr['title'] = 'Batch Subscription Reminder';
+                    $msg_arr['body']  = $msg;
+                    // $msg_arr['body']  = 'Batch reminder';
+                    $paramArr['type'] = 'Renewal Reminder';
+                    $paramArr['product_type_id'] = $batch->batch_id;
+                    $push_response  =  $this->getPushNotification($androidUserArr, $msg_arr, $paramArr);
+                }
+            }
+           // dd($push_response);
         }
     }
     public function getPushNotification($deviceTokenArr, $msg_arr, $paramArr)
