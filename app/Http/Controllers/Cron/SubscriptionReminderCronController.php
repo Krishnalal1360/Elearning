@@ -17,6 +17,7 @@ use App\Models\SitePaymentType;
 use App\Models\Notification;
 use App\Models\Student;
 use App\Models\StudentDeviceToken;
+use Illuminate\Http\Request;
 
 class SubscriptionReminderCronController extends Controller
 {
@@ -25,12 +26,16 @@ class SubscriptionReminderCronController extends Controller
     {
         $this->serverKey = "AAAArunV5Oc:APA91bGDYymjXLoyZGLXQnAZAMV2OxCSCYSSoPQogNYUo-O9g-yslieOqorty1SaKXusiz2znc_MXe2zlIN4ogU89HOJYoPAB-fI5f9Wkr3kEi4L90dOqQ0tuO3blhGkep0KyuULbnE-";
     }
-
+    public function pRsh()
+    {
+        return view('fire');
+    }
     public function subscriptionReminder()
     {
+        //dd($r);
         $msg_arr = [];
         $paramArr = [];
-        $androidUserArr=[];
+        $androidUserArr = [];
         $paidBatch = Transaction::where('paid_type', 1)->where('is_validity', 1)->get();
         $currentDate = date('Y-m-d');
         foreach ($paidBatch as $paidBat => $batch) {
@@ -56,25 +61,20 @@ class SubscriptionReminderCronController extends Controller
             //     $notification['created_at'] = date('Y-m-d H:i:s');
             //     $notification['updated_at'] = date('Y-m-d H:i:s');
 
-            //     Notification::create($notification);
-            // }
-
+            //     $noti=Notification::create($notification);
+            //     if($noti){
             $userDeviceToken = StudentDeviceToken::where('student_id', $batch->student_id)->pluck('device_type')->first();
             $androidUserArr[0]['user_id']        = $batch->student_id;
-            $androidUserArr[0]['device_token']   = $userDeviceToken;
-            $msg_arr['title'] = 'admin-send-push-notification';
-            $msg_arr['body']  = 'admin-send-push-notification-for-batch-subcription';
-            $paramArr['type']    = 'batch';
-            $paramArr['batch_id'] = $batch->batch_id;
+            //$androidUserArr[0]['device_token']   = $userDeviceToken;
+            $androidUserArr[0]['device_token']   = 'dF2m-Idmin-send-push-notificati4C9E6S590l5oy_-w:APA91bE2FjXrWp_YUu2EgN-0FzIVQPBwNTuN3kR69vs7lv54apNxc9eiubkyPHQLp0xvnJTqz7lQlA6ZYPeHZd-ECm7T8jzqvka9IJPVITWq2wmbkP--Y5AxviiBu9AXdP7WSaAe8-IF';
+            $msg_arr['title'] = 'Batch Subscription Reminder';
+            // $msg_arr['body']  = $msg;
+            $msg_arr['body']  = 'Batch reminder';
+            $paramArr['type'] = 'Renewal Reminder';
+            $paramArr['product_type_id'] = $batch->batch_id;
             $push_response                          =  $this->getPushNotification($androidUserArr, $msg_arr, $paramArr);
-            // $userDeviceToken = StudentDeviceToken::where('student_id', 1)->pluck('device_type')->first();
-            // // dd($userDeviceToken);
-            // $androidUserArr[0]['user_id']        = 1;
-            // $androidUserArr[0]['device_token']   = '477b3479-f847-4313-ad21-a72d7622e559';
-            // $msg_arr['title'] = 'admin-send-push-notification';
-            // $msg_arr['body']  = 'admin-send-push-notification-for-batch-subcription';
-            // $paramArr['type']    = 'batch';
-            // $paramArr['batch_id'] = 2;
+            //         }
+            //     }
             dd($push_response);
         }
     }
@@ -83,7 +83,7 @@ class SubscriptionReminderCronController extends Controller
 
         if ($deviceTokenArr) {
             foreach ($deviceTokenArr as $key => $deviceToken) {
-               // dd($deviceToken);
+                // dd($deviceToken);
                 $registrationIds = $deviceToken['device_token'];
 
                 $postdata['Notification_text'] =  $msg_arr['title'];
