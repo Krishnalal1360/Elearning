@@ -100,7 +100,6 @@ class TransactionController extends Controller
             $combine['paid_amount'] = $input['paid_amount'];
             $combine['transaction_id'] = $input['transaction_id'];
             $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
-            $combine['expiry_date'] = $expDate;
             $combine['product_type'] = $input['product_type'];
             if (isset($input['batch_id'])) {
                 $batch = Batch::where('id',$input['batch_id'])->where('is_active', 1)->where('validity_status', 1)->first();
@@ -110,15 +109,18 @@ class TransactionController extends Controller
                 }else{
                     $combine['category_id'] = 0;
                 } 
+                $combine['expiry_date'] = $expDate;
             }
             if (isset($input['test_series_id'])) {
                 $testDetails = TestSeries::where('id',$input['test_series_id'])->where('is_active', 1)->where('validity_status', 1)->first();
                 $combine['test_series_id'] = $input['test_series_id'];
                 if($testDetails){
                     $combine['category_id'] = $testDetails->category_id;
+                    $combine['expiry_date'] = $testDetails->validity;
                 }else{
                     $combine['category_id'] = 0;
                 }  
+                
             }         
             
             $combine['subscription_type'] = $input['subscription_type'];
