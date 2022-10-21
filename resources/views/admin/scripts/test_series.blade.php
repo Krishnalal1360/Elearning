@@ -191,7 +191,7 @@ $(document).ready(function(){
             $('.subject_name1').css('border', '1px solid #f00'); 
             $('.subject_name').html('please select subject name');
         }
-        if($('.price1').val() < $('.discount_price1').val()) {
+        if(parseFloat($('.price1').val()) < parseFloat($('.discount_price1').val())) {
             err = 1;
             $('.discount_price1').css('border','1px solid #f00');
             $('.discount_price').html('discount price must be less then price');
@@ -253,7 +253,7 @@ $(document).ready(function(){
             $('.subject_name1').css('border', '1px solid #f00'); 
             $('.subject_name').html('please select subject name');
         }  
-        if($('.price1').val() < $('.discount_price1').val()) {
+        if(parseFloat($('.price1').val()) < parseFloat($('.discount_price1').val())) {
             err = 1;
             $('.discount_price1').css('border','1px solid #f00');
             $('.discount_price').html('discount price must be less then price');
