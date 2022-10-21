@@ -69,30 +69,33 @@ class TransactionController extends Controller
             $subscription_type = $input['subscription_type'];
             $date = 0;
             if ($input['paid_type'] == 1) {
-                switch ($subscription_type) {
-                    case 1:
-                        $date = 1;
-                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
-                        $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
-                        break;
-                    case 2:
-                        $date = 6;
-                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
-                        $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
-                        break;
-                    case 3:
-                        $date = 12;
-                        $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
-                        $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
-                        break;
-                    default:
-                        $expDate = 0;
-                        break;
+                if($subscription_type !=0){
+                    switch ($subscription_type) {
+                        case 1:
+                            $date = 1;
+                            $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
+                            $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
+                            break;
+                        case 2:
+                            $date = 6;
+                            $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
+                            $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
+                            break;
+                        case 3:
+                            $date = 12;
+                            $calculateDte = strtotime("+$date months", strtotime(date('Y-m-d h:i:s')));
+                            $expDate = date('Y-m-d', strtotime("-1days", $calculateDte));
+                            break;
+                        default:
+                            $expDate = 0;
+                            break;
+                    }
+                }else{
+                    $expDate=0; 
                 }
             }
             //dd(date('Y-m-d h:i:s'));
             $combine['student_id'] = Auth::user()->id;
-            $combine['category_id'] = Auth::user()->category_id;
             $combine['paid_type'] = $input['paid_type'];
             $combine['paid_amount'] = $input['paid_amount'];
             $combine['transaction_id'] = $input['transaction_id'];
@@ -100,16 +103,29 @@ class TransactionController extends Controller
             $combine['expiry_date'] = $expDate;
             $combine['product_type'] = $input['product_type'];
             if (isset($input['batch_id'])) {
+                $batch = Batch::where('id',$input['batch_id'])->where('is_active', 1)->where('validity_status', 1)->first();
                 $combine['batch_id'] = $input['batch_id'];
+                if($batch){
+                    $combine['category_id'] = $batch->cat_id;
+                }else{
+                    $combine['category_id'] = 0;
+                } 
             }
             if (isset($input['test_series_id'])) {
+                $testDetails = TestSeries::where('id',$input['test_series_id'])->where('is_active', 1)->where('validity_status', 1)->first();
                 $combine['test_series_id'] = $input['test_series_id'];
-            }
-            $combine['is_validity'] = 1;
-            //dd($combine['is_validity']);
+                if($testDetails){
+                    $combine['category_id'] = $testDetails->category_id;
+                }else{
+                    $combine['category_id'] = 0;
+                }  
+            }         
+            
             $combine['subscription_type'] = $input['subscription_type'];
             $combine['subscription_mode'] = $input['subscription_mode'];
+            $combine['is_validity'] = 1;
             $create = Transaction::create($combine);
+            //dd($create->is_validity);
             $batch = Batch::where('id', $create->batch_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $testDetails = TestSeries::where('id', $create->test_series_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $notification['user_id'] = Auth::user()->id;
@@ -165,16 +181,27 @@ class TransactionController extends Controller
             $combine = [];
             $input = $request->all();
             $combine['student_id'] = Auth::user()->id;
-            $combine['category_id'] = Auth::user()->category_id;
             $combine['paid_type'] = $input['paid_type'];
             $combine['transaction_id'] = Str::random(10);
             $combine['paid_date'] =  date('Y-m-d', strtotime(date('Y-m-d h:i:s')));
             $combine['product_type'] = $input['product_type'];
             if (isset($input['batch_id'])) {
+                $batch = Batch::where('id',$input['batch_id'])->where('is_active', 1)->where('validity_status', 1)->first();
                 $combine['batch_id'] = $input['batch_id'];
+                if($batch){
+                    $combine['category_id'] = $batch->cat_id;
+                }else{
+                    $combine['category_id'] = 0;
+                } 
             }
             if (isset($input['test_series_id'])) {
+                $testDetails = TestSeries::where('id',$input['test_series_id'])->where('is_active', 1)->where('validity_status', 1)->first();
                 $combine['test_series_id'] = $input['test_series_id'];
+                if($testDetails){
+                    $combine['category_id'] = $testDetails->category_id;
+                }else{
+                    $combine['category_id'] = 0;
+                }           
             }
             $combine['is_validity'] = 1;
             $create = Transaction::create($combine);
