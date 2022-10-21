@@ -45,7 +45,11 @@ class SubscriptionReminderCronController extends Controller
                 $diff_in_days = $to->diffInDays($from);
                 $notification['user_id'] = $batch->student_id;
                 $notification['type'] = 3;
-                $notification['product_type_id'] = $batch->batch_id;
+                if($batch->product_type == 1) {
+                    $notification['product_type_id'] = $batch->batch_id;    
+                } else {
+                    $notification['product_type_id'] = $batch->test_series_id;
+                }
                 $notification['product_type'] = $batch->product_type;
                 if ($diff_in_days == 0) {
                     $msg = 'your subcription expire today';
@@ -62,11 +66,15 @@ class SubscriptionReminderCronController extends Controller
                     $androidUserArr[0]['user_id']        = $batch->student_id;
                     $androidUserArr[0]['device_token']   = $userDeviceToken;
                     //  $androidUserArr[0]['device_token'] = 'dTfs4kQNTXm-HLxqt_gLD3:APA91bHUfzN6zFLqNDuivbHQ84TqEAqJsPmeNqdEOR4xG8jmL9Gvx4dO0uEKBwhERnwW8m8WXq_t1lNYGlcD8cQm6lUp3Ft3xZNKlxZ9IU7XdlY41VqIyivwzaUhPAgnJwXSO1I69iNk';
-                    $msg_arr['title'] = 'Batch Subscription Reminder';
+                    if($batch->product_type == 1) {
+                        $msg_arr['title'] = 'Batch Subscription Reminder';
+                        $paramArr['product_type_id'] = $batch->batch_id;
+                    } else {
+                        $msg_arr['title'] = 'Test Series Subscription Reminder';
+                        $paramArr['product_type_id'] = $batch->test_series_id;
+                    }
                     $msg_arr['body']  = $msg;
-                    // $msg_arr['body']  = 'Batch reminder';
                     $paramArr['type'] = 'Renewal Reminder';
-                    $paramArr['product_type_id'] = $batch->batch_id;
                     $push_response  =  $this->getPushNotification($androidUserArr, $msg_arr, $paramArr);
                 }
             }
