@@ -144,16 +144,16 @@ class TestSeriesController extends Controller
                         $img = '<img src="'.asset('admin/images/no-image.png').'" height=40px weight=40px>';
                     }
                     $transaction = $this->transactionModel->where('test_series_id', $output->id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.test_series.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.test_series.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                                 '<a href="javascript:void(0)" class="test_series_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
                                 '<a href="javascript:void(0)" class="test_series_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.test_series.test.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.test_series.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                            '<a href="'.route('admin.test_series.test.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.test_series.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                    //         '<a href="'.route('admin.test_series.test.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-book" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "test_series_name"=>$output->test_series_name,
                         "name"=>$output->name,
@@ -317,9 +317,9 @@ class TestSeriesController extends Controller
                             $update_arr['test_series_discount_price'] = $discount_price;
                         }
                         $transaction = $this->transactionModel->where('test_series_id', $edit_id)->where('is_validity', 1)->count();
-                        if($transaction > 0) {
-                            $response = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Update This', 'result' => []);
-                        } else {
+                        // if($transaction > 0) {
+                        //     $response = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Update This', 'result' => []);
+                        // } else {
                             $filename = '';
                             if($req->file('test_series_image')) {
                                 if($req->file('test_series_image')->isValid()){
@@ -371,7 +371,7 @@ class TestSeriesController extends Controller
                             } else {
                                 $response = array('status' => 201, 'message' => 'no test series updated', 'result' => []);
                             }
-                        }
+                        // }
                     } else {
                         $response = array('status' => 201, 'message' => 'no test series found', 'result' => []);
                     }
@@ -415,9 +415,9 @@ class TestSeriesController extends Controller
         $test_series = $this->model->where('id', $id)->first();
         if($test_series != null) {
             $transaction = $this->transactionModel->where('test_series_id', $id)->where('is_validity', 1)->count();
-            if($transaction > 0) {
-                $res = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Change The Status', 'result' => []);
-            } else {
+            // if($transaction > 0) {
+            //     $res = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Change The Status', 'result' => []);
+            // } else {
                 if($test_series->is_active == 0) {
                     $update_arr = [
                         'is_active' => 1,                    
@@ -433,7 +433,7 @@ class TestSeriesController extends Controller
                 } else {
                     $res = array('status' => 201, 'message' => 'Test Series Status Not Change Successfully', 'result' => []);
                 }
-            }
+            // }
         } else {
             return redirect()->route('admin.test_series.list');
         }
@@ -453,9 +453,9 @@ class TestSeriesController extends Controller
                 $res = array('status' => 201, 'message' => 'test series not found', 'result' => []);
             } else {
                 $transaction = $this->transactionModel->where('test_series_id', $id)->where('is_validity', 1)->count();
-                if($transaction > 0) {
-                    $res = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Delete This', 'result' => []);
-                } else {
+                // if($transaction > 0) {
+                //     $res = array('status' => 201, 'message' => 'Test Series Attached With Student, You Cannot Delete This', 'result' => []);
+                // } else {
                     $delete = $this->model->where('id', $id)->delete();
                     if($delete) {
                         $this->testModel->where('test_series_id', $id)->delete();
@@ -465,7 +465,7 @@ class TestSeriesController extends Controller
                     } else {
                         $res = array('status' => 201, 'message' => 'Test Series Delete Not Successfully', 'result' => []);
                     }
-                }
+                // }
             }
         }else{
             return redirect()->route('admin.test_series.list');

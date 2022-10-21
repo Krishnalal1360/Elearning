@@ -92,13 +92,13 @@ class QuestionController extends Controller
             if($outputs) {
                 foreach($outputs as $output) {
                     $transaction = $this->transactionModel->where('test_series_id', $output->test_series_id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.test_series.test.question.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                                 '<a href="javascript:void(0)" class="question_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "questions"=>strip_tags($output->questions),
                         "action"=>$action.'</div>
@@ -225,9 +225,9 @@ class QuestionController extends Controller
                             'questions' => $question,                   
                         ];
                         $transaction = $this->transactionModel->where('test_series_id', $test_series_id)->where('is_validity', 1)->count();
-                        if($transaction > 0) {
-                            $response = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Update This', 'result' => []);
-                        } else {
+                        // if($transaction > 0) {
+                        //     $response = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Update This', 'result' => []);
+                        // } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $upd_arr = [
@@ -242,7 +242,7 @@ class QuestionController extends Controller
                             } else {
                                 $response = array('status' => 201, 'message' => 'no question updated', 'result' => []);
                             }
-                        }
+                        // }
                     } else {
                         $response = array('status' => 201, 'message' => 'no question found', 'result' => []);
                     }
@@ -287,10 +287,10 @@ class QuestionController extends Controller
             if(count($question_id) == 0) {
                 $res = array('status' => 201, 'message' => 'test not found', 'result' => []);
             } else {
-                $transaction = $this->transactionModel->where('test_series_id', $question_id[0]->test_series_id)->where('is_validity', 1)->count();
-                if($transaction > 0) {
-                    $res = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Delete This', 'result' => []);
-                } else {
+                // $transaction = $this->transactionModel->where('test_series_id', $question_id[0]->test_series_id)->where('is_validity', 1)->count();
+                // if($transaction > 0) {
+                //     $res = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Delete This', 'result' => []);
+                // } else {
                     $delete = $this->model->where('id', $editid)->delete();
                     if($delete) {
                         $this->answerModel->where('question_id', $editid)->delete();
@@ -307,7 +307,7 @@ class QuestionController extends Controller
                     } else {
                         $res = array('status' => 201, 'message' => 'Question Delete Not Successfully', 'result' => []);
                     }
-                }
+                // }
             }
         }else{
             return redirect()->back();
