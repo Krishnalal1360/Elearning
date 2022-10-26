@@ -14,7 +14,7 @@ class Question extends Model
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
     protected $fillable = [
-        'test_series_id', 'test_id', 'questions'
+        'test_series_id', 'test_id', 'questions', 'ckeditor_image'
     ];
     /**
      * Get the answer associated with the question.

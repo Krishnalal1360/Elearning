@@ -69,6 +69,7 @@
 
                   <input type="hidden" name="edit_id" value="{{$question->id}}">
                   <input type="hidden" name="ans_id" value="{{$question->getAnswer->id}}">
+                  <input type="hidden" name="ckeditor_image_edit" class="ckeditor_image_edit" value="{{$question->ckeditor_image}}">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger question_edit_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="submit" class="btn btn-primary btn-streach font-book mt-6 fs-14 edit_question">Update</button>
