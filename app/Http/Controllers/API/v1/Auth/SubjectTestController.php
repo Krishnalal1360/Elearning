@@ -169,6 +169,7 @@ class SubjectTestController extends Controller
                     $combine[$key]['total_questions']  = $tests->no_of_questions ?? '';
                     $combine[$key]['question_id']  = $question->id ?? 0;
                     $combine[$key]['questions']  = html_entity_decode($question->questions) ?? '';
+                    $combine[$key]['ckeditor_image']  = $question->ckeditor_image ?? '';
                   //  $combine[$key]['questions']  = strip_tags($question->questions) ?? '';
                     $combine[$key]['ansoption']['option1']  = $question->getAnswer->option1;
                     $combine[$key]['ansoption']['option2']  = $question->getAnswer->option2;

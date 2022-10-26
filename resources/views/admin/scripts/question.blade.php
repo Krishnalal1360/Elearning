@@ -132,6 +132,8 @@
                                     resolve({
                                         default: data.url,
                                     });
+                                    $('.ckeditor_image').val(data.url);
+                                    $('.ckeditor_image_edit').val(data.url);
                                 },
                                 error: function(data) {
                                     console.log(data)

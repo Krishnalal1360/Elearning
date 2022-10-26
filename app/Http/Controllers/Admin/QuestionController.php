@@ -184,7 +184,8 @@ class QuestionController extends Controller
                     $insert_arr = [
                         'test_series_id' => $test_series_id,
                         'test_id' => $test_id,
-                        'questions' => $question,                         
+                        'questions' => $question,
+                        'ckeditor_image' => $req->ckeditor_image
                     ];
                     
                     $insert = $this->model->create($insert_arr);  
@@ -222,7 +223,8 @@ class QuestionController extends Controller
                         $update_arr = [
                             'test_series_id' => $test_series_id,
                             'test_id' => $test_id,
-                            'questions' => $question,                   
+                            'questions' => $question,
+                            'ckeditor_image' => $req->ckeditor_image_edit                   
                         ];
                         $transaction = $this->transactionModel->where('test_series_id', $test_series_id)->where('is_validity', 1)->count();
                         // if($transaction > 0) {

@@ -65,6 +65,7 @@
                     <p class="text-danger correct_option" style="font-style: italic; font-size: small;"></p>
                     <input type="hidden" name="test_id" value="{{$test_id}}">
                     <input type="hidden" name="test_series_id" value="{{$test_series_id}}">
+                    <input type="hidden" name="ckeditor_image" class="ckeditor_image">
                   </div>
 
                   <input type="hidden" name="edit_id" value="0">
