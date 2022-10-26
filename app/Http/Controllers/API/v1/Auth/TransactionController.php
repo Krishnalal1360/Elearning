@@ -106,9 +106,7 @@ class TransactionController extends Controller
                 $combine['batch_id'] = $input['batch_id'];
                 if($batch){
                     $combine['category_id'] = $batch->cat_id;
-                }else{
-                    $combine['category_id'] = 0;
-                } 
+                }
                 $combine['expiry_date'] = $expDate;
             }
             if (isset($input['test_series_id'])) {
@@ -117,9 +115,7 @@ class TransactionController extends Controller
                 if($testDetails){
                     $combine['category_id'] = $testDetails->category_id;
                     $combine['expiry_date'] = $testDetails->validity;
-                }else{
-                    $combine['category_id'] = 0;
-                }  
+                }
                 
             }         
             
@@ -192,18 +188,14 @@ class TransactionController extends Controller
                 $combine['batch_id'] = $input['batch_id'];
                 if($batch){
                     $combine['category_id'] = $batch->cat_id;
-                }else{
-                    $combine['category_id'] = 0;
-                } 
+                }
             }
             if (isset($input['test_series_id'])) {
                 $testDetails = TestSeries::where('id',$input['test_series_id'])->where('is_active', 1)->where('validity_status', 1)->first();
                 $combine['test_series_id'] = $input['test_series_id'];
                 if($testDetails){
                     $combine['category_id'] = $testDetails->category_id;
-                }else{
-                    $combine['category_id'] = 0;
-                }           
+                }        
             }
             $combine['is_validity'] = 1;
             $create = Transaction::create($combine);

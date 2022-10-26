@@ -86,18 +86,19 @@ class SubscriptionReminderCronController extends Controller
 
         if ($deviceTokenArr) {
             foreach ($deviceTokenArr as $key => $deviceToken) {
-                // dd($deviceToken);
+                 //dd($deviceToken);
                 $registrationIds = $deviceToken['device_token'];
 
-                $postdata['Notification_text'] =  $msg_arr['title'];
-                $postdata['notification_detail_content'] =  $msg_arr['body'];
+                $postdata['title'] =  $msg_arr['title'];
+              //  $postdata['notification_detail_content'] =  $msg_arr['body'];
                 $postdata['body']  = $msg_arr['body'];
                 $postdata['tag']  = $paramArr['type'];
                 $postdata['name']  = 'elaerning';
                 $postdata['image']  = 'elaerning';
                 $fields = array(
                     'to'  => $registrationIds,
-                    'data'          => $postdata,
+                    'notification' => $postdata,
+                   // 'data'          => $postdata,
                     'android' => array('priority' => 'high'),
 
                 );
