@@ -169,6 +169,7 @@ class QuestionController extends Controller
     public function saveUpdate(Request $req)
     {
         if ($req->post()) {
+            // dd($req->file('question_image'));
             $test_id = base64_decode($req->test_id);
             $test_series_id = $req->test_series_id;
             $question = $req->question;
@@ -185,8 +186,36 @@ class QuestionController extends Controller
                         'test_series_id' => $test_series_id,
                         'test_id' => $test_id,
                         'questions' => $question,
-                        'ckeditor_image' => $req->ckeditor_image
+                        // 'ckeditor_image' => $req->ckeditor_image
                     ];
+
+                    // Normal Image Upload Start
+                    $filename = '';
+                    if($req->file('question_image')) {
+                        if($req->file('question_image')->isValid()){
+                            $file = $req->file('question_image');
+                            if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                // $image_info = getimagesize($file);
+                                // if($image_info){
+                                //     if($image_info[0] >= 250 && $image_info[1] >= 250){
+                                        $filename = time().'.'.$file->getClientOriginalExtension();
+                                        $path = 'ckeditor_image';
+                                        $destination = public_path('admin/question/ckeditor_image');
+                                        $upload_location = $path.'/'.$filename;
+                                        $img = Image::make($file->getRealPath());
+                                        // $img->fit(250, 250, function ($constraint) {
+                                        //     $constraint->aspectRatio();
+                                        // })->save($destination.'/'.$filename);
+                                        $img->save($destination.'/'.$filename);
+                                //     }
+                                // }
+                            }
+                        }
+                    }
+                    if($filename){
+                        $insert_arr['ckeditor_image'] = $filename;
+                    }
+                    //Normal Image Upload End
                     
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
@@ -224,8 +253,25 @@ class QuestionController extends Controller
                             'test_series_id' => $test_series_id,
                             'test_id' => $test_id,
                             'questions' => $question,
-                            'ckeditor_image' => $req->ckeditor_image_edit                   
+                            // 'ckeditor_image' => $req->ckeditor_image_edit                   
                         ];
+                        $filename = '';
+                        if($req->file('question_image')) {
+                            if($req->file('question_image')->isValid()){
+                                $file = $req->file('question_image');
+                                if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                            @unlink(public_path('admin/question/ckeditor_image/' . $test->ckeditor_image));
+
+                                            $filename = time().'.'.$file->getClientOriginalExtension();
+                                            $path = 'ckeditor_image';
+                                            $destination = public_path('admin/question/ckeditor_image');
+                                            $upload_location = $path.'/'.$filename;
+                                            $img = Image::make($file->getRealPath());
+                                            $img->save($destination.'/'.$filename);                                      
+                                }
+                            }
+                            $update_arr['ckeditor_image'] = $filename;
+                        }
                         $transaction = $this->transactionModel->where('test_series_id', $test_series_id)->where('is_validity', 1)->count();
                         // if($transaction > 0) {
                         //     $response = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Update This', 'result' => []);

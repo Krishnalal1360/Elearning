@@ -340,8 +340,8 @@ class TestSeriesController extends Controller
                                        
                                     }
                                 }
+                                $update_arr['test_series_image'] = $filename;
                             }  
-                            $update_arr['test_series_image'] = $filename; 
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $insert_arr_type = [];
