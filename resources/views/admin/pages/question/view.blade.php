@@ -37,9 +37,16 @@
             <div class="row">
               <div class="col-lg-6 ">
                 <ul class="details-list">
+                  @if($question->questions != NULL)
+                  <li>
+                    <label>Image:</label>
+                    <img src="{{asset('admin/question/ckeditor_image')}}/{{$question->ckeditor_image}}" height=100px weight=100px>
+                  </li>
+                  @endif
                   <li>
                     <label>Question:</label>
-                    <span class="ckeditorhtml">{!! html_entity_decode($question->questions) !!}</span>
+                    <!-- <span class="ckeditorhtml">{!! html_entity_decode($question->questions) !!}</span> -->
+                    <span>{{$question->questions}}</span>
                   </li>
                   <li>
                     <label>Option 1:</label>
