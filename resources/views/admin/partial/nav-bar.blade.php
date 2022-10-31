@@ -26,9 +26,9 @@
 						<i class="fa fa-caret-down"></i>
 					</a>
 					<div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow ">
-						<!-- <a class="dropdown-item" href="{{ route('admin.profile') }}">
+						<a class="dropdown-item" href="{{ route('admin.profile') }}">
 							<i class="fa fa-user" aria-hidden="true"></i> Profile
-						</a> -->
+						</a>
 						<a class="dropdown-item" href="{{ route('admin.changePassword') }}">
 							<i class="fa fa-key" aria-hidden="true"></i> Change Password
 						</a>

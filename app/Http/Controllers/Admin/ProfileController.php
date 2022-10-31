@@ -38,7 +38,68 @@ class ProfileController extends Controller
         $this->model = new User;
     }
 
+    /**
+     * ProfileController profile page method.
+     *
+     */
+    public function profile()
+    {
+        $user = $this->model->where('id', Auth::guard('admin')->user()->id)->first();
+        return view('admin.pages.profile.edit')
+                    ->withUser($user);
+    }
+    /**
+     * ProfileController profile update method.
+     *
+     */
+    public function update_profile(Request $req)
+    {
+        if ($req->post()) {
+            $name = $req->name;
+            $update_arr = [
+                'name' => $name
+            ];
+            
 
+            $filename = '';
+            if($req->file('avatar')){
+                if($req->file('avatar')->isValid()){
+                    $file = $req->file('avatar');
+                    if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                        // $image_info = getimagesize($file);
+                        // if($image_info){
+                        //     if($image_info[0] >= 250 && $image_info[1] >= 250){
+                                $filename = time().'.'.$file->getClientOriginalExtension();
+                                $path = 'avaters';
+                                $destination = public_path('admin/images/avaters');
+                                $upload_location = $path.'/'.$filename;
+                                $img = Image::make($file->getRealPath());
+                                $img->fit(250, 250, function ($constraint) {
+                                    $constraint->aspectRatio();
+                                })->save($destination.'/'.$filename);
+                        //     }
+                        // }
+                    }
+                }
+            }
+            if($filename){
+                $update_arr['avater'] = $filename;
+            }
+
+            $update = $this->model->where('id', Auth::guard('admin')->user()->id)->update($update_arr);
+
+            if($update){
+                $response = array('status' => 200, 'message' => 'User Profile Update Successfully', 'result' => []);
+            }else{
+                $response = array('status' => 201, 'message' => 'user profile not updated', 'result' => []);
+            }
+        }else{
+            $response = array('status' => 201, 'message' => 'something is wrong', 'result' => []);
+        }
+
+        return response()->json($response);
+        die;
+    }
     /**
      * ProfileController password change method.
      *

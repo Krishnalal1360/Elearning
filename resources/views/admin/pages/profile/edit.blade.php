@@ -1,6 +1,3 @@
-<?php
-  use App\Models\BranchUser;
-?>
 @extends('admin.layout.master')
 
 @section('content')
@@ -19,54 +16,27 @@
               <div class="card-body">
                 <div class="row">
 
-                  @if(Auth::guard('admin')->user()->role == 2)
+                  
                   <div class="form-group col-lg-4">
-                  @else
-                  <div class="form-group col-lg-6">
-                  @endif
                     <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
                     <input type="text" name="name" class="form-control form_input" placeholder="Name" value="{{$user->name}}" />
+                    <p class="text-danger name" style="font-style: italic; font-size: small; text-align: center;"></p>
                   </div>
 
-                  @if(Auth::guard('admin')->user()->role == 2)
                   <div class="form-group col-lg-4">
-                  @else
-                  <div class="form-group col-lg-6">
-                  @endif
                     <label for="username" class="form-label">Username</label>
-                    <input type="text" class="form-control form_input" placeholder="Username" value="{{$user->username}}" disabled style="background-color : #d1d1d1;" />
+                    <input type="text" class="form-control form_input" placeholder="Username" value="{{$user->username}}" disabled style="background-color : #d1d1d1;"/>
+                    <p class="text-danger username" style="font-style: italic; font-size: small; text-align: center;"></p>
                   </div>
 
-                  @if(Auth::guard('admin')->user()->role == 2)
                   <div class="form-group col-lg-4">
-                  @else
-                  <div class="form-group col-lg-6">
-                  @endif
                     <label for="email" class="form-label">Email </label>
                     <input type="text" class="form-control form_input" id="email" placeholder="Email" value="{{$user->email}}" disabled style="background-color : #d1d1d1;" />
+                    <p class="text-danger email" style="font-style: italic; font-size: small; text-align: center;"></p>
                   </div>
 
-                  @if(Auth::guard('admin')->user()->role == 2)
-                  <?php
-                    $branch_id = BranchUser::where('user_id', Auth::guard('admin')->user()->id)->first()->branch_id;
-                  ?>
-                  <div class="form-group col-lg-6">
-                    <label for="branch" class="form-label">Branch<span class="text-danger">*</span></label>
-                    <select name="branch" class="js-ExamType form-control form_input">
-                      @if($branch)
-                        @foreach($branch as $branch)
-                          <option value="{{$branch->id}}" @if($branch->id == $branch_id){{'selected'}}@endif>{{$branch->branch_name}}</option>
-                        @endforeach
-                      @endif
-                    </select>
-                  </div>
-                  @endif
-
-                  <div class="form-group col-lg-6">
-                    <label for="address" class="form-label">Address </label>
-                    <input type="text" name="address" class="form-control" placeholder="Address" value="{{$user->address}}" />
-                  </div>
-                  <div class="col-lg-6">
+                  
+                  <div class="col-lg-12">
                     <div class="row">
                       <div class="col-lg-6">
                         <div class="package-image">
@@ -99,6 +69,7 @@
                             </div>
                           </div>
                         </div>
+                        <p class="text-danger avatar1" style="font-style: italic; font-size: small; text-align: center;"></p>
                       </div>
                     </div>
 
