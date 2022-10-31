@@ -37,7 +37,7 @@
             <div class="row">
               <div class="col-lg-6 ">
                 <ul class="details-list">
-                  @if($question->questions != NULL)
+                  @if($question->ckeditor_image != NULL)
                   <li>
                     <label>Image:</label>
                     <img src="{{asset('admin/question/ckeditor_image')}}/{{$question->ckeditor_image}}" height=100px weight=100px>

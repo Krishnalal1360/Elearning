@@ -48,7 +48,7 @@
 				<span class="side-menu__label">Dashboard</span>
 			</a>
 		</li>
-
+		@if(Auth::guard('admin')->user()->role_id == 1)
 		<li class="slide {{$banner}}">
 			<a class="side-menu__item" href="{{route('admin.banners.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/banner.svg')}}" alt="transaction management">
@@ -62,6 +62,7 @@
 				<span class="side-menu__label">Manage Category </span>
 			</a>
 		</li>
+		@endif
 		
 		<li class="slide {{$batch}}">
 			<a class="side-menu__item" href="{{route('admin.batch.list')}}">
