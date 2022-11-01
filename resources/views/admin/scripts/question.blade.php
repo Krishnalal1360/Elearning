@@ -132,6 +132,8 @@
                                     resolve({
                                         default: data.url,
                                     });
+                                    $('.ckeditor_image').val(data.url);
+                                    $('.ckeditor_image_edit').val(data.url);
                                 },
                                 error: function(data) {
                                     console.log(data)
@@ -168,12 +170,12 @@
                         .replace('_', ' ').replace('[]', ' ') + ' is required');
                 }
             });
-            if (editor.getData() == '') {
-                console.log(editor.getData())
-                err = 1;
-                $('.question1').css('border', '1px solid #f00');   
-                $('.question').html('question is required');  
-            } 
+            // if (editor.getData() == '') {
+            //     console.log(editor.getData())
+            //     err = 1;
+            //     $('.question1').css('border', '1px solid #f00');   
+            //     $('.question').html('question is required');  
+            // } 
             if($.trim($('.option1').val()) == '') {
                 err = 1;
                 $('.option1').css('border', '1px solid #f00'); 
@@ -200,7 +202,7 @@
             // }
             // console.log(editor.getData(), 'h')
             var formData = new FormData($('#question_add_frm')[0]);
-            formData.append("question", editor.getData());
+            // formData.append("question", editor.getData()); // comment ck editor
             // formData.append("question", ques.getData());    
             if (err == 0) {
                 $.ajax({
@@ -256,11 +258,11 @@
                         .replace('_', ' ').replace('[]', ' ') + ' is required');
                 }
             });
-            if(editor.getData() == '') {
-                err = 1;
-                $('.question1').css('border', '1px solid #f00');   
-                $('.question').html('question is required');  
-            } 
+            // if(editor.getData() == '') {
+            //     err = 1;
+            //     $('.question1').css('border', '1px solid #f00');   
+            //     $('.question').html('question is required');  
+            // } 
             if($.trim($('.option1').val()) == '') {
                 err = 1;
                 $('.option1').css('border', '1px solid #f00'); 
@@ -282,7 +284,7 @@
                 $('.option_4').html('option 4 is required');
             }
             var formData = new FormData($('#question_edit_frm')[0]);
-            formData.append("question", editor.getData());
+            // formData.append("question", editor.getData()); // comment ck editor
             //formData.append("question", ques.getData());
             if (err == 0) {
                 $.ajax({
@@ -372,5 +374,33 @@
                 }
             })
         })
+        //===========================Question Image Upload==============================//
+        $('body').on('change', '#logo_upload', function () {
+            $('.question_image').html('');
+            var reader = new FileReader();
+            reader.readAsDataURL(this.files[0]); 
+            var that = $(this);
+            reader.onload = function(e) {
+                img = new Image();
+                img.src = e.target.result;
+                img.onload = function () {
+                    var height = this.height;
+                    var width = this.width;
+                    var imgData = e.target.result;
+                    var decode = imgData.split(';');
+                    var decodeAgain = decode[0].split('/').pop();
+                    if(decodeAgain == 'jpeg' || decodeAgain == 'png' || decodeAgain == 'jpg' ) {
+                        if(width >= 250 && height >= 250) {
+                            $('#logo_upload').parent().children().attr('src',e.target.result);
+                        } else{
+                            $('.question_image').html('** Recomended image size 250px X 250px');
+                            that.val('');
+                        }
+                    } else {
+                        $('.question_image').html('** Image should be "Jpeg, Png, Jpg"');
+                    }
+                };  
+            }
+        });
     })
 </script>
