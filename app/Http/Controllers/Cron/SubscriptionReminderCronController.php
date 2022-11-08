@@ -62,7 +62,7 @@ class SubscriptionReminderCronController extends Controller
 
                 $noti = Notification::create($notification);
                 if ($noti) {
-                    $userDeviceToken = StudentDeviceToken::where('student_id', $batch->student_id)->pluck('device_type')->first();
+                    $userDeviceToken = StudentDeviceToken::where('student_id', $batch->student_id)->pluck('device_token')->first();
                     $androidUserArr[0]['user_id']        = $batch->student_id;
                     $androidUserArr[0]['device_token']   = $userDeviceToken;
                     //  $androidUserArr[0]['device_token'] = 'dTfs4kQNTXm-HLxqt_gLD3:APA91bHUfzN6zFLqNDuivbHQ84TqEAqJsPmeNqdEOR4xG8jmL9Gvx4dO0uEKBwhERnwW8m8WXq_t1lNYGlcD8cQm6lUp3Ft3xZNKlxZ9IU7XdlY41VqIyivwzaUhPAgnJwXSO1I69iNk';
