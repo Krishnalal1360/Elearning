@@ -18,7 +18,7 @@
                   <div class="form-group col-lg-4">
                     <label for="employeeName" class="form-label">Category Name <span class="text-danger">*</span></label>
                     <select name="category_name" class="js-ExamType form-control form_input category_name1">
-                      <!-- <option value="">Select Batch</option> -->
+                       <option value="">Select Category</option>
                       @foreach($categorys as $val)
                         <option value="{{$val->id}}">{{$val->name}}</option>
                       @endforeach

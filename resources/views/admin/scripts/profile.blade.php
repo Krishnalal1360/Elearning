@@ -97,6 +97,69 @@ $(document).ready(function(){
             that.attr('disabled', false);
         }
     })
+
+    $('body').on('click', '.profile_update', function(e) {
+        e.preventDefault();
+        $('.ajs-error').click();
+        var err = 0;
+        var that = $(this);
+        $('.form_input').css('border', '1px solid #e8ebf3'); 
+        $('.form-control').css('border', '1px solid #e8ebf3');   
+        $(".form_input").each(function (item) {
+            //alert($(this).attr('name'));
+            if($(this).val()==''){
+                err = 1;
+                $(this).css('border', '1px solid #f00');
+                $('.'+$(this).attr('name')).html($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');   
+                // alertify.error($(this).attr('name').replace('_',' ').replace('_',' ').replace('[]',' ')+' is required');
+                                
+            }  
+        }); 
+
+
+        if(err == 0){
+            that.attr('disabled', true);
+            $.ajax({
+                data : new FormData($('#profile_frm')[0]),
+                url: update_profile,
+                type: "POST",
+                headers: {
+                    'X-CSRF-TOKEN': csrf_token,
+                    '_token' : csrf_token
+                }, 
+                contentType: false,
+                processData: false,    
+                dataType: 'JSON',
+                success:function (data) {
+                    if (data.status == 200){
+                        // Swal.fire(data.message);
+                        Swal.fire({
+                        title: data.message,
+                        confirmButtonColor: '#3085d6',
+                        confirmButtonText: 'Ok'
+                        }).then((result) => {
+                            if (result.value) {
+                                window.location.href= profile;
+                            }
+                        })
+                    } else {
+                        // alertify.error(data.message);
+                        $('.from_error').html(data.message);
+                        that.attr('disabled', false);
+                    }
+                }, error:function (data) { 
+                    // alertify.error(data.message);
+                    $('.from_error').html(data.message);                       
+                    that.attr('disabled', false);           
+                }
+            })
+            
+        } else {
+            // alertify.error(data.message);
+            $('.from_error').html(data.message);
+            that.attr('disabled', false);
+        }
+    })
   
     $('body').on('keypress', '#opass, #cpass, #pass', function(e) {
         if (e.which == 32){

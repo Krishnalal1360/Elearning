@@ -99,6 +99,9 @@ if (in_array($version, ['v1'])) {
             Route::prefix('contact')->group(function () {
                 Route::get('list', 'ContactController@list');
             }); 
+            Route::prefix('helpcenter')->group(function () {
+                Route::post('submit', 'ContactController@helpCenterSubmit');
+            });
         });
     });
 }

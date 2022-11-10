@@ -117,12 +117,12 @@ class BatchController extends Controller
             $success = [];
             $studentSuject = [];
             $studentTrans = [];
-           // $batchDetails = Batch::where('id', $request->batch_id)->where('cat_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
+            // $batchDetails = Batch::where('id', $request->batch_id)->where('cat_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $batchDetails = Batch::where('id', $request->batch_id)->where('is_active', 1)->where('validity_status', 1)->first();
             $getcatName = $batchDetails->getCategoryApi()->select('name', 'id')->first();
             $subjects = $batchDetails->getSubjectApi()->select('subject_name', 'id')->get();
             // $checkSubcription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->orderby('id', 'DESC')->first();
-             $checkSubcription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->orderby('id', 'DESC')->first();
+            $checkSubcription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->orderby('id', 'DESC')->first();
             //dd($checkSubcription );
             // $freesubScription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->where('paid_type', 0)->orderby('id', 'DESC')->first();
             // $paidSubScription = Transaction::where('student_id', Auth::user()->id)->where('batch_id', $request->batch_id)->where('category_id', $batchDetails->cat_id)->where('paid_type', 1)->orderby('id', 'DESC')->first();
@@ -131,9 +131,9 @@ class BatchController extends Controller
                 $studentSuject[$subject]['subject_name'] = $val->subject_name ?? '';
                 $studentSuject[$subject]['subject_class_count'] = $val->getClassApi()->count() ?? '';
             }
-         //   transaction_batch_buy_status = 0->batch not subscribe 
-//1->subcribe //batch type paid = 1
-//2->subcribe //batch type paid = 0
+            //   transaction_batch_buy_status = 0->batch not subscribe 
+            //1->subcribe //batch type paid = 1
+            //2->subcribe //batch type paid = 0
             if ($batchDetails) {
                 if ($checkSubcription) {
                     $typename = SitePaymentType::where('id', $checkSubcription->subscription_mode)->first();
@@ -153,15 +153,15 @@ class BatchController extends Controller
                             $studentTrans['subscription_type_id'] = 3;
                             $studentTrans['subscription_type'] = 'yearly';
                         }
-                        $studentTrans['subscription_mode'] = $typename->name;
-                        $studentTrans['subscription_mode_id'] = $typename->id;
+                        $studentTrans['subscription_mode'] = $typename->name??'';
+                        $studentTrans['subscription_mode_id'] = $typename->id??'';
                         if ($checkSubcription->is_validity == 1) {
                             $studentTrans['batch_expiry_status'] = 'active';
                         } else {
                             $studentTrans['batch_expiry_status'] = 'inactive';
                         }
                     } else {
-                    	//dd('h');
+                        //dd('h');
                         $studentTrans['transaction_batch_buy_status'] = 2;
                         $studentTrans['trans_batch_type'] = 'free';
                         $studentTrans['expiry_date'] = '';
@@ -172,7 +172,7 @@ class BatchController extends Controller
                         $studentTrans['subscription_mode_id'] = null;
                     }
                 } else {
-                	//dd('hfsdf');
+                    //dd('hfsdf');
                     if ($batchDetails->paid_type == 1) {
                         $studentTrans['trans_batch_type'] = 'paid';
                     } else {
@@ -192,7 +192,7 @@ class BatchController extends Controller
                 $success['cat_name'] = $getcatName ?? '';
                 $success['subcription_details'] = $studentTrans ?? '';
                 return $this->onSuccess($success, 'Get batch details Successfully', 200);
-            }else{
+            } else {
                 return $this->sendError('batch details not found.', ['error' => 'batch details not found'], 400);
             }
 
@@ -263,7 +263,7 @@ class BatchController extends Controller
             //     }
             // }
 
-          
+
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
         }
@@ -284,17 +284,17 @@ class BatchController extends Controller
         if (Auth::check()) {
             $success = [];
             $batchsList = [];
-            $batch=[];
+            $batch = [];
             if (Auth::user()->category_id) {
 
                 $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
                 //1=>paid, 0=>free batch paid 2  all type batch
                 switch ($request->batch_type) {
                     case 1:
-                        $batch = Transaction::where('student_id', Auth::user()->id)->where('paid_type',1)->where('product_type',1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
-                        ->with(['getBatchApi' => function ($query) {
-                            $query->select('batchs.*');
-                        }])->get();
+                        $batch = Transaction::where('student_id', Auth::user()->id)->where('paid_type', 1)->where('product_type', 1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
+                            ->with(['getBatchApi' => function ($query) {
+                                $query->select('batchs.*');
+                            }])->get();
                         // $batch = Batch::where('batchs.cat_id', Auth::user()->category_id)->where('batchs.is_active', 1)->where('batchs.validity_status', 1)
                         //     ->where('batchs.paid_type', 1)
                         //     ->join('transactions', 'transactions.batch_id', '=', 'batchs.id')
@@ -302,69 +302,68 @@ class BatchController extends Controller
                         //     ->where('transactions.paid_type', 1)
                         //     ->where('transactions.is_validity', 1)
                         //     ->get();
-                          //  dd($batch);
+                        //  dd($batch);
                         break;
                     case 0:
-                        $batch = Transaction::where('student_id', Auth::user()->id)->where('paid_type',0)->where('product_type',1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
-                       ->with(['getBatchApi' => function ($query) {
-                            $query->select('batchs.*');
-                        }])->get();
+                        $batch = Transaction::where('student_id', Auth::user()->id)->where('paid_type', 0)->where('product_type', 1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
+                            ->with(['getBatchApi' => function ($query) {
+                                $query->select('batchs.*');
+                            }])->get();
 
 
                         break;
                     case 2:
-                        $batch = Transaction::where('student_id', Auth::user()->id)->where('product_type',1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
-                        ->with(['getBatchApi' => function ($query) {
-                            $query->select('batchs.*');
-                        }])->get();
+                        $batch = Transaction::where('student_id', Auth::user()->id)->where('product_type', 1)->where('is_validity', 1)->orderBy('id', 'DESC')->groupBy('batch_id')
+                            ->with(['getBatchApi' => function ($query) {
+                                $query->select('batchs.*');
+                            }])->get();
                         break;
                 }
-                if($batch->count()>0){
+                if ($batch->count() > 0) {
                     foreach ($batch as $batchs => $bat) {
-                        $batchsList[$batchs]['batch_id'] = $bat->getBatchApi->id?? 0;
+                        $batchsList[$batchs]['batch_id'] = $bat->getBatchApi->id ?? 0;
                         $batchsList[$batchs]['batch_name'] = $bat->getBatchApi->batch_name ?? '';
                         $batchsList[$batchs]['batch_desc'] = $bat->getBatchApi->batch_desc ?? '';
                         $batchsList[$batchs]['batch_image_url'] = $bat->getBatchApi->batch_picture ?? '';
                         $batchsList[$batchs]['batch_price'] = $bat->getBatchApi->batch_price ?? '';
                         $batchsList[$batchs]['batch_discount_price'] = $bat->getBatchApi->batch_discount_price ?? '';
-                         if($bat->paid_type == 1) {
-                            
-                                $batchsList[$batchs]['paid_type'] = $bat->paid_type ?? '';
-                                $batchsList[$batchs]['paid_type_name'] = 'paid' ?? '';
-                                $batchsList[$batchs]['paid_date'] = $bat->paid_date ?? '';
-                                $batchsList[$batchs]['expiry_date'] = date('d-M-y', strtotime($bat->expiry_date)) ?? '';
-                                if ($bat->subscription_type == 1) {
-                                    $batchsList[$batchs]['subscription_type_id'] = 1;
-                                    $batchsList[$batchs]['subscription_type'] = 'monthly';
-                                }
-                                if ($bat->subscription_type == 2) {
-                                    $batchsList[$batchs]['subscription_type_id'] = 2;
-                                    $batchsList[$batchs]['subscription_type'] = 'half_yearly';
-                                }
-                                if ($bat->subscription_type == 3) {
-                                    $batchsList[$batchs]['subscription_type_id'] = 3;
-                                    $batchsList[$batchs]['subscription_type'] = 'yearly';
-                                }     
-                                if ($bat->is_validity == 1) {
-                                    $batchsList[$batchs]['batch_expiry_status'] = 'active';
-                                } else {
-                                    $batchsList[$batchs]['batch_expiry_status'] = 'inactive';
-                                }
-                            }else{
-                                $batchsList[$batchs]['paid_type'] = $bat->paid_type ?? '';
-                                $batchsList[$batchs]['paid_type_name'] = 'free' ?? '';
-                                $batchsList[$batchs]['paid_date'] =date('d-m-Y', strtotime($bat->paid_date))  ?? '';
-                                $batchsList[$batchs]['expiry_date'] = '';
-                                $batchsList[$batchs]['batch_expiry_status'] = '';
-                                $batchsList[$batchs]['subscription_type_id'] = '';
-                                $batchsList[$batchs]['subscription_type'] = '';
-                            
+                        if ($bat->paid_type == 1) {
+
+                            $batchsList[$batchs]['paid_type'] = $bat->paid_type ?? '';
+                            $batchsList[$batchs]['paid_type_name'] = 'paid' ?? '';
+                            $batchsList[$batchs]['paid_date'] = $bat->paid_date ?? '';
+                            $batchsList[$batchs]['expiry_date'] = date('d-M-y', strtotime($bat->expiry_date)) ?? '';
+                            if ($bat->subscription_type == 1) {
+                                $batchsList[$batchs]['subscription_type_id'] = 1;
+                                $batchsList[$batchs]['subscription_type'] = 'monthly';
                             }
+                            if ($bat->subscription_type == 2) {
+                                $batchsList[$batchs]['subscription_type_id'] = 2;
+                                $batchsList[$batchs]['subscription_type'] = 'half_yearly';
+                            }
+                            if ($bat->subscription_type == 3) {
+                                $batchsList[$batchs]['subscription_type_id'] = 3;
+                                $batchsList[$batchs]['subscription_type'] = 'yearly';
+                            }
+                            if ($bat->is_validity == 1) {
+                                $batchsList[$batchs]['batch_expiry_status'] = 'active';
+                            } else {
+                                $batchsList[$batchs]['batch_expiry_status'] = 'inactive';
+                            }
+                        } else {
+                            $batchsList[$batchs]['paid_type'] = $bat->paid_type ?? '';
+                            $batchsList[$batchs]['paid_type_name'] = 'free' ?? '';
+                            $batchsList[$batchs]['paid_date'] = date('d-m-Y', strtotime($bat->paid_date))  ?? '';
+                            $batchsList[$batchs]['expiry_date'] = '';
+                            $batchsList[$batchs]['batch_expiry_status'] = '';
+                            $batchsList[$batchs]['subscription_type_id'] = '';
+                            $batchsList[$batchs]['subscription_type'] = '';
+                        }
                     }
                     $success['subscribe_batches'] = $batchsList;
                     $success['cat_name'] = $getcatName->name ?? '';
                     return $this->onSuccess($success, 'Get subscribe batch list Successfully', 200);
-                }else{
+                } else {
                     return $this->sendError('batch not found.', ['error' => 'batch not found'], 400);
                 }
             } else {

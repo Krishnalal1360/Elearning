@@ -16,3 +16,4 @@ use Illuminate\Support\Facades\Route;
 Route::get('/terms-condition', 'Front\PageController@TermsIndex')->name('front.terms');
 Route::get('/privacy-policy', 'Front\PageController@privacyIndex')->name('front.privacy');
 Route::get('/send-email-check', 'Front\PageController@emailCheck')->name('front.emailCheck');
+Route::any('/video-player', 'Front\PageController@videoPlayer')->name('front.videoPlayer');
