@@ -390,12 +390,12 @@
                     var decode = imgData.split(';');
                     var decodeAgain = decode[0].split('/').pop();
                     if(decodeAgain == 'jpeg' || decodeAgain == 'png' || decodeAgain == 'jpg' ) {
-                        if(width >= 250 && height >= 250) {
+                        // if(width >= 250 && height >= 250) {
                             $('#logo_upload').parent().children().attr('src',e.target.result);
-                        } else{
-                            $('.question_image').html('** Recomended image size 250px X 250px');
-                            that.val('');
-                        }
+                        // } else{
+                        //     $('.question_image').html('** Recomended image size 250px X 250px');
+                        //     that.val('');
+                        // }
                     } else {
                         $('.question_image').html('** Image should be "Jpeg, Png, Jpg"');
                     }
