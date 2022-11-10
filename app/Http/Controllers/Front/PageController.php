@@ -21,6 +21,11 @@ class PageController extends Controller
     {
         return view('front.pages.terms.index');
     }
+    public function videoPlayer(Request $req)
+    {
+        $video = 'M7lc1UVf-VE';
+        return view('front.pages.video_player');
+    }
     public function emailCheck()
     {
         $from_email = config()->get('mail.mailers.smtp.username');
