@@ -122,6 +122,9 @@
     /*************Contact Manager*************/
     var contact_list="{{route('admin.contact.list')}}";
     var contact_update="{{route('admin.contact.update')}}";
+
+    /*************Help Center Manager*************/
+    var help_list="{{route('admin.help.list')}}";
   </script>
 
   <script type="text/javascript">

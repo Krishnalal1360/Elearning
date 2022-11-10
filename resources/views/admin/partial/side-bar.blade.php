@@ -34,7 +34,7 @@
 		$transaction = 'active';
 	} elseif($url_segment == 'notification') {
 		$notification = 'active';
-	} elseif($url_segment == 'contact') {
+	} elseif($url_segment == 'contact' || $url_segment == 'help-center') {
 		$contact = 'active';
 	}
 ?>
@@ -48,7 +48,7 @@
 				<span class="side-menu__label">Dashboard</span>
 			</a>
 		</li>
-
+		@if(Auth::guard('admin')->user()->role_id == 1)
 		<li class="slide {{$banner}}">
 			<a class="side-menu__item" href="{{route('admin.banners.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/banner.svg')}}" alt="transaction management">
@@ -62,6 +62,7 @@
 				<span class="side-menu__label">Manage Category </span>
 			</a>
 		</li>
+		@endif
 		
 		<li class="slide {{$batch}}">
 			<a class="side-menu__item" href="{{route('admin.batch.list')}}">
@@ -119,12 +120,30 @@
 			</a>
 		</li>
 
-		<li class="slide {{$contact}}">
+		<!-- <li class="slide ">
 			<a class="side-menu__item" href="{{route('admin.contact.list')}}">
 				<img class="side-menu__icon" src="{{asset('admin/images/contact-us.svg')}}" alt="contact us">
 				<span class="side-menu__label">Contact Us</span>
 			</a>
-		</li> 
+		</li> --> 
+		<li class="slide {{$contact}}">
+			<a class="side-menu__item" data-toggle="slide" href="#">
+				<img class="side-menu__icon" src="{{asset('admin/images/contact-us.svg')}}" alt="loan">
+				<span class="side-menu__label">Contact Us Management</span><i class="angle fa fa-angle-right"></i>
+			</a>
+			<ul class="slide-menu"> 
+			<li class="">
+                    <a class="slide-item " href="{{route('admin.contact.list')}}">
+                        Contact Us
+                    </a>
+                </li> 
+                <li class="">
+                    <a class="slide-item " href="{{route('admin.help.list')}}">
+                        Help Center
+                    </a>
+                </li>                               
+            </ul>
+		</li>
 
 		
 	</ul>

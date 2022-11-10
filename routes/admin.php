@@ -54,7 +54,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
     });
 
     //Category Controller
-    Route::group(['prefix' => 'category'], function () {
+    Route::group(['prefix' => 'category', 'middleware' => ['role']], function () {
         Route::match(['get', 'post'], '/list', 'CategoryController@index')->name('admin.category.list');
         Route::get('/add', 'CategoryController@add')->name('admin.category.add');
         Route::post('/saveUpdate', 'CategoryController@saveUpdate')->name('admin.category.saveUpdate');
@@ -176,7 +176,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
     });
 
     //BannerController Controller
-    Route::group(['prefix' => 'banners'], function () {
+    Route::group(['prefix' => 'banners', 'middleware' => ['role']], function () {
         Route::match(['get', 'post'], '/list', 'BannerController@index')->name('admin.banners.list');
         Route::get('/add', 'BannerController@add')->name('admin.banners.add');
         Route::post('/saveUpdate', 'BannerController@saveUpdate')->name('admin.banners.saveUpdate');       
@@ -202,6 +202,12 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin', 'middleware' => ['adm
         Route::get('/view/{id}', 'ContactController@view')->name('admin.contact.view');
         Route::get('/edit/{id}', 'ContactController@edit')->name('admin.contact.edit');
         Route::post('/update', 'ContactController@update')->name('admin.contact.update');  
+    });
+
+    //ContactHelpCenterController Controller
+    Route::group(['prefix' => 'help-center'], function () {
+        Route::match(['get', 'post'], '/list', 'ContactHelpCenterController@index')->name('admin.help.list');  
+        Route::get('/view/{id}', 'ContactHelpCenterController@view')->name('admin.help.view');
     });
 
    

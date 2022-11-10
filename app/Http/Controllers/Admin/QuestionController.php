@@ -92,13 +92,13 @@ class QuestionController extends Controller
             if($outputs) {
                 foreach($outputs as $output) {
                     $transaction = $this->transactionModel->where('test_series_id', $output->test_series_id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.test_series.test.question.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                                 '<a href="javascript:void(0)" class="question_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "questions"=>strip_tags($output->questions),
                         "action"=>$action.'</div>
@@ -169,6 +169,7 @@ class QuestionController extends Controller
     public function saveUpdate(Request $req)
     {
         if ($req->post()) {
+            // dd($req->file('question_image'));
             $test_id = base64_decode($req->test_id);
             $test_series_id = $req->test_series_id;
             $question = $req->question;
@@ -184,8 +185,37 @@ class QuestionController extends Controller
                     $insert_arr = [
                         'test_series_id' => $test_series_id,
                         'test_id' => $test_id,
-                        'questions' => $question,                         
+                        'questions' => $question,
+                        // 'ckeditor_image' => $req->ckeditor_image
                     ];
+
+                    // Normal Image Upload Start
+                    $filename = '';
+                    if($req->file('question_image')) {
+                        if($req->file('question_image')->isValid()){
+                            $file = $req->file('question_image');
+                            if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                // $image_info = getimagesize($file);
+                                // if($image_info){
+                                //     if($image_info[0] >= 250 && $image_info[1] >= 250){
+                                        $filename = time().'.'.$file->getClientOriginalExtension();
+                                        $path = 'ckeditor_image';
+                                        $destination = public_path('admin/question/ckeditor_image');
+                                        $upload_location = $path.'/'.$filename;
+                                        $img = Image::make($file->getRealPath());
+                                        // $img->fit(250, 250, function ($constraint) {
+                                        //     $constraint->aspectRatio();
+                                        // })->save($destination.'/'.$filename);
+                                        $img->save($destination.'/'.$filename);
+                                //     }
+                                // }
+                            }
+                        }
+                    }
+                    if($filename){
+                        $insert_arr['ckeditor_image'] = $filename;
+                    }
+                    //Normal Image Upload End
                     
                     $insert = $this->model->create($insert_arr);  
                     if($insert) {
@@ -222,12 +252,30 @@ class QuestionController extends Controller
                         $update_arr = [
                             'test_series_id' => $test_series_id,
                             'test_id' => $test_id,
-                            'questions' => $question,                   
+                            'questions' => $question,
+                            // 'ckeditor_image' => $req->ckeditor_image_edit                   
                         ];
+                        $filename = '';
+                        if($req->file('question_image')) {
+                            if($req->file('question_image')->isValid()){
+                                $file = $req->file('question_image');
+                                if($file->getClientOriginalExtension() == 'jpeg' || $file->getClientOriginalExtension() == 'jpg' || $file->getClientOriginalExtension() == 'png'){
+                                            @unlink(public_path('admin/question/ckeditor_image/' . $test->ckeditor_image));
+
+                                            $filename = time().'.'.$file->getClientOriginalExtension();
+                                            $path = 'ckeditor_image';
+                                            $destination = public_path('admin/question/ckeditor_image');
+                                            $upload_location = $path.'/'.$filename;
+                                            $img = Image::make($file->getRealPath());
+                                            $img->save($destination.'/'.$filename);                                      
+                                }
+                            }
+                            $update_arr['ckeditor_image'] = $filename;
+                        }
                         $transaction = $this->transactionModel->where('test_series_id', $test_series_id)->where('is_validity', 1)->count();
-                        if($transaction > 0) {
-                            $response = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Update This', 'result' => []);
-                        } else {
+                        // if($transaction > 0) {
+                        //     $response = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Update This', 'result' => []);
+                        // } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $upd_arr = [
@@ -242,7 +290,7 @@ class QuestionController extends Controller
                             } else {
                                 $response = array('status' => 201, 'message' => 'no question updated', 'result' => []);
                             }
-                        }
+                        // }
                     } else {
                         $response = array('status' => 201, 'message' => 'no question found', 'result' => []);
                     }
@@ -287,10 +335,10 @@ class QuestionController extends Controller
             if(count($question_id) == 0) {
                 $res = array('status' => 201, 'message' => 'test not found', 'result' => []);
             } else {
-                $transaction = $this->transactionModel->where('test_series_id', $question_id[0]->test_series_id)->where('is_validity', 1)->count();
-                if($transaction > 0) {
-                    $res = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Delete This', 'result' => []);
-                } else {
+                // $transaction = $this->transactionModel->where('test_series_id', $question_id[0]->test_series_id)->where('is_validity', 1)->count();
+                // if($transaction > 0) {
+                //     $res = array('status' => 201, 'message' => 'Question Attached With Student, You Cannot Delete This', 'result' => []);
+                // } else {
                     $delete = $this->model->where('id', $editid)->delete();
                     if($delete) {
                         $this->answerModel->where('question_id', $editid)->delete();
@@ -307,7 +355,7 @@ class QuestionController extends Controller
                     } else {
                         $res = array('status' => 201, 'message' => 'Question Delete Not Successfully', 'result' => []);
                     }
-                }
+                // }
             }
         }else{
             return redirect()->back();

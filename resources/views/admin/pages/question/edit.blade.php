@@ -22,11 +22,52 @@
             <div class="card">
               <div class="card-body">
                 <div class="row">
-                  <div class="form-group col-lg-12">
+                  <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Question <span class="text-danger">*</span></label>
-                    <textarea name="question" class="form-control question1" placeholder="Question"  id="question">{{$question->questions}}</textarea>
+                    <!-- <textarea name="question" class="form-control question1" placeholder="Question"  id="question">{{$question->questions}}</textarea>
                     <p class="text-danger question" style="font-style: italic; font-size: small;"></p>
-                    <span class="text-danger text-left" id="description-error"></span>{{-- ckeditor imageupload validation error div --}}
+                    <span class="text-danger text-left" id="description-error"></span>{{-- ckeditor imageupload validation error div --}} -->
+                    <textarea name="question" class="form-control question1" placeholder="Question" rows="10" cols="30">{{$question->questions}}</textarea>
+                    <p class="text-danger question" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="row">
+                      <div class="col-lg-6">
+                        <div class="package-image">
+                          <label for="" class="form-label">Edit Question Image (click the box for select image)</label>
+                          <div class="row">
+                            <div class="col-md-6 col-lg-6">
+                              <div class="form-group">
+                                <label class="img-wrapper" for="logo_upload">
+                                  @if($question->ckeditor_image == '')
+                                  <img src="{{asset('admin/images/no-picture.png')}}" alt=""/>
+                                  @else
+                                  <img src="{{asset('admin/question/ckeditor_image')}}/{{$question->ckeditor_image}}" alt=""/>
+                                  @endif
+                                  <input type="file" class="d-none " name="question_image" id="logo_upload">
+                                </label>
+                              </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                              <div class="form-group">
+                                <h6 class="img-title">
+                                  Please add proper image
+                                </h6>
+                                <p class="img-size-desc">
+                                  Recommended Size: 250px to 250px.
+                                </p>
+                                <p class="img-size-desc">
+                                  Supported Formats: JPG, JPEG, PNG.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <p class="text-danger question_image" style="font-style: italic; font-size: small;"></p>
+                        </div>
+                      </div>
+                    </div>
+
                   </div>
 
                   <div class="form-group col-lg-6">
@@ -69,6 +110,7 @@
 
                   <input type="hidden" name="edit_id" value="{{$question->id}}">
                   <input type="hidden" name="ans_id" value="{{$question->getAnswer->id}}">
+                  <input type="hidden" name="ckeditor_image_edit" class="ckeditor_image_edit" value="{{$question->ckeditor_image}}">
                   <div class="test-footer col-lg-12">
                     <p class="text-danger question_edit_error" style="font-style: italic; font-size: small; text-align: center;"></p>
                     <button type="submit" class="btn btn-primary btn-streach font-book mt-6 fs-14 edit_question">Update</button>

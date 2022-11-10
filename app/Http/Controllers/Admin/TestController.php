@@ -105,16 +105,16 @@ class TestController extends Controller
                         $icon = '<i class="fa fa-toggle-off" style="color: #85bc3e"></i></a>';
                     }
                     $transaction = $this->transactionModel->where('test_series_id', $output->test_series_id)->where('is_validity', 1)->count();
-                    if($transaction == 0) { 
+                    // if($transaction == 0) { 
                         $action = '<a href="'.route('admin.test_series.test.edit', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-pencil" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.test_series.test.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
                                 '<a href="javascript:void(0)" class="test_status" data-id="'.base64_encode($output->id).'" style="padding: 5px;">'.$icon.
                                 '<a href="javascript:void(0)" class="test_delete" data-id="'.base64_encode($output->id).'" style="padding: 5px;"><i class="fa fa-trash" style="color: #85bc3e"></i></a>'.
                                 '<a href="'.route('admin.test_series.test.question.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-list" style="color: #85bc3e"></i></a>';
-                    } else {
-                        $action = '<a href="'.route('admin.test_series.test.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
-                                '<a href="'.route('admin.test_series.test.question.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-list" style="color: #85bc3e"></i></a>';
-                    }
+                    // } else {
+                    //     $action = '<a href="'.route('admin.test_series.test.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>'.
+                    //             '<a href="'.route('admin.test_series.test.question.list', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-list" style="color: #85bc3e"></i></a>';
+                    // }
                     $data[] = array(
                         "test_name"=>$output->test_name,
                         "all_subject_name"=>$output->all_subject_name,
@@ -216,17 +216,17 @@ class TestController extends Controller
                             'test_duration' => $test_duration,               
                             'no_of_questions' => $test_questions_number,                  
                         ];
-                        $transaction = $this->transactionModel->where('test_series_id', $test_series_id)->where('is_validity', 1)->count();
-                        if($transaction > 0) {
-                            $response = array('status' => 201, 'message' => 'Test Attached With Student, You Cannot Update This', 'result' => []);
-                        } else {
+                        // $transaction = $this->transactionModel->where('test_series_id', $test_series_id)->where('is_validity', 1)->count();
+                        // if($transaction > 0) {
+                        //     $response = array('status' => 201, 'message' => 'Test Attached With Student, You Cannot Update This', 'result' => []);
+                        // } else {
                             $update = $this->model->where('id', $edit_id)->update($update_arr);
                             if($update) {
                                 $response = array('status' => 200, 'message' => 'test updated successfully', 'result' => $update);
                             } else {
                                 $response = array('status' => 201, 'message' => 'no test updated', 'result' => []);
                             }
-                        }
+                        // }
                     } else {
                         $response = array('status' => 201, 'message' => 'no test found', 'result' => []);
                     }
@@ -266,9 +266,9 @@ class TestController extends Controller
         $test = $this->model->where('id', $id)->first();
         if($test != null) {
             $transaction = $this->transactionModel->where('test_series_id', $test->test_series_id)->where('is_validity', 1)->count();
-            if($transaction > 0) {
-                $res = array('status' => 201, 'message' => 'Test Attached With Student, You Cannot Change The Status', 'result' => []);
-            } else {
+            // if($transaction > 0) {
+            //     $res = array('status' => 201, 'message' => 'Test Attached With Student, You Cannot Change The Status', 'result' => []);
+            // } else {
                 if($test->is_active == 0) {
                     $update_arr = [
                         'is_active' => 1,                    
@@ -284,7 +284,7 @@ class TestController extends Controller
                 } else {
                     $res = array('status' => 201, 'message' => 'Test Status Not Change Successfully', 'result' => []);
                 }
-            }
+            // }
         } else {
             return redirect()->back();
         }
@@ -304,9 +304,9 @@ class TestController extends Controller
                 $res = array('status' => 201, 'message' => 'test not found', 'result' => []);
             } else {
                 $transaction = $this->transactionModel->where('test_series_id', $test_id[0]->test_series_id)->where('is_validity', 1)->count();
-                if($transaction > 0) {
-                    $res = array('status' => 201, 'message' => 'Test Attached With Student, You Cannot Delete This', 'result' => []);
-                } else {
+                // if($transaction > 0) {
+                //     $res = array('status' => 201, 'message' => 'Test Attached With Student, You Cannot Delete This', 'result' => []);
+                // } else {
                     $delete = $this->model->where('id', $editid)->delete();
                     if($delete) {
                         $test_series_id = $test_id[0]->test_series_id;
@@ -328,7 +328,7 @@ class TestController extends Controller
                     } else {
                         $res = array('status' => 201, 'message' => 'Test Delete Not Successfully', 'result' => []);
                     }
-                }
+                // }
             }
         }else{
             return redirect()->back();

@@ -44,21 +44,21 @@ class NotificationController extends Controller
     {
         if (Auth::check()) {
             $success = [];
-            $new = Notification::select(DB::raw("id, message, created_at"))->where('read_status', 0)->where('user_id', Auth::user()->id)->orderBy('created_at')->get();
+            $new = Notification::where('user_id', Auth::user()->id)->orderBy('created_at')->get();
             foreach ($new as $key => $value) {
-                $new[$key]['created'] = date('Y-m-d H:i:s', strtotime($value->created_at));
+                $new[$key]['created'] = date('Y-m-d', strtotime($value->created_at));
             }
 
-            $early = Notification::select(DB::raw("id, message, created_at"))->where('read_status', 1)->orderBy('created_at')->where('user_id', Auth::user()->id)->get();
-            foreach ($early as $key => $value) {
-                $early[$key]['created'] = date('Y-m-d H:i:s', strtotime($value->created_at));
-            }
+            // $early = Notification::select(DB::raw("id, message, created_at"))->where('read_status', 1)->orderBy('created_at')->where('user_id', Auth::user()->id)->get();
+            // foreach ($early as $key => $value) {
+            //     $early[$key]['created'] = date('Y-m-d', strtotime($value->created_at));
+            // }
 
             $count = Notification::where('read_status', 0)->where('user_id', Auth::user()->id)->count();
 
 
-            $success['new'] = $new;
-            $success['early'] = $early;
+            $success['notification'] = $new;
+            //$success['early'] = $early;
             $success['notification_count'] = $count??'';
             
             return $this->onSuccess($success, 'get all notification', 200);
