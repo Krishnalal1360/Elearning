@@ -22,11 +22,9 @@
         <div class="card">
           <div class="card-header pt-5"> 
             <h2>Question List ({{$test_name}})</h2>
-            @if($transaction == 0)
             <div class="filter-group">
               <a href="{{route('admin.test_series.test.question.add', $test_id)}}" class="add_ques"><button type="button" class="btn btn-primary add-btn add-btn-sm"><i class="fa fa-plus-circle"></i>Add Question</button></a>
             </div>
-            @endif
           </div>
           <div class="card-body">
             	<input type="text"  class="form-control input-sm name_search_filter" placeholder="Search for question name..." id="name_filter" name="name_filter"/>
