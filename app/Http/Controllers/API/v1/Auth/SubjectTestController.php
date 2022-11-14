@@ -486,7 +486,7 @@ class SubjectTestController extends Controller
                         $combine[$key]['attempt_number']  = (int)$testquestion->attempt_number;
                         $combine[$key]['no_of_questions']  = $tests->no_of_questions ?? 0;
                         $combine[$key]['question_id']  = $testquestion->question_id ?? 0;
-                        $combine[$key]['questions']  = strip_tags($testquestion->question) ?? '';
+                        $combine[$key]['questions']  = strip_tags(html_entity_decode($testquestion->question)) ?? '';
                         $combine[$key]['ans1']['option1']  = $testquestion->option1;
                         if ($testquestion->option1) {
                             $combine[$key]['ans1']['option1_id']  = 1;
