@@ -30,7 +30,6 @@ class CreateUsersTable extends Migration
         // Insert some stuff
         DB::table('users')->insert(
             array(
-                'role_id' => 1,
                 'name' => 'E-Learning Admin',
                 'email' => 'admin',
                 'username' => 'admin',

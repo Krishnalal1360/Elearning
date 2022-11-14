@@ -16,6 +16,12 @@ class AddRoleIdToUsersTable extends Migration
         Schema::table('users', function (Blueprint $table) {
             $table->tinyInteger('role_id')->after('id')->default(2)->comment('1->super-admin, 2->sub-admin');
         });
+
+        // Update some stuff
+        DB::table('users')->where('id', 1)->update(
+            array(
+                'role_id'=>1            )
+        );
     }
 
     /**
