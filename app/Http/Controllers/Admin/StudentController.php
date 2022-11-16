@@ -218,8 +218,8 @@ class StudentController extends Controller
                     'emailAddress' => ['required', 'regex:/(.+)@(.+)\.(.+)/i', new DuplicateEmailCheck($req->edit_id)],
                     'phoneNumber' => ['required', 'digits:10', new DuplicatePhoneCheck($req->edit_id)],
                     //'phoneNumber' => 'required|digits:10',            
-                    'educationalBoard' => 'required|regex:/^[\pL\s\-]+$/u',
-                    'collegeName' => 'required|regex:/^[\pL\s\-]+$/u',
+                    'educationalBoard' => 'required|regex:/^[a-zA-Z., ]*$/',
+                    'collegeName' => 'required|regex:/^[a-zA-Z., ]*$/',
                     'category_type_id' => 'required',
                     'standard' => 'required'
                 ];
