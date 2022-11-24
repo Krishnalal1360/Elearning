@@ -67,6 +67,11 @@
 
                   </div>
 
+                  <!-- <div class="col-lg-12">
+                    <button type="button" class="btn btn-secondary super" style="width:60px;height:30px;display:inline;float: right; margin-right:10px;">Super</button>
+                    <button type="button" class="btn btn-info sub" style="width:60px;height:30px;display:inline;float:right; margin-right: 10px;">Sub</button>
+                  </div> -->
+
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Option 1 <span class="text-danger">*</span></label>
                     <input type="text" name="option_1" class="form-control form_input option1" placeholder="Option"/>
@@ -127,6 +132,18 @@
 <script type="text/javascript">
   var question_list = "{{route('admin.test_series.test.question.list', $test_id)}}";
   var testId = "{{$test_id}}";
+
+  $('body').on('click', '.super', function() {
+      var option = window.getSelection().toString();
+      var change = option.sup();
+      console.log(change);
+  })
+
+  $('body').on('click', '.sub', function() {
+      var option = window.getSelection().toString();
+      var change = option.sub();
+      console.log(change);
+  })
   
   // ClassicEditor
   //   .create( document.querySelector('#question'))

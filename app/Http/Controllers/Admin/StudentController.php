@@ -100,8 +100,8 @@ class StudentController extends Controller
                 ->skip($row)
                 ->take($rowperpage);
             if ($req->name_filter) {
-                $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('full_name', 'LIKE', '%' . $req->name_filter . '%');
-                $outputs = $outputs->where('full_name', 'LIKE', '%' . $req->name_filter . '%');
+                $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('full_name', 'LIKE', '%' . $req->name_filter . '%')->orWhere('mobile', 'LIKE', '%' . $req->name_filter . '%');
+                $outputs = $outputs->where('full_name', 'LIKE', '%' . $req->name_filter . '%')->orWhere('mobile', 'LIKE', '%' . $req->name_filter . '%');
             }
             $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->get()->count();
             $outputs = $outputs->get();
@@ -115,6 +115,7 @@ class StudentController extends Controller
                     }
                     $data[] = array(
                         "full_name" => $output->full_name,
+                        "mobile" => $output->mobile,
                         "email" => $output->email,
                         "name" => isset($output->getCategory['name']) ? $output->getCategory['name'] : 'N/A',
                         "class_type_id" => isset($output->getStandard['class_name']) ? $output->getStandard['class_name'] : ' ',
