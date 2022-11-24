@@ -25,7 +25,7 @@
             </div>
           </div>
           <div class="card-body">
-            	<input type="text"  class="form-control input-sm name_search_filter" placeholder="Search for student name..." id="name_filter" name="name_filter"/>
+            	<input type="text"  class="form-control input-sm name_search_filter" placeholder="Search for student name or phone..." id="name_filter" name="name_filter"/>
           </div> 
 
           <div class="card-body pt-0">
@@ -35,6 +35,7 @@
                 <thead>
                   <tr>
                     <th>Name<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
+                    <th>Phone<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Email<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Category<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>
                     <th>Standard/Class<span><i class="fa fa-angle-up"></i><i class="fa fa-angle-down"></i></span></th>

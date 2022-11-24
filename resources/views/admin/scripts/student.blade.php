@@ -36,6 +36,7 @@ $(document).ready(function(){
         },
         'columns': [
             { data: 'full_name' },
+            { data: 'mobile' },
             { data: 'email' },
             { data: 'name' },
             { data: 'class_type_id' },
