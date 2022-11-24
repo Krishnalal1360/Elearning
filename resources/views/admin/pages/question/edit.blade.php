@@ -20,8 +20,10 @@
             <!-- Add Chapter -->
             <form id="question_edit_frm">
             <div class="card">
+              
               <div class="card-body">
                 <div class="row">
+
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Question <span class="text-danger">*</span></label>
                     <!-- <textarea name="question" class="form-control question1" placeholder="Question"  id="question">{{$question->questions}}</textarea>
@@ -69,10 +71,14 @@
                     </div>
 
                   </div>
+                  <!-- <div class="col-lg-12">
+                    <button type="button" class="btn btn-secondary super" style="width:60px;height:30px;display:inline;float: right; margin-right:10px;">Super</button>
+                    <button type="button" class="btn btn-info sub" style="width:60px;height:30px;display:inline;float:right; margin-right: 10px;">Sub</button>
+                  </div> -->
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Option 1 <span class="text-danger">*</span></label>
-                    <input type="text" name="option_1" class="form-control form_input option1" placeholder="Option" value="{{$question->getAnswer->option1}}" />
+                    <input type="text" name="option_1" class="form-control form_input option1" placeholder="Option" value="{{$question->getAnswer->option1}}"/>
                     <p class="text-danger option_1" style="font-style: italic; font-size: small;"></p>
                   </div>
 
@@ -130,6 +136,7 @@
 <script type="text/javascript">
   var question_list = "{{route('admin.test_series.test.question.list', $test_id)}}";
   var testId = "{{$test_id}}";
+
   // ClassicEditor
   //   .create( document.querySelector('#question'))
   //   .then( newEditor => {
@@ -138,9 +145,23 @@
   //   .catch( error => {
   //     console.error( error );
   //   });
+ 
   // ques.editing.view.document.on( 'keyup', () => {
   //     $(this).css('border', '1px solid #e8ebf3');
   //     $('.question').html(''); // returns editor's HTML
   // });
+
+  $('body').on('click', '.super', function() {
+      var option = window.getSelection().toString();
+      var change = option.sup();
+      console.log(change);
+  })
+
+  $('body').on('click', '.sub', function() {
+      var option = window.getSelection().toString();
+      var change = option.sub();
+      console.log(change);
+  })
+
 </script>
 @endsection
