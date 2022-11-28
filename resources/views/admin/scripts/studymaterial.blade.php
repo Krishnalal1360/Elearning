@@ -20,8 +20,18 @@ $(document).ready(function(){
             'url':study_material_list,
             'data': function(data) {
                 // Read values
+                var category_filter = $('#category_filter').val();
+                var batch_filter = $('#batch_filter').val();
+                var subject_filter = $('#subject_filter').val();
+                var chapter_filter = $('#chapter_filter').val();
+                var class_filter = $('#class_filter').val();
                 //var name_filter = $('#name_filter').val();
                 // Append to data
+                data.category_filter = category_filter;
+                data.batch_filter = batch_filter;
+                data.subject_filter = subject_filter;
+                data.chapter_filter = chapter_filter;
+                data.class_filter = class_filter;
                 //data.name_filter = name_filter; 
             }
         },
@@ -51,15 +61,19 @@ $(document).ready(function(){
             'targets': [8], /* column index */
             'orderable': false, /* true or false */
         }]
-    });    
+    }); 
+    $('body').on('change', '.search_filter', function(){
+        dataTable.draw();
+    })   
     $(document).on('change','.select_category',function(){   
         var catId = $(this).val();
+        var dataId = $(this).data('id');
         if (typeof catId  !== "undefined" && catId){     
           $.ajax({          
                 url: study_material_category_batch_list,
                 method: 'post',                 
                 data : {                 
-                    "catId": catId                
+                    "catId": catId, "dataId":dataId                
                 },
                 headers: {
                     'X-CSRF-TOKEN': csrf_token,
@@ -72,6 +86,11 @@ $(document).ready(function(){
                     $("#subject_name").html('<option value=""> Select Subject </option>');
                     $("#chapter_name").html('<option value=""> Select Chapter </option>');
                     $("#class_name").html('<option value=""> Select Class </option>');
+
+                    $("#batch_filter").html('<option value=""> Select Batch </option>');
+                    $("#subject_filter").html('<option value=""> Select Subject </option>');
+                    $("#chapter_filter").html('<option value=""> Select Chapter </option>');
+                    $("#class_filter").html('<option value=""> Select Class </option>');
                 }else{
                     html += '<option value="">Select Batch</option>'; 
                     $.each(data.result, function(i, item) {                 
@@ -81,6 +100,11 @@ $(document).ready(function(){
                     $("#subject_name").html('<option value=""> Select Subject </option>');
                     $("#chapter_name").html('<option value=""> Select Chapter </option>');
                     $("#class_name").html('<option value=""> Select Class </option>');
+
+                    $("#batch_filter").html(html).show();
+                    $("#subject_filter").html('<option value=""> Select Subject </option>');
+                    $("#chapter_filter").html('<option value=""> Select Chapter </option>');
+                    $("#class_filter").html('<option value=""> Select Class </option>');
                       
                 }          
               }
@@ -88,13 +112,14 @@ $(document).ready(function(){
         }
     });
     $(document).on('change','.select_batch',function(){   
-        var batchId = $(this).val();        
+        var batchId = $(this).val(); 
+        var dataId = $(this).data('id');       
         if (typeof batchId  !== "undefined" && batchId){     
           $.ajax({          
                 url: study_material_subject_list,
                 method: 'post',                 
                 data : {                 
-                    "batchId": batchId                
+                    "batchId": batchId, "dataId":dataId                 
                 },
                 headers: {
                     'X-CSRF-TOKEN': csrf_token,
@@ -106,6 +131,10 @@ $(document).ready(function(){
                     $("#subject_name").html('<option value="">Select Subject</option>');
                     $("#chapter_name").html('<option value="">Select Subject</option>');
                     $("#class_name").html('<option value="">Select Subject</option>');
+
+                    $("#subject_filter").html('<option value=""> Select Subject </option>');
+                    $("#chapter_filter").html('<option value=""> Select Chapter </option>');
+                    $("#class_filter").html('<option value=""> Select Class </option>');
                 }else{
                     html += '<option value="">Select Subject</option>'; 
                     $.each(data.result, function(i, item) {                    
@@ -114,6 +143,10 @@ $(document).ready(function(){
                     $("#subject_name").html(html).show();
                     $("#chapter_name").html('<option value="">Select Subject</option>');
                     $("#class_name").html('<option value="">Select Subject</option>');  
+
+                    $("#subject_filter").html(html).show();
+                    $("#chapter_filter").html('<option value=""> Select Chapter </option>');
+                    $("#class_filter").html('<option value=""> Select Class </option>');
                 }          
               }
           });          
@@ -140,12 +173,14 @@ $(document).ready(function(){
                 var html = '';
                 if(data.result.length === 0){
                     $("#chapter_name").html('<option value=""> Select Chapter </option>');
+                    $("#chapter_filter").html('<option value=""> Select Chapter </option>');
                 }else{
                     html += '<option value="">Select Chapter</option>'; 
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'">'+ item.chapter_name +'</option>';
                     });
                     $("#chapter_name").html(html).show();  
+                    $("#chapter_filter").html(html).show();  
                 }          
               }
           });
@@ -164,12 +199,15 @@ $(document).ready(function(){
                 var html = '';
                 if(data.result.length === 0){
                     $("#class_name").html('<option value="">Select Class</option>');
+                    
+                    $("#class_filter").html('<option value="">Select Class</option>');
                 }else{
                     html += '<option value="">Select Class</option>'; 
                     $.each(data.result, function(i, item) {                    
                         html += '<option value="'+ item.id +'">'+ item.class_name +'</option>';
                     });
                     $("#class_name").html(html).show();  
+                    $("#class_filter").html(html).show();  
                 }          
               }
           });         
