@@ -25,7 +25,7 @@
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Question <span class="text-danger">*</span></label>
                     <!-- <textarea name="question" class="form-control question1" placeholder="Question" rows="10" cols="30" id="question"></textarea> -->
-                    <textarea name="question" class="form-control question1" placeholder="Question" rows="10" cols="30"></textarea>
+                    <textarea name="question" class="form-control question1" placeholder="Question" rows="10" cols="30" id="questions"></textarea>
                     <p class="text-danger question" style="font-style: italic; font-size: small;"></p>
                     <!-- <span class="text-danger text-left" id="description-error"></span>
                     {{-- ckeditor imageupload validation error div --}} -->
@@ -74,29 +74,33 @@
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Option 1 <span class="text-danger">*</span></label>
-                    <input type="text" name="option_1" class="form-control form_input option1" placeholder="Option"/>
+                    <!-- <input type="text" name="option_1" class="form-control form_input option1" placeholder="Option"/> -->
+                    <textarea name="option_1" class="form-control option1" placeholder="Option 1" rows="10" cols="30" id="option_1"></textarea>
                     <p class="text-danger option_1" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Option 2 <span class="text-danger">*</span></label>
-                    <input type="text" name="option_2" class="form-control form_input option2" placeholder="Option"/>
+                    <!-- <input type="text" name="option_2" class="form-control form_input option2" placeholder="Option"/> -->
+                    <textarea name="option_2" class="form-control option2" placeholder="Option 2" rows="10" cols="30" id="option_2"></textarea>
                     <p class="text-danger option_2" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Option 3 <span class="text-danger">*</span></label>
-                    <input type="text" name="option_3" class="form-control form_input option3" placeholder="Option"/>
+                    <!-- <input type="text" name="option_3" class="form-control form_input option3" placeholder="Option"/> -->
+                    <textarea name="option_3" class="form-control option3" placeholder="Option 3" rows="10" cols="30" id="option_3"></textarea>
                     <p class="text-danger option_3" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Option 4 <span class="text-danger">*</span></label>
-                    <input type="text" name="option_4" class="form-control form_input option4" placeholder="Option"/>
+                    <textarea name="option_4" class="form-control option4" placeholder="Option 4" rows="10" cols="30" id="option_4"></textarea>
+                    <!-- <input type="text" name="option_4" class="form-control form_input option4" placeholder="Option"/> -->
                     <p class="text-danger option_4" style="font-style: italic; font-size: small;"></p>
                   </div>
 
-                  <div class="form-group col-lg-6">
+                  <div class="form-group col-lg-12">
                     <label for="employeeName" class="form-label">Correct Option <span class="text-danger">*</span></label>
                     <select name="correct_option" class="js-ExamType form-control form_input correct_option1">
                       <option value="">Select Correct Option</option>
@@ -133,17 +137,23 @@
   var question_list = "{{route('admin.test_series.test.question.list', $test_id)}}";
   var testId = "{{$test_id}}";
 
-  $('body').on('click', '.super', function() {
-      var option = window.getSelection().toString();
-      var change = option.sup();
-      console.log(change);
-  })
+  CKEDITOR.replace( 'questions' );
+  CKEDITOR.replace( 'option_1' );
+  CKEDITOR.replace( 'option_2' );
+  CKEDITOR.replace( 'option_3' );
+  CKEDITOR.replace( 'option_4' );
 
-  $('body').on('click', '.sub', function() {
-      var option = window.getSelection().toString();
-      var change = option.sub();
-      console.log(change);
-  })
+  // $('body').on('click', '.super', function() {
+  //     var option = window.getSelection().toString();
+  //     var change = option.sup();
+  //     console.log(change);
+  // })
+
+  // $('body').on('click', '.sub', function() {
+  //     var option = window.getSelection().toString();
+  //     var change = option.sub();
+  //     console.log(change);
+  // })
   
   // ClassicEditor
   //   .create( document.querySelector('#question'))
