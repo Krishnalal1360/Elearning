@@ -169,7 +169,7 @@ class QuestionController extends Controller
     public function saveUpdate(Request $req)
     {
         if ($req->post()) {
-            // dd($req->file('question_image'));
+            // dd($req->post());
             $test_id = base64_decode($req->test_id);
             $test_series_id = $req->test_series_id;
             $question = $req->question;
