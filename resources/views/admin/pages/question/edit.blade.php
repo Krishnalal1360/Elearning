@@ -71,12 +71,12 @@
                     </div>
 
                   </div>
-                  <!-- <div class="col-lg-12">
+                  <div class="col-lg-12">
                     <button type="button" class="btn btn-secondary super" style="width:60px;height:30px;display:inline;float: right; margin-right:10px;">Super</button>
                     <button type="button" class="btn btn-info sub" style="width:60px;height:30px;display:inline;float:right; margin-right: 10px;">Sub</button>
-                  </div> -->
+                  </div>
 
-                  <div class="form-group col-lg-6">
+                  <div class="form-group col-lg-6 newtest">
                     <label for="batchName" class="form-label">Option 1 <span class="text-danger">*</span></label>
                     <input type="text" name="option_1" class="form-control form_input option1" placeholder="Option" value="{{$question->getAnswer->option1}}"/>
                     <p class="text-danger option_1" style="font-style: italic; font-size: small;"></p>
@@ -152,9 +152,30 @@
   // });
 
   $('body').on('click', '.super', function() {
+      // $( "input" ).hasClass( "question1" ) {
+      //   console.log()
+      // }
       var option = window.getSelection().toString();
       var change = option.sup();
+      var username = option.substring(0, option.indexOf(change));
+      console.log(username );
       console.log(change);
+
+
+
+      var flag = 0;
+    sel = window.getSelection();
+    console.log(sel.rangeCount);
+    for (var i = 0; i < sel.rangeCount; i++) {
+        var $sNode = $(sel.getRangeAt(i).startContainer.parentNode);
+        var $eNode = $(sel.getRangeAt(i).endContainer.parentNode);
+        //console.log($sNode.html());
+        console.log($eNode.prop("class"));
+        if ($sNode.prop("class") == "newtest" && $eNode.prop("class") == "newtest"){
+            $sNode.html($sNode.html().replace(sel,"<sup>"+ sel + "</sup>"));
+        }
+    }
+
   })
 
   $('body').on('click', '.sub', function() {
