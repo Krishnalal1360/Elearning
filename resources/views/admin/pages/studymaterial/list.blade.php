@@ -24,6 +24,42 @@
               <a href="{{route('admin.studymaterial.add')}}" ><button type="button" class="btn btn-primary add-btn add-btn-sm"><i class="fa fa-plus-circle"></i>Add Study material</button></a>
             </div>
           </div> 
+          <div class="card">
+            <div class="card-body">
+              <div class="form-row filter-row">
+                  <div class="form-group col-md-3">
+                    <select  id="category_filter" name="category_filter" data-id="1" class="form-control input-sm search_filter filters select_category">
+                      <option value="" selected>Select Category</option>
+                      @if($category)
+                        @foreach($category as $cat)
+                          <option value="{{$cat->id}}">{{$cat->name}}</option>
+                        @endforeach
+                      @endif
+                    </select>
+                  </div>
+                  <div class="form-group col-md-2">
+                    <select  id="batch_filter" name="batch_filter"  data-id="1" class="form-control input-sm search_filter filters select_batch">
+                      <option value="" selected>Select Batch</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-md-2">
+                    <select  id="subject_filter" name="subject_filter"  class="form-control input-sm search_filter filters select_subject">
+                      <option value="" selected>Select Subject</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-md-3">
+                    <select  id="chapter_filter" name="chapter_filter" class="form-control input-sm search_filter">
+                      <option value="" selected>Select Chapter</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-md-2">
+                    <select  id="class_filter" name="class_filter" class="form-control input-sm search_filter">
+                      <option value="" selected>Select Class</option>
+                    </select>
+                  </div>
+                </div>
+            </div>
+          </div> 
           <div class="card-body pt-0">
           	<p class="text-right font-bold mb-2 total_class">Total No of Study material: 0</p>
             <div class="">
