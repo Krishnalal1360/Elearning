@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Cron\SubscriptionReminderCronController;
+use App\Http\Controllers\Cron\CronController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,3 +17,4 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/renewnotification', [SubscriptionReminderCronController::class, 'subscriptionReminder'])->name('fire.push');
 Route::get('/push', [SubscriptionReminderCronController::class, 'pRsh']);
+Route::get('/subscription-end', [CronController::class, 'subscriptionEnd']);
