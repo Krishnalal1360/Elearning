@@ -100,7 +100,7 @@ class QuestionController extends Controller
                     //     $action = '<a href="'.route('admin.test_series.test.question.view', base64_encode($output->id)).'" style="padding: 5px;"><i class="fa fa-eye" style="color: #85bc3e"></i></a>';
                     // }
                     $data[] = array(
-                        "questions"=>strip_tags($output->questions),
+                        "questions"=>$output->questions,
                         "action"=>$action.'</div>
                               </div>',
 
@@ -169,7 +169,7 @@ class QuestionController extends Controller
     public function saveUpdate(Request $req)
     {
         if ($req->post()) {
-            // dd($req->file('question_image'));
+            // dd($req->post());
             $test_id = base64_decode($req->test_id);
             $test_series_id = $req->test_series_id;
             $question = $req->question;

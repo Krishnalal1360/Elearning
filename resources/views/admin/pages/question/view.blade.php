@@ -46,35 +46,35 @@
                   <li>
                     <label>Question:</label>
                     <!-- <span class="ckeditorhtml">{!! html_entity_decode($question->questions) !!}</span> -->
-                    <span>{{$question->questions}}</span>
+                    <span>{!!$question->questions!!}</span>
                   </li>
                   <li>
                     <label>Option 1:</label>
-                    <span>{{$question->getAnswer->option1}}</span>
+                    <span>{!!$question->getAnswer->option1!!}</span>
                   </li> 
                   <li>
                     <label>Option 2:</label>
-                    <span>{{$question->getAnswer->option2}}</span>
+                    <span>{!!$question->getAnswer->option2!!}</span>
                   </li> 
                   <li>
                     <label>Option 3:</label>
-                    <span>{{$question->getAnswer->option3}}</span>
+                    <span>{!!$question->getAnswer->option3!!}</span>
                   </li> 
                   <li>
                     <label>Option 4:</label>
-                    <span>{{$question->getAnswer->option4}}</span>
+                    <span>{!!$question->getAnswer->option4!!}</span>
                   </li> 
                   <li>
                     <label>Correct Answer:</label>
                     <span>
                       @if($question->getAnswer->answer == 1)
-                        {{$question->getAnswer->option1}}
+                        {!!$question->getAnswer->option1!!}
                       @elseif($question->getAnswer->answer == 2)
-                        {{$question->getAnswer->option2}}
+                        {!!$question->getAnswer->option2!!}
                       @elseif($question->getAnswer->answer == 3)
-                        {{$question->getAnswer->option3}}
+                        {!!$question->getAnswer->option3!!}
                       @else
-                        {{$question->getAnswer->option4}}
+                        {!!$question->getAnswer->option4!!}
                       @endif
                     </span>
                   </li>               
