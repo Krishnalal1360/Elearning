@@ -208,7 +208,7 @@
             var formData = new FormData($('#question_add_frm')[0]);
             // formData.append("question", editor.getData()); // comment ck editor
             // formData.append("question", ques.getData());    
-            formData.append("question", question);    
+            formData.append("question", questions);    
             formData.append("option_1", option_1);    
             formData.append("option_2", option_2);    
             formData.append("option_3", option_3);    

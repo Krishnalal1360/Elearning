@@ -168,27 +168,36 @@ class SubjectTestController extends Controller
                     $combine[$key]['test_time']  = $tests->test_duration ?? 0;
                     $combine[$key]['total_questions']  = $tests->no_of_questions ?? '';
                     $combine[$key]['question_id']  = $question->id ?? 0;
-                    $combine[$key]['questions']  = strip_tags(html_entity_decode($question->questions)) ?? '';
+                    // $combine[$key]['questions']  = strip_tags(html_entity_decode($question->questions)) ?? '';
+                    $combine[$key]['questions']  = $question->questions ?? '';
                     $combine[$key]['ckeditor_image']  = $question->ckeditor_image ?? '';
                   //  $combine[$key]['questions']  = strip_tags($question->questions) ?? '';
-                    $combine[$key]['ansoption']['option1']  = strip_tags(html_entity_decode($question->getAnswer->option1) ?? '';
-                    $combine[$key]['ansoption']['option2']  = strip_tags(html_entity_decode($question->getAnswer->option2) ?? '';
-                    $combine[$key]['ansoption']['option3']  = strip_tags(html_entity_decode($question->getAnswer->option3) ?? '';
-                    $combine[$key]['ansoption']['option4']  = strip_tags(html_entity_decode($question->getAnswer->option4) ?? '';
+                    // $combine[$key]['ansoption']['option1']  = strip_tags(html_entity_decode($question->getAnswer->option1)) ?? '';
+                    $combine[$key]['ansoption']['option1']  = $question->getAnswer->option1 ?? '';
+                    // $combine[$key]['ansoption']['option2']  = strip_tags(html_entity_decode($question->getAnswer->option2)) ?? '';
+                    $combine[$key]['ansoption']['option2']  = $question->getAnswer->option2 ?? '';
+                    // $combine[$key]['ansoption']['option3']  = strip_tags(html_entity_decode($question->getAnswer->option3)) ?? '';
+                    $combine[$key]['ansoption']['option3']  = $question->getAnswer->option3 ?? '';
+                    // $combine[$key]['ansoption']['option4']  = strip_tags(html_entity_decode($question->getAnswer->option4)) ?? '';
+                    $combine[$key]['ansoption']['option4']  = $question->getAnswer->option4 ?? '';
                     if ($question->getAnswer->answer == 1) {
-                        $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($question->getAnswer->option1) ?? '';
+                        // $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($question->getAnswer->option1)) ?? '';
+                        $combine[$key]['correct_answer']  = $question->getAnswer->option1 ?? '';
                         $combine[$key]['correct_answer_id'] = 1;
                     }
                     if ($question->getAnswer->answer == 2) {
-                        $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($question->getAnswer->option2) ?? '';
+                        // $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($question->getAnswer->option2)) ?? '';
+                        $combine[$key]['correct_answer']  = $question->getAnswer->option2 ?? '';
                         $combine[$key]['correct_answer_id'] = 2;
                     }
                     if ($question->getAnswer->answer == 3) {
-                        $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($question->getAnswer->option3) ?? '';
+                        // $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($question->getAnswer->option3)) ?? '';
+                        $combine[$key]['correct_answer']  = $question->getAnswer->option3 ?? '';
                         $combine[$key]['correct_answer_id'] = 3;
                     }
                     if ($question->getAnswer->answer == 4) {
-                        $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($question->getAnswer->option4) ?? '';
+                        // $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($question->getAnswer->option4)) ?? '';
+                        $combine[$key]['correct_answer']  = $question->getAnswer->option4 ?? '';
                         $combine[$key]['correct_answer_id'] = 4;
                     }
                 }
@@ -487,25 +496,25 @@ class SubjectTestController extends Controller
                         $combine[$key]['no_of_questions']  = $tests->no_of_questions ?? 0;
                         $combine[$key]['question_id']  = $testquestion->question_id ?? 0;
                         $combine[$key]['questions']  = strip_tags(html_entity_decode($testquestion->question)) ?? '';
-                        $combine[$key]['ans1']['option1']  = strip_tags(html_entity_decode($testquestion->option1) ?? '';
+                        $combine[$key]['ans1']['option1']  = strip_tags(html_entity_decode($testquestion->option1)) ?? '';
                         if ($testquestion->option1) {
                             $combine[$key]['ans1']['option1_id']  = 1;
                         }
-                        $combine[$key]['ans2']['option2']  = strip_tags(html_entity_decode($testquestion->option2) ?? '';
+                        $combine[$key]['ans2']['option2']  = strip_tags(html_entity_decode($testquestion->option2)) ?? '';
                         if ($testquestion->option2) {
                             $combine[$key]['ans2']['option2_id']  = 2;
                         }
-                        $combine[$key]['ans3']['option3']  = strip_tags(html_entity_decode($testquestion->option3) ?? '';
+                        $combine[$key]['ans3']['option3']  = strip_tags(html_entity_decode($testquestion->option3)) ?? '';
                         if ($testquestion->option3) {
                             $combine[$key]['ans3']['option3_id']  = 3;
                         }
-                        $combine[$key]['ans4']['option4']  = strip_tags(html_entity_decode($testquestion->option4) ?? '';
+                        $combine[$key]['ans4']['option4']  = strip_tags(html_entity_decode($testquestion->option4)) ?? '';
                         if ($testquestion->option4) {
                             $combine[$key]['ans4']['option4_id']  = 4;
                         }
-                        $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($testquestion->correct_answer) ?? '';
+                        $combine[$key]['correct_answer']  = strip_tags(html_entity_decode($testquestion->correct_answer)) ?? '';
                         $combine[$key]['correct_answer_id'] = (int)$testquestion->correct_answer_id;
-                        $combine[$key]['student_answer']  = strip_tags(html_entity_decode($testquestion->student_answer) ?? '';
+                        $combine[$key]['student_answer']  = strip_tags(html_entity_decode($testquestion->student_answer)) ?? '';
                         $combine[$key]['student_answer_id'] = (int)$testquestion->student_answer_id;
                         $combine[$key]['check_answer_status_id'] = (int)$testquestion->check_answer_status;
                         //1=>correct,2=>skip,3=>wrong,0=>no given answer	
