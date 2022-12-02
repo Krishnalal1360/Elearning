@@ -358,11 +358,14 @@ class StudentController extends Controller
                         $combine['subscription_type'] = 3;
                         $combine['subscription_mode'] = 2;
 
-                        $existTransaction = Transaction::where('student_id', $req->edit_id)->where('transaction_id', 'activate_from_admin')->where('batch_id', $batchDetails->id)->get();
+                        // $existTransaction = Transaction::where('student_id', $req->edit_id)->where('transaction_id', 'activate_from_admin')->where('batch_id', $batchDetails->id)->get();
+                        $existTransaction = Transaction::where('student_id', $req->edit_id)->where('transaction_id', 'activate_from_admin')->where('is_validity', 1)->get();
                         if($existTransaction->count() == 0) {
                             Transaction::create($combine);
                         } else {
-                            Transaction::where('id', $existTransaction[0]->id)->delete();
+                            foreach($existTransaction as $val) {
+                                Transaction::where('id', $val->id)->delete();    
+                            }
                             Transaction::create($combine);
                         }
                     } else {

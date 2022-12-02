@@ -20,7 +20,10 @@
   <script src="{{asset('admin/plugins/select2/select2.full.min.js')}}"></script>
   <script src="{{asset('admin/plugins/alertify/alertify.js')}}"></script>
   {{-- <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script> --}}
-  <script src="https://cdn.ckeditor.com/ckeditor5/34.2.0/classic/ckeditor.js"></script>
+  <!-- <script src="https://cdn.ckeditor.com/ckeditor5/34.2.0/classic/ckeditor.js"></script> -->
+  <!-- <script src="//cdn.ckeditor.com/4.20.0/standard/ckeditor.js"></script> -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/ckeditor@4.12.1/ckeditor.js"></script> -->
+  <script src="{{asset('ckeditor/ckeditor.js?v='.time())}}"></script>
 
 
   <script type="text/javascript">

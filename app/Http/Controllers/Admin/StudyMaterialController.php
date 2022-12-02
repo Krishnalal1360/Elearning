@@ -70,6 +70,7 @@ class StudyMaterialController extends Controller
     public function index(Request $req)
     {
         if($req->post()){
+            // dd($req->post());
             $draw = $req->draw;
             $row = $req->start;
             $rowperpage = $req->length; // Rows display per page
@@ -87,7 +88,28 @@ class StudyMaterialController extends Controller
                             ->select(DB::raw("study_materials.*"))
                             ->orderBy($columnName, $columnSortOrder)
                             ->skip($row)
-                            ->take($rowperpage);            
+                            ->take($rowperpage);   
+
+            if($req->category_filter){
+                $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('study_materials.category_id', $req->category_filter);
+                $outputs = $outputs->where('study_materials.category_id', $req->category_filter);
+            }
+            if($req->batch_filter){
+                $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('study_materials.batch_id', $req->batch_filter);
+                $outputs = $outputs->where('study_materials.batch_id', $req->batch_filter);
+            }
+            if($req->subject_filter){
+                $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('study_materials.subject_id', $req->subject_filter);
+                $outputs = $outputs->where('study_materials.subject_id', $req->subject_filter);
+            }
+            if($req->chapter_filter){
+                $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('study_materials.chapter_id', $req->chapter_filter);
+                $outputs = $outputs->where('study_materials.chapter_id', $req->chapter_filter);
+            }
+            if($req->class_filter){
+                $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->where('study_materials.class_id', $req->class_filter);
+                $outputs = $outputs->where('study_materials.class_id', $req->class_filter);
+            }         
             $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->get()->count();
             $outputs = $outputs->get();
             $data = array();
@@ -139,7 +161,8 @@ class StudyMaterialController extends Controller
             );
             echo json_encode($response);die;
         }
-        return view('admin.pages.studymaterial.list');
+        $category = $this->categoryModel->where('show_status', 1)->get();
+        return view('admin.pages.studymaterial.list', compact('category'));
     }
     /**
      * StudyMaterialController class add method.
@@ -157,7 +180,11 @@ class StudyMaterialController extends Controller
     public function getCaterogyBatch(Request $req)
     {
         try {
-            $batch = $this->batchModel->where('cat_id',$req->catId )->where('is_active', 1)->get();
+            $batch = $this->batchModel->where('cat_id',$req->catId );
+            if($req->dataId != 1) {
+                $batch = $batch->where('is_active', 1);
+            } 
+            $batch = $batch->get();
             // foreach ($batch as $key => $value) {
             //     $batch[$key]['count'] = $this->transactionModel->where('batch_id', $value->id)->where('is_validity', 1)->count();
             // }
@@ -176,7 +203,12 @@ class StudyMaterialController extends Controller
     public function getBatchSubject(Request $req)
     {
         try {
-            $subject = $this->subjectModel->where('batch_id',$req->batchId )->where('is_active', 1)->get();
+            // $subject = $this->subjectModel->where('batch_id',$req->batchId )->where('is_active', 1)->get();
+            $subject = $this->subjectModel->where('batch_id',$req->batchId );
+            if($req->dataId != 1) {
+                $subject = $subject->where('is_active', 1);
+            } 
+            $subject = $subject->get();
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $subject];
             return response()->json($myArray);
         } catch(\Exception $e) {
@@ -191,7 +223,7 @@ class StudyMaterialController extends Controller
     public function getSubjectchapter(Request $req)
     {
         try {            
-            $chapter =$this->chapterModel->where('subject_id',$req->subjectId )->get();            
+            $chapter =$this->chapterModel->where('subject_id',$req->subjectId )->get();          
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $chapter];
             return response()->json($myArray);
         } catch(\Exception $e) {
@@ -206,7 +238,7 @@ class StudyMaterialController extends Controller
     public function getsubjectclass(Request $req)
     {
         try {
-            $classes = $this->classModel->where('batch_id',$req->batchId )->where('subject_id',$req->subjectId )->get();          
+            $classes = $this->classModel->where('batch_id',$req->batchId )->where('subject_id',$req->subjectId )->get();  
             $myArray = ['status' => 200, 'message' => 'success', 'result' => $classes];
             return response()->json($myArray);
         } catch(\Exception $e) {
