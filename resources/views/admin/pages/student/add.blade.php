@@ -207,7 +207,7 @@
         var new_input = '';
         
         new_input += `
-            <div class="details-box row m-1" id='new_${batch_no}'>
+            <div class="details-box row m-1 w-100" id='new_${batch_no}'>
                 <div class="form-group col-lg-6 mb-2">
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
                       <select name="category_type_ids[]" id="category_type_id_${batch_no}"  class="js-ExamType form-control form_input select_multiple_category">
