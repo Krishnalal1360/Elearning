@@ -17,37 +17,41 @@
                 <div class="row"> 
                   <div class="form-group col-lg-6">
                     <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
-                    <input type="text" id="first_name" name="first_name" class="form-control form_input" placeholder="First Name" value="{{ isset($studentsData->first_name) ? $studentsData->first_name : ''}}" />
+                    <input type="text" id="first_name" name="firstName" class="form-control form_input" placeholder="First Name" value="{{ isset($studentsData->first_name) ? $studentsData->first_name : ''}}" />
                     <p class="text-danger first_name" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
-                    <input type="text" id="last_name" name="last_name" class="form-control form_input" placeholder="Last Name" value="{{isset($studentsData->last_name) ? $studentsData->last_name : ' '}}" />                  
+                    <input type="text" id="last_name" name="lastName" class="form-control form_input" placeholder="Last Name" value="{{isset($studentsData->last_name) ? $studentsData->last_name : ' '}}" />                  
                     <p class="text-danger last_name" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="email_address" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input type="email" id="email_address" name="email_address" class="form-control form_input" placeholder="Email Address" value="{{isset($studentsData->email) ?  $studentsData->email : ' '}}" readonly="readonly" /> 
+                    <input type="email" id="email_address" name="emailAddress" class="form-control form_input" placeholder="Email Address" value="{{isset($studentsData->email) ?  $studentsData->email : ' '}}" readonly="readonly" /> 
                     <p class="text-danger email_address" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="phone_number" class="form-label">Phone Number <span class="text-danger">*</span></label>
-                    <input type="text" id="phone_number" name="phone_number" class="form-control form_input" placeholder="Phone Number" value="{{isset($studentsData->mobile) ? $studentsData->mobile : ' ' }}" pattern="[1-9]{1}[0-9]{9}" maxlength="10" />                    
+                    <input type="text" id="phone_number" name="phoneNumber" class="form-control form_input" placeholder="Phone Number" value="{{isset($studentsData->mobile) ? $studentsData->mobile : ' ' }}" pattern="[1-9]{1}[0-9]{9}" maxlength="10" />                    
                     <p class="text-danger phone_number" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="educational_board" class="form-label">Educational Board <span class="text-danger">*</span></label>
-                    <input type="text" id="educational_board" name="educational_board" class="form-control form_input" placeholder="Educational Board" value="{{isset($studentsData->educational_board) ? $studentsData->educational_board : ' ' }}" />                    
+                    <input type="text" id="educational_board" name="educationalBoard" class="form-control form_input" placeholder="Educational Board" value="{{isset($studentsData->educational_board) ? $studentsData->educational_board : ' ' }}" />                    
                     <p class="text-danger educational_board" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="college_name" class="form-label">College Name <span class="text-danger">*</span></label>
-                    <input type="text" id="college_name" name="college_name" class="form-control form_input" placeholder="College Name" value="{{isset($studentsData->college_name) ? $studentsData->college_name : ' ' }}" />                    
+                    <input type="text" id="college_name" name="collegeName" class="form-control form_input" placeholder="College Name" value="{{isset($studentsData->college_name) ? $studentsData->college_name : ' ' }}" />                    
                     <p class="text-danger college_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
-                  <div class="form-group col-lg-6">
+                  {{-- <div class="form-group col-lg-12">
+                    <label for="batchDetails" class="form-label">Batch Details </label>
+                  </div> --}}
+
+                  {{-- <div class="form-group col-lg-6">
                     <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
                     <select name="category_type_id" id="category_type_id" class="js-ExamType form-control form_input select_category">
                       <option value="">Select Category</option>                      
@@ -81,7 +85,85 @@
                     <label for="batchName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
                     <input type="text" name="end_date" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date" value="@if($batchEndDate != ''){{date('d-m-Y', strtotime($batchEndDate))}}@endif"/>
                     <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
+                  </div> --}}
+
+
+                  {{-- Section for Multiple Batch start --}} 
+                  @foreach ($transactionData as $key => $item)
+
+                  <div class="details-box row m-3">
+                    <div class="col-lg-6 mb-2">
+                      <label for="employeeName" class="form-label">Category : {{ $item->getCategory->name }} <span class="text-danger"> *</span></label>
+                      <select name="category_type_id[]" id="edit_category_type_id_{{ $key +1 }}" class="js-ExamType form-control form_input select_multiple_category_edit">
+                        <option value="">Select Category</option>                      
+                        @if($categories)
+                          @foreach($categories as $category)
+                            <option value="{{$category->id}}" @if($category->id == $item->category_id ) selected="selected" @endif >{{$category->name}}</option>
+                          @endforeach
+                        @endif
+                      </select>
+                      <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                    <div class="col-lg-6 mb-2">
+                      <label for="employeeName" class="form-label">Batch : {{ $item->getBatch->batch_name }}</label>
+                      <select name="batch_ids[]" id="edit_batch_id_{{ $key +1 }}" class="js-ExamType form-control select_multiple_batch">
+                        <option value="">Select Batch</option>
+                        @if(count($allBatchs) > 0)
+                          @foreach($allBatchs as $key=> $batch)  
+                            <option value="{{$batch->id}}" @if($batch->id == $item->getBatch->id ) selected="selected" @endif >{{$batch->batch_name}}</option>
+                          @endforeach
+                        @endif                     
+                        </select>
+                      <p class="text-danger batch_id" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                    <div class="form-group col-lg-6 mb-2">
+                      <label for="batchName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
+                      <input type="date" name="start_dates[]" class="form-control" placeholder="DD-MM-YYYY" id="start_date_{{ $key +1 }}" value="@if($item->paid_date != ''){{$item->paid_date}}@endif" />
+                      <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+  
+                    <div class="form-group col-lg-6 mb-2">
+                      <label for="batchName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
+                      <input type="date" name="end_dates[]" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date_{{ $key +1 }}" value="@if($item->expiry_date != ''){{ $item->expiry_date }}@endif"/>
+                      {{-- {{date('d-m-Y', strtotime($item->expiry_date))}} --}}
+                      <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
                   </div>
+                  @endforeach
+
+                  {{-- Section for multiple batch end --}}
+
+                  <div class="form-group col-lg-12"  id="new_new_batch" >
+
+                  </div>
+                  <input type="hidden" value="{{ $transactionData->count() }}" id="total_new_batch" name="total_new_batch[]">
+
+
+                {{-- Section For Add more Batch Start --}}
+                      <div class="form-group col-lg-3" >
+                        <a class="btn add-btn add-btn-sm fs-12 add_more_batch">
+                          <button type="button" class="btn btn-primary add-btn add-btn-sm" >
+                            <i class="fa fa-plus-circle"></i>Add more Batch
+                          </button>
+                        </a>
+                      </div>
+                {{-- Section For Add more Batch End --}}
+
+                 {{-- Section for Test Series Start--}}
+                  <div class="form-group col-lg-12">
+                    <label for="testSeries" class="form-label">Test Series </label>
+                    <select name="test_series_id[]" class="js-ExamType form-control test_series_id" id="test_series_id" multiple="multiple">
+                      <option value="">Select Test Series</option>                      
+                      @if($testseries)
+                        @foreach($testseries as $testseries)
+                          <option value="{{$testseries->id}}"  @if(in_array($testseries->id, $testSeriesId)){{'selected'}}@endif >{{$testseries->test_series_name}}</option>
+                        @endforeach
+                      @endif
+                    </select>
+                    <p class="text-danger test_series_id" style="font-style: italic; font-size: small;"></p>
+                  </div>
+                  {{-- Section for Test Series End --}}
+                 
                   <div class="form-group col-lg-6">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
                     <select name="standard" id="standard" class="js-ExamType form-control form_input standard_type">
@@ -242,5 +324,104 @@
     console.log(date);
     return date;
   }
+
+  // Add More Batch
+  $('body').on('click', '.add_more_batch', function(e) {
+    if (confirm("Do you want to Add Another Batch?")) {
+        var batch_no = parseInt($('#total_new_batch').val()) + 1;
+
+        var categories = <?php echo json_encode($categories); ?>;
+
+        var new_input = '';
+        
+        new_input += `
+            <div class="details-box row m-1" id='new_${batch_no}'>
+                <div class="form-group col-lg-6 mb-2">
+                    <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
+                    <select name="category_type_id[]" id="edit_category_type_id_${batch_no}" class="js-ExamType form-control form_input select_multiple_category_edit">
+                        <option value="">Select Category</option>`;
+                        for (var i = 0; i < categories.length; i++) {
+                            new_input += `<option value="${categories[i].id}">${categories[i].name}</option>`;
+                        }
+        new_input += `
+                    </select>
+                    <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
+                </div>
+        `;
+
+        new_input += ` 
+                    <div class="col-lg-6 mb-2">
+                        <label for="employeeName" class="form-label">Batch</label>
+                        <select name="batch_ids[]" id="edit_batch_id_${batch_no}" class="js-ExamType form-control select_multiple_batch">
+                        <option value="">Select Batch</option>                      
+                        </select>
+                        <p class="text-danger batch_id" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                    <div class="form-group col-lg-6 subscribe_${batch_no}">
+                        <label for="batchName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
+                        <input type="date" name="start_dates[]" class="form-control" placeholder="DD-MM-YYYY" id="start_date_${batch_no}" />
+                        <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+
+                    <div class="form-group col-lg-6 subscribe_${batch_no}">
+                        <label for="batchName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
+                        <input type="date" name="end_dates[]" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date_${batch_no}" />
+                        <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                </div>       
+            </div>
+        `;
+
+        $('#new_new_batch').append(new_input);
+        $('#total_new_batch').val(batch_no);
+    }
+  });
+
+  // Add more batch Start (Multiple Batch)
+  $(document).on('change', '.select_multiple_category_edit', function() {
+    var category_id = $(this).val();
+    var multiple_cat_id = $(this).attr("id");
+    var multiple_category_id = multiple_cat_id.replace("edit_category_type_id_", "");
+    
+    if (multiple_category_id != '') {
+        $.ajax({
+            url: get_batch_list,
+            method: 'post',
+            data: {
+                "catId": category_id
+            },
+            headers: {
+                'X-CSRF-TOKEN': csrf_token,
+                '_token': csrf_token
+            },
+            success: function(data) {
+                let new_batch_id = '#edit_batch_id_'+multiple_category_id;
+                let start_date = '#start_date_'+multiple_category_id;
+                let end_date = '#end_date_'+multiple_category_id;
+                
+                var html = '';
+                $(start_date).removeClass('form_input');
+                $(end_date).removeClass('form_input');
+                $('#ed').val('');
+                $(start_date).val('');
+                $(end_date).val('');
+                $(end_date).prop('disabled', false);
+                if (data.result.length == 0) {
+                    $(new_batch_id).html('<option value=""> Select Batch </option>');
+                } else {
+                    html += '<option value="">Select Batch</option>';
+                    $.each(data.result, function(i, item) {
+                        html += '<option value="' + item.id + '">' + item
+                            .batch_name + '</option>';
+                    });
+                    $(new_batch_id).html(html).show();
+                }
+                // $(subscribe).show();
+            }
+        });
+    } else {
+        $(new_batch_id).html('<option value=""> Select Batch </option>');
+    }
+  });
 </script>
 @endsection

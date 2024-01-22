@@ -12,76 +12,112 @@
             <h1>Add Student</h1>
             <!-- Add batch -->
             <form id="batch_add_frm">
+              <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
             <div class="card">
               <div class="card-body">
                 <div class="row"> 
 
                   <div class="form-group col-lg-6">
                     <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
-                    <input type="text" id="first_name" name="first_name" class="form-control form_input" placeholder="First Name"/>
+                    <input type="text" id="first_name" name="firstName" class="form-control form_input" placeholder="First Name"/>
                     <p class="text-danger first_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
-                    <input type="text" id="last_name" name="last_name" class="form-control form_input" placeholder="Last Name"/>                    
+                    <input type="text" id="last_name" name="lastName" class="form-control form_input" placeholder="Last Name"/>                    
                     <p class="text-danger last_name" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="email_address" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input type="email" id="email_address" name="email_address" class="form-control form_input" placeholder="Email Address"/>                    
+                    <input type="email" id="email_address" name="emailAddress" class="form-control form_input" placeholder="Email Address"/>                    
                     <p class="text-danger email_address" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="phone_number" class="form-label">Phone Number <span class="text-danger">*</span></label>
-                    <input type="text" id="phone_number" name="phone_number" class="form-control form_input" pattern="[1-9]{1}[0-9]{9}"  maxlength="10" placeholder="Phone Number"/>                    
+                    <input type="text" id="phone_number" name="phoneNumber" class="form-control form_input" pattern="[1-9]{1}[0-9]{9}"  maxlength="10" placeholder="Phone Number"/>                    
                     <p class="text-danger phone_number" style="font-style: italic; font-size: small;"></p>
                   </div>
 
                   <div class="form-group col-lg-6">
                     <label for="educational_board" class="form-label">Educational Board <span class="text-danger">*</span></label>
-                    <input type="text" id="educational_board" name="educational_board" class="form-control form_input" placeholder="Educational Board"/>                    
+                    <input type="text" id="educational_board" name="educationalBoard" class="form-control form_input" placeholder="Educational Board"/>                    
                     <p class="text-danger educational_board" style="font-style: italic; font-size: small;"></p>
                   </div>
                   <div class="form-group col-lg-6">
                     <label for="college_name" class="form-label">College Name <span class="text-danger">*</span></label>
-                    <input type="text" id="college_name" name="college_name" class="form-control form_input" placeholder="College Name"/>                    
+                    <input type="text" id="college_name" name="collegeName" class="form-control form_input" placeholder="College Name"/>                    
                     <p class="text-danger college_name" style="font-style: italic; font-size: small;"></p>
                   </div>
 
-                  <div class="form-group col-lg-6">
-                    <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
-                    <select name="category_type_id" id="category_type_id" class="js-ExamType form-control form_input select_category">
-                      <option value="">Select Category</option>                      
-                      @if($category)
-                        @foreach($category as $category)
-                          <option value="{{$category->id}}">{{$category->name}}</option>
-                        @endforeach
-                      @endif
-                    </select>
-                    <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
-                  </div>
+                  {{-- Section For Batch Start --}}
+                  
+                    <div class="form-group col-lg-6">
+                      <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
+                      <select name="category_type_id" id="category_type_id" class="js-ExamType form-control form_input select_category">
+                        <option value="">Select Category</option>                   
+                        @if($category)
+                          @foreach($category as $each_category)
+                            <option value="{{$each_category->id}}">{{$each_category->name}}</option>
+                          @endforeach
+                        @endif
+                      </select>
+                      <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
+                    </div>
 
-                  <div class="form-group col-lg-6">
-                    <label for="employeeName" class="form-label">Batch</label>
-                    <select name="batch_id" id="batch_id" class="js-ExamType form-control">
-                      <option value="">Select Batch</option>                      
-                    </select>
-                    <p class="text-danger batch_id" style="font-style: italic; font-size: small;"></p>
-                  </div>
+                    <div class="form-group col-lg-6">
+                      <label for="employeeName" class="form-label">Batch</label>
+                      <select name="batch_id" id="batch_id" class="js-ExamType form-control">
+                        <option value="">Select Batch</option>                      
+                      </select>
+                      <p class="text-danger batch_id" style="font-style: italic; font-size: small;"></p>
+                    </div>
 
-                  <div class="form-group col-lg-6 subscribe" style="display: none;">
-                    <label for="batchName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
-                    <input type="text" name="start_date" class="form-control" placeholder="DD-MM-YYYY" id="start_date" />
-                    <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
-                  </div>
+                    <div class="form-group col-lg-6 subscribe" style="display: none;">
+                      <label for="batchName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
+                      <input type="text" name="start_date" class="form-control" placeholder="DD-MM-YYYY" id="start_date" />
+                      <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
 
-                  <div class="form-group col-lg-6 subscribe" style="display: none;">
-                    <label for="batchName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
-                    <input type="text" name="end_date" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date" />
-                    <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
-                  </div>
+                    <div class="form-group col-lg-6 subscribe" style="display: none;">
+                      <label for="batchName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
+                      <input type="text" name="end_date" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date" />
+                      <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+               
+                  {{-- Section For Batch Start --}}
 
+                  <div class="form-group col-lg-12"  id="new_new_batch" >
+
+                  </div>
+                  <input type="hidden" value="1" id="total_new_batch" name="total_new_batch[]">
+
+
+                {{-- Section For Add more Batch Start --}}
+                      <div class="form-group col-lg-3" >
+                        <a class="btn add-btn add-btn-sm fs-12 add_more_batch">
+                          <button type="button" class="btn btn-primary add-btn add-btn-sm" >
+                            <i class="fa fa-plus-circle"></i>Add more Batch
+                          </button>
+                        </a>
+                      </div>
+                {{-- Section For Add more Batch End --}}
+
+                {{-- Section for Test Series Start--}}
+                <div class="form-group col-lg-12">
+                  <label for="testSeries" class="form-label">Test Series </label>
+                  <select name="test_series_id[]" class="js-ExamType form-control test_series_id" id="test_series_id" multiple="multiple">
+                    <option value="">Select Test Series</option>                      
+                    @if($testseries)
+                      @foreach($testseries as $testseries)
+                        <option value="{{$testseries->id}}">{{$testseries->test_series_name}}</option>
+                      @endforeach
+                    @endif
+                  </select>
+                  <p class="text-danger test_series_id" style="font-style: italic; font-size: small;"></p>
+                </div>
+                {{-- Section for Test Series End --}}
+      
                   <div class="form-group col-lg-4">
                     <label for="standard" class="form-label">Standard/Class <span class="text-danger">*</span></label>
                     <select name="standard" id="standard" class="js-ExamType form-control form_input standard_type">
@@ -126,13 +162,14 @@
                     <input type="hidden"  name='ed' id="ed" value="0">
                     <p id="success_msg" style="display: none;"></p>
                     <p class="text-danger student_add_error" style="font-style: italic; font-size: small; text-align: center;"></p>
-                    <button type="button" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_student">Create</button>
+                    <button type="button" id="batch_add_frm" class="btn btn-primary btn-streach font-book mt-6 fs-14 add_student">Create</button>
                     <a href="{{route('admin.student.list')}}" class="btn btn-outline-primary btn-pill btn-streach font-book ml-3 mt-6 fs-14">Cancel</a>
                   </div>
-
+                
               </div>
             </div>
             </div>
+          </form>
             <!-- //Add test practice set -->
             <!--// MAIN BODY CONTENT -->
 		</div>
@@ -159,5 +196,62 @@
     }
     return date;
   }
+
+  // Add More Batch
+  $('body').on('click', '.add_more_batch', function(e) {
+    if (confirm("Do you want to Add Another Batch?")) {
+        var batch_no = parseInt($('#total_new_batch').val()) + 1;
+
+        var categories = <?php echo json_encode($category); ?>;
+
+        var new_input = '';
+        
+        new_input += `
+            <div class="details-box row m-1" id='new_${batch_no}'>
+                <div class="form-group col-lg-6 mb-2">
+                    <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
+                      <select name="category_type_ids[]" id="category_type_id_${batch_no}"  class="js-ExamType form-control form_input select_multiple_category">
+                        <option value="">Select Category</option>
+        `;
+        
+        for (var i = 0; i < categories.length; i++) {
+            new_input += `
+                <option value="${categories[i].id}">${categories[i].name}</option>
+            `;
+        }
+        
+        new_input += `
+                    </select>
+                    <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
+                </div>
+        `;
+
+        new_input += ` 
+                    <div class="col-lg-6 mb-2">
+                        <label for="employeeName" class="form-label">Batch</label>
+                        <select name="batch_ids[]" id="batch_id_${batch_no}" class="js-ExamType form-control select_multiple_batch">
+                        <option value="">Select Batch</option>                      
+                        </select>
+                        <p class="text-danger batch_id" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                    <div class="form-group col-lg-6 subscribe_${batch_no}" style="display: none;">
+                        <label for="batchName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
+                        <input type="text" name="start_dates[]" class="form-control" placeholder="DD-MM-YYYY" id="start_date_${batch_no}" />
+                        <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+
+                    <div class="form-group col-lg-6 subscribe_${batch_no}" style="display: none;">
+                        <label for="batchName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
+                        <input type="text" name="end_dates[]" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date_${batch_no}" />
+                        <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                </div>       
+            </div>
+        `;
+
+        $('#new_new_batch').append(new_input);
+        $('#total_new_batch').val(batch_no);
+    }
+  });
 </script>
 @endsection
