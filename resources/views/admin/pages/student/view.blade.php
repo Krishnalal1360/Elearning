@@ -182,14 +182,14 @@
                       @endif
                     </td>
                     <td>
-                      @if($item->paid_type == 1)
-                        ₹ {{$item->paid_amount}}
+                      @if($testdata->paid_type == 1)
+                        ₹ {{$testdata->paid_amount}}
                       @else
                         Nil
                       @endif
                     </td>
                     <td>
-                      @if($item->is_validity == 1)
+                      @if($testdata->is_validity == 1)
                         Subscribed
                       @else
                         Subscription Over
