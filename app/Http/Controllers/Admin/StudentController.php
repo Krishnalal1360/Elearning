@@ -423,6 +423,7 @@ class StudentController extends Controller
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 } else {
+                    // dd($req->all());
                     // For Test Series
                     if($req->test_series_id != '') {
                         $date = new DateTime();
@@ -465,9 +466,9 @@ class StudentController extends Controller
 
                         $existTransaction = Transaction::where('student_id', $req->edit_id)
                                 ->where('transaction_id', 'activate_from_admin')
-                                ->where('is_validity', 1)
+                                //->where('is_validity', 1)
                                 ->get();
-                                
+                        
                         if($existTransaction->count() == 0) {
                             Transaction::create($combine);
                         } else {
