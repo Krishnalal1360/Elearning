@@ -91,7 +91,7 @@
                   {{-- Section for Multiple Batch start --}} 
                   @foreach ($transactionData as $key => $item)
 
-                  <div class="details-box row m-3">
+                  <div class="details-box row w-100 m-3">
                     <div class="col-lg-6 mb-2">
                       <label for="employeeName" class="form-label">Category : {{ $item->getCategory->name }} <span class="text-danger"> *</span></label>
                       <select name="category_type_id[]" id="edit_category_type_id_{{ $key +1 }}" class="js-ExamType form-control form_input select_multiple_category_edit">
