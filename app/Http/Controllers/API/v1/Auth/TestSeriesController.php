@@ -99,7 +99,34 @@ class TestSeriesController extends Controller
                     return $this->onSuccess($success, 'Get testseries list Successfully', 200);
                 }
             } else {
-                return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
+                $test = Transaction::with('getStudentApi' , 'getTestSeriesApi')
+                ->where('student_id', Auth::user()->id)
+                ->where('product_type',2)
+                ->get();
+                foreach ($test as $tests => $bat) {
+                    $testCount = Test::where('test_series_id', $bat->id)->count();
+                    $testseries[$tests]['testseries_id'] = $bat->id ?? '';
+                    $testseries[$tests]['test_series_name'] = $bat->test_series_name ?? '';
+                    $testseries[$tests]['testseries_image_url'] = $bat->test_series_image_url ?? '';
+                    $testseries[$tests]['test_series_description'] = $bat->test_series_description ?? '';
+                    $testseries[$tests]['test_series_price'] = $bat->test_series_price ?? '';
+                    $testseries[$tests]['test_series_discount_price'] = $bat->test_series_discount_price ?? '';
+                    $testseries[$tests]['test_count'] = $testCount ?? '';
+                    switch ($bat->paid_type) {
+                        case 1:
+                            $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                            $testseries[$tests]['paid_type_name'] = 'paid' ?? '';
+                            break;
+                        case 0:
+                            $testseries[$tests]['paid_type'] = $bat->paid_type ?? '';
+                            $testseries[$tests]['paid_type_name'] = 'free' ?? '';
+                            break;
+                    }
+                }
+                $success['testserieses'] = $testseries;
+                $success['cat_name'] = $getcatName->name ?? '';
+                return $this->onSuccess($success, 'Get testseries list Successfully', 200);
+                //return $this->sendError('add category in your profile', ['error' => 'add category in your profile'], 400);
             }
         } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);

@@ -51,7 +51,7 @@
                   </div>
 
                   {{-- Section For Batch Start --}}
-                  
+                  <div class="details-box row w-100 m-3">
                     <div class="form-group col-lg-6">
                       <label for="employeeName" class="form-label">Category <span class="text-danger">*</span></label>
                       <select name="category_type_id" id="category_type_id" class="js-ExamType form-control form_input select_category">
@@ -84,7 +84,8 @@
                       <input type="text" name="end_date" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date" />
                       <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                     </div>
-               
+
+                  </div>
                   {{-- Section For Batch Start --}}
 
                   <div class="form-group col-lg-12"  id="new_new_batch" >
@@ -245,12 +246,21 @@
                         <input type="text" name="end_dates[]" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date_${batch_no}" />
                         <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                     </div>
-                </div>       
+                    <a class="remove_field m-3 btn btn-sm btn-outline-warning">Remove</a> 
+                </div>  
             </div>
         `;
 
         $('#new_new_batch').append(new_input);
         $('#total_new_batch').val(batch_no);
+    }
+  });
+
+  //user click on remove
+  $(document).on("click",".remove_field", function(e){
+    e.preventDefault(); 
+    if (confirm("Do you want to Remove this Batch?")) {
+       $(this).parent('div').remove();
     }
   });
 </script>
