@@ -128,6 +128,7 @@
                       {{-- {{date('d-m-Y', strtotime($item->expiry_date))}} --}}
                       <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                     </div>
+                    <a class="remove_field m-3 btn btn-sm btn-outline-warning">Remove</a>
                   </div>
                   @endforeach
 
@@ -368,7 +369,8 @@
                         <input type="date" name="end_dates[]" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date_${batch_no}" />
                         <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                     </div>
-                </div>       
+                    <a class="remove_field m-3 btn btn-sm btn-outline-warning">Remove</a> 
+                </div>      
             </div>
         `;
 
@@ -422,6 +424,19 @@
     } else {
         $(new_batch_id).html('<option value=""> Select Batch </option>');
     }
+  });
+  
+  //user click on remove
+  $(document).on("click",".remove_field", function(e){
+      e.preventDefault(); 
+      if (confirm("Do you want to Remove this Batch?")) {
+        var removeFieldCount = $('.remove_field').length;
+        if(removeFieldCount > 1){
+          $(this).parent('div').remove();
+        }else{
+          $('.remove_field').addClass('d-none');
+        }
+      }
   });
 </script>
 @endsection
