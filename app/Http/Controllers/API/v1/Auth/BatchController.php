@@ -74,12 +74,12 @@ class BatchController extends Controller
             } else {
                 $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
                 //1=>paid, 0=>free batch paid
-                // $batch = Batch::where('cat_id', Auth::user(``)->category_id)->where('is_active', 1)->where('validity_status', 1)->get();
-                $batch = Transaction::with('getStudentApi' , 'getBatchApi')
-                            ->where('student_id', Auth::user()->id)
-                            ->where('product_type',1)
-                            ->where('is_validity', 1)
-                            ->get();
+                $batch = Batch::where('cat_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->get();
+                // $batch = Transaction::with('getStudentApi' , 'getBatchApi')
+                //             ->where('student_id', Auth::user()->id)
+                //             ->where('product_type',1)
+                //             ->where('is_validity', 1)
+                //             ->get();
 
                 
                 foreach ($batch as $batchs => $bat) {
