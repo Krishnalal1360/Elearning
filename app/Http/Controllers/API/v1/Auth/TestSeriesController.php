@@ -318,7 +318,12 @@ class TestSeriesController extends Controller
                     $typename = SitePaymentType::where('id', $checkSubcription->subscription_mode)->first();
                    // dd($typename);
                     if ($checkSubcription->paid_type == 1) {
-                        $studentTrans['transaction_test_buy_status'] = 1;
+                        if(date('y-m-d', strtotime($testDetails->validity)) > date('y-m-d')){
+                            $studentTrans['transaction_test_buy_status'] = 1;
+                        }else{
+                            $studentTrans['transaction_test_buy_status'] = 0;
+                        }
+                        // $studentTrans['transaction_test_buy_status'] = 1;
                         $studentTrans['trans_test_type'] = 'paid';
                         $studentTrans['expiry_date'] = date('d-M-y', strtotime($checkSubcription->expiry_date)) ?? '';
                         if ($checkSubcription->subscription_type == 1) {
