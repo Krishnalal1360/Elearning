@@ -42,19 +42,8 @@ class TestSeriesController extends Controller
             $success = [];
             $testseries = [];
             if (Auth::user()->category_id) {
-                // if (Auth::user()->category_id == 1) {
-                    // $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
-                    if (Auth::user()->category_id == 1) {        
-                        if(Auth::user()->category_id == 1 ){
-                            $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
-                        }else{
-                            $getcatName = Transaction::where('student_id', Auth::user()->id)
-                                ->where('product_type', 2)
-                                ->where('is_validity', 1)
-                                ->orderBy('id', 'DESC')
-                                ->first();
-                        }  
-
+                if (Auth::user()->category_id == 1) {
+                    $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
                     //1=>paid, 0=>free batch paid
                     $test = TestSeries::where('is_active', 1)->where('validity_status', 1)->get();
 
@@ -82,13 +71,8 @@ class TestSeriesController extends Controller
                     $success['cat_name'] = $getcatName->name ?? '';
                     return $this->onSuccess($success, 'Get testseries list Successfully', 200);
                 } else {
-                    // $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
-                    $getcatName = Transaction::where('student_id', Auth::user()->id)
-                            ->where('product_type', 2)
-                            ->where('is_validity', 1)
-                            ->orderBy('id', 'DESC')
-                            ->first();
-                              
+                    $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+                             
                     //1=>paid, 0=>free batch paid
                     $test = TestSeries::where('category_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->get();
                     foreach ($test as $tests => $bat) {
