@@ -393,8 +393,19 @@ class TestSeriesController extends Controller
         if (Auth::check()) {
             $success = [];
             $testSeries = [];
-            if (Auth::user()->category_id) {
+            if (Auth::user()->category_id || Auth::user()->category_id == 0) {
                 $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+
+                if(Auth::user()->category_id == 0 ){
+                    $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+                }else{
+                    $getcatName = Transaction::where('student_id', Auth::user()->id)
+                        ->where('product_type', 2)
+                        ->where('is_validity', 1)
+                        ->orderBy('id', 'DESC')
+                        ->first();
+                }                
+                
                 //1=>paid, 0=>free batch paid
                 switch ($request->test_type) {
                     case 1:
