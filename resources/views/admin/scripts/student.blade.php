@@ -155,7 +155,7 @@
         });
         $(document).on('change', '.select_category', function() {
             var catId = $(this).val();
-            console.log('catId :',catId);
+            console.log('catId :', catId);
             if (catId != '') {
                 $.ajax({
                     url: get_batch_list,
@@ -474,7 +474,7 @@
             var category_id = $(this).val();
             var multiple_cat_id = $(this).attr("id");
             var multiple_category_id = multiple_cat_id.replace("category_type_id_", "");
-            console.log('multiple_category_id : ',multiple_category_id);
+            console.log('multiple_category_id : ', multiple_category_id);
             if (multiple_category_id != '') {
                 $.ajax({
                     url: get_batch_list,
@@ -488,9 +488,9 @@
                     },
                     success: function(data) {
                         console.log('data is :', data);
-                        let new_batch_id = '#batch_id_'+multiple_category_id;
-                        let start_date = '#start_date_'+multiple_category_id;
-                        let end_date = '#end_date_'+multiple_category_id;
+                        let new_batch_id = '#batch_id_' + multiple_category_id;
+                        let start_date = '#start_date_' + multiple_category_id;
+                        let end_date = '#end_date_' + multiple_category_id;
                         // let subscribe = '.subscribe_'+multiple_category_id;
                         var html = '';
                         $(start_date).removeClass('form_input');
@@ -500,7 +500,8 @@
                         $(end_date).val('');
                         $(end_date).prop('disabled', false);
                         if (data.result.length == 0) {
-                            $(new_batch_id).html('<option value=""> Select Batch </option>');
+                            $(new_batch_id).html(
+                                '<option value=""> Select Batch </option>');
                         } else {
                             html += '<option value="">Select Batch</option>';
                             $.each(data.result, function(i, item) {
@@ -522,12 +523,12 @@
             let multiple_bat_id = $(this).attr("id");
             let multiple_batch_id = multiple_bat_id.replace("batch_id_", "");
 
-            let new_batch_id = '#batch_id_'+multiple_batch_id;
-            let start_date = '#start_date_'+multiple_batch_id;
-            let end_date = '#end_date_'+multiple_batch_id;
+            let new_batch_id = '#batch_id_' + multiple_batch_id;
+            let start_date = '#start_date_' + multiple_batch_id;
+            let end_date = '#end_date_' + multiple_batch_id;
             // let ed = '#ed'+multiple_batch_id;
-            let subscribe = '.subscribe_'+multiple_batch_id;
-            
+            let subscribe = '.subscribe_' + multiple_batch_id;
+
             if ($(this).val() > 0) {
                 $(subscribe).show();
                 $(start_date).addClass('form_input');
@@ -590,7 +591,7 @@
         // Add more batch end
 
         //Validation for Phone Number 
-        document.getElementById('phone_number').addEventListener('keyup', function () {
+        document.getElementById('phone_number').addEventListener('keyup', function() {
             this.value = this.value.replace(/[^0-9]/g, '');
             let phoneValueLength = this.value.length;
 
