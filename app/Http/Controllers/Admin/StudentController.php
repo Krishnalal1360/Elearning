@@ -223,11 +223,18 @@ class StudentController extends Controller
                     //'phoneNumber' => 'required|digits:10',            
                     'educationalBoard' => 'required|regex:/^[a-zA-Z., ]*$/',
                     'collegeName' => 'required|regex:/^[a-zA-Z., ]*$/',
-                    'category_type_id' => 'required',
+                    // 'category_type_id' => 'required',
                     'standard' => 'required'
                 ];
                 $messsages = array(
-                    'category_type_id.required' => 'The Category field is Required'
+                    'firstName.required' => 'The First Name field is Required',
+                    'lastName.required' => 'The Last name field is Required',
+                    'emailAddress.required' => 'The Email field is Required',
+                    'phoneNumber.required' => 'The Phone Number field is Required',
+                    'educationalBoard.required' => 'The Educational Board field is Required',
+                    'collegeName.required' => 'The College Name field is Required',
+                    'standard.required' => 'The Standard field is Required',
+                    // 'category_type_id.required' => 'The Category field is Required'
                 );
                 $validator = Validator::make($req->all(), $student_add_rules, $messsages);
 
@@ -236,18 +243,21 @@ class StudentController extends Controller
                     return response()->json($response);
                 }
 
-                // Count the occurrences of each value in the array
-                $valueCounts = array_count_values($req->batch_ids);
+                if($req->filled('batch_ids')){
+                    // Count the occurrences of each value in the array
+                    $valueCounts = array_count_values($req->batch_ids);
+    
+                    // Filter out values with count greater than 1 (duplicates)
+                    $duplicates = array_filter($valueCounts, function ($count) {
+                        return $count > 1;
+                    });
+                    
+                    if ($duplicates) {
+                        $message = 'Duplicate Batch can not be allowed';
+                        $response = ['status' => 201, 'message' => $message, 'result' => $req->all()];
+                        return response()->json($response);
+                    }
 
-                // Filter out values with count greater than 1 (duplicates)
-                $duplicates = array_filter($valueCounts, function ($count) {
-                    return $count > 1;
-                });
-                
-                if ($duplicates) {
-                    $message = 'Duplicate Batch can not be allowed';
-                    $response = ['status' => 201, 'message' => $message, 'result' => $req->all()];
-                    return response()->json($response);
                 }
 
                 if ($req->edit_id == 0) {
