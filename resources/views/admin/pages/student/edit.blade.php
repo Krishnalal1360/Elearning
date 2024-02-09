@@ -493,5 +493,65 @@
                 }
             }
         });
+
+        // Add More Test Series
+        $('body').on('click', '.add_more_test_series', function(e) {
+            if (confirm("Do you want to Add Another Test Series?")) {
+                var test_series = parseInt($('#total_new_test_series').val()) + 1;
+
+                var testseries = <?php echo json_encode($testseries); ?>;
+
+                var new_input = '';
+
+                new_input += `
+                <div class="details-box row m-1 w-100" id='new_${test_series}'>
+                  <div class="form-group col-lg-6 mb-2">
+                    <label for="employeeName" class="form-label">Test Series <span class="text-danger">*</span></label>
+                      <select name="test_series_ids[]" id="test_series_id_${test_series}"  class="js-ExamType form-control form_input select_multiple_test_series">
+                        <option value="">Select Test Series</option>
+                `;
+
+                for (var i = 0; i < testseries.length; i++) {
+                    new_input += `
+                    <option value="${testseries[i].id}">${testseries[i].test_series_name}</option>
+                `;
+                }
+
+                new_input += `
+                    </select>
+                    <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                `;
+
+                new_input += ` 
+                    <div class="form-group col-lg-6 subscribe_${test_series}" style="display: none;">
+                        <label for="testName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
+                        <input type="text" name="test_series_start_dates[]" class="form-control" placeholder="DD-MM-YYYY" id="test_series_start_date_${test_series}" />
+                        <p class="text-danger test_series_start_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+
+                    <div class="form-group col-lg-6 subscribe_${test_series}" style="display: none;">
+                        <label for="testName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
+                        <input type="text" name="test_series_end_dates[]" class="form-control end_date1" placeholder="DD-MM-YYYY" id="test_series_end_date_${test_series}" />
+                        <p class="text-danger test_series_end_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                    <div class="form-group col-lg-12" >
+                        <a class="test_series_remove_field  btn btn-sm btn-outline-warning">Remove</a> 
+                    </div>
+                </div>  
+            </div>
+        `;
+                $('#new_new_test_series').append(new_input);
+                $('#total_new_test_series').val(test_series);
+            }
+        });
+
+        //user click on remove
+        $(document).on("click", ".test_series_remove_field", function(e) {
+            e.preventDefault();
+            if (confirm("Do you want to Remove this Test Series?")) {
+                $(this).parent('div').parent('div').remove();
+            }
+        });
     </script>
 @endsection

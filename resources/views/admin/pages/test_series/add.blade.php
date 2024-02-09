@@ -50,10 +50,22 @@
                   </div>
 
                   <div class="form-group col-lg-6">
+                    <label for="batchName" class="form-label">Start Date <span class="text-danger">*</span></label>
+                    <input type="text" name="start_date" class="form-control form_input" placeholder="DD-MM-YYYY" id="start_date" />
+                    <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
+                  <div class="form-group col-lg-6">
+                    <label for="batchName" class="form-label">End Date <span class="text-danger">*</span></label>
+                    <input type="text" name="validity" class="form-control form_input validity1" placeholder="DD-MM-YYYY" id="validity" />
+                    <p class="text-danger validity" style="font-style: italic; font-size: small;"></p>
+                  </div>
+
+                  {{-- <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Validity <span class="text-danger">*</span></label>
                     <input type="text" name="validity" class="form-control form_input" placeholder="DD-MM-YYYY" id="validity" />
                     <p class="text-danger validity" style="font-style: italic; font-size: small;"></p>
-                  </div>
+                  </div> --}}
 
                   <div class="form-group col-lg-6">
                     <label for="batchName" class="form-label">Maximum Test Attempt <span class="text-danger">*</span></label>
@@ -134,12 +146,51 @@
 @section('scripts')
 @include('admin.scripts.test_series')
 <script type="text/javascript">
-  $("#validity").datepicker({ 
+ $("#start_date").datepicker({ 
       dateFormat: 'dd-mm-yy',
       minDate: 0, 
       changeMonth: true,
       changeYear: true,
       todayHighlight: true,
-  })
+  }).on( "change", function() {
+    $("#validity").datepicker( "option", "minDate", getDays( this ) );
+  });
+
+  $("#validity").datepicker({ 
+      dateFormat: 'dd-mm-yy',
+      minDate: 9, 
+      changeMonth: true,
+      changeYear: true,
+      todayHighlight: true,
+  }).on( "change", function() {
+    // console.log(getDate( this ));
+    $("#start_date").datepicker( "option", "maxDate", getDays( this ) );
+  });
+
+  function getDays( element ) {
+    var date;
+    try {
+        var date1 = element.value;
+        var newdate = date1.split("-").reverse().join("-");
+        date1 = new Date(newdate);
+        date2 = new Date();
+        var milli_secs = date1.getTime() - date2.getTime();
+        console.log(milli_secs);
+        // Convert the milli seconds to Days 
+        var days = milli_secs / (1000 * 3600 * 24);
+        var days = Math.round(Math.abs(days))
+        date = days;
+    } catch( error ) {
+      date = null;
+    }
+    return date;
+  }
+  // $("#validity").datepicker({ 
+  //     dateFormat: 'dd-mm-yy',
+  //     minDate: 0, 
+  //     changeMonth: true,
+  //     changeYear: true,
+  //     todayHighlight: true,
+  // })
 </script>
 @endsection

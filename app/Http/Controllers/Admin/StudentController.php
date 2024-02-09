@@ -378,9 +378,42 @@ class StudentController extends Controller
                         $date = new DateTime();
                         $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
                         $now_date = $date->format('Y-m-d');
-                        $test_series = $req->test_series_id;
+                        $each_test_series = $req->test_series_id;
 
-                        foreach ($test_series as $key => $each_test_series) {
+                        $testDetails = TestSeries::where('id',$each_test_series)->where('is_active', 1)->where('validity_status', 1)->first();
+                        if($testDetails->test_series_discount_price > 0) {
+                            $paid_amount = $testDetails->test_series_discount_price;
+                        } else {
+                            $paid_amount = $testDetails->test_series_price;
+                        }
+                        $combine['student_id'] = $studentId;
+                        $combine['category_id'] = $testDetails->category_id;
+                        $combine['paid_type'] = 1;
+                        $combine['paid_amount'] = $paid_amount;
+                        $combine['transaction_id'] = 'activate_from_admin';
+                        $combine['paid_date'] =  date('Y-m-d');
+                        $combine['expiry_date'] = $testDetails->validity;
+                        $combine['product_type'] = 2;
+                        $combine['batch_id'] = 0;
+                        $combine['test_series_id'] = $testDetails->id;
+                        if($now_date > $testDetails->validity) {
+                            $is_validity = 0;
+                        } else {
+                            $is_validity = 1;
+                        }
+                        $combine['is_validity'] = $is_validity;
+                        $combine['subscription_type'] = 0;
+                        $combine['subscription_mode'] = 0;
+
+                        Transaction::create($combine);
+                    }
+                    //For Multiple Test Series
+                    if($req->test_series_ids != '') {
+                        $test_series_ids = $req->test_series_ids;
+                        $start_dates = $req->test_series_start_dates;
+                        $end_dates = $req->test_series_end_dates;
+
+                        foreach ($test_series_ids as $key => $each_test_series) {
                             $testDetails = TestSeries::where('id',$each_test_series)->where('is_active', 1)->where('validity_status', 1)->first();
                             if($testDetails->test_series_discount_price > 0) {
                                 $paid_amount = $testDetails->test_series_discount_price;
@@ -433,7 +466,7 @@ class StudentController extends Controller
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 } else {
-                    // dd($req->all());
+                    //dd($req->all());
                     
                     //For Multiple Batch
                     if($req->category_type_id != '' && $req->batch_ids != '') {
@@ -509,6 +542,8 @@ class StudentController extends Controller
                         $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
                         $now_date = $date->format('Y-m-d');
                         $test_series = $req->test_series_id;
+                        $start_dates = $req->start_dates;
+                        $end_dates = $req->validity;
 
                         $testSeriesArr = [];
                        
@@ -526,7 +561,12 @@ class StudentController extends Controller
                             $combine['paid_amount'] = $paid_amount;
                             $combine['transaction_id'] = 'activate_from_admin';
                             $combine['paid_date'] =  date('Y-m-d');
-                            $combine['expiry_date'] = $testDetails->validity;
+                            if($testDetails->paid_type == 0) {
+                                $combine['expiry_date'] = date('Y-m-d', strtotime($end_dates[$key]));
+                            } else {
+                                $combine['expiry_date'] = date('Y-m-d', strtotime($end_dates[$key]));
+                            }
+                            // $combine['expiry_date'] = $testDetails->validity;
                             $combine['product_type'] = 2;
                             $combine['batch_id'] = 0;
                             $combine['test_series_id'] = $testDetails->id;
@@ -591,6 +631,7 @@ class StudentController extends Controller
                 return response()->json($response);
             }
         } catch (\Exception $e) {
+            // dd($e);
             $response = ['status' => 201, 'message' => $e->getMessage(), 'result' => []];
             return response()->json($response);
         }
@@ -633,11 +674,14 @@ class StudentController extends Controller
     {
         $id = base64_decode($req->id);
         $batch = [];
+        $testSeries = [];
         $transactionBatchData = [];
         $batchId = 0;
-        $testSeriesId = [];
+        $testSeriesId = 0;
         $batchStartDate = '';
         $batchEndDate = '';
+        $testseriesStartDate = '';
+        $testseriesEndDate = '';
         $date = new DateTime();
         $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
         $now_date = $date->format('Y-m-d');
@@ -670,13 +714,25 @@ class StudentController extends Controller
 
         // For Multiple Test Series
         if($testSeriesTransactionData->count() > 0) {
-            if($testSeriesTransactionData){
-                foreach ($testSeriesTransactionData as $key => $testSeries) {
-                    array_push($testSeriesId, $testSeries->test_series_id);
+            // if($testSeriesTransactionData){
+            //     foreach ($testSeriesTransactionData as $key => $testSeries) {
+            //         array_push($testSeriesId, $testSeries->test_series_id);
+            //     }
+            // }
+            foreach ($testSeriesTransactionData as $key => $value) {
+                if($value->transaction_id == 'activate_from_admin') {
+                    $testSeriesId = $value->test_series_id;
+                    $testseriesStartDate = $value->paid_date;
+                    $testseriesEndDate = $value->expiry_date;
+                    $transactionBatchData['test_series_id'] = $value->test_series_id;
+                    $transactionBatchData['expiry_date'] = $value->expiry_date;
+                    $transactionBatchData['paid_amount'] = $value->paid_amount;
+                } else {
+                    array_push($testSeries, $value->test_series_id); 
                 }
             }
         }
-        
+        dd($testSeries,$batch);
         if($studentsData->category_id == 1) {
             $batchData = $this->batchModel->whereNotIn('id', $batch)->where('is_active', 1)->where('end_date', '>', $now_date)->get();
         } else {
@@ -781,6 +837,63 @@ class StudentController extends Controller
                 } else {
                     if($paid_type == 0) {
                         $end_date = date('d-m-Y', strtotime($batch->end_date));
+                    }
+                }
+                $response = array('status' => 200, 'message' => 'success', 'result' => [], 'startMin'=>$startMin, 'endMin'=>$endMin, 'startMax'=>$startMax, 'endMax'=>$endMax, 'start_date'=>$start_date, 'end_date'=>$end_date, 'paid_type' => $paid_type);
+                return response()->json(['success' => true, 'result' => $response], 200);
+            }
+        } catch (Exception $ex) {
+            return response()->json(['success' => false, 'result' => []], 201);
+        }
+    }
+
+    /** Student get test series days method.
+     *
+     * @param $req
+     *
+     * @return json
+     */
+    public function getTestdays(Request $req)
+    {
+        try {
+            $response = [];
+            if ($req->post()) {
+                $id = $req->test_series_id;
+                $eid = $req->edit_id;
+                $date = new DateTime();
+                $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+                $now_date = $date->format('Y-m-d');
+                $testseries = $this->testseriesModel->where('is_active', 1)->where('id', $id)->first();
+                $startDate = $testseries->start_date;
+                $endDate = $testseries->validity;
+                $sto = Carbon::createFromFormat('Y-m-d', $now_date);
+                $sfrom = Carbon::createFromFormat('Y-m-d', $testseries->start_date);
+                $start = $sto->diffInDays($sfrom);
+                if($now_date > $testseries->start_date) {
+                    $start = '-'.$start;
+                }
+                $startMin = $start;
+                $endMin = $start;
+                $eto = Carbon::createFromFormat('Y-m-d', $now_date);
+                $efrom = Carbon::createFromFormat('Y-m-d', $testseries->validity);
+                $end = $eto->diffInDays($efrom);
+                if($now_date > $testseries->validity) {
+                    $end = '-'.$end;
+                }
+                $startMax = $end;
+                $endMax = $end;
+                $paid_type = $testseries->paid_type;
+                $transactionData = Transaction::where('student_id', $eid)->where('test_series_id', $id)->where('transaction_id', 'activate_from_admin')->get();
+                $start_date = '';
+                $end_date = '';
+                if($transactionData->count() > 0) {
+                    $start_date = date('d-m-Y', strtotime($transactionData[0]->paid_date));
+                    $end_date = date('d-m-Y', strtotime($transactionData[0]->expiry_date));
+                    $startMax = $end_date;
+                    $endMin = $start_date;
+                } else {
+                    if($paid_type == 0) {
+                        $end_date = date('d-m-Y', strtotime($testseries->validity));
                     }
                 }
                 $response = array('status' => 200, 'message' => 'success', 'result' => [], 'startMin'=>$startMin, 'endMin'=>$endMin, 'startMax'=>$startMax, 'endMax'=>$endMax, 'start_date'=>$start_date, 'end_date'=>$end_date, 'paid_type' => $paid_type);
