@@ -466,7 +466,11 @@ class StudentController extends Controller
                     }
                     $response = array('status' => 200, 'message' => 'Student save successfully', 'result' => $insert);
                 } else {
-                    //dd($req->all());
+                    // dd($req->all());
+                    $studentId = $req->edit_id;
+                    $date = new DateTime();
+                    $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
+                    $now_date = $date->format('Y-m-d');
                     
                     //For Multiple Batch
                     if($req->category_type_id != '' && $req->batch_ids != '') {
@@ -474,10 +478,6 @@ class StudentController extends Controller
                         $batch_ids = $req->batch_ids;
                         $start_dates = $req->start_dates;
                         $end_dates = $req->end_dates;
-
-                        $date = new DateTime();
-                        $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
-                        $now_date = $date->format('Y-m-d');
 
                         $batchsArr = [];
 
@@ -535,38 +535,27 @@ class StudentController extends Controller
                     } else {
                         $transaction = Transaction::where('student_id', $req->edit_id)->where('product_type',1)->where('transaction_id', 'activate_from_admin')->delete();
                     }
+                    $testSeriesArr = [];
+                    //For Multiple Test Series
+                    if($req->test_series_ids != '') {
+                        $test_series_ids = $req->test_series_ids;
+                        $start_dates = $req->test_series_start_dates;
+                        $end_dates = $req->test_series_end_dates;
 
-                    // For Test Series
-                    if($req->test_series_id != '') {
-                        $date = new DateTime();
-                        $date->setTimezone(new DateTimeZone('Asia/Kolkata'));
-                        $now_date = $date->format('Y-m-d');
-                        $test_series = $req->test_series_id;
-                        $start_dates = $req->start_dates;
-                        $end_dates = $req->validity;
-
-                        $testSeriesArr = [];
-                       
-                        foreach ($test_series as $key => $each_test_series) {
+                        foreach ($test_series_ids as $key => $each_test_series) {
                             $testDetails = TestSeries::where('id',$each_test_series)->where('is_active', 1)->where('validity_status', 1)->first();
                             if($testDetails->test_series_discount_price > 0) {
                                 $paid_amount = $testDetails->test_series_discount_price;
                             } else {
                                 $paid_amount = $testDetails->test_series_price;
                             }
-                            
-                            $combine['student_id'] = $req->edit_id;
+                            $combine['student_id'] = $studentId;
                             $combine['category_id'] = $testDetails->category_id;
                             $combine['paid_type'] = 1;
                             $combine['paid_amount'] = $paid_amount;
                             $combine['transaction_id'] = 'activate_from_admin';
                             $combine['paid_date'] =  date('Y-m-d');
-                            if($testDetails->paid_type == 0) {
-                                $combine['expiry_date'] = date('Y-m-d', strtotime($end_dates[$key]));
-                            } else {
-                                $combine['expiry_date'] = date('Y-m-d', strtotime($end_dates[$key]));
-                            }
-                            // $combine['expiry_date'] = $testDetails->validity;
+                            $combine['expiry_date'] = $testDetails->validity;
                             $combine['product_type'] = 2;
                             $combine['batch_id'] = 0;
                             $combine['test_series_id'] = $testDetails->id;
@@ -579,26 +568,48 @@ class StudentController extends Controller
                             $combine['subscription_type'] = 0;
                             $combine['subscription_mode'] = 0;
 
-                            array_push($testSeriesArr,$combine);
-                        }             
-
+                            $testSeriesArr[] = $combine;
+                        }
 
                         $existTransaction = Transaction::where('student_id', $req->edit_id)
-                                ->where('transaction_id', 'activate_from_admin')
-                                //->where('is_validity', 1)
-                                ->get();
-                        
+                        ->where('transaction_id', 'activate_from_admin')
+                        ->where('product_type',2)
+                        //->where('is_validity', 1)
+                        ->get();
+
                         if($existTransaction->count() == 0) {
-                            // Transaction::create($combine);
+
                         } else {
                             foreach($existTransaction as $val) {
-                                Transaction::where('id', $val->id)
-                                    ->where('product_type',2)
-                                    ->delete();  
+                                foreach ($req->remove_test_series_id as $key => $removeTest) {
+                                    Transaction::where('id', $val->id)
+                                        ->where('product_type',2)
+                                        ->where('test_series_id',$removeTest)
+                                        ->delete(); 
+                                }
                             }
                         }
+                        $newData = [];
                         foreach ($testSeriesArr as $key => $eachTestSeries) {
-                            Transaction::create($eachTestSeries);
+                            $newData = [
+                                'student_id'=> $eachTestSeries['student_id'],
+                                'category_id'=> $eachTestSeries['category_id'],
+                                'paid_type'=> $eachTestSeries['paid_type'],
+                                'paid_amount'=> $eachTestSeries['paid_amount'],
+                                'transaction_id'=> $eachTestSeries['transaction_id'],
+                                'paid_date'=>  $eachTestSeries['paid_date'],
+                                'expiry_date'=> $eachTestSeries['expiry_date'],
+                                'product_type'=> $eachTestSeries['product_type'],
+                                'batch_id'=> $eachTestSeries['batch_id'],
+                                'test_series_id'=> $eachTestSeries['test_series_id'],
+                                'is_validity'=> $eachTestSeries['is_validity'],
+                                'subscription_type'=> $eachTestSeries['subscription_type'],
+                                'subscription_mode'=> $eachTestSeries['subscription_mode'],
+                            ];
+                            $transactionIsExists = Transaction::where('student_id',$studentId)->where('product_type',2)->where('test_series_id',$eachTestSeries['test_series_id'])->first();
+                            if(!$transactionIsExists){
+                                Transaction::create($newData);
+                            }
                         }
                     } else {
                         $transaction = Transaction::where('student_id', $req->edit_id)->where('product_type',2)->where('transaction_id', 'activate_from_admin')->delete();
@@ -631,7 +642,6 @@ class StudentController extends Controller
                 return response()->json($response);
             }
         } catch (\Exception $e) {
-            // dd($e);
             $response = ['status' => 201, 'message' => $e->getMessage(), 'result' => []];
             return response()->json($response);
         }
@@ -695,7 +705,7 @@ class StudentController extends Controller
         $transactionData = Transaction::where('student_id', $id)->where('batch_id', '!=', 0)->get();
         $testSeriesTransactionData = Transaction::where('student_id', $id)->where('test_series_id', '!=', 0)->get();
         
-
+        
         if($transactionData->count() > 0) {
             foreach ($transactionData as $key => $value) {
                 if($value->transaction_id == 'activate_from_admin') {
@@ -732,14 +742,14 @@ class StudentController extends Controller
                 }
             }
         }
-        dd($testSeries,$batch);
+
         if($studentsData->category_id == 1) {
             $batchData = $this->batchModel->whereNotIn('id', $batch)->where('is_active', 1)->where('end_date', '>', $now_date)->get();
         } else {
             $batchData = $this->batchModel->whereNotIn('id', $batch)->where('cat_id', $studentsData->category_id)->where('is_active', 1)->where('end_date', '>', $now_date)->get();
         }
 
-        return view('admin.pages.student.edit', compact(['categories', 'classType', 'studentsData', 'degreeType', 'tradeType', 'batchData', 'batchId', 'batchStartDate', 'batchEndDate','testseries','testSeriesId','transactionData','transactionBatchData','allBatchs']));
+        return view('admin.pages.student.edit', compact(['categories', 'classType', 'studentsData', 'degreeType', 'tradeType', 'batchData', 'batchId', 'batchStartDate', 'batchEndDate','testseries','testSeriesId','transactionData','transactionBatchData','allBatchs','testSeriesTransactionData']));
     }
 
     /** Student Status change method.
