@@ -186,8 +186,76 @@
                             </div>
                             {{-- Section For Add more Batch End --}}
 
+                            {{-- Section for Test Series start --}}
+                            @foreach ($testSeriesTransactionData as $key => $item)
+                                <div class="details-box row w-100 m-3">
+                                    <div class="form-group col-lg-6">
+                                        <label for="testName" class="form-label">Test Series :
+                                            {{ $item->getTestSeries->test_series_name }}</label>
+                                        <select name="test_series_ids[]" id="edit_test_series_id_{{ $key + 1 }}"
+                                            class="js-ExamType form-control form_input select_multiple_test_series_edit">
+                                            <option value="">Select Test Series </option>
+                                            @if ($testseries)
+                                                @foreach ($testseries as $test)
+                                                    <option value="{{ $test->id }}"
+                                                        @if ($test->id == $item->test_series_id) selected="selected" @endif>
+                                                        {{ $test->test_series_name }}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                        <p class="text-danger test_series_id"
+                                            style="font-style: italic; font-size: small;">
+                                        </p>
+                                    </div>
+
+
+                                    <div class="form-group col-lg-6 mb-2">
+                                        <label for="batchName" class="form-label">Subscribe Start Date <span
+                                                class="text-danger">*</span></label>
+                                        <input type="date" name="test_series_start_dates[]" class="form-control"
+                                            placeholder="DD-MM-YYYY" id="test_series_start_date_{{ $key + 1 }}"
+                                            value="{{ $item->paid_date != '' ? $item->paid_date : '' }}" />
+                                        <p class="text-danger start_date" style="font-style: italic; font-size: small;">
+                                        </p>
+                                    </div>
+
+                                    <div class="form-group col-lg-6 mb-2">
+                                        <label for="batchName" class="form-label">Subscribe End Date <span
+                                                class="text-danger">*</span></label>
+                                        <input type="date" name="test_series_end_dates[]"
+                                            class="form-control end_date1" placeholder="DD-MM-YYYY"
+                                            id="test_series_end_date_{{ $key + 1 }}"
+                                            value="{{ $item->expiry_date != '' ? $item->expiry_date : '' }}" />
+                                        <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
+                                    </div>
+                                    <div>
+                                        <a
+                                            class="test_series_prev_remove_field mt-6 btn btn-sm btn-outline-warning" data-id="{{ $item->test_series_id }}">Remove</a>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                            {{-- Section for multiple test series end --}}
+
+                            <div class="form-group col-lg-12" id="new_new_test_series">
+
+                            </div>
+                            <input type="hidden" value="{{ $transactionData->count() }}" id="total_new_test_series"
+                                name="total_new_test_series[]">
+
+
+                            {{-- Section For Add more Test Series Start --}}
+                            <div class="form-group col-lg-3">
+                                <a class="btn add-btn add-btn-sm fs-12 add_more_test_series">
+                                    <button type="button" class="btn btn-primary add-btn add-btn-sm">
+                                        <i class="fa fa-plus-circle"></i>Add more Test Series
+                                    </button>
+                                </a>
+                            </div>
+                            {{-- Section For Add more Test Series End --}}
+
                             {{-- Section for Test Series Start --}}
-                            <div class="form-group col-lg-12">
+                            {{-- <div class="form-group col-lg-12">
                                 <label for="testSeries" class="form-label">Test Series </label>
                                 <select name="test_series_id[]" class="js-ExamType form-control test_series_id"
                                     id="test_series_id" multiple="multiple">
@@ -201,10 +269,10 @@
                                     @endif
                                 </select>
                                 <p class="text-danger test_series_id" style="font-style: italic; font-size: small;"></p>
-                            </div>
+                            </div> --}}
                             {{-- Section for Test Series End --}}
-
-                            <div class="form-group col-lg-6">
+                            <div class="form-group col-lg-12"></div>
+                            <div class="form-group col-lg-4">
                                 <label for="standard" class="form-label">Standard/Class <span
                                         class="text-danger">*</span></label>
                                 <select name="standard" id="standard"
@@ -220,7 +288,7 @@
                                 </select>
                                 <p class="text-danger standard" style="font-style: italic; font-size: small;"></p>
                             </div>
-                            <div class="form-group col-lg-6">
+                            <div class="form-group col-lg-4">
                                 <label for="degreeType" class="form-label">Degree Type </label>
                                 <select name="degree_type" id="degree_type"
                                     class="js-ExamType form-control degree_type1">
@@ -235,7 +303,7 @@
                                 </select>
                                 <p class="text-danger degree_type" style="font-style: italic; font-size: small;"></p>
                             </div>
-                            <div class="form-group col-lg-6">
+                            <div class="form-group col-lg-4">
                                 <label for="trade" class="form-label">Trade </label>
                                 <select name="trade" id="trade" class="js-ExamType form-control">
                                     <option value="">Trade Type</option>
@@ -268,6 +336,7 @@
                 <!--// MAIN BODY CONTENT -->
         </div>
     </div>
+    <input type="hidden" name="remove_test_series_id[]" class="remove_test_series_id">
 @endsection
 @section('scripts')
     @include('admin.scripts.student')
@@ -491,6 +560,89 @@
                     $(this).parent('div').remove();
                     // $('.remove_field').addClass('d-none');
                 }
+            }
+        });
+
+        // Add More Test Series
+        $('body').on('click', '.add_more_test_series', function(e) {
+            if (confirm("Do you want to Add Another Test Series?")) {
+                var test_series = parseInt($('#total_new_test_series').val()) + 1;
+
+                var testseries = <?php echo json_encode($testseries); ?>;
+
+                var new_input = '';
+
+                new_input += `
+                <div class="details-box row m-1 w-100" id='new_${test_series}'>
+                  <div class="form-group col-lg-6 mb-2">
+                    <label for="employeeName" class="form-label">Test Series <span class="text-danger">*</span></label>
+                      <select name="test_series_ids[]" id="test_series_id_${test_series}"  class="js-ExamType form-control form_input select_multiple_test_series">
+                        <option value="">Select Test Series</option>
+                `;
+
+                for (var i = 0; i < testseries.length; i++) {
+                    new_input += `
+                    <option value="${testseries[i].id}">${testseries[i].test_series_name}</option>
+                `;
+                }
+
+                new_input += `
+                    </select>
+                    <p class="text-danger category_type_id" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                `;
+
+                new_input += ` 
+                    <div class="form-group col-lg-6 subscribe_${test_series}" style="display: none;">
+                        <label for="testName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
+                        <input type="text" name="test_series_start_dates[]" class="form-control test_series_start_date" placeholder="DD-MM-YYYY" id="test_series_start_date_${test_series}" />
+                        <p class="text-danger test_series_start_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+
+                    <div class="form-group col-lg-6 subscribe_${test_series}" style="display: none;">
+                        <label for="testName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
+                        <input type="text" name="test_series_end_dates[]" class="form-control end_date1 test_series_end_date" placeholder="DD-MM-YYYY" id="test_series_end_date_${test_series}" />
+                        <p class="text-danger test_series_end_date" style="font-style: italic; font-size: small;"></p>
+                    </div>
+                    <div class="form-group col-lg-12" >
+                        <a class="test_series_remove_field  btn btn-sm btn-outline-warning" data-id="${test_series}">Remove</a> 
+                    </div>
+                </div>
+            </div>
+        `;
+                $('#new_new_test_series').append(new_input);
+                $('#total_new_test_series').val(test_series);
+                $(".test_series_start_date").datepicker({
+                    dateFormat: 'dd-mm-yy',
+                    minDate: 0,
+                    changeMonth: true,
+                    changeYear: true,
+                    todayHighlight: true,
+                });
+
+                $(".test_series_end_date").datepicker({
+                    dateFormat: 'dd-mm-yy',
+                    minDate: 9,
+                    changeMonth: true,
+                    changeYear: true,
+                    todayHighlight: true,
+                });
+            }
+        });
+
+        //user click on remove
+        $(document).on("click", ".test_series_remove_field", function(e) {
+            e.preventDefault();
+            if (confirm("Do you want to Remove this Test Series?")) {
+                $(this).parent('div').parent('div').remove();
+                $('.remove_test_series_id').val($(this).data('id'));
+            }
+        });
+        $(document).on("click", ".test_series_prev_remove_field", function(e) {
+            e.preventDefault();
+            if (confirm("Do you want to Remove this Test Series?")) {
+                $(this).parent('div').parent('div').remove();
+                $('.remove_test_series_id').val($(this).data('id'));
             }
         });
     </script>

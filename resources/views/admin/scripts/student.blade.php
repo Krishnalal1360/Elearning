@@ -605,5 +605,100 @@
                     break;
             }
         });
+
+        // Add more test series Start (Multiple test series)
+
+        $("#test_series_start_date").datepicker({ 
+            dateFormat: 'dd-mm-yy',
+            minDate: 0, 
+            changeMonth: true,
+            changeYear: true,
+            todayHighlight: true,
+        }).on( "change", function() {
+            $("#test_series_end_date").datepicker( "option", "minDate", getDays( this ) );
+        });
+
+        $("#test_series_end_date").datepicker({ 
+            dateFormat: 'dd-mm-yy',
+            minDate: 9, 
+            changeMonth: true,
+            changeYear: true,
+            todayHighlight: true,
+        }).on( "change", function() {
+            // console.log(getDate( this ));
+            $("#test_series_start_date").datepicker( "option", "maxDate", getDays( this ) );
+        });
+        
+        $('body').on('change', '.select_multiple_test_series', function() {
+            let test_series_id = $(this).val();
+            let multiple_bat_id = $(this).attr("id");
+            let multiple_test_series_id = multiple_bat_id.replace("test_series_id_", "");
+
+            let new_test_series_id = '#test_series_id_' + multiple_test_series_id;
+            let start_date = '#test_series_start_date_' + multiple_test_series_id;
+            let end_date = '#test_series_end_date_' + multiple_test_series_id;
+            // let ed = '#ed'+multiple_test_series_id;
+            let subscribe = '.subscribe_' + multiple_test_series_id;
+
+            if ($(this).val() > 0) {
+                $(subscribe).show();
+                $(start_date).addClass('form_input');
+                $(end_date).addClass('form_input');
+                let edit_id = $('#edit_id').val();
+                $.ajax({
+                    url: get_test_series_days,
+                    method: 'post',
+                    data: {
+                        test_series_id: test_series_id,
+                        edit_id: edit_id
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': csrf_token,
+                        '_token': csrf_token
+                    },
+                    success: function(data) {
+                        if (data.success == true) {
+                            // $(ed).val(data.result.end_date);
+                            $(start_date).val(data.result.start_date);
+                            $(end_date).val(data.result.end_date);
+                            if (data.result.paid_type == 0) {
+                                $(end_date).prop('readonly', true);
+                                //prop('disabled', true);
+                            } else {
+                                $(end_date).prop('readonly', false);
+                                // $(end_date).prop('disabled', false);
+                            }
+                            $(start_date).datepicker({
+                                dateFormat: 'dd-mm-yy',
+                                minDate: data.result.startMin,
+                                maxDate: data.result.startMax,
+                                changeMonth: true,
+                                changeYear: true,
+                                todayHighlight: true,
+                            }).on("change", function() {
+                                //$(end_date).datepicker("option", "minDate", getDays(this));
+                            });
+
+                            $(end_date).datepicker({
+                                dateFormat: 'dd-mm-yy',
+                                minDate: data.result.endMin,
+                                maxDate: data.result.endMax,
+                                changeMonth: true,
+                                changeYear: true,
+                                todayHighlight: true,
+                            }).on("change", function() {
+                                //$(start_date).datepicker("option", "maxDate",getDays(this));
+                            });
+                        }
+                    }
+                });
+            } else {
+                $(subscribe).hide();
+                $(start_date).removeClass('form_input');
+                $(end_date).removeClass('form_input');
+            }
+
+        });
+        // Add more test series end
     })
 </script>
