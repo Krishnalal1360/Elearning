@@ -13,7 +13,7 @@ class TestSeries extends Model
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
     protected $fillable = [
-        'category_id', 'test_series_name', 'test_series_image', 'test_series_description', 'validity', 'is_active', 'paid_type', 'test_series_price', 'test_series_discount_price', 'no_of_test', 'max_test_attempt', 'validity_status', 'is_publish'
+        'category_id', 'test_series_name', 'test_series_image', 'test_series_description', 'start_date' ,'validity', 'is_active', 'paid_type', 'test_series_price', 'test_series_discount_price', 'no_of_test', 'max_test_attempt', 'validity_status', 'is_publish'
     ];
     /**
      * Get the category associated with the test series.

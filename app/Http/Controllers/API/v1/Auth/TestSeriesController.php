@@ -72,6 +72,7 @@ class TestSeriesController extends Controller
                     return $this->onSuccess($success, 'Get testseries list Successfully', 200);
                 } else {
                     $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+                             
                     //1=>paid, 0=>free batch paid
                     $test = TestSeries::where('category_id', Auth::user()->category_id)->where('is_active', 1)->where('validity_status', 1)->get();
                     foreach ($test as $tests => $bat) {
@@ -317,7 +318,12 @@ class TestSeriesController extends Controller
                     $typename = SitePaymentType::where('id', $checkSubcription->subscription_mode)->first();
                    // dd($typename);
                     if ($checkSubcription->paid_type == 1) {
-                        $studentTrans['transaction_test_buy_status'] = 1;
+                        if(date('y-m-d', strtotime($testDetails->validity)) > date('y-m-d')){
+                            $studentTrans['transaction_test_buy_status'] = 1;
+                        }else{
+                            $studentTrans['transaction_test_buy_status'] = 0;
+                        }
+                        // $studentTrans['transaction_test_buy_status'] = 1;
                         $studentTrans['trans_test_type'] = 'paid';
                         $studentTrans['expiry_date'] = date('d-M-y', strtotime($checkSubcription->expiry_date)) ?? '';
                         if ($checkSubcription->subscription_type == 1) {
@@ -393,8 +399,19 @@ class TestSeriesController extends Controller
         if (Auth::check()) {
             $success = [];
             $testSeries = [];
-            if (Auth::user()->category_id) {
+            if (Auth::user()->category_id || Auth::user()->category_id == 0) {
                 $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+
+                if(Auth::user()->category_id == 0 ){
+                    $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
+                }else{
+                    $getcatName = Transaction::where('student_id', Auth::user()->id)
+                        ->where('product_type', 2)
+                        ->where('is_validity', 1)
+                        ->orderBy('id', 'DESC')
+                        ->first();
+                }                
+                
                 //1=>paid, 0=>free batch paid
                 switch ($request->test_type) {
                     case 1:

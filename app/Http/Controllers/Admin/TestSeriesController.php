@@ -161,6 +161,7 @@ class TestSeriesController extends Controller
                         "test_series_description"=>substr(ucwords($output->test_series_description), 0, 30),
                         "subjects"=>$output->subjects,
                         "no_of_test"=>$output->no_of_test,
+                        "start_date"=>date('d-m-Y', strtotime($output->start_date)),
                         "validity"=>date('d-m-Y', strtotime($output->validity)),
                         "price"=>$payment,                     
                         "action"=>$action.'</div>
@@ -224,19 +225,22 @@ class TestSeriesController extends Controller
             $name = $req->name;
             $test_series_description = $req->test_series_description;
             $validity = date('Y-m-d H:i:s', strtotime($req->validity));
+            $start_date = date('Y-m-d', strtotime($req->start_date));
             $maximum_test_attempt = $req->maximum_test_attempt;
             $paid_type = $req->paid_type;
             $price = $req->price;
             $discount_price = $req->discount_price;
             $edit_id = $req->edit_id;
+
             if($edit_id != '') {
                 if($edit_id == 0) {
                     $insert_arr = [
                         'category_id' => $category_name,
                         'test_series_name' => $name,
                         'test_series_description' => $test_series_description,
+                        'start_date' => $start_date,                                      
                         'validity' => $validity,                                      
-                        'is_active' => 0,                                      
+                        'is_active' => 1,                                      
                         'paid_type' => $paid_type,                                      
                         'max_test_attempt' => $maximum_test_attempt,
                     ];
@@ -308,6 +312,7 @@ class TestSeriesController extends Controller
                             'category_id' => $category_name,
                             'test_series_name' => $name,
                             'test_series_description' => $test_series_description,
+                            'start_date' => $start_date,                                      
                             'validity' => $validity,                                      
                             'paid_type' => $paid_type,                                      
                             'max_test_attempt' => $maximum_test_attempt,                  
