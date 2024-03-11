@@ -7,6 +7,7 @@
 /resources/views/backup front
 /public/backup front
 /public/admin/generate_pdf
+/public/student_pic
 /resources/views/front/common/backupheadfoot
 /resources/views/front/landing/backupindex
 /resources/views/layouts/backup layout
