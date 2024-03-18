@@ -554,8 +554,8 @@ class StudentController extends Controller
                             $combine['paid_type'] = 1;
                             $combine['paid_amount'] = $paid_amount;
                             $combine['transaction_id'] = 'activate_from_admin';
-                            $combine['paid_date'] =  date('Y-m-d');
-                            $combine['expiry_date'] = $testDetails->validity;
+                            $combine['paid_date'] =  date('Y-m-d', strtotime($start_dates[$key]));
+                            $combine['expiry_date'] = date('Y-m-d', strtotime($end_dates[$key]));
                             $combine['product_type'] = 2;
                             $combine['batch_id'] = 0;
                             $combine['test_series_id'] = $testDetails->id;
@@ -568,7 +568,8 @@ class StudentController extends Controller
                             $combine['subscription_type'] = 0;
                             $combine['subscription_mode'] = 0;
 
-                            $testSeriesArr[] = $combine;
+                            // $testSeriesArr[] = $combine;
+                            array_push($testSeriesArr,$combine);
                         }
 
                         $existTransaction = Transaction::where('student_id', $req->edit_id)
@@ -576,41 +577,49 @@ class StudentController extends Controller
                         ->where('product_type',2)
                         //->where('is_validity', 1)
                         ->get();
-
+                        
                         if($existTransaction->count() == 0) {
 
                         } else {
                             foreach($existTransaction as $val) {
-                                foreach ($req->remove_test_series_id as $key => $removeTest) {
+                                // dd('asdasd', $req->all());
+                                // foreach ($req->remove_test_series_id as $key => $removeTest) {
+                                //     dd($removeTest);
                                     Transaction::where('id', $val->id)
                                         ->where('product_type',2)
-                                        ->where('test_series_id',$removeTest)
+                                        // ->where('test_series_id',$removeTest)
                                         ->delete(); 
-                                }
+                                // }
                             }
                         }
-                        $newData = [];
-                        foreach ($testSeriesArr as $key => $eachTestSeries) {
-                            $newData = [
-                                'student_id'=> $eachTestSeries['student_id'],
-                                'category_id'=> $eachTestSeries['category_id'],
-                                'paid_type'=> $eachTestSeries['paid_type'],
-                                'paid_amount'=> $eachTestSeries['paid_amount'],
-                                'transaction_id'=> $eachTestSeries['transaction_id'],
-                                'paid_date'=>  $eachTestSeries['paid_date'],
-                                'expiry_date'=> $eachTestSeries['expiry_date'],
-                                'product_type'=> $eachTestSeries['product_type'],
-                                'batch_id'=> $eachTestSeries['batch_id'],
-                                'test_series_id'=> $eachTestSeries['test_series_id'],
-                                'is_validity'=> $eachTestSeries['is_validity'],
-                                'subscription_type'=> $eachTestSeries['subscription_type'],
-                                'subscription_mode'=> $eachTestSeries['subscription_mode'],
-                            ];
-                            $transactionIsExists = Transaction::where('student_id',$studentId)->where('product_type',2)->where('test_series_id',$eachTestSeries['test_series_id'])->first();
-                            if(!$transactionIsExists){
-                                Transaction::create($newData);
-                            }
+
+                        foreach ($testSeriesArr as $key => $eachTest) {
+                            Transaction::create($eachTest);
                         }
+
+                        // $newData = [];
+                        // foreach ($testSeriesArr as $key => $eachTestSeries) {
+                        //     $newData = [
+                        //         'student_id'=> $eachTestSeries['student_id'],
+                        //         'category_id'=> $eachTestSeries['category_id'],
+                        //         'paid_type'=> $eachTestSeries['paid_type'],
+                        //         'paid_amount'=> $eachTestSeries['paid_amount'],
+                        //         'transaction_id'=> $eachTestSeries['transaction_id'],
+                        //         'paid_date'=>  $eachTestSeries['paid_date'],
+                        //         'expiry_date'=> $eachTestSeries['expiry_date'],
+                        //         'product_type'=> $eachTestSeries['product_type'],
+                        //         'batch_id'=> $eachTestSeries['batch_id'],
+                        //         'test_series_id'=> $eachTestSeries['test_series_id'],
+                        //         'is_validity'=> $eachTestSeries['is_validity'],
+                        //         'subscription_type'=> $eachTestSeries['subscription_type'],
+                        //         'subscription_mode'=> $eachTestSeries['subscription_mode'],
+                        //     ];
+                        //     $transactionIsExists = Transaction::where('student_id',$studentId)->where('product_type',2)->where('test_series_id',$eachTestSeries['test_series_id'])->first();
+                        //     if(!$transactionIsExists){
+                        //         Transaction::create($newData);
+                        //     }
+                        //     dd($transactionIsExists);
+                        // }
                     } else {
                         $transaction = Transaction::where('student_id', $req->edit_id)->where('product_type',2)->where('transaction_id', 'activate_from_admin')->delete();
                     }
