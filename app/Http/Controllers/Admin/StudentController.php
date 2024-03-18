@@ -260,6 +260,23 @@ class StudentController extends Controller
 
                 }
 
+                if($req->filled('test_series_ids')){
+                    // Count the occurrences of each value in the array
+                    $valueCounts = array_count_values($req->test_series_ids);
+    
+                    // Filter out values with count greater than 1 (duplicates)
+                    $duplicates = array_filter($valueCounts, function ($count) {
+                        return $count > 1;
+                    });
+                    
+                    if ($duplicates) {
+                        $message = 'Duplicate Test series can not be allowed';
+                        $response = ['status' => 201, 'message' => $message, 'result' => $req->all()];
+                        return response()->json($response);
+                    }
+
+                }
+
                 if ($req->edit_id == 0) {
                     $pass=substr(md5(microtime()), 0, 10);
                     $student_arr = [
