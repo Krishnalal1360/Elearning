@@ -531,7 +531,18 @@ class StudentController extends Controller
                         }
 
                         foreach ($batchsArr as $key => $eachBatchs) {
-                            Transaction::create($eachBatchs);
+                            $transaction = Transaction::where('student_id', $req->edit_id)
+                            ->where('category_id', $category)
+                            ->where('batch_id', $batch_ids[$key])
+                            ->where('paid_date',  date('Y-m-d', strtotime($req->start_dates[$key])))
+                            ->where('expiry_date',  date('Y-m-d', strtotime($req->end_dates[$key])))
+                            ->first();
+                            if(!$transaction){
+                                Transaction::create($eachBatchs);
+                            }else{
+                                $response = ['status' => 201, 'message' => 'Duplicate batch found!', 'result' => $req->all()];
+                                return response()->json($response);
+                            }
                         }
                     } else {
                         $transaction = Transaction::where('student_id', $req->edit_id)->where('product_type',1)->where('transaction_id', 'activate_from_admin')->delete();
@@ -562,12 +573,12 @@ class StudentController extends Controller
                             $combine['product_type'] = 2;
                             $combine['batch_id'] = 0;
                             $combine['test_series_id'] = $testDetails->id;
-                            if($now_date > $testDetails->validity) {
-                                $is_validity = 0;
-                            } else {
-                                $is_validity = 1;
-                            }
-                            $combine['is_validity'] = $is_validity;
+                            // if($now_date > $testDetails->validity) {
+                            //     $is_validity = 0;
+                            // } else {
+                            //     $is_validity = 1;
+                            // }
+                            $combine['is_validity'] = 1;
                             $combine['subscription_type'] = 0;
                             $combine['subscription_mode'] = 0;
 
@@ -575,29 +586,36 @@ class StudentController extends Controller
                         }
 
                         $existTransaction = Transaction::where('student_id', $req->edit_id)
-                                ->where('transaction_id', 'activate_from_admin')
-                                ->where('product_type',2)
-                                //->where('is_validity', 1)
-                                ->get();
+                        ->where('transaction_id', 'activate_from_admin')
+                        ->where('product_type',2)
+                        ->where('is_validity', 1)
+                        ->get();
 
                         if($existTransaction->count() == 0) {
-                            // Transaction::create($combine);
-                        } else { 
+
+                        } else {
                             foreach($existTransaction as $val) {
-                                // Transaction::where('id', $val->id)
-                                //     ->where('product_type',1)
-                                //     ->delete();
-                                foreach ($req->remove_test_series_id as $key => $removeTest) {
-                                    Transaction::where('id', $val->id)
-                                        ->where('product_type',2)
-                                        ->where('test_series_id',$removeTest)
-                                        ->delete(); 
-                                }  
+                                Transaction::where('id', $val->id)
+                                    ->where('product_type',2)
+                                    ->delete();  
+                            }
+                        }
+
+                        foreach ($testSeriesArr as $key => $eachTest) {
+                            $transaction = Transaction::where('student_id', $req->edit_id)
+                                ->where('test_series_id', $test_series_ids[$key])
+                                ->where('paid_date',  date('Y-m-d', strtotime($req->test_series_start_dates[$key])))
+                                ->where('expiry_date',  date('Y-m-d', strtotime($req->test_series_end_dates[$key])))
+                                ->first();
+                            if(!$transaction){
+                                Transaction::create($eachTest);
+                            }else{
+                                $response = ['status' => 201, 'message' => 'Duplicate test series found!', 'result' => $req->all()];
+                                return response()->json($response);
                             }
                         }
 
                         // $newData = [];
-
                         // foreach ($testSeriesArr as $key => $eachTestSeries) {
                         //     $newData = [
                         //         'student_id'=> $eachTestSeries['student_id'],
@@ -615,16 +633,13 @@ class StudentController extends Controller
                         //         'subscription_mode'=> $eachTestSeries['subscription_mode'],
                         //     ];
                         //     $transactionIsExists = Transaction::where('student_id',$studentId)->where('product_type',2)->where('test_series_id',$eachTestSeries['test_series_id'])->first();
-                            
                         //     if(!$transactionIsExists){
                         //         Transaction::create($newData);
                         //     }
+                        //     dd($transactionIsExists);
                         // }
-                        foreach ($testSeriesArr as $key => $eachTestSeries) {
-                            Transaction::create($eachTestSeries);
-                        }
                     } else {
-                        $transaction = Transaction::where('student_id', $req->edit_id)->where('product_type',1)->where('transaction_id', 'activate_from_admin')->delete();
+                        $transaction = Transaction::where('student_id', $req->edit_id)->where('product_type',2)->where('transaction_id', 'activate_from_admin')->delete();
                     }
 
                     $student_ar= [
@@ -654,7 +669,6 @@ class StudentController extends Controller
                 return response()->json($response);
             }
         } catch (\Exception $e) {
-            dd($e);
             $response = ['status' => 201, 'message' => $e->getMessage(), 'result' => []];
             return response()->json($response);
         }
