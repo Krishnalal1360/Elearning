@@ -662,10 +662,10 @@
                             $(start_date).val(data.result.start_date);
                             $(end_date).val(data.result.end_date);
                             if (data.result.paid_type == 0) {
-                                $(end_date).prop('readonly', true);
+                                // $(end_date).prop('readonly', true);
                                 //prop('disabled', true);
                             } else {
-                                $(end_date).prop('readonly', false);
+                                // $(end_date).prop('readonly', false);
                                 // $(end_date).prop('disabled', false);
                             }
                             $(start_date).datepicker({
