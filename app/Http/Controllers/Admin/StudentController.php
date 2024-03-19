@@ -609,9 +609,6 @@ class StudentController extends Controller
                                 ->first();
                             if(!$transaction){
                                 Transaction::create($eachTest);
-                            }else{
-                                $response = ['status' => 201, 'message' => 'Duplicate test series found!', 'result' => $req->all()];
-                                return response()->json($response);
                             }
                         }
 
