@@ -938,6 +938,7 @@ class StudentController extends Controller
                 return response()->json(['success' => true, 'result' => $response], 200);
             }
         } catch (Exception $ex) {
+            dd($ex);
             return response()->json(['success' => false, 'result' => []], 201);
         }
     }
