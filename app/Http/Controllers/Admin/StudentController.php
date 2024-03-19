@@ -904,16 +904,16 @@ class StudentController extends Controller
                 $testseries = $this->testseriesModel->where('is_active', 1)->where('id', $id)->first();
                 $startDate = $testseries->start_date;
                 $endDate = $testseries->validity;
-                $sto = Carbon::createFromFormat('Y-m-d', $now_date);
-                $sfrom = Carbon::createFromFormat('Y-m-d', $testseries->start_date);
+                $sto = \Carbon\Carbon::createFromFormat('Y-m-d', $now_date);
+                $sfrom = \Carbon\Carbon::createFromFormat('Y-m-d', $testseries->start_date);
                 $start = $sto->diffInDays($sfrom);
                 if($now_date > $testseries->start_date) {
                     $start = '-'.$start;
                 }
                 $startMin = $start;
                 $endMin = $start;
-                $eto = Carbon::createFromFormat('Y-m-d', $now_date);
-                $efrom = Carbon::createFromFormat('Y-m-d', $testseries->validity);
+                $eto = \Carbon\Carbon::createFromFormat('Y-m-d', $now_date);
+                $efrom = \Carbon\Carbon::createFromFormat('Y-m-d', $testseries->validity);
                 $end = $eto->diffInDays($efrom);
                 if($now_date > $testseries->validity) {
                     $end = '-'.$end;
