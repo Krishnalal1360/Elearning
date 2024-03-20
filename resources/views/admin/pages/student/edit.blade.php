@@ -119,7 +119,7 @@
                                             <option value="">Select Category</option>
                                             @if ($categories)
                                                 @foreach ($categories as $category)
-                                                    <option value="{{ $category->id }}"
+                                                    <option value="{{ $category->id }}" {{-- {{ $item->expiry_date >= date('Y-m-d') == false ? 'disabled' : '' }} --}}
                                                         @if ($category->id == $item->category_id) selected="selected" @endif>
                                                         {{ $category->name }}</option>
                                                 @endforeach
@@ -136,7 +136,7 @@
                                             <option value="">Select Batch</option>
                                             @if (count($allBatchs) > 0)
                                                 @foreach ($allBatchs as $key => $batch)
-                                                    <option value="{{ $batch->id }}"
+                                                    <option value="{{ $batch->id }}" {{-- {{ $item->expiry_date >= date('Y-m-d') == false ? 'disabled' : '' }} --}}
                                                         @if ($batch->id == $item->getBatch->id) selected="selected" @endif>
                                                         {{ $batch->batch_name }}</option>
                                                 @endforeach
@@ -149,6 +149,7 @@
                                                 class="text-danger">*</span></label>
                                         <input type="date" name="start_dates[]" class="form-control"
                                             placeholder="DD-MM-YYYY" id="start_date_{{ $key + 1 }}"
+                                            {{ $item->expiry_date >= date('Y-m-d') == false ? 'readonly' : '' }}
                                             value="{{ $item->paid_date != '' ? $item->paid_date : '' }}" />
                                         <p class="text-danger start_date" style="font-style: italic; font-size: small;">
                                         </p>
@@ -159,11 +160,15 @@
                                                 class="text-danger">*</span></label>
                                         <input type="date" name="end_dates[]" class="form-control end_date1"
                                             placeholder="DD-MM-YYYY" id="end_date_{{ $key + 1 }}"
+                                            {{ $item->expiry_date >= date('Y-m-d') == false ? 'readonly' : '' }}
                                             value="{{ $item->expiry_date != '' ? $item->expiry_date : '' }}" />
                                         {{-- {{date('d-m-Y', strtotime($item->expiry_date))}} --}}
                                         <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                                     </div>
-                                    <a class="remove_field m-3 btn btn-sm btn-outline-warning">Remove</a>
+                                    <input type="hidden" name="transaction_id[]" value="{{ $item->id }}"
+                                        {{ $item->expiry_date >= date('Y-m-d') == false ? 'disabled' : '' }}>
+                                    <a
+                                        class="remove_field m-3 btn btn-sm btn-outline-warning {{ $item->expiry_date >= date('Y-m-d') == false ? 'd-none' : '' }}">Remove</a>
                                 </div>
                             @endforeach
 
@@ -214,6 +219,7 @@
                                                 class="text-danger">*</span></label>
                                         <input type="date" name="test_series_start_dates[]" class="form-control"
                                             placeholder="DD-MM-YYYY" id="test_series_start_date_{{ $key + 1 }}"
+                                            {{ $item->expiry_date >= date('Y-m-d') == false ? 'readonly' : '' }}
                                             value="{{ $item->paid_date != '' ? $item->paid_date : '' }}" />
                                         <p class="text-danger start_date" style="font-style: italic; font-size: small;">
                                         </p>
@@ -225,12 +231,13 @@
                                         <input type="date" name="test_series_end_dates[]"
                                             class="form-control end_date1" placeholder="DD-MM-YYYY"
                                             id="test_series_end_date_{{ $key + 1 }}"
+                                            {{ $item->expiry_date >= date('Y-m-d') == false ? 'readonly' : '' }}
                                             value="{{ $item->expiry_date != '' ? $item->expiry_date : '' }}" />
                                         <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                                     </div>
                                     <div>
                                         <a
-                                            class="test_series_prev_remove_field mt-6 btn btn-sm btn-outline-warning" data-id="{{ $item->test_series_id }}">Remove</a>
+                                            class="test_series_prev_remove_field mt-6 btn btn-sm btn-outline-warning {{ $item->expiry_date >= date('Y-m-d') == false ? 'd-none' : '' }}">Remove</a>
                                     </div>
                                 </div>
                             @endforeach
