@@ -516,7 +516,7 @@ class StudentController extends Controller
                         }
 
                         $existTransaction = Transaction::where('student_id', $req->edit_id)
-                                ->where('transaction_id', 'activate_from_admin')
+                                // ->where('transaction_id', 'activate_from_admin')
                                 ->where('is_validity', 1)
                                 ->get();
 
@@ -586,7 +586,7 @@ class StudentController extends Controller
                         }
 
                         $existTransaction = Transaction::where('student_id', $req->edit_id)
-                        ->where('transaction_id', 'activate_from_admin')
+                        // ->where('transaction_id', 'activate_from_admin')
                         ->where('product_type',2)
                         ->where('is_validity', 1)
                         ->get();
