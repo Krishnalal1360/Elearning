@@ -529,7 +529,7 @@ class StudentController extends Controller
                                     ->delete();  
                             }
                         }
-
+                        
                         foreach ($batchsArr as $key => $eachBatchs) {
                             $transaction = Transaction::where('student_id', $req->edit_id)
                             ->where('category_id', $category)
@@ -537,11 +537,12 @@ class StudentController extends Controller
                             ->where('paid_date',  date('Y-m-d', strtotime($req->start_dates[$key])))
                             ->where('expiry_date',  date('Y-m-d', strtotime($req->end_dates[$key])))
                             ->first();
+                            
                             if(!$transaction){
                                 Transaction::create($eachBatchs);
                             }else{
-                                $response = ['status' => 201, 'message' => 'Duplicate batch found!', 'result' => $req->all()];
-                                return response()->json($response);
+                                // $response = ['status' => 201, 'message' => 'Duplicate batch found!', 'result' => $req->all()];
+                                // return response()->json($response);
                             }
                         }
                     } else {
