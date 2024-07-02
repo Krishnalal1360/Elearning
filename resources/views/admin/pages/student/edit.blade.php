@@ -579,11 +579,13 @@
 
                 var new_input = '';
 
+                var today = new Date().toISOString().split('T')[0];
+
                 new_input += `
                 <div class="details-box row m-1 w-100" id='new_${test_series}'>
                   <div class="form-group col-lg-6 mb-2">
                     <label for="employeeName" class="form-label">Test Series <span class="text-danger">*</span></label>
-                      <select name="test_series_ids[]" id="test_series_id_${test_series}"  class="js-ExamType form-control form_input select_multiple_test_series">
+                      <select name="test_series_ids[]" id="test_series_id_${test_series}" class="js-ExamType form-control form_input select_multiple_test_series">
                         <option value="">Select Test Series</option>
                 `;
 
@@ -602,13 +604,13 @@
                 new_input += ` 
                     <div class="form-group col-lg-6 subscribe_${test_series}" style="display: none;">
                         <label for="testName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
-                        <input type="text" name="test_series_start_dates[]" class="form-control test_series_start_date" placeholder="DD-MM-YYYY" id="test_series_start_date_${test_series}" />
+                        <input type="date" name="test_series_start_dates[]" class="form-control test_series_start_date" placeholder="DD-MM-YYYY" id="test_series_start_date_${test_series}" min="${today}"/>
                         <p class="text-danger test_series_start_date" style="font-style: italic; font-size: small;"></p>
                     </div>
 
                     <div class="form-group col-lg-6 subscribe_${test_series}" style="display: none;">
                         <label for="testName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
-                        <input type="text" name="test_series_end_dates[]" class="form-control end_date1 test_series_end_date" placeholder="DD-MM-YYYY" id="test_series_end_date_${test_series}" />
+                        <input type="date" name="test_series_end_dates[]" class="form-control end_date1 test_series_end_date" placeholder="DD-MM-YYYY" id="test_series_end_date_${test_series}" min="${today}"/>
                         <p class="text-danger test_series_end_date" style="font-style: italic; font-size: small;"></p>
                     </div>
                     <div class="form-group col-lg-12" >
@@ -619,21 +621,21 @@
         `;
                 $('#new_new_test_series').append(new_input);
                 $('#total_new_test_series').val(test_series);
-                $(".test_series_start_date").datepicker({
-                    dateFormat: 'dd-mm-yy',
-                    minDate: 0,
-                    changeMonth: true,
-                    changeYear: true,
-                    todayHighlight: true,
-                });
+                // $(".test_series_start_date").datepicker({
+                //     dateFormat: 'dd-mm-yy',
+                //     minDate: 0,
+                //     changeMonth: true,
+                //     changeYear: true,
+                //     todayHighlight: true,
+                // });
 
-                $(".test_series_end_date").datepicker({
-                    dateFormat: 'dd-mm-yy',
-                    minDate: 9,
-                    changeMonth: true,
-                    changeYear: true,
-                    todayHighlight: true,
-                });
+                // $(".test_series_end_date").datepicker({
+                //     dateFormat: 'dd-mm-yy',
+                //     minDate: 9,
+                //     changeMonth: true,
+                //     changeYear: true,
+                //     todayHighlight: true,
+                // });
             }
         });
 
