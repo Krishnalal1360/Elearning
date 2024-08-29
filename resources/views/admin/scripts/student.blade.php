@@ -676,7 +676,7 @@
                                 changeYear: true,
                                 todayHighlight: true,
                             }).on("change", function() {
-                                //$(end_date).datepicker("option", "minDate", getDays(this));
+                                $(end_date).datepicker("option", "minDate", getDays(this));
                             });
 
                             $(end_date).datepicker({
@@ -687,7 +687,7 @@
                                 changeYear: true,
                                 todayHighlight: true,
                             }).on("change", function() {
-                                //$(start_date).datepicker("option", "maxDate",getDays(this));
+                                $(start_date).datepicker("option", "maxDate",getDays(this));
                             });
                         }
                     }
