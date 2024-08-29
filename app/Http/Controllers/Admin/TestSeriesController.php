@@ -243,6 +243,7 @@ class TestSeriesController extends Controller
                         'is_active' => 1,                                      
                         'paid_type' => $paid_type,                                      
                         'max_test_attempt' => $maximum_test_attempt,
+                        'validity_status' => 1
                     ];
                     if($paid_type == 1) {
                         $insert_arr['test_series_price'] = $price;
@@ -315,7 +316,8 @@ class TestSeriesController extends Controller
                             'start_date' => $start_date,                                      
                             'validity' => $validity,                                      
                             'paid_type' => $paid_type,                                      
-                            'max_test_attempt' => $maximum_test_attempt,                  
+                            'max_test_attempt' => $maximum_test_attempt, 
+                            'validity_status' => 1                 
                         ];
                         if($paid_type == 1) {
                             $update_arr['test_series_price'] = $price;
