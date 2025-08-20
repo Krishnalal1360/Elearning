@@ -49,7 +49,8 @@ class BatchController extends Controller
             if (Auth::user()->category_id == 1) {
                 $getcatName = Category::where('id', Auth::user()->category_id)->where('is_active', 1)->first();
                 //1=>paid, 0=>free batch paid
-                $batch = Batch::where('is_active', 1)->where('validity_status', 1)->get();
+                //$batch = Batch::where('is_active', 1)->where('validity_status', 1)->get();
+                $batch = Batch::where('is_active', 1)->where('validity_status', 1)->orderBy('created_at', 'desc')->get();
                 foreach ($batch as $batchs => $bat) {
                     $batch[$batchs]['batch_id'] = $bat->id ?? '';
                     $batch[$batchs]['batch_name'] = $bat->batch_name ?? '';

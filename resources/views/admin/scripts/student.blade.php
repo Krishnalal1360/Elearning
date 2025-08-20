@@ -219,6 +219,13 @@
                             } else {
                                 $('#end_date').prop('disabled', false);
                             }
+                            // Prevent duplicate calendar instances
+                            if ($('#start_date').data('datepicker')) {
+                                $('#start_date').datepicker('destroy');
+                            }
+                            if ($('#end_date').data('datepicker')) {
+                                $('#end_date').datepicker('destroy');
+                            }
                             $("#start_date").datepicker({
                                 dateFormat: 'dd-mm-yy',
                                 minDate: data.result.startMin,
@@ -491,7 +498,7 @@
                         let new_batch_id = '#batch_id_' + multiple_category_id;
                         let start_date = '#start_date_' + multiple_category_id;
                         let end_date = '#end_date_' + multiple_category_id;
-                        // let subscribe = '.subscribe_'+multiple_category_id;
+                        let subscribe = '.subscribe_' + multiple_category_id;
                         var html = '';
                         $(start_date).removeClass('form_input');
                         $(end_date).removeClass('form_input');
@@ -521,7 +528,9 @@
         $('body').on('change', '.select_multiple_batch', function() {
             let batch_id = $(this).val();
             let multiple_bat_id = $(this).attr("id");
+            // Support ids coming from both Add page (batch_id_#) and Edit page (edit_batch_id_#)
             let multiple_batch_id = multiple_bat_id.replace("batch_id_", "");
+            multiple_batch_id = multiple_batch_id.replace("edit_batch_id_", "");
 
             let new_batch_id = '#batch_id_' + multiple_batch_id;
             let start_date = '#start_date_' + multiple_batch_id;
@@ -557,6 +566,13 @@
                                 $(end_date).prop('readonly', false);
                                 // $(end_date).prop('disabled', false);
                             }
+                            // Destroy existing calendars if any
+                            if ($(start_date).data('datepicker')) {
+                                $(start_date).datepicker('destroy');
+                            }
+                            if ($(end_date).data('datepicker')) {
+                                $(end_date).datepicker('destroy');
+                            }
                             $(start_date).datepicker({
                                 dateFormat: 'dd-mm-yy',
                                 minDate: data.result.startMin,
@@ -589,6 +605,28 @@
 
         });
         // Add more batch end
+
+        //Fallback: initialize datepicker on focus for dynamically added batch date fields
+        $(document).on('focus', 'input[id^="start_date_"]', function() {
+            if (!$(this).data('datepicker')) {
+                $(this).datepicker({
+                    dateFormat: 'dd-mm-yy',
+                    changeMonth: true,
+                    changeYear: true,
+                    todayHighlight: true,
+                });
+            }
+        });
+        $(document).on('focus', 'input[id^="end_date_"]', function() {
+            if (!$(this).data('datepicker')) {
+                $(this).datepicker({
+                    dateFormat: 'dd-mm-yy',
+                    changeMonth: true,
+                    changeYear: true,
+                    todayHighlight: true,
+                });
+            }
+        });
 
         //Validation for Phone Number 
         document.getElementById('phone_number').addEventListener('keyup', function() {
@@ -667,6 +705,13 @@
                             } else {
                                 // $(end_date).prop('readonly', false);
                                 // $(end_date).prop('disabled', false);
+                            }
+                            // Destroy existing calendars if any before reinit
+                            if ($(start_date).data('datepicker')) {
+                                $(start_date).datepicker('destroy');
+                            }
+                            if ($(end_date).data('datepicker')) {
+                                $(end_date).datepicker('destroy');
                             }
                             $(start_date).datepicker({
                                 dateFormat: 'dd-mm-yy',

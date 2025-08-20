@@ -105,7 +105,7 @@ class BatchController extends Controller
                 $outputs = $outputs->where('batch_name', 'LIKE', '%' . $req->name_filter . '%');
             }
             $outputtotalRecordwithFilter = $outputtotalRecordwithFilter->get()->count();
-            $outputs = $outputs->get();
+            $outputs = $outputs->orderBy('created_at', 'desc')->get();
             $data = array();
             if($outputs) {
                 foreach($outputs as $output) {

@@ -147,10 +147,10 @@
                                     <div class="form-group col-lg-6 mb-2">
                                         <label for="batchName" class="form-label">Subscribe Start Date <span
                                                 class="text-danger">*</span></label>
-                                        <input type="date" name="start_dates[]" class="form-control"
+                                        <input type="text" name="start_dates[]" class="form-control"
                                             placeholder="DD-MM-YYYY" id="start_date_{{ $key + 1 }}"
                                             {{ $item->expiry_date >= date('Y-m-d') == false ? 'readonly' : '' }}
-                                            value="{{ $item->paid_date != '' ? $item->paid_date : '' }}" />
+                                            value="{{ $item->paid_date != '' ? date('d-m-Y', strtotime($item->paid_date)) : '' }}" />
                                         <p class="text-danger start_date" style="font-style: italic; font-size: small;">
                                         </p>
                                     </div>
@@ -158,10 +158,10 @@
                                     <div class="form-group col-lg-6 mb-2">
                                         <label for="batchName" class="form-label">Subscribe End Date <span
                                                 class="text-danger">*</span></label>
-                                        <input type="date" name="end_dates[]" class="form-control end_date1"
+                                        <input type="text" name="end_dates[]" class="form-control end_date1"
                                             placeholder="DD-MM-YYYY" id="end_date_{{ $key + 1 }}"
                                             {{ $item->expiry_date >= date('Y-m-d') == false ? 'readonly' : '' }}
-                                            value="{{ $item->expiry_date != '' ? $item->expiry_date : '' }}" />
+                                            value="{{ $item->expiry_date != '' ? date('d-m-Y', strtotime($item->expiry_date)) : '' }}" />
                                         {{-- {{date('d-m-Y', strtotime($item->expiry_date))}} --}}
                                         <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                                     </div>
@@ -217,10 +217,10 @@
                                     <div class="form-group col-lg-6 mb-2">
                                         <label for="batchName" class="form-label">Subscribe Start Date <span
                                                 class="text-danger">*</span></label>
-                                        <input type="date" name="test_series_start_dates[]" class="form-control"
+                                        <input type="text" name="test_series_start_dates[]" class="form-control"
                                             placeholder="DD-MM-YYYY" id="test_series_start_date_{{ $key + 1 }}"
                                             {{ $item->expiry_date >= date('Y-m-d') == false ? 'readonly' : '' }}
-                                            value="{{ $item->paid_date != '' ? $item->paid_date : '' }}" />
+                                            value="{{ $item->paid_date != '' ? date('d-m-Y', strtotime($item->paid_date)) : '' }}" />
                                         <p class="text-danger start_date" style="font-style: italic; font-size: small;">
                                         </p>
                                     </div>
@@ -228,11 +228,11 @@
                                     <div class="form-group col-lg-6 mb-2">
                                         <label for="batchName" class="form-label">Subscribe End Date <span
                                                 class="text-danger">*</span></label>
-                                        <input type="date" name="test_series_end_dates[]"
+                                        <input type="text" name="test_series_end_dates[]"
                                             class="form-control end_date1" placeholder="DD-MM-YYYY"
                                             id="test_series_end_date_{{ $key + 1 }}"
                                             {{ $item->expiry_date >= date('Y-m-d') == false ? 'readonly' : '' }}
-                                            value="{{ $item->expiry_date != '' ? $item->expiry_date : '' }}" />
+                                            value="{{ $item->expiry_date != '' ? date('d-m-Y', strtotime($item->expiry_date)) : '' }}" />
                                         <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                                     </div>
                                     <div>
@@ -247,7 +247,7 @@
                             <div class="form-group col-lg-12" id="new_new_test_series">
 
                             </div>
-                            <input type="hidden" value="{{ $transactionData->count() }}" id="total_new_test_series"
+                            <input type="hidden" value="{{ $testSeriesTransactionData->count() }}" id="total_new_test_series"
                                 name="total_new_test_series[]">
 
 
@@ -490,13 +490,13 @@
                     </div>
                     <div class="form-group col-lg-6 subscribe_${batch_no}">
                         <label for="batchName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
-                        <input type="date" name="start_dates[]" class="form-control" placeholder="DD-MM-YYYY" id="start_date_${batch_no}" />
+                        <input type="text" name="start_dates[]" class="form-control" placeholder="DD-MM-YYYY" id="start_date_${batch_no}" />
                         <p class="text-danger start_date" style="font-style: italic; font-size: small;"></p>
                     </div>
 
                     <div class="form-group col-lg-6 subscribe_${batch_no}">
                         <label for="batchName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
-                        <input type="date" name="end_dates[]" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date_${batch_no}" />
+                        <input type="text" name="end_dates[]" class="form-control end_date1" placeholder="DD-MM-YYYY" id="end_date_${batch_no}" />
                         <p class="text-danger end_date" style="font-style: italic; font-size: small;"></p>
                     </div>
                     <a class="remove_field m-3 btn btn-sm btn-outline-warning">Remove</a> 
@@ -604,13 +604,13 @@
                 new_input += ` 
                     <div class="form-group col-lg-6 subscribe_${test_series}" style="display: none;">
                         <label for="testName" class="form-label">Subscribe Start Date <span class="text-danger">*</span></label>
-                        <input type="date" name="test_series_start_dates[]" class="form-control test_series_start_date" placeholder="DD-MM-YYYY" id="test_series_start_date_${test_series}" min="${today}"/>
+                        <input type="text" name="test_series_start_dates[]" class="form-control test_series_start_date" placeholder="DD-MM-YYYY" id="test_series_start_date_${test_series}" />
                         <p class="text-danger test_series_start_date" style="font-style: italic; font-size: small;"></p>
                     </div>
 
                     <div class="form-group col-lg-6 subscribe_${test_series}" style="display: none;">
                         <label for="testName" class="form-label">Subscribe End Date <span class="text-danger">*</span></label>
-                        <input type="date" name="test_series_end_dates[]" class="form-control end_date1 test_series_end_date" placeholder="DD-MM-YYYY" id="test_series_end_date_${test_series}" min="${today}"/>
+                        <input type="text" name="test_series_end_dates[]" class="form-control end_date1 test_series_end_date" placeholder="DD-MM-YYYY" id="test_series_end_date_${test_series}" />
                         <p class="text-danger test_series_end_date" style="font-style: italic; font-size: small;"></p>
                     </div>
                     <div class="form-group col-lg-12" >
